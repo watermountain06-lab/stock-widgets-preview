@@ -46,7 +46,8 @@ def ack_map(ticker, edition):
 # 자사주 매입 현금 태그가 다른 은행. MS는 현금흐름표 "Repurchases of common stock"을 StockRepurchasedDuringPeriodValue로 낸다
 # (PaymentsForRepurchaseOfCommonStock은 2013년에 멈춤, 2026-10-01). 우선주 잔액은 회사 고유 태그라 adapters/ms_preferred.py가 overlay에 싣는다.
 BUY_TAGS = {"MS": ["StockRepurchasedDuringPeriodValue"],
-            "RJF": ["StockRepurchasedDuringPeriodValue"]}   # RJF: 현금 태그가 2023-06 뒤 회사 고유(rjf:…AndTaxWithholding — 원천징수 포함)라 자본변동표 매입액(2026-11-05)
+            "RJF": ["StockRepurchasedDuringPeriodValue"],   # RJF: 현금 태그가 2023-06 뒤 회사 고유(rjf:…AndTaxWithholding — 원천징수 포함)라 자본변동표 매입액(2026-11-05)
+            "KEY": ["TreasuryStockValueAcquiredCostMethod"]}   # KEY: PaymentsForRepurchaseOfCommonStock이 2023-12에 멈췄다 — 자본변동표 자기주식 취득액(Q3 2026 $320M = 보도자료 "repurchased $320 million"). StockRepurchasedDuringPeriodValue(Q3 $0)는 원천징수분(PaymentsForRepurchaseOfOtherEquity와 같은 값)이라 쓰지 않는다(2026-11-28)
 # 보통주 배당 현금을 PaymentsOfDividendsCommonStock 대신 다른 태그로 내는 은행(BAC: DividendsCommonStockCash, 2026-10-01)
 # 보통주 배당 현금 태그가 중간에 끊기고 배당 합계(보통주 + 우선주)만 남은 은행 — 빈 분기를 합계 − 우선주 배당으로 메운다.
 # BNY: PaymentsOfDividendsCommonStock은 2025-12까지, 2026년부터 "Cash dividends paid"(PaymentsOfDividends, 우선주 포함)만 — 2025년 비교 수치

@@ -1,0 +1,73 @@
+{
+ "ticker": "KEY",
+ "window": [
+  "2021-11-29",
+  "2026-11-27"
+ ],
+ "multiples": {
+  "PER": {
+   "days": 1078,
+   "current": 11.26,
+   "currentFull": 11.2637,
+   "min": 4.96,
+   "p10": 6.86,
+   "median": 11.45,
+   "p90": 23.11,
+   "max": 29.38,
+   "mean": 13.12,
+   "percentile": 49.2,
+   "score": 50.8,
+   "eps": 1.82
+  },
+  "PSR": {
+   "days": 1255,
+   "current": 2.71,
+   "currentFull": 2.7148,
+   "min": 1.15,
+   "p10": 1.52,
+   "median": 2.62,
+   "p90": 3.72,
+   "max": 4.24,
+   "mean": 2.68,
+   "percentile": 52.3,
+   "score": 47.7
+  },
+  "PBR": {
+   "days": 1255,
+   "current": 1.37,
+   "currentFull": 1.3672,
+   "min": 0.71,
+   "p10": 0.95,
+   "median": 1.23,
+   "p90": 1.45,
+   "max": 1.73,
+   "mean": 1.23,
+   "percentile": 79.8,
+   "score": 20.2
+  },
+  "PCR": {
+   "days": 1184,
+   "current": 14.28,
+   "currentFull": 14.2794,
+   "min": 1.9,
+   "p10": 2.37,
+   "median": 9.21,
+   "p90": 20.76,
+   "max": 202.0,
+   "mean": 18.55,
+   "percentile": 79.8,
+   "score": 20.2
+  }
+ },
+ "perBasis": "diluted",
+ "perNA": null,
+ "fairBand": {
+  "per_p25": 12.67,
+  "per_p75": 14.49,
+  "low": 23,
+  "high": 26,
+  "unit": 1,
+  "asOf": "2026-11-27",
+  "basis": "diluted"
+ }
+}
