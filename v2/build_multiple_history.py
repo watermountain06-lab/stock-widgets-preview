@@ -3938,7 +3938,7 @@ def main():
             m_ = out["multiples"]["PBR"]
             m_["score"], m_["currentNote"] = None, "pbr_na"
         if label == "PER" and not stale_note and not per_na:
-            # 적정주가 밴드 — 최근 252거래일 PER의 p25~p75 × 현재 EPS, $10 반올림.
+            # 적정주가 밴드 — 최근 252거래일 PER의 p25~p75 × 현재 EPS, 밴드 하한 크기에 따른 단위로 반올림(아래 _u).
             # EPS_now = P_now / PER_now이므로 현재가 × (분위 PER ÷ 현재 PER)로 같다.
             # (2026-09-24 손값에서 스크립트로. NVDA $260~$370·AAPL $300~$330 재현)
             # 창은 **최근 252거래일**(일봉 날짜 기준)이다. 계산에 성공한 마지막 252개로 잡으면
@@ -3950,10 +3950,16 @@ def main():
                 return yr[lo] + (yr[hi] - yr[lo]) * (i - lo)
             px_now = daily[-1][4]
             lo_px, hi_px = px_now * yq(.25) / cur, px_now * yq(.75) / cur
+            # 반올림 단위는 반올림 전 밴드 하한으로 정한다: $50 미만 $1 · $50 이상 $500 미만 $5 · $500 이상 $10. 그래도 양 끝이 같아지면
+            # 한 단계씩 내린다($1이 최소 — 폭이 $1 미만이면 한 점이 남을 수 있다). 모든 카드 $10 단위가 $20대 종목(KIM·HST)을
+            # "$30 ~ $30"처럼 한 점으로 뭉쳤다(2026-11-22 사용자 승인 안, Codex·Fable dr 4라운드 합의).
+            _u = 1 if lo_px < 50 else (5 if lo_px < 500 else 10)
+            while _u > 1 and round(lo_px / _u) == round(hi_px / _u):
+                _u = {10: 5, 5: 1}[_u]
             out["fairBand"] = {"per_p25": round(yq(.25), 2), "per_p75": round(yq(.75), 2),
-                               "low": int(round(lo_px / 10) * 10), "high": int(round(hi_px / 10) * 10),
+                               "low": int(round(lo_px / _u) * _u), "high": int(round(hi_px / _u) * _u), "unit": _u,
                                "asOf": daily[-1][0], "basis": out["perBasis"]}
-            print(f"  적정주가 밴드: PER {yq(.25):.1f}~{yq(.75):.1f}x → ${out['fairBand']['low']}~${out['fairBand']['high']}"
+            print(f"  적정주가 밴드: PER {yq(.25):.1f}~{yq(.75):.1f}x → ${out['fairBand']['low']}~${out['fairBand']['high']} (${_u} 단위)"
                   f" ({out['perBasis']})")
         m = out["multiples"][label]
         if label == "PER" and per_na:

@@ -187,7 +187,14 @@ E54 = _e54.apply(C, T, CIK, MUL, bmh, bd)
 # ── 1. 헤더 ──
 if FB:
     h = re.sub(rf'(id="{t}FairBand"[^>]*>)[^<]*(</span>)', lambda m: m.group(1) + f'${FB["low"]:,} ~ ${FB["high"]:,}' + m.group(2), h, count=1)
-    one(f'id="{t}FairBand" style=', F(C.FAIRBAND_TITLE) + ' style=')
+    _fbt = F(C.FAIRBAND_TITLE)
+    # 엔진이 밴드 하한 크기에 따라 $1·$5·$10 단위로 반올림한다(2026-11-22) — cfg 제목의 고정 글자 '10달러 단위 반올림'을 실제 단위로.
+    # 제목에 반올림 단위를 적지 않은 cfg는 바꿀 글자가 없다. 치환 뒤에도 일부 비표준 표현의 10달러 반올림 설명이 남으면 멈춰서 알린다.
+    if FB.get('unit') and FB['unit'] != 10:
+        _fbt = _fbt.replace('10달러 단위 반올림', f"{FB['unit']}달러 단위 반올림")   # '(10달러 단위 반올림)'과 '(본업 기준, 10달러 단위 반올림)' 꼴 모두
+        if re.search(r'(10\s*달러|\$\s*10)[^"]{0,20}반올림', _fbt):   # 표준 치환 뒤에도 10달러 반올림 설명이 남으면 멈춘다
+            sys.exit(f'{T}: FAIRBAND_TITLE의 10달러 반올림 문구가 표준과 달라 실제 단위(${FB["unit"]})로 못 바꾼다 — cfg 확인')
+    one(f'id="{t}FairBand" style=', _fbt + ' style=')
 else:   # 같은 자리에 '해당 없음'(틀 구조 유지, CRWD 카드 한정 처리를 공통으로)
     sub(rf'id="{t}FairBand" style="[^"]*">[^<]*<', F(C.FAIRBAND_TITLE) + ' style="font-size:22px;color:var(--text3);">해당 없음<')
 # 헤더 '실제 5년'은 cfg 고정 글자 — 실제 성장 구간이 5년보다 짧으면(분사·매각·이력 부족 — NEM 4.5년) 그 길이로(Codex dr 2026-10-18)
