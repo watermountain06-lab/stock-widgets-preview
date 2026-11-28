@@ -107,7 +107,7 @@ def exhibit(cik, accn, primary):
 
 def one(T, old):
     C = cfg(T)
-    hand = hand_dates(C)
+    hand = hand_dates(C) if not getattr(C, "NEWS_DAYS", None) else []   # 은행 카드(NEWS_DAYS)는 손 뉴스가 있어도 기간으로 — bank_fill이 손 뉴스와 자동 항목을 합친다(2026-11-28)
     since = max(hand) if hand else dt.date.today() - dt.timedelta(days=getattr(C, "NEWS_DAYS", 120))   # 손 뉴스가 없는 은행 카드는 1년여(NEWS_DAYS)
     r = get(f"https://data.sec.gov/submissions/CIK{str(C.CIK).zfill(10)}.json")["filings"]["recent"]
     known = {e["accn"]: e for e in old}

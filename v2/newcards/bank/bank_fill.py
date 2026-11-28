@@ -569,13 +569,27 @@ for e in sorted(_na, key=lambda e: e['accepted'], reverse=True)[:6]:
         body = f'{qlab(k)} 순영업수익 {B(rev[k])}, 보통주 귀속 순이익 {B(ni[k])}' + (f'(1년 전 {B(ni[ky[-1]])})' if ky else '') + ' · SEC 10-Q·10-K 기준'
     items.append(('neutral', f'{d0.year}년 {d0.month}월 {d0.day}일' + (' 장 마감 후' if e.get('after_close') else '') + ' — 실적 발표', rx,   # 제목은 발표일, 반응일은 rx(Codex 2026-11-05)
                   body, e['url'], f'{K.CO} 실적 보도자료 (SEC 8-K)'))
+# 손 뉴스(cfg NEWS — 2026-11-28 사용자 결정): (점 색, 제목 날짜, 반응일, 본문, 링크, 출처). 반응일은 그 날짜 이후 첫 거래일, 카드 마지막 종가 뒤면 넣지 않는다.
+# 같은 발표의 자동 항목(반응일이 손 항목 반응일의 앞 1일~뒤 3일)은 뺀다(일반 카드 fill.py와 같은 규칙 — 자동 항목만 빼고 손 항목끼리는 건드리지 않는다).
+# 실적이 아닌 손 뉴스(합병 완료 등)도 그 창 안의 자동 실적 항목을 뺀다 — 손 뉴스 날짜를 실적 발표와 겹치지 않게 쓴다. NEWS가 비면 아무것도 바꾸지 않는다.
+_hand = list(getattr(K, 'NEWS', []) or [])
+_hitems = []
+for d_, dt_, rx_, ti_, hr_, src_ in _hand:
+    r_ = min((x for x in days if x >= rx_), default=None) if rx_ else None
+    if rx_ and r_ is None:
+        continue
+    if r_:
+        items = [i for i in items if not (i[2] and -1 <= (dt.date.fromisoformat(i[2]) - dt.date.fromisoformat(r_)).days <= 3)]
+    _hitems.append(((d_, dt_, r_, ti_, hr_, src_), rx_))
+if _hand:
+    items = sorted(items + [h for h, _ in _hitems], key=lambda i: i[2] or '', reverse=True)
 if not items:
     items.append(('neutral', f'{qd_(filed)} — {QL} 보고서', None, f'{QL} {"10-K" if L.endswith(FYE) else "10-Q"} 공시', PRU, f'{K.CO} (SEC)'))
 for it in items:
     assert it[2] is None or it[2] in days, it[2]
 tl = '    <div class="timeline" id="newsTimeline">\n' + '\n'.join(item(*i) for i in items) + '\n    </div>'
 sub(r'    <div class="timeline" id="newsTimeline">\n.*?\n    </div>\n    <div class="tl-pager"', tl + '\n    <div class="tl-pager"')
-_nr = sorted(e['date'] for e in _na)
+_nr = sorted([e['date'] for e in _na] + [rx for _, rx in _hitems if rx])   # 손 뉴스는 cfg에 적은 반응 기준일
 sub(r'<div class="section-title">시계열 주요 뉴스 \([^)]*\)</div>',
     f'<div class="section-title">시계열 주요 뉴스 ({(_nr[0][:7].replace("-", ".") + " ~ " + _nr[-1][:7].replace("-", ".")) if _nr else QL})</div>')
 _ch = (px / D[max(-253, -len(D))][4] - 1) * 100

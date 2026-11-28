@@ -17147,6 +17147,117 @@
         "status": "excluded",
         "reason": "v2 기본적 분석 점수 없음(financial)"
       }
+    },
+    {
+      "ticker": "TFC",
+      "name": "트루이스트 파이낸셜",
+      "sector": "금융 — 지역 은행(미국 남동부·중부 대서양)",
+      "href": "TFC_full_widget.html",
+      "cardRank": 409,
+      "cardAsOf": "2026-11-27",
+      "listing": {
+        "type": "common"
+      },
+      "price": {
+        "close": 48.5,
+        "prevClose": 47.89,
+        "session": "2026-11-27",
+        "prevSession": "2026-11-25",
+        "status": "fresh"
+      },
+      "shares": {
+        "usEquivalent": 1198488412,
+        "method": "sec-dei",
+        "basis": "single",
+        "asOf": "2026-09-30",
+        "filedAt": "2026-10-28",
+        "filing": "10-Q 0000092230-26-000129 dei (v2 카드 엔진 facts)",
+        "status": "ok"
+      },
+      "tier": {
+        "value": "고평가~적정",
+        "raw": "적정~고평가",
+        "status": "normalized",
+        "note": "v2 카드 판정(자기 이력·동종업·현금흐름)"
+      },
+      "score": {
+        "status": "excluded",
+        "reason": "v2 기본적 분석 점수 없음(financial)"
+      }
+    },
+    {
+      "ticker": "FITB",
+      "name": "피프스 서드 뱅코프",
+      "sector": "금융 — 지역 은행(미국 중서부·남동부·텍사스)",
+      "href": "FITB_full_widget.html",
+      "cardRank": 410,
+      "cardAsOf": "2026-11-27",
+      "listing": {
+        "type": "common"
+      },
+      "price": {
+        "close": 52.07,
+        "prevClose": 51.71,
+        "session": "2026-11-27",
+        "prevSession": "2026-11-25",
+        "status": "fresh"
+      },
+      "shares": {
+        "usEquivalent": 903645765,
+        "method": "sec-dei",
+        "basis": "single",
+        "asOf": "2026-10-31",
+        "filedAt": "2026-11-03",
+        "filing": "10-Q 0000035527-26-000243 dei (v2 카드 엔진 facts)",
+        "status": "ok"
+      },
+      "tier": {
+        "value": "고평가",
+        "raw": "고평가",
+        "status": "valid",
+        "note": "v2 카드 판정(자기 이력·동종업·현금흐름)"
+      },
+      "score": {
+        "status": "excluded",
+        "reason": "v2 기본적 분석 점수 없음(financial)"
+      }
+    },
+    {
+      "ticker": "HBAN",
+      "name": "헌팅턴 뱅크셰어스",
+      "sector": "금융 — 지역 은행(미국 중서부·남부)",
+      "href": "HBAN_full_widget.html",
+      "cardRank": 411,
+      "cardAsOf": "2026-11-27",
+      "listing": {
+        "type": "common"
+      },
+      "price": {
+        "close": 15.04,
+        "prevClose": 14.88,
+        "session": "2026-11-27",
+        "prevSession": "2026-11-25",
+        "status": "fresh"
+      },
+      "shares": {
+        "usEquivalent": 2015387251,
+        "method": "sec-dei",
+        "basis": "single",
+        "asOf": "2026-09-30",
+        "filedAt": "2026-10-27",
+        "filing": "10-Q 0000049196-26-000090 dei (v2 카드 엔진 facts)",
+        "status": "ok"
+      },
+      "tier": {
+        "value": "적정~저평가",
+        "raw": "적정~저평가",
+        "status": "valid",
+        "note": "v2 카드 판정(자기 이력·동종업·현금흐름)"
+      },
+      "score": {
+        "status": "excluded",
+        "reason": "v2 기본적 분석 점수 없음(financial)"
+      }
     }
   ]
 }

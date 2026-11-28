@@ -52,6 +52,10 @@ BUY_TAGS = {"MS": ["StockRepurchasedDuringPeriodValue"],
 # filed는 근거 공시 중 가장 늦은 접수일. 평가 상한(_cap)보다 늦으면 넣지 않는다. 카드 TTM에 필요한 분기만 손으로 등록(일반 카드 BB_NONE과 같은 원칙).
 BUY_ZERO = {"HBAN": {"2025-12-31": {"filed": "2026-02-13", "accn": "0000049196-26-000015",
                                     "evidence": "FY2025 10-K 현금흐름표 재무활동에 보통주 매입 줄 없음(2023~2025); 2025 10-Q 3건(0000049196-25-000038·-000063·-000079, 접수 2025-04-29·07-29·10-28)에도 없음"}}}
+# 9판: CommonStockSharesIssued에 유통주식 수(자기주식을 이미 뺀 수)를 적는 은행 — 발행 − 자기주식이 자기주식을 두 번 뺀다.
+# 유통주식(CommonStockSharesOutstanding)을 쓴다. HBAN: 발행 칸이 있는 분기(2024-12, 2025-12~2026-09)마다 유통주식과 같은 값이고,
+# Q3 2026 보충표 "Common shares outstanding 2,015,387,251 · Treasury shares outstanding 6,952,614", 회사 TBVPS $9.47 = (TCE 18,905 + 무형자산 이연법인세 182) ÷ 2,015.39M(2026-11-28)
+SHARES_CSO = {"HBAN"}
 # 보통주 배당 현금을 PaymentsOfDividendsCommonStock 대신 다른 태그로 내는 은행(BAC: DividendsCommonStockCash, 2026-10-01)
 # 보통주 배당 현금 태그가 중간에 끊기고 배당 합계(보통주 + 우선주)만 남은 은행 — 빈 분기를 합계 − 우선주 배당으로 메운다.
 # BNY: PaymentsOfDividendsCommonStock은 2025-12까지, 2026년부터 "Cash dividends paid"(PaymentsOfDividends, 우선주 포함)만 — 2025년 비교 수치
@@ -388,6 +392,8 @@ class Bank:
         o = SHARES_OVERRIDE.get(self.t, {}).get(end) if self.ov else None
         if o and not (self.asof and o["filed"] > self.asof):
             return (o["shares_m"] * 1e6, o["filed"])
+        if self.ed >= 9 and self.t in SHARES_CSO:   # 9판: 발행 칸 = 유통주식인 은행
+            return self.cso[end] if end in self.cso and self.cso[end][0] > 0 else None
         r = self.secv.get(end)
         if r and r.get("shares"):   # 7판: 그 분기 원문 값(가장 먼저 접수 — companyfacts는 나중 공시의 반올림 값으로 바뀐 분기가 있다, WFC 2024 1분기)
             cf = self._shares_cf(end)

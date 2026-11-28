@@ -143,7 +143,7 @@ def peers(asof, self_ticker):
                 out["skipped"][t + ":ptbv"] = m.get("ptbv_missing", "분기말 자본 자료 없음")
             m["tags"] = {"equity": "StockholdersEquity", "preferred": ("8판 표: 자본변동표 차원 값(" + bank.eq_mem["member"].split(":")[1] + ")") if bank.eq_mem else ("7판 표: " + (bank.pref_tbl.get("path") or "·".join(bank.pref_tbl.get("tags") or ["분리 불가"]))) if bank.pref_tbl is not None else "PreferredStockLiquidationPreferenceValue" if bank.pref_liq else ("PreferredStockValue" if bank.pref_val else "없음(우선주 이력 없음)" if not bank.pref_ever else "결측"),
                          "intangibles": "IntangibleAssetsNetExcludingGoodwill" if bank.ia else "Finite+Indefinite" if (bank.fin or bank.ind) else "OtherIntangibleAssetsNet" if bank.oth else "없음",
-                         "shares": "Issued−Treasury" if bank.issued else "CommonStockSharesOutstanding"}
+                         "shares": "Issued−Treasury" if bank.issued and not (bank.ed >= 9 and t in br.SHARES_CSO) else "CommonStockSharesOutstanding"}   # 9판: HBAN은 유통주식
             if bank.eq_mem and "ptbv" in m:   # 8판 §2: 차원 값 경로 은행(PNC)은 무형자산 0 규칙으로 TCE가 커 P/TBV가 싼 쪽 — 툴팁용
                 # 참고 금액은 원문 날짜와 함께 고정, 비율만 그 분기 TCE로 다시 계산(분기마다 'TCE 약 1.5%'가 낡았다 — 안건 E73, 2026-11-19)
                 _tce = (bank.tce(m["ptbv_end"]) or (None,))[0]
