@@ -3915,6 +3915,9 @@ def main():
             cur, pr = None, 100.0
         out["multiples"][label] = {
             "days": len(pts), "current": round(cur, 2) if cur is not None else None,
+            # 화면 표시용 — current(소수 둘째 자리)를 카드 JS가 다시 한 자리로 반올림해 11.852 → 11.85 → "11.8"이 됐다(PNC 2026-11-28, 사용자 승인).
+            # 점수·동종업 순위는 지금처럼 current를 쓴다(값을 바꾸면 동점 순위가 움직인다)
+            "currentFull": round(cur, 4) if cur is not None else None,
             "min": round(srt[0], 2), "p10": round(q(.10), 2), "median": round(q(.50), 2),
             "p90": round(q(.90), 2), "max": round(srt[-1], 2),
             # 평균도 같이 낸다. 기본적 분석 점수의 밸류에이션 축이 "현재값이 5년

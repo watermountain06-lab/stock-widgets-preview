@@ -107,10 +107,15 @@ def self_history(bank, daily, eps_path):
             yr = sorted(v for dd, v in ser if isinstance(v, float) and dd >= start)
             yq = lambda p: yr[int((len(yr) - 1) * p)]
             px = daily[-1][4]
-            _u = 10 if px >= 100 else 1   # 주가 $100 미만은 $1 단위 — 10달러 반올림이 USB $57~$63을 "$60 ~ $60"으로 만들었다(Fable 2026-10-17)
+            # 반올림 단위는 일반 카드(build_multiple_history, e2d9a8366)와 같게 반올림 전 밴드 하한으로 정한다: $50 미만 $1 · $500 미만 $5 · 그 이상 $10,
+            # 양 끝이 같아지면 한 단계씩 내린다(사용자 승인 2026-11-28 — 전에는 주가 $100 이상 $10·미만 $1, Fable 2026-10-17 USB "$60 ~ $60")
+            lo_px, hi_px = px * yq(0.25) / cur_num, px * yq(0.75) / cur_num
+            _u = 1 if lo_px < 50 else (5 if lo_px < 500 else 10)
+            while _u > 1 and round(lo_px / _u) == round(hi_px / _u):
+                _u = {10: 5, 5: 1}[_u]
             res["fairBand"] = {"per_p25": yq(0.25), "per_p75": yq(0.75),
-                               "low": int(round(px * yq(0.25) / cur_num / _u) * _u),
-                               "high": int(round(px * yq(0.75) / cur_num / _u) * _u), "asOf": last}
+                               "low": int(round(lo_px / _u) * _u),
+                               "high": int(round(hi_px / _u) * _u), "unit": _u, "asOf": last}
     return res
 
 

@@ -228,6 +228,9 @@ one("""    if (lb) lb.textContent = noSol ? '현재가 요구 성장 (마진 100
 one("""    if (cell) cell.title = (mMode""",
     """    if (cell) cell.title = roeMode ? `현재가 $${price.toFixed(2)} 가 정당화되려면 5년 동안 ROE가 ${d.requiredGrowth != null ? f1(d.requiredGrowth) : '(범위 밖)'}여야 한다(최근 4분기 ${d.roeNow != null ? f1(d.roeNow) : '—'}, GAAP).`
       + `\\n현재가 ÷ 내재가치 $${Math.round(d.base)} = ${lv.ratio != null ? lv.ratio.toFixed(2) : '—'} → ${lv.label} (${DCF_RULE_TEXT})` : (mMode""")
+# 2026-10-21 뒤 틀(fill.py)은 보수·낙관 칸을 '0 이하'로 쓴다 — 그 뒤에 만든 기반 HTML(PNC 2026-11-28)도 아래 치환이 찾도록 옛 표기로 맞춘다(사용자 승인 2026-11-28)
+for _v in ('low', 'high'):
+    h = h.replace(f"Math.round(d.{_v})) : '0 이하')", f"Math.round(d.{_v})) : '계산 불가')", 1)
 one("""  if (box)  box.innerHTML = (d.base > 0 ? '$' + (Math.abs(d.base) < 10 ? d.base.toFixed(2) : Math.round(d.base)) : '0 이하')
     + '<span class="logic-denom"> · 보수 ' + (d.low > 0 ? '$' + (d.low < 10 ? d.low.toFixed(2) : Math.round(d.low)) : '계산 불가')
     + ' · 낙관 ' + (d.high > 0 ? '$' + (d.high < 10 ? d.high.toFixed(2) : Math.round(d.high)) : '계산 불가') + '</span>';""",
@@ -417,9 +420,9 @@ one('<span class="val-name">PBR <span class="hist-note" data-hist="note"></span>
 TB0 = (SH.get('ptbv') or {}).get('firstDay')
 _ptd = (SH.get('ptbv') or {}).get('days')
 a_ = h.index('    </div>\n\n    <div class="card" style="display:flex;flex-direction:column;">')
-h = h[:a_] + ('      <div style="font-size:11px;color:var(--text3);line-height:1.6;margin-top:6px;">은행은 매출·현금흐름·EBITDA 배수가 뜻이 없어 P/TBV·PER 두 배수만 본다. P/TBV는 보통주 자본에서 영업권·무형자산을 뺀 유형 장부가치 기준(이연법인세를 더하지 않아 회사 발표 TBVPS보다 작다). '
+h = h[:a_] + ('      <div style="font-size:11px;color:var(--text3);line-height:1.6;margin-top:6px;">은행은 매출·현금흐름·EBITDA 배수가 뜻이 없어 P/TBV·PER 두 배수만 본다. P/TBV는 보통주 자본에서 영업권·무형자산을 뺀 유형 장부가치 기준(' + getattr(K, 'TBV_FOOT', '이연법인세를 더하지 않아 회사 발표 TBVPS보다 작다') + '). '
               + (f'P/TBV 이력은 {_ptd}거래일({_ptd / 252:.1f}년)이라 "5년 중" 위치는 그 안의 위치다.' if _ptd and _ptd < 1200 else '') + '</div>\n') + h[a_:]
-wm = lambda k, m: {"metric": k, "score": round(m['score'], 1), "percentile": round(m['percentile'], 1), "current": round(m['current'], 2) if isinstance(m.get('current'), (int, float)) else None,
+wm = lambda k, m: {"metric": k, "score": round(m['score'], 1), "percentile": round(m['percentile'], 1), "current": round(m['current'], 4) if isinstance(m.get('current'), (int, float)) else None,
                    "min": round(m['min'], 2), "median": round(m['median'], 2), "max": round(m['max'], 2), "days": m['days'], "gapDays": m['gapDays']} if m else {"metric": k, "score": None}
 pm = lambda k, m: {"metric": k, "score": m.get('score'), "rank": m.get('rank'), "peers": m.get('peers')}
 V = {"peer": {"score": peerscore, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": [asof, asof],

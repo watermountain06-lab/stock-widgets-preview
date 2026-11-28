@@ -468,7 +468,7 @@ def write_card(ticker, r, self_multiples, per_basis="diluted", per_na=None):
                  # 동종업 상자와 같은 순서(METRICS)로 — 원본 JSON은 PER·PSR·PBR 순이다
                  "metrics": sorted(
                      [{"metric": SELF_KEYS[k], "score": v["score"], "percentile": v["percentile"],
-                       "current": v["current"], "min": v["min"], "median": v["median"],
+                       "current": v.get("currentFull", v["current"]), "min": v["min"], "median": v["median"],   # 표시용 4자리(2026-11-28)
                        "max": v["max"], "days": v["days"], "currentNote": v.get("currentNote")}
                       for k, v in self_multiples.items()
                       if v.get("score") is not None or v.get("currentNote") in ("missing", "per_na", "pbr_na")],
