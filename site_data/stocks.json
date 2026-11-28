@@ -16999,6 +16999,43 @@
         "valuationAsOf": "2026-11-27",
         "qualityFlags": []
       }
+    },
+    {
+      "ticker": "PNC",
+      "name": "PNC 파이낸셜",
+      "sector": "금융 — 지역 은행(미국 동부·중서부·남동부)",
+      "href": "PNC_full_widget.html",
+      "cardRank": 405,
+      "cardAsOf": "2026-11-27",
+      "listing": {
+        "type": "common"
+      },
+      "price": {
+        "close": 222.7,
+        "prevClose": 220.33,
+        "session": "2026-11-27",
+        "prevSession": "2026-11-25",
+        "status": "fresh"
+      },
+      "shares": {
+        "usEquivalent": 396778009,
+        "method": "sec-dei",
+        "basis": "single",
+        "asOf": "2026-10-14",
+        "filedAt": "2026-11-03",
+        "filing": "10-Q 0001628280-26-069377 dei (v2 카드 엔진 facts)",
+        "status": "ok"
+      },
+      "tier": {
+        "value": "고평가~적정",
+        "raw": "적정~고평가",
+        "status": "normalized",
+        "note": "v2 카드 판정(자기 이력·동종업·현금흐름)"
+      },
+      "score": {
+        "status": "excluded",
+        "reason": "v2 기본적 분석 점수 없음(financial)"
+      }
     }
   ]
 }
