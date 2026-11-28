@@ -23,8 +23,8 @@ import build_multiple_history as bmh  # noqa: E402
 
 R, G_CAP, FADE = 0.10, 0.025, 0.5
 ITEMS = os.path.join(V2, "bank_items.json")
-# 사전 등록 판 — 8판(research/bank_v8_design.md, 2026-11-06 적용)이 기본. 7판(11절, 10-Q 정의로 통일·보도자료 손입력 없음)은 2026-10-11~11-06 기본
-EDITION = int(os.environ.get("BANK_EDITION", "8"))   # 8판 2026-11-06 사용자 결정(research/bank_v8_design.md §8) — 7판(2026-10-11)은 BANK_EDITION=7, 6판은 =6으로 재현
+# 사전 등록 판 — 9판(research/bank_v9_nci_design.md, 2026-11-28 적용)이 기본. 8판(research/bank_v8_design.md)은 2026-11-06~11-28 기본, 7판(11절, 10-Q 정의로 통일·보도자료 손입력 없음)은 2026-10-11~11-06 기본
+EDITION = int(os.environ.get("BANK_EDITION", "9"))   # 9판 2026-11-28 사용자 결정(research/bank_v9_nci_design.md — TFC·FITB 포함 자본 경로, HBAN 매입 0 분기). 8판(2026-11-06, research/bank_v8_design.md §8)은 BANK_EDITION=8, 7판(2026-10-11)은 =7, 6판은 =6으로 재현
 _ST = os.path.join(V2, "research", "bank_sec_tags.json")
 _SV = os.path.join(V2, "research", "bank_sec_values.json")
 SEC_TAGS = json.load(open(_ST)) if os.path.exists(_ST) else {"preferred": {}, "cet1": {"_default": {"tag": ""}}}
@@ -48,6 +48,10 @@ def ack_map(ticker, edition):
 BUY_TAGS = {"MS": ["StockRepurchasedDuringPeriodValue"],
             "RJF": ["StockRepurchasedDuringPeriodValue"],   # RJF: 현금 태그가 2023-06 뒤 회사 고유(rjf:…AndTaxWithholding — 원천징수 포함)라 자본변동표 매입액(2026-11-05)
             "KEY": ["TreasuryStockValueAcquiredCostMethod"]}   # KEY: PaymentsForRepurchaseOfCommonStock이 2023-12에 멈췄다 — 자본변동표 자기주식 취득액(Q3 2026 $320M = 보도자료 "repurchased $320 million"). StockRepurchasedDuringPeriodValue(Q3 $0)는 원천징수분(PaymentsForRepurchaseOfOtherEquity와 같은 값)이라 쓰지 않는다(2026-11-28)
+# 9판 §2: 현금흐름표 재무활동에 보통주 매입 줄이 없는 분기(그 회계연도 10-K와 10-Q 모두) — Bank.buy에 그 분기가 없을 때만 0을 넣는다.
+# filed는 근거 공시 중 가장 늦은 접수일. 평가 상한(_cap)보다 늦으면 넣지 않는다. 카드 TTM에 필요한 분기만 손으로 등록(일반 카드 BB_NONE과 같은 원칙).
+BUY_ZERO = {"HBAN": {"2025-12-31": {"filed": "2026-02-13", "accn": "0000049196-26-000015",
+                                    "evidence": "FY2025 10-K 현금흐름표 재무활동에 보통주 매입 줄 없음(2023~2025); 2025 10-Q 3건(0000049196-25-000038·-000063·-000079, 접수 2025-04-29·07-29·10-28)에도 없음"}}}
 # 보통주 배당 현금을 PaymentsOfDividendsCommonStock 대신 다른 태그로 내는 은행(BAC: DividendsCommonStockCash, 2026-10-01)
 # 보통주 배당 현금 태그가 중간에 끊기고 배당 합계(보통주 + 우선주)만 남은 은행 — 빈 분기를 합계 − 우선주 배당으로 메운다.
 # BNY: PaymentsOfDividendsCommonStock은 2025-12까지, 2026년부터 "Cash dividends paid"(PaymentsOfDividends, 우선주 포함)만 — 2025년 비교 수치
@@ -164,7 +168,8 @@ class Bank:
         # 7판: 원문 인라인 XBRL 값(adapters/bank_sec_values.py) — 평가일까지 접수된 공시의 것만(11-0)
         _cap = min(x for x in (asof, bmh._approved().get(str(cik).zfill(10))) if x) if (asof or bmh._approved().get(str(cik).zfill(10))) else None
         # 공시 기준표(sec_approved.json) 날짜도 넘지 않는다 — companyfacts는 그 날짜에서 잘리는데 원문 값만 앞서 섞이면 분기가 어긋난다(2026-10-11 JPM 시험)
-        self.secv = {e: r for e, r in SEC_VALUES.get(ticker, {}).items() if not _cap or r["filed"] <= _cap} if self.ed >= 7 else {}
+        self.secv = {e: r for e, r in SEC_VALUES.get(ticker, {}).items() if (not _cap or r["filed"] <= _cap)
+                     and (self.ed >= 9 or r.get("se_src") != "incl_nci")} if self.ed >= 7 else {}   # 9판 §1-4: 포함 자본 경로 레코드는 9판부터
         self.pref_tbl = SEC_TAGS["preferred"].get(ticker) if self.ed >= 7 else None
         self.eq_mem = (self.pref_tbl or {}).get("equity_member") if self.ed >= 8 else None   # 8판 §1: 표에 적힌 은행(PNC)만
         self.se = instant(c, "StockholdersEquity", asof)
@@ -204,6 +209,10 @@ class Bank:
                 if e_ not in self.div_com and e_ in self.div_pref:
                     self.div_com[e_] = (a_ - (self.div_pref[e_][0] - _acc_q(e_)), max(fa_, self.div_pref[e_][1]))
         self.buy = flow_q(c, BUY_TAGS.get(ticker, ["PaymentsForRepurchaseOfCommonStock"]), ticker, asof)
+        if self.ed >= 9:   # 9판 §2: 매입 줄 없는 분기 — 값이 없을 때만, 근거 접수일이 평가 상한 이내일 때만
+            for e_, z_ in BUY_ZERO.get(ticker, {}).items():
+                if e_ not in self.buy and (not _cap or z_["filed"] <= _cap):
+                    self.buy[e_] = (0.0, z_["filed"])
         self.iss = flow_q(c, ["ProceedsFromIssuanceOfCommonStock"], ticker, asof)
         self.iss_ever = ever(c, "ProceedsFromIssuanceOfCommonStock", asof if self.ed >= 7 else None)
         wd = {}

@@ -21,10 +21,10 @@ if [ -z "$SKIP_BANK_CARD" ]; then
     if [ -f "$STAMP" ]; then python3 v2/adapters/bank_sec_values.py "$T" | tail -1
     else python3 v2/adapters/bank_sec_values.py --stamp "$STAMP" | tail -1; fi   # 표식은 실패가 없을 때만 파이썬이 남긴다
   fi
-  BANK_EDITION=8 python3 v2/adapters/bank_card.py "$T" --json "v2/${T}_bank.json" ${PRICE_ONLY:+--reuse-peers} | grep gates
+  BANK_EDITION=9 python3 v2/adapters/bank_card.py "$T" --json "v2/${T}_bank.json" ${PRICE_ONLY:+--reuse-peers} | grep gates
 fi
 cp "$B/base/${t}_base.html" "v2/${T}_full_widget.html"
-BANK_EDITION=8 python3 "$B/bank_fill.py" "$T" | tail -2
+BANK_EDITION=9 python3 "$B/bank_fill.py" "$T" | tail -2
 python3 "$B/unify_js.py" "$T"
 python3 v2/strip_caveats.py "$T"
 python3 v2/apply_theme.py "$T"

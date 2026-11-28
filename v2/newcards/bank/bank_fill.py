@@ -47,13 +47,13 @@ def sub(pat, new, flags=re.S):
 
 
 J = json.load(open(f'{T}_bank.json'))
-assert J.get('edition', 6) >= 8, f'{T}_bank.json은 8판이 아니다 — BANK_EDITION=8로 bank_card.py를 돌릴 것'
+assert J.get('edition', 6) >= 9, f'{T}_bank.json은 9판이 아니다 — BANK_EDITION=9로 bank_card.py를 돌릴 것'
 R = J['rim']; SH = J['self']; PEER = J['peer']; FB = SH.get('fairBand') or {}
 D = json.loads(re.search(rf'const {T}_DAILY\s*=\s*(\[.*?\]);', h, re.S).group(1)); days = {r[0] for r in D}
 px, asof = D[-1][4], D[-1][0]
 assert abs(px - J['price']) < 1e-6 and asof == J['asOf'], (px, J['price'], asof, J['asOf'])
 cut = (R.get('frozen') or {}).get('asof_cut')
-bank = br.Bank(T, CIK, cut or asof, edition=8)   # 카드 판정 JSON과 같은 8판(2026-11-06 rebuild.sh·bank_rim 기본값과 함께 바꿈, 설계 §8 — 기본값이 6이던 때 4장이 섞였다)
+bank = br.Bank(T, CIK, cut or asof, edition=9)   # 카드 판정 JSON과 같은 9판(2026-11-28 rebuild.sh·bank_rim 기본값과 함께 바꿈 — 8판 때 2026-11-06, 기본값이 6이던 때 4장이 섞였다)
 FYE = br.fy_end(CIK, cut or asof)   # 회계연도 말 'MM-DD' — 9월 결산(RJF)도 읽는다(2026-11-05)
 L = R.get('L') or max(e for e in bank.se if bank.se[e][1] <= (cut or asof))   # 재무 기준 분기(관문을 통과한 최신 분기)
 S_, CE = (R.get('shares'), R.get('ce')) if R.get('L') else ((bank.shares(L) or (None,))[0], (bank.ce(L) or (None,))[0])

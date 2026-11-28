@@ -124,5 +124,9 @@
   "_default": {
    "tag": "us-gaap:CommonEquityTierOneCapitalRatio"
   }
+ },
+ "se_incl_nci": {"_note": "9판 §1(2026-11-28, research/bank_v9_nci_design.md): 원문 인스턴스에 차원 없는 StockholdersEquity가 없고 포함 자본(StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest)만 있는 분기 — 자본 = 포함 자본 − 비지배지분(①MinorityInterest ②비지배지분 멤버 ③엄격 조건의 0). 표에 적힌 은행만, ed ≥ 9.",
+  "TFC": {"why": "2020-06~2025-09 원문 22분기(2024-12 10-K 포함)가 포함 자본만 낸다(2023-06 10-Q 0000092230-23-000067: 포함 63,681, 비지배지분 멤버 155)."},
+  "FITB": {"why": "2020-06~2022-03·2022-12 원문 9분기가 포함 자본만 낸다(0000035527-21-000221 22,926, 0000035527-23-000122 17,327, 비지배지분 멤버 없음)."}
  }
 }

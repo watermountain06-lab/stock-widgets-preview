@@ -141,7 +141,16 @@ def cache_version(accn):
     return raw.get("v", 1) if isinstance(raw, dict) else 1
 
 
-def facts6(cik, accn, primary, end, refetch=False):
+INC = "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+
+
+def _has_se(fs, end, alt_se):
+    """결산일·차원 없음 자본이 있는가 — alt_se(9판 §1-3, se_incl_nci 표의 은행)면 포함 자본(USD)도 인정."""
+    return any(not x[1] and x[2] == end and not x[3] and (x[0] == "us-gaap:StockholdersEquity" or
+               (alt_se and x[0] == INC and len(x) > 5 and x[5] == "iso4217:USD")) for x in fs)
+
+
+def facts6(cik, accn, primary, end, refetch=False, alt_se=False):
     """그 공시의 XBRL 사실 (이름, 시작, 끝, 차원, 값, 단위). 접수번호마다 한 번 받아 둔다 — 1판 캐시면 단위 None.
     refetch면 캐시를 무시하고 원문을 다시 받는다(8판 §1-3 — 판단은 main이 한다)."""
     os.makedirs(CACHE, exist_ok=True)
@@ -150,7 +159,9 @@ def facts6(cik, accn, primary, end, refetch=False):
     # 다시 받아 실패, 안건 E73). 최근 분기는 일시적 결함일 수 있어 매번 다시 받고, 정상 캐시가 있으면 그쪽이 먼저(Codex 2026-11-19)
     nose = os.path.join(CACHE, f"{accn}.noSE")
     _old = (date.today() - date.fromisoformat(end)).days > 365
-    if os.path.exists(nose) and not refetch and _old and not os.path.exists(p):
+    # 9판 §1-3: alt_se 은행은 포함 자본 경로로 아직 확인하지 않은 표식(alt 줄 없음)만 한 번 다시 받는다
+    _alt_tried = os.path.exists(nose) and "alt" in open(nose).read().split()
+    if os.path.exists(nose) and not refetch and _old and not os.path.exists(p) and (not alt_se or _alt_tried):
         raise ValueError(f"{accn}: {end} 자본이 인스턴스에 없다(표식)")
     if os.path.exists(p) and not refetch:
         raw = json.load(open(p))
@@ -162,9 +173,9 @@ def facts6(cik, accn, primary, end, refetch=False):
     if not inst:
         raise ValueError(f"{accn}: XBRL 인스턴스 파일이 없다")
     fs = _parse_instance(_get(base + inst[0]))
-    if not any(x[0] == "us-gaap:StockholdersEquity" and x[2] == end and not x[1] and not x[3] for x in fs):
+    if not _has_se(fs, end, alt_se):
         if _old:
-            open(nose, "w").write(end + "\n")
+            open(nose, "w").write(end + ("\nalt\n" if alt_se else "\n"))
         raise ValueError(f"{accn}: {end} 자본이 인스턴스에 없다")
     json.dump({"v": EXTRACT_VERSION, "facts": fs}, open(p, "w"))
     if os.path.exists(nose):
@@ -184,6 +195,39 @@ def member_values(fs6, end, em):
     pm = [v for n, s, e, d, v, u in fs6 if n == em["concept"] and not s and e == end and d == ((em["axis"], em["member"]),) and u == "iso4217:USD"]
     ap = [v for n, s, e, d, v, u in fs6 if n == "us-gaap:AdditionalPaidInCapital" and not s and e == end and not d and u == "iso4217:USD"]
     return {"pref_member": one(pm), "apic": one(ap)}
+
+
+def incl_nci_se(fs6, end, cik, filed):
+    """9판 §1-2: (se, inc, nci, 경로, 버린 사유). 차원 없는 StockholdersEquity가 없는 분기만 부른다.
+    값이 여럿이면 모두 같을 때만. ③(0)은 인스턴스에 MinorityInterest·비지배지분 멤버가 전혀 없고, 그 공시 접수일까지 접수된
+    companyfacts MinorityInterest의 결산일 이전 가장 늦은 값이 0(또는 없음)일 때만."""
+    def one(vs):
+        return (None, "없음") if not vs else ((vs[0], None) if len(set(vs)) == 1 else (None, "충돌"))
+    usd = lambda u: u == "iso4217:USD"
+    fs6 = [(n, s_, e, tuple(tuple(x) for x in d), v, u) for n, s_, e, d, v, u in fs6]   # 차원을 튜플로 정규화(c2 Fable 사소)
+    inc, why = one([v for n, s, e, d, v, u in fs6 if n == INC and not s and e == end and not d and usd(u)])
+    if inc is None:
+        return None, None, None, None, "포함 자본 " + why
+    m1, w1 = one([v for n, s, e, d, v, u in fs6 if n == "us-gaap:MinorityInterest" and not s and e == end and not d and usd(u)])
+    m2, w2 = one([v for n, s, e, d, v, u in fs6 if n == INC and not s and e == end and usd(u)
+                  and d == (("us-gaap:StatementEquityComponentsAxis", "us-gaap:NoncontrollingInterestMember"),)])
+    if "충돌" in (w1, w2) or (m1 is not None and m2 is not None and m1 != m2):
+        return None, inc, None, None, "비지배지분 충돌"
+    if m1 is not None or m2 is not None:
+        nci, path = (m1, "①") if m1 is not None else (m2, "②")
+    else:
+        any_mi = any(n == "us-gaap:MinorityInterest" for n, s, e, d, v, u in fs6)
+        any_mem = any(e == end and not s and any(m_ == "us-gaap:NoncontrollingInterestMember" for _, m_ in d) for n, s, e, d, v, u in fs6)
+        sys.path.insert(0, HERE)
+        import bank_rim as br
+        cf = [f for f in br._facts(cik, "MinorityInterest") if "start" not in f and f["end"] <= end and f["filed"] <= filed]
+        last = max((f["end"] for f in cf), default=None)
+        if any_mi or any_mem or (last and any(f["val"] != 0 for f in cf if f["end"] == last)):
+            return None, inc, None, None, "비지배지분 미확인"
+        nci, path = 0.0, "③"
+    if not (0 <= nci < 0.05 * inc):
+        return None, inc, nci, path, "값 검사"
+    return inc - nci, inc, nci, path, None
 
 
 def pick(fs, end, names):
@@ -244,6 +288,7 @@ def main():
     tags = json.load(open(TAGS))
     data = json.load(open(OUT)) if os.path.exists(OUT) else {}
     fails = []   # 목록·원문 실패 요약(마지막 줄 — rebuild.sh의 tail -1이 보여 준다, Codex 2026-11-06)
+    new_alt = []   # 9판 §1-5: 새로 쓴 incl_nci 레코드(은행·분기·경로)
     for T, cik in sorted(banks.items()):
         have = data.setdefault(T, {})
         em = tags["preferred"].get(T, {}).get("equity_member")
@@ -253,6 +298,7 @@ def main():
             print(f"{T}: 목록 실패 {type(e).__name__}")
             fails.append(f"{T} 목록")
             continue
+        alt = T in tags.get("se_incl_nci", {})   # 9판 §1: 표에 적힌 은행만 포함 자본 경로
         added = 0
         for end, filed, accn, primary, form in fl:
             # 8판 §1-3: equity_member 은행은 레코드에 pref_member가 없거나 캐시가 단위 없는 옛 판이면 건너뛰지 않고, 옛 판 캐시는 다시 받는다
@@ -260,19 +306,36 @@ def main():
             if end in have and have[end].get("accn") == accn and not (em and ("pref_member" not in have[end] or refetch)):
                 continue
             try:
-                fs6 = facts6(cik, accn, primary, end, refetch)
+                fs6 = facts6(cik, accn, primary, end, refetch, alt)
+                if alt and not refetch and cache_version(accn) != EXTRACT_VERSION and not _has_se(fs6, end, False):
+                    fs6 = facts6(cik, accn, primary, end, True, alt)   # 9판 §1-3: 단위 없는 옛 캐시 — 포함 자본 경로는 단위가 필요
             except Exception as e:
                 print(f"  {T} {end}: 받기 실패 {type(e).__name__}")
                 if end >= max(have or [""]):   # 저장된 최신 분기보다 새 분기 실패만 요약에 — 옛 분기 반복 실패(TFC 2021~2025 SE 없음)는 로그에만
                     fails.append(f"{T} {end}")
                 continue
-            have[end] = {"form": form, "accn": accn, "filed": filed, **values(T, cik, [x[:5] for x in fs6], end, tags)}
+            rec = {"form": form, "accn": accn, "filed": filed, **values(T, cik, [x[:5] for x in fs6], end, tags)}
+            if alt and rec["se"] is None:   # 9판 §1-2: 포함 자본 경로 — 못 얻으면 레코드를 쓰지 않는다
+                try:
+                    se_, inc_, nci_, path_, why_ = incl_nci_se(fs6, end, cik, filed)
+                except Exception as e:   # companyfacts 읽기 실패 등 — 수집 전체를 죽이지 않는다(c1 Fable R3)
+                    se_, why_ = None, f"오류 {type(e).__name__}"
+                if se_ is None:
+                    print(f"  {T} {end}: 포함 자본 경로 버림({why_})")
+                    if end >= max(have or [""]):
+                        fails.append(f"{T} {end}")
+                    continue
+                rec.update(se=se_, se_src="incl_nci", se_path=path_, inc=inc_, nci=nci_)
+                new_alt.append(f"{T} {end} {path_}")
+            have[end] = rec
             if em:
                 have[end].update(member_values(fs6, end, em))
             added += 1
         print(f"{T}: 분기 {len(have)}개(새로 {added})", flush=True)
         json.dump(data, open(OUT, "w"), ensure_ascii=False, indent=0, sort_keys=True)
-    print(f"원문 값 수집: 은행 {len(banks)}곳 — " + (f"새 분기 실패 {len(fails)}건: {', '.join(fails)}(완료 표식 안 남김 — 다음 카드가 다시 받는다)" if fails else "새 분기 실패 없음"), flush=True)
+    # 9판 §1-5: 새 incl_nci 레코드는 요약 줄(rebuild.sh가 tail -1로 보는 마지막 줄)에 함께 — 카드 최신 분기가 되면 손 대조 뒤에 올린다
+    alt_note = f" · 새 incl_nci 레코드 {len(new_alt)}건: {', '.join(new_alt)}(손 대조 필요)" if new_alt else ""
+    print(f"원문 값 수집: 은행 {len(banks)}곳 — " + (f"새 분기 실패 {len(fails)}건: {', '.join(fails)}(완료 표식 안 남김 — 다음 카드가 다시 받는다)" if fails else "새 분기 실패 없음") + alt_note, flush=True)
     if stamp and not fails:
         open(stamp, "w").close()
 
