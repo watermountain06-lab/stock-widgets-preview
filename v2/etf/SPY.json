@@ -13,22 +13,22 @@
   {
    "key": "code_sig",
    "text": "카드 판정 코드 변경 — 승인 필요",
-   "detail": "승인 목록에 없는 판정 코드 해시 387장: A, AAPL, ABBV, ABT, ACGL, ACN, ADBE, ADI"
+   "detail": "승인 목록에 없는 판정 코드 해시 391장: A, AAPL, ABBV, ABT, ACGL, ACN, ADBE, ADI"
   }
  ],
  "detail": "보유 파일 기준일 2026-11-25 ≠ 허용 ['2026-11-27'] (P=2026-11-27, 규칙 same)",
  "verdict": null,
  "nbar": null,
- "coverage": 0.8850507121429972,
+ "coverage": 0.8875701801627974,
  "range": null,
  "edgeNear": false,
  "bar": {
   "저평가": 0.0026593037359826316,
   "적정~저평가": 0.09039069281372089,
   "적정": 0.02180846924224535,
-  "적정~고평가": 0.40998550274206863,
+  "적정~고평가": 0.41250497076186876,
   "고평가": 0.3602067436089796,
-  "카드 없음": 0.06200912317313916,
+  "카드 없음": 0.05948965515333897,
   "판정 보류": 0.051631998251983405,
   "그 밖 제외": 0.0013081664318801544,
   "분류 안 됨": 0
@@ -162,8 +162,8 @@
   "lines": 505,
   "nonEquity": 2,
   "companies": 500,
-  "cardsMatched": 399,
-  "cardsUsed": 324,
+  "cardsMatched": 403,
+  "cardsUsed": 328,
   "cardsExcluded": {
    "추출 오류": 0,
    "규칙 불일치": 1,
@@ -686,6 +686,13 @@
    "card": "CF",
    "verdict": "적정~저평가",
    "n": 2.0,
+   "date": "2026-11-27",
+   "excluded": []
+  },
+  {
+   "card": "CFG",
+   "verdict": "적정~고평가",
+   "n": -2.0,
    "date": "2026-11-27",
    "excluded": []
   },
@@ -1719,6 +1726,13 @@
    "excluded": []
   },
   {
+   "card": "KEY",
+   "verdict": "적정~고평가",
+   "n": -1.0,
+   "date": "2026-11-27",
+   "excluded": []
+  },
+  {
    "card": "KEYS",
    "verdict": "고평가",
    "n": -3.0,
@@ -2364,6 +2378,13 @@
    "excluded": []
   },
   {
+   "card": "PNC",
+   "verdict": "적정~고평가",
+   "n": -1.0,
+   "date": "2026-11-27",
+   "excluded": []
+  },
+  {
    "card": "PNW",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -2446,6 +2467,13 @@
    "card": "REGN",
    "verdict": "적정~고평가",
    "n": -2.0,
+   "date": "2026-11-27",
+   "excluded": []
+  },
+  {
+   "card": "RF",
+   "verdict": "적정~고평가",
+   "n": -1.0,
    "date": "2026-11-27",
    "excluded": []
   },
@@ -3127,8 +3155,8 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-11-28T19:43:30Z",
- "fetchedAt": "2026-11-28T19:43:31Z",
+ "runAt": "2026-11-28T21:55:53Z",
+ "fetchedAt": "2026-11-28T21:55:54Z",
  "inputHash": {
   "xlsx": "45eaa2f867c41cf064693d0483f5902e2cdf76bda78d0533e57ec05b65b4e9b0",
   "alias": "cd884e524b4f6045",
@@ -3144,7 +3172,7 @@
   ],
   "S": "2026-11-25"
  },
- "runId": "46182630765.1",
+ "runId": "46194038519.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
@@ -3162,7 +3190,11 @@
     "FOXA"
    ],
    "409848507062": [
+    "CFG",
+    "KEY",
     "MTB",
+    "PNC",
+    "RF",
     "RJF",
     "SYF"
    ],
