@@ -538,7 +538,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="syfFairBand" style="font-size:22px;color:var(--green);">$71 ~ $78</span>
+      <span class="meta-value" id="syfFairBand" style="font-size:22px;color:var(--green);">$70 ~ $80</span>
     </div>
   </div>
   </div>
@@ -1851,7 +1851,7 @@ const SYF_FUNDAMENTAL = {"ticker": "SYF", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py SYF --self v2/SYF_multiples.json --card
 /* VALUATION:BEGIN */
-const SYF_VALUATION = {"peer": {"score": 88.5, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 100.0, "rank": 1, "peers": 13}, {"metric": "pbr", "score": 76.9, "rank": 4, "peers": 13}]}, "self": {"score": 46.5, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 40.1, "percentile": 59.9, "current": 7.29, "min": 3.74, "median": 6.8, "max": 9.75, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 52.9, "percentile": 47.1, "current": 1.63, "min": 1.05, "median": 1.65, "max": 2.46, "days": 1255, "gapDays": 0}]}};
+const SYF_VALUATION = {"peer": {"score": 88.5, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 100.0, "rank": 1, "peers": 13}, {"metric": "pbr", "score": 76.9, "rank": 4, "peers": 13}]}, "self": {"score": 46.5, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 40.1, "percentile": 59.9, "current": 7.2905, "min": 3.74, "median": 6.8, "max": 9.75, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 52.9, "percentile": 47.1, "current": 1.6285, "min": 1.05, "median": 1.65, "max": 2.46, "days": 1255, "gapDays": 0}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──

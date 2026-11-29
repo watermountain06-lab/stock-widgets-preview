@@ -538,7 +538,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="bnyFairBand" style="font-size:22px;color:var(--green);">$150 ~ $160</span>
+      <span class="meta-value" id="bnyFairBand" style="font-size:22px;color:var(--green);">$150 ~ $165</span>
     </div>
   </div>
   </div>
@@ -1838,7 +1838,7 @@ const BNY_FUNDAMENTAL = {"ticker": "BNY", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py BNY --self v2/BNY_multiples.json --card
 /* VALUATION:BEGIN */
-const BNY_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 17.0, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 28.8, "percentile": 71.2, "current": 16.56, "min": 9.46, "median": 14.97, "max": 20.14, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 5.1, "percentile": 94.9, "current": 5.09, "min": 1.87, "median": 2.65, "max": 5.6, "days": 1255, "gapDays": 0}]}};
+const BNY_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 17.0, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 28.8, "percentile": 71.2, "current": 16.5553, "min": 9.46, "median": 14.97, "max": 20.14, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 5.1, "percentile": 94.9, "current": 5.0869, "min": 1.87, "median": 2.65, "max": 5.6, "days": 1255, "gapDays": 0}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──

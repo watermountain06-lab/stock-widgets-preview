@@ -538,7 +538,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="msFairBand" style="font-size:22px;color:var(--green);">$200 ~ $240</span>
+      <span class="meta-value" id="msFairBand" style="font-size:22px;color:var(--green);">$205 ~ $235</span>
     </div>
   </div>
   </div>
@@ -1842,7 +1842,7 @@ const MS_FUNDAMENTAL = {"ticker": "MS", "basis": "quarter", "asOf": "2026-09-30"
 //
 // 갱신: python3 v2/build_peer_score.py MS --self v2/MS_multiples.json --card
 /* VALUATION:BEGIN */
-const MS_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 50.2, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 75.6, "percentile": 24.4, "current": 13.56, "min": 9.27, "median": 15.54, "max": 21.44, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 24.9, "percentile": 75.1, "current": 3.17, "min": 1.73, "median": 2.43, "max": 4.43, "days": 1255, "gapDays": 0}]}};
+const MS_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 50.2, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 75.6, "percentile": 24.4, "current": 13.5619, "min": 9.27, "median": 15.54, "max": 21.44, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 24.9, "percentile": 75.1, "current": 3.1666, "min": 1.73, "median": 2.43, "max": 4.43, "days": 1255, "gapDays": 0}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──

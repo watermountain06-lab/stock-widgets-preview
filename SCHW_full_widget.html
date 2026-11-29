@@ -538,7 +538,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="schwFairBand" style="font-size:22px;color:var(--green);">$105 ~ $124</span>
+      <span class="meta-value" id="schwFairBand" style="font-size:22px;color:var(--green);">$105 ~ $125</span>
     </div>
   </div>
   </div>
@@ -1838,7 +1838,7 @@ const SCHW_FUNDAMENTAL = {"ticker": "SCHW", "basis": "quarter", "asOf": "2026-06
 //
 // 갱신: python3 v2/build_peer_score.py SCHW --self v2/SCHW_multiples.json --card
 /* VALUATION:BEGIN */
-const SCHW_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 82.2, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 90.1, "percentile": 9.9, "current": 16.08, "min": 12.99, "median": 24.18, "max": 36.19, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 74.3, "percentile": 25.7, "current": 6.67, "min": 4.82, "median": 7.15, "max": 8.62, "days": 564, "gapDays": 691}]}};
+const SCHW_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 82.2, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 90.1, "percentile": 9.9, "current": 16.0786, "min": 12.99, "median": 24.18, "max": 36.19, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 74.3, "percentile": 25.7, "current": 6.6724, "min": 4.82, "median": 7.15, "max": 8.62, "days": 564, "gapDays": 691}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──

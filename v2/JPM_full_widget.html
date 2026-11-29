@@ -538,7 +538,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="jpmFairBand" style="font-size:22px;color:var(--green);">$340 ~ $370</span>
+      <span class="meta-value" id="jpmFairBand" style="font-size:22px;color:var(--green);">$345 ~ $375</span>
     </div>
   </div>
   </div>
@@ -1843,7 +1843,7 @@ const JPM_FUNDAMENTAL = {"ticker": "JPM", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py JPM --self v2/JPM_multiples.json --card
 /* VALUATION:BEGIN */
-const JPM_VALUATION = {"peer": {"score": 4.2, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 8.3, "rank": 12, "peers": 12}, {"metric": "pbr", "score": 0.0, "rank": 13, "peers": 12}]}, "self": {"score": 28.7, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 31.7, "percentile": 68.3, "current": 13.54, "min": 7.77, "median": 11.84, "max": 17.2, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 25.6, "percentile": 74.4, "current": 2.9, "min": 1.48, "median": 2.45, "max": 3.33, "days": 1006, "gapDays": 249}]}};
+const JPM_VALUATION = {"peer": {"score": 4.2, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 8.3, "rank": 12, "peers": 12}, {"metric": "pbr", "score": 0.0, "rank": 13, "peers": 12}]}, "self": {"score": 28.7, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 31.7, "percentile": 68.3, "current": 13.5413, "min": 7.77, "median": 11.84, "max": 17.2, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 25.6, "percentile": 74.4, "current": 2.8989, "min": 1.48, "median": 2.45, "max": 3.33, "days": 1006, "gapDays": 249}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──

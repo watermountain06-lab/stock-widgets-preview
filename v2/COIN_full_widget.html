@@ -958,7 +958,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">EV/EBITDA <span class="hist-note" data-hist="note">유효 이력 3.0년(적자·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">56.4x</span>
+            <span class="val-number" data-hist="cur">56.3x</span>
             <span class="hist-badge bad" data-hist="badge">3.0년 중 상위 11%</span>
           </div>
         </div>
@@ -1772,7 +1772,7 @@ const COIN_FUNDAMENTAL = {"ticker": "COIN", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py COIN --self v2/COIN_multiples.json --card
 /* VALUATION:BEGIN */
-const COIN_VALUATION = {"peer": {"score": 60.0, "sector": "Financials", "asOf": ["2026-09-03", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 60.0, "rank": 5, "peers": 10}]}, "self": {"score": 59.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 4.97, "median": 33.8, "max": 755.97, "days": 788, "currentNote": "per_na"}, {"metric": "pbr", "score": 94.2, "percentile": 5.8, "current": 2.03, "min": 1.31, "median": 4.22, "max": 12.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 74.5, "percentile": 25.5, "current": 5.03, "min": 1.45, "median": 7.45, "max": 21.8, "days": 1194, "currentNote": null}, {"metric": "pcr", "score": null, "percentile": 100.0, "current": null, "min": 1.61, "median": 6.73, "max": 16.29, "days": 363, "currentNote": "missing"}, {"metric": "evebitda", "score": 10.8, "percentile": 89.2, "current": 56.35, "min": 4.65, "median": 36.31, "max": 86.82, "days": 759, "currentNote": null}]}, "perNA": {"netMargin": -0.1246, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const COIN_VALUATION = {"peer": {"score": 60.0, "sector": "Financials", "asOf": ["2026-09-03", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 60.0, "rank": 5, "peers": 10}]}, "self": {"score": 59.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 4.97, "median": 33.8, "max": 755.97, "days": 788, "currentNote": "per_na"}, {"metric": "pbr", "score": 94.2, "percentile": 5.8, "current": 2.033, "min": 1.31, "median": 4.22, "max": 12.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 74.5, "percentile": 25.5, "current": 5.034, "min": 1.45, "median": 7.45, "max": 21.8, "days": 1194, "currentNote": null}, {"metric": "pcr", "score": null, "percentile": 100.0, "current": null, "min": 1.61, "median": 6.73, "max": 16.29, "days": 363, "currentNote": "missing"}, {"metric": "evebitda", "score": 10.8, "percentile": 89.2, "current": 56.348, "min": 4.65, "median": 36.31, "max": 86.82, "days": 759, "currentNote": null}]}, "perNA": {"netMargin": -0.1246, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──

@@ -948,7 +948,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PCR (FCF, TTM) <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">19.9x</span>
+            <span class="val-number" data-hist="cur">20.0x</span>
             <span class="hist-badge good" data-hist="badge">5년 중 하위 6%</span>
           </div>
         </div>
@@ -1793,7 +1793,7 @@ const CARR_FUNDAMENTAL = {"ticker": "CARR", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py CARR --self v2/CARR_multiples.json --card
 /* VALUATION:BEGIN */
-const CARR_VALUATION = {"peer": {"score": 49.3, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 60.8, "rank": 30, "peers": 74}, {"metric": "psr", "score": 71.8, "rank": 23, "peers": 78}, {"metric": "pcr", "score": 64.5, "rank": 28, "peers": 76}, {"metric": "evebitda", "score": 0.0, "rank": 77, "peers": 76}]}, "self": {"score": 55.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 11.89, "median": 32.0, "max": 55.83, "days": 1234, "currentNote": "per_na"}, {"metric": "pbr", "score": 58.9, "percentile": 41.1, "current": 4.44, "min": 2.92, "median": 4.65, "max": 7.11, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 69.8, "percentile": 30.2, "current": 1.96, "min": 1.41, "median": 2.17, "max": 3.38, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 93.9, "percentile": 6.1, "current": 19.95, "min": 16.99, "median": 29.29, "max": 56.22, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.5, "percentile": 99.5, "current": 284.11, "min": 7.75, "median": 14.34, "max": 288.79, "days": 1118, "currentNote": null}]}, "perNA": {"netMargin": -0.0801, "rule": "최근 4분기 순이익률(중단영업을 뺀 값) < 2% 또는 적자"}};
+const CARR_VALUATION = {"peer": {"score": 49.3, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 60.8, "rank": 30, "peers": 74}, {"metric": "psr", "score": 71.8, "rank": 23, "peers": 78}, {"metric": "pcr", "score": 64.5, "rank": 28, "peers": 76}, {"metric": "evebitda", "score": 0.0, "rank": 77, "peers": 76}]}, "self": {"score": 55.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 11.89, "median": 32.0, "max": 55.83, "days": 1234, "currentNote": "per_na"}, {"metric": "pbr", "score": 58.9, "percentile": 41.1, "current": 4.4391, "min": 2.92, "median": 4.65, "max": 7.11, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 69.8, "percentile": 30.2, "current": 1.9582, "min": 1.41, "median": 2.17, "max": 3.38, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 93.9, "percentile": 6.1, "current": 19.9511, "min": 16.99, "median": 29.29, "max": 56.22, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.5, "percentile": 99.5, "current": 284.1115, "min": 7.75, "median": 14.34, "max": 288.79, "days": 1118, "currentNote": null}]}, "perNA": {"netMargin": -0.0801, "rule": "최근 4분기 순이익률(중단영업을 뺀 값) < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──

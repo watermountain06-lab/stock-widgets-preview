@@ -909,7 +909,7 @@ Chart.overrides.doughnut.animation = false;
 이 칸은 보수적으로 잡혀 있다(할인율 10%, 5년 뒤 영구성장 2.5%). S&amp;P500 비금융 종목의 83~91%가 매달 '매우 비싸다'에 들어간다(2024-10~2026-09). 다른 종목과 견주려면 위 비율 숫자를 함께 볼 것.">매우 비싸다</div></div>
       <div class="vs-name" title="S&amp;P500 에너지 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">5.3</div><div class="sc-tile low" data-vc="peer" data-m="per">5</div><div class="sc-tile low" data-vc="peer" data-m="pbr">10</div><div class="sc-tile low" data-vc="peer" data-m="psr">5</div><div class="sc-tile low" data-vc="peer" data-m="pcr">0</div><div class="sc-tile low" data-vc="peer" data-m="evebitda">6</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
     </div></div>
-    <div class="vs-premise">PER 26.8배(5년 중앙값 25.5배)로 자기 이력 24.9점(비싸다), 동종업 5.3점(비싸다)이다. <strong>현금흐름 내재가치(기본 $2.74)는 현재가의 4.1%다</strong>.</div>
+    <div class="vs-premise">PER 26.7배(5년 중앙값 25.5배)로 자기 이력 24.9점(비싸다), 동종업 5.3점(비싸다)이다. <strong>현금흐름 내재가치(기본 $2.74)는 현재가의 4.1%다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 −1 · 동종업 −1 · 현금흐름 −2, 합계 −4 “고평가”이다. 현금흐름 내재가치(기본 $2.74)는 현재가의 4.1%다. 현재가를 정당화하려면 영업이익률이 91.1%까지 올라야 한다(최근 4분기 38.2%, 5년 중앙값 33.5%). 내재가치에서 차입금 $30.8B를 빼고 현금·단기투자 $203M를 더한다. 수송관·전력 설비 투자가 감가상각보다 훨씬 커 최근 잉여현금흐름이 음수다. 이 모델이 추정한 자본수익률이 할인율 근처나 그 아래라 추가 성장이 가치를 늘리지 못하거나 낮출 수 있고, 사업 가치의 대부분이 차입금으로 빠져 주당 값이 작게 나온다 — 규제 요금·장기 계약 자산에도 같은 할인율을 쓰고, 공사 중인 사업의 준공 뒤 계약 현금흐름은 따로 넣지 않는다.</div>
   </div>
 
@@ -921,7 +921,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PER (TTM) <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">26.8x</span>
+            <span class="val-number" data-hist="cur">26.7x</span>
             <span class="hist-badge mid" data-hist="badge">5년 중 상위 46%</span>
           </div>
         </div>
@@ -1103,7 +1103,7 @@ Chart.overrides.doughnut.animation = false;
     <div class="bb-box">
       <div class="bb-title bb-bear">🐻 Bear 요인</div>
       <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">내재가치</span><span class="bb-text">현금흐름 내재가치(기본 $2.74)는 현재가의 4.1%.</span></div>
-      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">밸류</span><span class="bb-text">자기 이력 25점(배수 4개) · PER 26.8배(5년 중앙값 25.5배).</span></div>
+      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">밸류</span><span class="bb-text">자기 이력 25점(배수 4개) · PER 26.7배(5년 중앙값 25.5배).</span></div>
       <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">투자</span><span class="bb-text">Q2 2026 FCF −$458M(설비투자 $1.8B).</span></div>
     </div>
   </div>
@@ -1839,7 +1839,7 @@ const WMB_FUNDAMENTAL = {"ticker": "WMB", "basis": "quarter", "asOf": "2026-06-3
 //
 // 갱신: python3 v2/build_peer_score.py WMB --self v2/WMB_multiples.json --card
 /* VALUATION:BEGIN */
-const WMB_VALUATION = {"peer": {"score": 5.3, "sector": "Energy (S&P500 21종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 5.3, "rank": 19, "peers": 19}, {"metric": "pbr", "score": 10.0, "rank": 19, "peers": 20}, {"metric": "psr", "score": 5.3, "rank": 19, "peers": 19}, {"metric": "pcr", "score": 0.0, "rank": 19, "peers": 18}, {"metric": "evebitda", "score": 5.9, "rank": 17, "peers": 17}]}, "self": {"score": 24.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 45.7, "percentile": 54.3, "current": 26.75, "min": 12.89, "median": 25.49, "max": 37.62, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 17.1, "percentile": 82.9, "current": 6.24, "min": 2.76, "median": 4.05, "max": 7.49, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 23.3, "percentile": 76.7, "current": 6.73, "min": 3.02, "median": 4.71, "max": 8.14, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 11.57, "median": 15.88, "max": 117.28, "days": 1172, "currentNote": "negative"}, {"metric": "evebitda", "score": 38.2, "percentile": 61.8, "current": 16.43, "min": 10.45, "median": 15.02, "max": 19.08, "days": 1255, "currentNote": null}]}};
+const WMB_VALUATION = {"peer": {"score": 5.3, "sector": "Energy (S&P500 21종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 5.3, "rank": 19, "peers": 19}, {"metric": "pbr", "score": 10.0, "rank": 19, "peers": 20}, {"metric": "psr", "score": 5.3, "rank": 19, "peers": 19}, {"metric": "pcr", "score": 0.0, "rank": 19, "peers": 18}, {"metric": "evebitda", "score": 5.9, "rank": 17, "peers": 17}]}, "self": {"score": 24.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 45.7, "percentile": 54.3, "current": 26.745, "min": 12.89, "median": 25.49, "max": 37.62, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 17.1, "percentile": 82.9, "current": 6.2418, "min": 2.76, "median": 4.05, "max": 7.49, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 23.3, "percentile": 76.7, "current": 6.7282, "min": 3.02, "median": 4.71, "max": 8.14, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 11.57, "median": 15.88, "max": 117.28, "days": 1172, "currentNote": "negative"}, {"metric": "evebitda", "score": 38.2, "percentile": 61.8, "current": 16.4328, "min": 10.45, "median": 15.02, "max": 19.08, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2193,7 +2193,7 @@ const WMB_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 
       + `\n석유 생산·정유·서비스·가스관 회사가 섞여 있다. 차트에는 가스관 3곳과 석유 대기업 3곳만 보인다.`);
   put('wmbSelfBox', 'wmbSelfScore', 'wmbSelfVerdict', S.selfHistory, WORDS.val,
       `이 종목 자신의 5년 배수 분포에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
-      + `\nPER 26.8배는 5년 분포의 하위 54.3%다(중앙값 25.5배).`
+      + `\nPER 26.7배는 5년 분포의 하위 54.3%다(중앙값 25.5배).`
       + ``);
   // 두 밸류에이션 점수가 크게 갈리면 그 사실 자체가 정보다.
   const gap = (S.peer == null || S.selfHistory == null) ? 0 : Math.abs(S.peer - S.selfHistory);

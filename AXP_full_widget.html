@@ -538,7 +538,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="axpFairBand" style="font-size:22px;color:var(--green);">$340 ~ $390</span>
+      <span class="meta-value" id="axpFairBand" style="font-size:22px;color:var(--green);">$345 ~ $390</span>
     </div>
   </div>
   </div>
@@ -1837,7 +1837,7 @@ const AXP_FUNDAMENTAL = {"ticker": "AXP", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py AXP --self v2/AXP_multiples.json --card
 /* VALUATION:BEGIN */
-const AXP_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 59.4, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 62.9, "percentile": 37.1, "current": 17.83, "min": 13.24, "median": 18.88, "max": 25.83, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 55.9, "percentile": 44.1, "current": 7.26, "min": 4.73, "median": 7.42, "max": 10.0, "days": 1255, "gapDays": 0}]}};
+const AXP_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 59.4, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 62.9, "percentile": 37.1, "current": 17.8254, "min": 13.24, "median": 18.88, "max": 25.83, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 55.9, "percentile": 44.1, "current": 7.262, "min": 4.73, "median": 7.42, "max": 10.0, "days": 1255, "gapDays": 0}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──

@@ -934,7 +934,7 @@ Chart.overrides.doughnut.animation = false;
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다">매우 비싸다</div></div>
       <div class="vs-name" title="같은 IT 섹터 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">60.0</div><div class="sc-tile none" data-vc="peer" data-m="per">—</div><div class="sc-tile" data-vc="peer" data-m="pbr">96</div><div class="sc-tile" data-vc="peer" data-m="psr">78</div><div class="sc-tile low" data-vc="peer" data-m="pcr">13</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">54</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
     </div></div>
-    <div class="vs-premise">PBR 2.6배(5년 중앙값 1.4배)로 자기 이력 25.2점(비싸다), 동종업 60.0점(중간)이다. <strong>현금흐름 내재가치(기본)는 이 가정에서 0 이하로 나와 현재가 대비 비율을 내지 않는다</strong>.</div>
+    <div class="vs-premise">PBR 2.7배(5년 중앙값 1.4배)로 자기 이력 25.2점(비싸다), 동종업 60.0점(중간)이다. <strong>현금흐름 내재가치(기본)는 이 가정에서 0 이하로 나와 현재가 대비 비율을 내지 않는다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 −1 · 동종업 0 · 현금흐름 −2, 합계 −3 “고평가”이다. 현금흐름 내재가치(기본)는 이 가정에서 0 이하로 나와 현재가 대비 비율을 내지 않는다. 현재가를 정당화하려면 영업이익률이 52.3%까지 올라야 한다(최근 4분기 2.9%, 5년 중앙값 −0.8%). 내재가치에서 차입금 $50.1B를 빼고 현금·단기투자 $54.0B를 더한다.</div>
   </div>
 
@@ -958,7 +958,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PBR <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">2.6x</span>
+            <span class="val-number" data-hist="cur">2.7x</span>
             <span class="hist-badge bad" data-hist="badge">5년 중 상위 12%</span>
           </div>
         </div>
@@ -1117,7 +1117,7 @@ Chart.overrides.doughnut.animation = false;
       <div class="bb-title bb-bear">🐻 Bear 요인</div>
       <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">내재가치</span><span class="bb-text">현금흐름 내재가치(기본)가 지금 이익률·성장 가정에서 0 이하로 나온다.</span></div>
       <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">부문</span><span class="bb-text">클라이언트·피지컬 AI (CCPG) 매출 −5.1%(1년 전 같은 분기 대비).</span></div>
-      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">밸류</span><span class="bb-text">자기 이력 25점(배수 4개) · PBR 2.6배(5년 중앙값 1.4배).</span></div>
+      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">밸류</span><span class="bb-text">자기 이력 25점(배수 4개) · PBR 2.7배(5년 중앙값 1.4배).</span></div>
     </div>
   </div>
 
@@ -1851,7 +1851,7 @@ const INTC_FUNDAMENTAL = {"ticker": "INTC", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py INTC --self v2/INTC_multiples.json --card
 /* VALUATION:BEGIN */
-const INTC_VALUATION = {"peer": {"score": 60.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 95.7, "rank": 2, "peers": 23}, {"metric": "psr", "score": 77.8, "rank": 7, "peers": 27}, {"metric": "pcr", "score": 12.5, "rank": 22, "peers": 24}, {"metric": "evebitda", "score": 54.2, "rank": 12, "peers": 24}]}, "self": {"score": 25.2, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 5.36, "median": 13.4, "max": 5432.0, "days": 601, "currentNote": "per_na"}, {"metric": "pbr", "score": 12.2, "percentile": 87.8, "current": 2.65, "min": 0.7, "median": 1.45, "max": 6.36, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 12.3, "percentile": 87.7, "current": 5.09, "min": 1.4, "median": 2.41, "max": 13.18, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 31.2, "percentile": 68.8, "current": 80.97, "min": 10.61, "median": 17.19, "max": 237.82, "days": 256, "currentNote": null}, {"metric": "evebitda", "score": 45.1, "percentile": 54.9, "current": 22.1, "min": 4.21, "median": 20.2, "max": 235.92, "days": 1123, "currentNote": null}]}, "perNA": {"netMargin": -0.2009, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const INTC_VALUATION = {"peer": {"score": 60.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 95.7, "rank": 2, "peers": 23}, {"metric": "psr", "score": 77.8, "rank": 7, "peers": 27}, {"metric": "pcr", "score": 12.5, "rank": 22, "peers": 24}, {"metric": "evebitda", "score": 54.2, "rank": 12, "peers": 24}]}, "self": {"score": 25.2, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 5.36, "median": 13.4, "max": 5432.0, "days": 601, "currentNote": "per_na"}, {"metric": "pbr", "score": 12.2, "percentile": 87.8, "current": 2.6549, "min": 0.7, "median": 1.45, "max": 6.36, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 12.3, "percentile": 87.7, "current": 5.0939, "min": 1.4, "median": 2.41, "max": 13.18, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 31.2, "percentile": 68.8, "current": 80.9663, "min": 10.61, "median": 17.19, "max": 237.82, "days": 256, "currentNote": null}, {"metric": "evebitda", "score": 45.1, "percentile": 54.9, "current": 22.1022, "min": 4.21, "median": 20.2, "max": 235.92, "days": 1123, "currentNote": null}]}, "perNA": {"netMargin": -0.2009, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2205,7 +2205,7 @@ const INTC_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계
       + `\n회계 기준이 다른 종목(IFRS)과 사업모델이 다른 종목(파운드리)이 섞여 있다. 적자 배수는 가장 비싼 쪽으로 센다(INTC의 PER은 해당 없음이라 비교에서 뺀다).`);
   put('intcSelfBox', 'intcSelfScore', 'intcSelfVerdict', S.selfHistory, WORDS.val,
       `이 종목 자신의 5년 배수 분포에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
-      + `\nPBR 2.6배는 5년 분포의 하위 87.8%다(중앙값 1.4배).`
+      + `\nPBR 2.7배는 5년 분포의 하위 87.8%다(중앙값 1.4배).`
       + ``);
   // 두 밸류에이션 점수가 크게 갈리면 그 사실 자체가 정보다.
   const gap = (S.peer == null || S.selfHistory == null) ? 0 : Math.abs(S.peer - S.selfHistory);

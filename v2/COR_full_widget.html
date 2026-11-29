@@ -934,7 +934,7 @@ Chart.overrides.doughnut.animation = false;
 이 칸은 보수적으로 잡혀 있다(할인율 10%, 5년 뒤 영구성장 2.5%). S&amp;P500 비금융 종목의 83~91%가 매달 '매우 비싸다'에 들어간다(2024-10~2026-09). 다른 종목과 견주려면 위 비율 숫자를 함께 볼 것.">매우 비싸다</div></div>
       <div class="vs-name" title="S&amp;P500 헬스케어 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">58.4</div><div class="sc-tile none" data-vc="peer" data-m="per">—</div><div class="sc-tile low" data-vc="peer" data-m="pbr">6</div><div class="sc-tile" data-vc="peer" data-m="psr">98</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">66</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">64</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
     </div></div>
-    <div class="vs-premise">PBR 19.4배(4.5년 중앙값 53.6배)로 자기 이력 41.1점(중간), 동종업 58.4점(중간)이다. <strong>현금흐름 내재가치(기본 $0.26)는 현재가의 0.1%다</strong>.</div>
+    <div class="vs-premise">PBR 19.3배(4.5년 중앙값 53.6배)로 자기 이력 41.1점(중간), 동종업 58.4점(중간)이다. <strong>현금흐름 내재가치(기본 $0.26)는 현재가의 0.1%다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 0 · 동종업 0 · 현금흐름 −2, 합계 −2 “적정~고평가”이다. 현금흐름 내재가치(기본 $0.26)는 현재가의 0.1%다. 현재가를 정당화하려면 매출이 5년간 연 −48.0% 커야 한다. 내재가치에서 차입금·금융리스 $11.3B를 빼고 현금·단기투자 $4.9B를 더한다. 의약품 도매는 매출이 매우 크고 이익률이 1% 안팎이라, 순이익률 2% 미만이면 PER을 빼는 카드 규칙에 걸려 PER이 점수에서 빠진다. 같은 이유로 작은 이익률 가정 차이가 현금흐름 내재가치를 크게 흔든다. 또 MWI 동물 의약품 사업을 매각 예정 자산(유동)으로 옮기면서 영업권 등 비유동 자산이 운전자본에 들어가, 모델이 그만큼을 재투자로 본다 — 0 이하 결과의 일부는 이 재분류 때문이다(빼도 기본 시나리오는 0 이하). 오피오이드 소송 합의금으로 남은 분할 지급 부채는 차입금에 넣지 않았다. MWI의 기존 실적·자산은 숫자에 있고, Covetrus 합병 완료 효과와 새 인수(AON)는 아직 없다.</div>
   </div>
 
@@ -958,7 +958,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PBR <span class="hist-note" data-hist="note">유효 이력 4.5년(자본 음수·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">19.4x</span>
+            <span class="val-number" data-hist="cur">19.3x</span>
             <span class="hist-badge good" data-hist="badge">4.5년 중 하위 6%</span>
           </div>
         </div>
@@ -1841,7 +1841,7 @@ const COR_FUNDAMENTAL = {"ticker": "COR", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py COR --self v2/COR_multiples.json --card
 /* VALUATION:BEGIN */
-const COR_VALUATION = {"peer": {"score": 58.4, "sector": "Health Care (S&P500 59종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 5.7, "rank": 51, "peers": 53}, {"metric": "psr", "score": 98.3, "rank": 2, "peers": 58}, {"metric": "pcr", "score": 66.1, "rank": 20, "peers": 56}, {"metric": "evebitda", "score": 63.6, "rank": 21, "peers": 55}]}, "self": {"score": 41.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 21.4, "current": 19.74, "min": 15.44, "median": 24.26, "max": 47.14, "days": 1255, "currentNote": "per_na"}, {"metric": "pbr", "score": 93.9, "percentile": 6.1, "current": 19.35, "min": 14.47, "median": 53.57, "max": 250.48, "days": 1146, "currentNote": null}, {"metric": "psr", "score": 8.6, "percentile": 91.4, "current": 0.2, "min": 0.11, "median": 0.16, "max": 0.23, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 24.3, "percentile": 75.7, "current": 17.38, "min": 10.22, "median": 15.23, "max": 63.21, "days": 1192, "currentNote": null}, {"metric": "evebitda", "score": 37.5, "percentile": 62.5, "current": 14.88, "min": 9.88, "median": 13.69, "max": 21.22, "days": 1255, "currentNote": null}]}, "perNA": {"netMargin": 0.0103, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const COR_VALUATION = {"peer": {"score": 58.4, "sector": "Health Care (S&P500 59종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 5.7, "rank": 51, "peers": 53}, {"metric": "psr", "score": 98.3, "rank": 2, "peers": 58}, {"metric": "pcr", "score": 66.1, "rank": 20, "peers": 56}, {"metric": "evebitda", "score": 63.6, "rank": 21, "peers": 55}]}, "self": {"score": 41.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 21.4, "current": 19.7404, "min": 15.44, "median": 24.26, "max": 47.14, "days": 1255, "currentNote": "per_na"}, {"metric": "pbr", "score": 93.9, "percentile": 6.1, "current": 19.346, "min": 14.47, "median": 53.57, "max": 250.48, "days": 1146, "currentNote": null}, {"metric": "psr", "score": 8.6, "percentile": 91.4, "current": 0.1999, "min": 0.11, "median": 0.16, "max": 0.23, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 24.3, "percentile": 75.7, "current": 17.3834, "min": 10.22, "median": 15.23, "max": 63.21, "days": 1192, "currentNote": null}, {"metric": "evebitda", "score": 37.5, "percentile": 62.5, "current": 14.8808, "min": 9.88, "median": 13.69, "max": 21.22, "days": 1255, "currentNote": null}]}, "perNA": {"netMargin": 0.0103, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2195,7 +2195,7 @@ const COR_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 
       + `\n제약·바이오·의료기기·보험·서비스가 섞여 있어 이익률이 아주 낮은 도매 유통은 PSR이 늘 낮게 나온다. 차트에는 유통·의료 서비스 6곳만 보인다.`);
   put('corSelfBox', 'corSelfScore', 'corSelfVerdict', S.selfHistory, WORDS.val,
       `이 종목 자신의 5년 배수 분포에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
-      + `\nPBR 19.4배는 4.5년 분포의 하위 6.1%다(중앙값 53.6배).`
+      + `\nPBR 19.3배는 4.5년 분포의 하위 6.1%다(중앙값 53.6배).`
       + ``);
   // 두 밸류에이션 점수가 크게 갈리면 그 사실 자체가 정보다.
   const gap = (S.peer == null || S.selfHistory == null) ? 0 : Math.abs(S.peer - S.selfHistory);

@@ -904,7 +904,7 @@ Chart.overrides.doughnut.animation = false;
 보수~낙관 시나리오가 현재가를 사이에 둬, 가정에 따라 판정이 갈린다.">싸다 · 갈림</div></div>
       <div class="vs-name" title="S&amp;P500 에너지 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">45.6</div><div class="sc-tile lost" data-vc="peer" data-m="per">42</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">40</div><div class="sc-tile lost" data-vc="peer" data-m="psr">42</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">39</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">65</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
     </div></div>
-    <div class="vs-premise">PER 14.3배(5년 중앙값 12.3배)로 자기 이력 47.0점(중간), 동종업 45.6점(중간)이다. <strong>현금흐름 내재가치(기본 $153.29)는 현재가의 112%다</strong>.</div>
+    <div class="vs-premise">PER 14.4배(5년 중앙값 12.3배)로 자기 이력 47.0점(중간), 동종업 45.6점(중간)이다. <strong>현금흐름 내재가치(기본 $153.29)는 현재가의 112%다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 0 · 동종업 0 · 현금흐름 +1, 합계 +1 “적정~저평가”이다. 현금흐름 내재가치(기본 $153.29)는 현재가의 112%다. 현재가를 정당화하려면 매출이 5년간 연 4.9% 커야 한다. 내재가치에서 차입금 $23.3B를 빼고 현금·단기투자 $9.9B를 더한다.</div>
   </div>
 
@@ -916,7 +916,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PER (TTM) <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">14.3x</span>
+            <span class="val-number" data-hist="cur">14.4x</span>
             <span class="hist-badge bad" data-hist="badge">5년 중 상위 26%</span>
           </div>
         </div>
@@ -1795,7 +1795,7 @@ const COP_FUNDAMENTAL = {"ticker": "COP", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py COP --self v2/COP_multiples.json --card
 /* VALUATION:BEGIN */
-const COP_VALUATION = {"peer": {"score": 45.6, "sector": "Energy (S&P500 21종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 42.1, "rank": 12, "peers": 19}, {"metric": "pbr", "score": 40.0, "rank": 13, "peers": 20}, {"metric": "psr", "score": 42.1, "rank": 12, "peers": 19}, {"metric": "pcr", "score": 38.9, "rank": 12, "peers": 18}, {"metric": "evebitda", "score": 64.7, "rank": 7, "peers": 17}]}, "self": {"score": 47.0, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 25.7, "percentile": 74.3, "current": 14.35, "min": 6.48, "median": 12.35, "max": 27.92, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 57.5, "percentile": 42.5, "current": 2.45, "min": 1.62, "median": 2.54, "max": 3.43, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 29.1, "percentile": 70.9, "current": 2.39, "min": 1.47, "median": 2.21, "max": 3.21, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 38.3, "percentile": 61.7, "current": 14.55, "min": 6.28, "median": 13.34, "max": 26.18, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 84.2, "percentile": 15.8, "current": 5.78, "min": 4.85, "median": 6.58, "max": 8.57, "days": 501, "currentNote": null}]}};
+const COP_VALUATION = {"peer": {"score": 45.6, "sector": "Energy (S&P500 21종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 42.1, "rank": 12, "peers": 19}, {"metric": "pbr", "score": 40.0, "rank": 13, "peers": 20}, {"metric": "psr", "score": 42.1, "rank": 12, "peers": 19}, {"metric": "pcr", "score": 38.9, "rank": 12, "peers": 18}, {"metric": "evebitda", "score": 64.7, "rank": 7, "peers": 17}]}, "self": {"score": 47.0, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 25.7, "percentile": 74.3, "current": 14.3547, "min": 6.48, "median": 12.35, "max": 27.92, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 57.5, "percentile": 42.5, "current": 2.451, "min": 1.62, "median": 2.54, "max": 3.43, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 29.1, "percentile": 70.9, "current": 2.3874, "min": 1.47, "median": 2.21, "max": 3.21, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 38.3, "percentile": 61.7, "current": 14.5531, "min": 6.28, "median": 13.34, "max": 26.18, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 84.2, "percentile": 15.8, "current": 5.7815, "min": 4.85, "median": 6.58, "max": 8.57, "days": 501, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2149,7 +2149,7 @@ const COP_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 
       + `\n통합 석유사·탐사생산·정유·장비·가스관 회사가 섞여 있다. 차트에는 석유·가스 6곳만 보인다.`);
   put('copSelfBox', 'copSelfScore', 'copSelfVerdict', S.selfHistory, WORDS.val,
       `이 종목 자신의 5년 배수 분포에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
-      + `\nPER 14.3배는 5년 분포의 하위 74.3%다(중앙값 12.3배).`
+      + `\nPER 14.4배는 5년 분포의 하위 74.3%다(중앙값 12.3배).`
       + ``);
   // 두 밸류에이션 점수가 크게 갈리면 그 사실 자체가 정보다.
   const gap = (S.peer == null || S.selfHistory == null) ? 0 : Math.abs(S.peer - S.selfHistory);
