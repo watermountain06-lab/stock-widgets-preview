@@ -1072,13 +1072,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">34명 · 목표가 23</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">34명 · 목표가 26</span>명</span>
         <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">30</span> · 유지 <span data-an="hold">4</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 88.2%; background: var(--green);"></div><div data-an-bar="hold" style="width: 11.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$376.87</span> <span class="op-sub op-up" data-an="upside">+95.6%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$364.54</span> <span class="op-sub op-up" data-an="upside">+89.2%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1793,7 +1793,7 @@ const LRCX_FUNDAMENTAL = {"ticker": "LRCX", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py LRCX --self v2/LRCX_multiples.json --card
 /* VALUATION:BEGIN */
-const LRCX_VALUATION = {"peer": {"score": 45.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 54.2, "rank": 12, "peers": 24}, {"metric": "pbr", "score": 17.4, "rank": 20, "peers": 23}, {"metric": "psr", "score": 55.6, "rank": 13, "peers": 27}, {"metric": "pcr", "score": 47.8, "rank": 13, "peers": 23}, {"metric": "evebitda", "score": 50.0, "rank": 13, "peers": 24}]}, "self": {"score": 27.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 35.8, "percentile": 64.2, "current": 28.72, "min": 9.62, "median": 24.49, "max": 81.91, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 24.4, "percentile": 75.6, "current": 17.31, "min": 6.87, "median": 12.15, "max": 51.2, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 24.5, "percentile": 75.5, "current": 9.21, "min": 2.5, "median": 6.34, "max": 24.99, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 19.3, "percentile": 80.7, "current": 36.82, "min": 15.12, "median": 24.0, "max": 90.25, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 35.7, "percentile": 64.3, "current": 23.43, "min": 7.78, "median": 19.8, "max": 68.92, "days": 1255, "currentNote": null}]}};
+const LRCX_VALUATION = {"peer": {"score": 45.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 54.2, "rank": 12, "peers": 24}, {"metric": "pbr", "score": 17.4, "rank": 20, "peers": 23}, {"metric": "psr", "score": 55.6, "rank": 13, "peers": 27}, {"metric": "pcr", "score": 47.8, "rank": 13, "peers": 23}, {"metric": "evebitda", "score": 50.0, "rank": 13, "peers": 24}]}, "self": {"score": 27.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 35.8, "percentile": 64.2, "current": 28.7168, "min": 9.62, "median": 24.49, "max": 81.91, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 24.4, "percentile": 75.6, "current": 17.3062, "min": 6.87, "median": 12.15, "max": 51.2, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 24.5, "percentile": 75.5, "current": 9.2125, "min": 2.5, "median": 6.34, "max": 24.99, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 19.3, "percentile": 80.7, "current": 36.8195, "min": 15.12, "median": 24.0, "max": 90.25, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 35.7, "percentile": 64.3, "current": 23.4271, "min": 7.78, "median": 19.8, "max": 68.92, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2082,8 +2082,8 @@ const LRCX_ACTIVITY = {"ticker": "LRCX", "status": "stale", "asOf": "2025-06-29"
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/lrcx/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const LRCX_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 34, nTargets: 23, mean: 376.87, median: 375,
-  low: 290, high: 500, strongBuy: 25, buy: 5, hold: 4, sell: 0, strongSell: 0 };
+const LRCX_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 34, nTargets: 26, mean: 364.54, median: 355,
+  low: 260, high: 500, strongBuy: 25, buy: 5, hold: 4, sell: 0, strongSell: 0 };
 (function(){
   const A = LRCX_ANALYST, last = (typeof LRCX_DAILY !== 'undefined' && LRCX_DAILY.length) ? LRCX_DAILY[LRCX_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

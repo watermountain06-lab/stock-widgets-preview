@@ -1107,13 +1107,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">12명 · 목표가 11</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">12</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">11</span> · 유지 <span data-an="hold">1</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 91.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 8.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$383</span> <span class="op-sub op-up" data-an="upside">+37.4%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$380.25</span> <span class="op-sub op-up" data-an="upside">+36.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1833,7 +1833,7 @@ const KEYS_FUNDAMENTAL = {"ticker": "KEYS", "basis": "quarter", "asOf": "2026-07
 //
 // 갱신: python3 v2/build_peer_score.py KEYS --self v2/KEYS_multiples.json --card
 /* VALUATION:BEGIN */
-const KEYS_VALUATION = {"peer": {"score": 53.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 40.0, "rank": 16, "peers": 25}, {"metric": "pbr", "score": 70.8, "rank": 8, "peers": 24}, {"metric": "psr", "score": 64.3, "rank": 11, "peers": 28}, {"metric": "pcr", "score": 50.0, "rank": 13, "peers": 24}, {"metric": "evebitda", "score": 40.0, "rank": 16, "peers": 25}]}, "self": {"score": 27.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 38.6, "percentile": 61.4, "current": 38.29, "min": 18.94, "median": 30.32, "max": 68.2, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 32.7, "percentile": 67.3, "current": 7.22, "min": 4.23, "median": 6.12, "max": 10.13, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 17.9, "percentile": 82.1, "current": 7.21, "min": 3.79, "median": 5.5, "max": 11.08, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 25.7, "percentile": 74.3, "current": 32.3, "min": 17.48, "median": 27.14, "max": 47.02, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 21.6, "percentile": 78.4, "current": 27.55, "min": 12.48, "median": 21.16, "max": 52.09, "days": 1255, "currentNote": null}]}};
+const KEYS_VALUATION = {"peer": {"score": 53.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 40.0, "rank": 16, "peers": 25}, {"metric": "pbr", "score": 70.8, "rank": 8, "peers": 24}, {"metric": "psr", "score": 64.3, "rank": 11, "peers": 28}, {"metric": "pcr", "score": 50.0, "rank": 13, "peers": 24}, {"metric": "evebitda", "score": 40.0, "rank": 16, "peers": 25}]}, "self": {"score": 27.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 38.6, "percentile": 61.4, "current": 38.2885, "min": 18.94, "median": 30.32, "max": 68.2, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 32.7, "percentile": 67.3, "current": 7.2217, "min": 4.23, "median": 6.12, "max": 10.13, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 17.9, "percentile": 82.1, "current": 7.2097, "min": 3.79, "median": 5.5, "max": 11.08, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 25.7, "percentile": 74.3, "current": 32.3036, "min": 17.48, "median": 27.14, "max": 47.02, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 21.6, "percentile": 78.4, "current": 27.5527, "min": 12.48, "median": 21.16, "max": 52.09, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2122,7 +2122,7 @@ const KEYS_ACTIVITY = {"ticker": "KEYS", "status": "ok", "asOf": "2026-07-31", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/keys/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const KEYS_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 12, nTargets: 11, mean: 383, median: 380,
+const KEYS_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 12, nTargets: 12, mean: 380.25, median: 380,
   low: 220, high: 464, strongBuy: 7, buy: 4, hold: 1, sell: 0, strongSell: 0 };
 (function(){
   const A = KEYS_ANALYST, last = (typeof KEYS_DAILY !== 'undefined' && KEYS_DAILY.length) ? KEYS_DAILY[KEYS_DAILY.length - 1] : null;

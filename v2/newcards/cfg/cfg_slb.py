@@ -11,7 +11,7 @@ CUR, YO, QO = '2026-09-30', '2025-09-30', '2026-06-30'
 QLABEL, YL, QQL = 'Q3 2026', 'Q3 2025', 'Q2 2026'
 L8 = ['Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026']
 FY_ENDS, FY_LABEL = ('2025-12-31', '2024-12-31'), 'FY2025'
-VOTES, VERDICT = (0, -1, -2), '고평가'
+VOTES, VERDICT = (0, 0, -2), '적정~고평가'
 CO = 'SLB'
 S_ = 'https://www.sec.gov/Archives/edgar/data/87347/'
 SEC = S_
@@ -61,8 +61,8 @@ NEWS = [
     ('neutral', '2026년 1월 23일 장 전 — 2025년 연간 실적', '2026-01-23',
      '4분기 매출 $9.75B · GAAP 희석 EPS $0.55(영업권 손상 등) · 조정 EPS $0.78 · 분기 배당 $0.295로 +3.5% · 2026년 주주환원 $4B 이상 약속 — 그날 주가 −0.3%', 'q4', 'SLB 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Buy', 'n': 30, 'nt': 19, 'mean': 62.05, 'median': 62, 'low': 48, 'high': 71, 'sb': 19, 'b': 7, 'h': 3, 's': 1, 'ss': 0}
-ANALYST_ASOF = '2026-11-23'
+ANALYST = {'rating': 'Buy', 'n': 30, 'nt': 19, 'mean': 62.05, 'median': 62, 'low': 48, 'high': 71, 'sb': 19, 'b': 8, 'h': 2, 's': 1, 'ss': 0}
+ANALYST_ASOF = '2026-11-29'
 
 AUTO = True
 SEG_MAP = {

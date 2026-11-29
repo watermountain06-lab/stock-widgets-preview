@@ -1125,7 +1125,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 57.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 28.9%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 13.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$344.29</span> <span class="op-sub op-down" data-an="upside">−4.0%</span></span>
       </div>
       <div class="op-cell">
@@ -1837,7 +1837,7 @@ const AAPL_FUNDAMENTAL = {"ticker": "AAPL", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py AAPL --self v2/AAPL_multiples.json --card
 /* VALUATION:BEGIN */
-const AAPL_VALUATION = {"peer": {"score": 29.2, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 29.2, "rank": 18, "peers": 24}, {"metric": "pbr", "score": 0.0, "rank": 24, "peers": 23}, {"metric": "psr", "score": 48.1, "rank": 15, "peers": 27}, {"metric": "pcr", "score": 43.5, "rank": 14, "peers": 23}, {"metric": "evebitda", "score": 25.0, "rank": 19, "peers": 24}]}, "self": {"score": 9.7, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 2.9, "percentile": 97.1, "current": 39.93, "min": 20.46, "median": 31.59, "max": 42.6, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 37.9, "percentile": 62.1, "current": 46.48, "min": 31.23, "median": 45.36, "max": 68.75, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 0.5, "percentile": 99.5, "current": 10.88, "min": 5.04, "median": 7.79, "max": 11.06, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 6.7, "percentile": 93.3, "current": 38.3, "min": 17.85, "median": 30.45, "max": 42.82, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.6, "percentile": 99.4, "current": 30.52, "min": 15.79, "median": 23.81, "max": 31.32, "days": 1255, "currentNote": null}]}};
+const AAPL_VALUATION = {"peer": {"score": 29.2, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 29.2, "rank": 18, "peers": 24}, {"metric": "pbr", "score": 0.0, "rank": 24, "peers": 23}, {"metric": "psr", "score": 48.1, "rank": 15, "peers": 27}, {"metric": "pcr", "score": 43.5, "rank": 14, "peers": 23}, {"metric": "evebitda", "score": 25.0, "rank": 19, "peers": 24}]}, "self": {"score": 9.7, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 2.9, "percentile": 97.1, "current": 39.9265, "min": 20.46, "median": 31.59, "max": 42.6, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 37.9, "percentile": 62.1, "current": 46.4826, "min": 31.23, "median": 45.36, "max": 68.75, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 0.5, "percentile": 99.5, "current": 10.8814, "min": 5.04, "median": 7.79, "max": 11.06, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 6.7, "percentile": 93.3, "current": 38.2958, "min": 17.85, "median": 30.45, "max": 42.82, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.6, "percentile": 99.4, "current": 30.52, "min": 15.79, "median": 23.81, "max": 31.32, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2126,7 +2126,7 @@ const AAPL_ACTIVITY = {"ticker": "AAPL", "status": "ok", "asOf": "2026-09-26", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/aapl/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AAPL_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 45, nTargets: 30, mean: 344.29, median: 350,
+const AAPL_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 45, nTargets: 30, mean: 344.29, median: 350,
   low: 261, high: 425, strongBuy: 20, buy: 6, hold: 13, sell: 3, strongSell: 3 };
 (function(){
   const A = AAPL_ANALYST, last = (typeof AAPL_DAILY !== 'undefined' && AAPL_DAILY.length) ? AAPL_DAILY[AAPL_DAILY.length - 1] : null;

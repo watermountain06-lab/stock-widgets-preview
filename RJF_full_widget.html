@@ -1094,13 +1094,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">16명 · 목표가 11</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">16명 · 목표가 12</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">6</span> · 유지 <span data-an="hold">10</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 37.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 62.5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$181.91</span> <span class="op-sub op-up" data-an="upside">+10.1%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$178.83</span> <span class="op-sub op-up" data-an="upside">+8.3%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1850,7 +1850,7 @@ const RJF_FUNDAMENTAL = {"ticker": "RJF", "basis": "quarter", "asOf": "2026-06-3
 //
 // 갱신: python3 v2/build_peer_score.py RJF --self v2/RJF_multiples.json --card
 /* VALUATION:BEGIN */
-const RJF_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 56.7, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 70.8, "percentile": 29.2, "current": 13.87, "min": 11.12, "median": 14.71, "max": 18.81, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 42.6, "percentile": 57.4, "current": 2.92, "min": 2.25, "median": 2.88, "max": 3.73, "days": 1255, "gapDays": 0}]}};
+const RJF_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 56.7, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 70.8, "percentile": 29.2, "current": 13.8665, "min": 11.12, "median": 14.71, "max": 18.81, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 42.6, "percentile": 57.4, "current": 2.9238, "min": 2.25, "median": 2.88, "max": 3.73, "days": 1255, "gapDays": 0}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2164,8 +2164,8 @@ const RJF_ACTIVITY = {"ticker": "RJF", "status": "na", "reason": "은행이라 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/rjf/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const RJF_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 16, nTargets: 11, mean: 181.91, median: 179,
-  low: 160, high: 205, strongBuy: 3, buy: 3, hold: 10, sell: 0, strongSell: 0 };
+const RJF_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 16, nTargets: 12, mean: 178.83, median: 179,
+  low: 145, high: 205, strongBuy: 3, buy: 3, hold: 10, sell: 0, strongSell: 0 };
 (function(){
   const A = RJF_ANALYST, last = (typeof RJF_DAILY !== 'undefined' && RJF_DAILY.length) ? RJF_DAILY[RJF_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

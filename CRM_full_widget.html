@@ -1080,13 +1080,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">55명 · 목표가 36</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">55명 · 목표가 38</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">40</span> · 유지 <span data-an="hold">14</span> · 매도 <span data-an="sell">1</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 72.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 25.5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 1.8%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$275.94</span> <span class="op-sub op-up" data-an="upside">+39.2%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$275.24</span> <span class="op-sub op-up" data-an="upside">+38.9%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1801,7 +1801,7 @@ const CRM_FUNDAMENTAL = {"ticker": "CRM", "basis": "quarter", "asOf": "2026-07-3
 //
 // 갱신: python3 v2/build_peer_score.py CRM --self v2/CRM_multiples.json --card
 /* VALUATION:BEGIN */
-const CRM_VALUATION = {"peer": {"score": 86.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 91.3, "rank": 3, "peers": 23}, {"metric": "psr", "score": 88.9, "rank": 4, "peers": 27}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 23}, {"metric": "evebitda", "score": 66.7, "rank": 9, "peers": 24}]}, "self": {"score": 80.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "core", "metrics": [{"metric": "per", "score": 90.7, "percentile": 9.3, "current": 25.61, "min": 18.2, "median": 62.25, "max": 1098.83, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 31.8, "percentile": 68.2, "current": 4.25, "min": 2.16, "median": 3.85, "max": 6.02, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 95.3, "percentile": 4.7, "current": 3.71, "min": 2.87, "median": 6.35, "max": 12.34, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 95.5, "percentile": 4.5, "current": 10.76, "min": 8.39, "median": 26.21, "max": 53.11, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 91.2, "percentile": 8.8, "current": 18.68, "min": 14.92, "median": 43.06, "max": 178.74, "days": 1255, "currentNote": null}]}};
+const CRM_VALUATION = {"peer": {"score": 86.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 91.3, "rank": 3, "peers": 23}, {"metric": "psr", "score": 88.9, "rank": 4, "peers": 27}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 23}, {"metric": "evebitda", "score": 66.7, "rank": 9, "peers": 24}]}, "self": {"score": 80.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "core", "metrics": [{"metric": "per", "score": 90.7, "percentile": 9.3, "current": 25.6108, "min": 18.2, "median": 62.25, "max": 1098.83, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 31.8, "percentile": 68.2, "current": 4.2505, "min": 2.16, "median": 3.85, "max": 6.02, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 95.3, "percentile": 4.7, "current": 3.7127, "min": 2.87, "median": 6.35, "max": 12.34, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 95.5, "percentile": 4.5, "current": 10.7646, "min": 8.39, "median": 26.21, "max": 53.11, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 91.2, "percentile": 8.8, "current": 18.679, "min": 14.92, "median": 43.06, "max": 178.74, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2090,7 +2090,7 @@ const CRM_ACTIVITY = {"ticker": "CRM", "status": "N/A", "reason": "매입채무 
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/crm/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CRM_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 55, nTargets: 36, mean: 275.94, median: 280,
+const CRM_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 55, nTargets: 38, mean: 275.24, median: 280,
   low: 165, high: 400, strongBuy: 33, buy: 7, hold: 14, sell: 1, strongSell: 0 };
 (function(){
   const A = CRM_ANALYST, last = (typeof CRM_DAILY !== 'undefined' && CRM_DAILY.length) ? CRM_DAILY[CRM_DAILY.length - 1] : null;

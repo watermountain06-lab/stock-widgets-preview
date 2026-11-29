@@ -7,7 +7,7 @@ CUR, YO, QO = '2026-06-30', '2025-06-30', '2026-03-31'
 QLABEL, YL, QQL = 'Q2 2026', 'Q2 2025', 'Q1 2026'
 L8 = ['Q3 2024', 'Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026']
 FY_ENDS, FY_LABEL = ('2025-12-31', '2024-12-31'), 'FY2025'
-VOTES, VERDICT = (-1, -1, -2), '고평가'
+VOTES, VERDICT = (-1, 0, -2), '고평가'
 CO = 'Republic Services'
 S_ = 'https://www.sec.gov/Archives/edgar/data/1060391/'
 SEC = S_
@@ -61,7 +61,7 @@ h = h.replace("`잔존가치(5년 뒤)가 내재가치의 ${Math.round(D.tvShare
 h = _re.sub(r'잔존가치\(5년 뒤\)가 내재가치의 ([0-9,]+)%', lambda m: '잔존가치(5년 뒤)가 부채 차감 전 기업가치의 ' + m.group(1) + '%', h)
 ''']
 ANALYST = {'rating': 'Buy', 'n': 27, 'nt': 21, 'mean': 257.38, 'median': 255, 'low': 228, 'high': 295, 'sb': 13, 'b': 4, 'h': 9, 's': 1, 'ss': 0}
-ANALYST_ASOF = '2026-11-23'
+ANALYST_ASOF = '2026-11-29'
 
 
 # ── 자동 카드 — 부문 3개(수동 지도, 상계 전 매출). 원문 대조: Q2 2026 2,325/2,180/463(2026-10-23) ──

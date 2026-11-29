@@ -1,76 +1,81 @@
 {
  "ticker": "COR",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 25.17,
+   "current": 26.31,
+   "currentFull": 26.3059,
    "min": 19.37,
    "p10": 21.23,
-   "median": 25.28,
-   "p90": 43.94,
-   "max": 47.08,
-   "mean": 31.44,
-   "percentile": 48.2,
+   "median": 25.27,
+   "p90": 43.74,
+   "max": 46.35,
+   "mean": 31.18,
+   "percentile": 55.8,
    "score": null,
    "eps": 13.47,
    "currentNote": "per_na"
   },
   "PSR": {
    "days": 251,
-   "current": 0.19,
+   "current": 0.2,
+   "currentFull": 0.1999,
    "min": 0.15,
    "p10": 0.16,
    "median": 0.19,
    "p90": 0.21,
-   "max": 0.23,
+   "max": 0.22,
    "mean": 0.19,
-   "percentile": 60.2,
-   "score": 39.8
+   "percentile": 68.1,
+   "score": 31.9
   },
   "PBR": {
    "days": 251,
-   "current": 21.21,
+   "current": 19.35,
+   "currentFull": 19.346,
    "min": 14.47,
    "p10": 15.87,
-   "median": 21.3,
-   "p90": 44.02,
-   "max": 48.21,
-   "mean": 27.56,
-   "percentile": 48.2,
-   "score": 51.8
+   "median": 21.21,
+   "p90": 43.87,
+   "max": 47.46,
+   "mean": 27.2,
+   "percentile": 27.9,
+   "score": 72.1
   },
   "PCR": {
    "days": 251,
-   "current": 15.94,
+   "current": 17.38,
+   "currentFull": 17.3834,
    "min": 14.11,
    "p10": 15.06,
-   "median": 19.41,
-   "p90": 36.01,
-   "max": 63.21,
-   "mean": 22.47,
-   "percentile": 23.5,
-   "score": 76.5
+   "median": 19.37,
+   "p90": 35.73,
+   "max": 39.91,
+   "mean": 22.06,
+   "percentile": 41.0,
+   "score": 59.0
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 18.09,
-   "min": 15.63,
-   "p10": 16.62,
-   "median": 18.2,
-   "p90": 20.17,
+   "current": 14.88,
+   "currentFull": 14.8808,
+   "min": 14.7,
+   "p10": 16.57,
+   "median": 18.16,
+   "p90": 20.09,
    "max": 21.22,
-   "mean": 18.26,
-   "percentile": 45.8,
-   "score": 54.2
+   "mean": 18.18,
+   "percentile": 0.8,
+   "score": 99.2
   }
  },
  "perBasis": "diluted",
  "perNA": {
-  "netMargin": 0.0079,
+  "netMargin": 0.0103,
   "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"
  }
 }

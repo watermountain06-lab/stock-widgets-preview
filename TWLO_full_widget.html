@@ -1095,7 +1095,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 80.6%; background: var(--green);"></div><div data-an-bar="hold" style="width: 16.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.2%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$268.50</span> <span class="op-sub op-up" data-an="upside">+44.7%</span></span>
       </div>
       <div class="op-cell">
@@ -1806,7 +1806,7 @@ const TWLO_FUNDAMENTAL = {"ticker": "TWLO", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py TWLO --self v2/TWLO_multiples.json --card
 /* VALUATION:BEGIN */
-const TWLO_VALUATION = {"peer": {"score": 53.9, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 12.0, "rank": 23, "peers": 25}, {"metric": "pbr", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "psr", "score": 78.6, "rank": 7, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 8.0, "rank": 24, "peers": 25}]}, "self": {"score": 55.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 98.5, "percentile": 1.5, "current": 90.99, "min": 84.36, "median": 316.32, "max": 954.08, "days": 329, "currentNote": null}, {"metric": "pbr", "score": 13.9, "percentile": 86.1, "current": 3.13, "min": 0.73, "median": 1.68, "max": 5.15, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 24.7, "percentile": 75.3, "current": 4.93, "min": 2.12, "median": 3.59, "max": 18.89, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 48.2, "percentile": 51.8, "current": 25.86, "min": 11.57, "median": 25.15, "max": 179.4, "days": 765, "currentNote": null}, {"metric": "evebitda", "score": 91.4, "percentile": 8.6, "current": 50.18, "min": 44.9, "median": 65.63, "max": 112.67, "days": 442, "currentNote": null}]}};
+const TWLO_VALUATION = {"peer": {"score": 53.9, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 12.0, "rank": 23, "peers": 25}, {"metric": "pbr", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "psr", "score": 78.6, "rank": 7, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 8.0, "rank": 24, "peers": 25}]}, "self": {"score": 55.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 98.5, "percentile": 1.5, "current": 90.9853, "min": 84.36, "median": 316.32, "max": 954.08, "days": 329, "currentNote": null}, {"metric": "pbr", "score": 13.9, "percentile": 86.1, "current": 3.1318, "min": 0.73, "median": 1.68, "max": 5.15, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 24.7, "percentile": 75.3, "current": 4.925, "min": 2.12, "median": 3.59, "max": 18.89, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 48.2, "percentile": 51.8, "current": 25.8572, "min": 11.57, "median": 25.15, "max": 179.4, "days": 765, "currentNote": null}, {"metric": "evebitda", "score": 91.4, "percentile": 8.6, "current": 50.1797, "min": 44.9, "median": 65.63, "max": 112.67, "days": 442, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2094,7 +2094,7 @@ const TWLO_ACTIVITY = {"ticker": "TWLO", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/twlo/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const TWLO_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 31, nTargets: 24, mean: 268.5, median: 274,
+const TWLO_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 31, nTargets: 24, mean: 268.5, median: 274,
   low: 165, high: 330, strongBuy: 19, buy: 6, hold: 5, sell: 1, strongSell: 0 };
 (function(){
   const A = TWLO_ANALYST, last = (typeof TWLO_DAILY !== 'undefined' && TWLO_DAILY.length) ? TWLO_DAILY[TWLO_DAILY.length - 1] : null;

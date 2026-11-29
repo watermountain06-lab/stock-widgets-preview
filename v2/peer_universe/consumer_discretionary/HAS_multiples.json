@@ -1,70 +1,75 @@
 {
  "ticker": "HAS",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
-   "days": 81,
-   "current": 16.68,
+   "days": 85,
+   "current": 16.19,
+   "currentFull": 16.1855,
    "min": 15.42,
-   "p10": 15.82,
-   "median": 16.79,
-   "p90": 18.07,
+   "p10": 15.84,
+   "median": 16.77,
+   "p90": 18.06,
    "max": 21.16,
-   "mean": 17.1,
-   "percentile": 44.4,
-   "score": 55.6,
+   "mean": 17.08,
+   "percentile": 22.4,
+   "score": 77.6,
    "eps": 6.74
   },
   "PSR": {
    "days": 251,
-   "current": 3.03,
+   "current": 2.94,
+   "currentFull": 2.9449,
    "min": 2.23,
    "p10": 2.47,
-   "median": 2.71,
+   "median": 2.72,
    "p90": 3.21,
    "max": 3.41,
-   "mean": 2.75,
-   "percentile": 84.9,
-   "score": 15.1
+   "mean": 2.76,
+   "percentile": 80.9,
+   "score": 19.1
   },
   "PBR": {
    "days": 251,
-   "current": 17.21,
+   "current": 16.7,
+   "currentFull": 16.7005,
    "min": 16.56,
-   "p10": 17.89,
-   "median": 21.03,
+   "p10": 17.79,
+   "median": 20.52,
    "p90": 30.13,
    "max": 36.58,
-   "mean": 22.94,
-   "percentile": 2.0,
-   "score": 98.0
+   "mean": 22.76,
+   "percentile": 0.4,
+   "score": 99.6
   },
   "PCR": {
    "days": 251,
-   "current": 12.82,
+   "current": 12.44,
+   "currentFull": 12.444,
    "min": 10.06,
    "p10": 10.64,
-   "median": 13.75,
+   "median": 13.64,
    "p90": 16.53,
    "max": 19.58,
-   "mean": 13.75,
-   "percentile": 41.4,
-   "score": 58.6
+   "mean": 13.72,
+   "percentile": 40.2,
+   "score": 59.8
   },
   "EV/EBITDA": {
-   "days": 188,
-   "current": 12.21,
+   "days": 192,
+   "current": 11.89,
+   "currentFull": 11.8926,
    "min": 11.17,
-   "p10": 11.65,
-   "median": 58.44,
-   "p90": 108.56,
+   "p10": 11.66,
+   "median": 58.07,
+   "p90": 108.55,
    "max": 113.63,
-   "mean": 53.2,
-   "percentile": 26.1,
-   "score": 73.9
+   "mean": 52.34,
+   "percentile": 15.1,
+   "score": 84.9
   }
  },
  "perBasis": "diluted",
@@ -74,7 +79,8 @@
   "per_p75": 17.56,
   "low": 110,
   "high": 120,
-  "asOf": "2026-11-20",
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

@@ -1,80 +1,86 @@
 {
  "ticker": "CVX",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 20.04,
+   "current": 20.43,
+   "currentFull": 20.4279,
    "min": 17.94,
    "p10": 19.8,
    "median": 25.21,
    "p90": 32.62,
    "max": 34.36,
-   "mean": 25.63,
-   "percentile": 13.1,
-   "score": 86.9,
+   "mean": 25.62,
+   "percentile": 19.9,
+   "score": 80.1,
    "eps": 10.4
   },
   "PSR": {
    "days": 251,
-   "current": 1.76,
+   "current": 1.79,
+   "currentFull": 1.7895,
    "min": 1.52,
-   "p10": 1.58,
+   "p10": 1.63,
    "median": 1.92,
    "p90": 2.08,
    "max": 2.23,
    "mean": 1.89,
-   "percentile": 19.9,
-   "score": 80.1
+   "percentile": 23.1,
+   "score": 76.9
   },
   "PBR": {
    "days": 251,
-   "current": 2.11,
+   "current": 2.15,
+   "currentFull": 2.1487,
    "min": 1.56,
-   "p10": 1.62,
+   "p10": 1.66,
    "median": 2.03,
    "p90": 2.21,
    "max": 2.45,
-   "mean": 2.0,
-   "percentile": 66.9,
-   "score": 33.1
+   "mean": 2.01,
+   "percentile": 78.5,
+   "score": 21.5
   },
   "PCR": {
    "days": 251,
-   "current": 12.02,
+   "current": 12.25,
+   "currentFull": 12.2543,
    "min": 11.88,
-   "p10": 14.85,
+   "p10": 14.64,
    "median": 22.22,
    "p90": 27.06,
    "max": 28.51,
-   "mean": 21.05,
-   "percentile": 0.8,
-   "score": 99.2
+   "mean": 20.93,
+   "percentile": 3.2,
+   "score": 96.8
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 6.78,
+   "current": 6.91,
+   "currentFull": 6.9082,
    "min": 6.71,
-   "p10": 7.83,
+   "p10": 7.73,
    "median": 9.26,
    "p90": 10.39,
    "max": 11.2,
-   "mean": 9.15,
-   "percentile": 0.8,
-   "score": 99.2
+   "mean": 9.12,
+   "percentile": 3.2,
+   "score": 96.8
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 20.9,
+  "per_p25": 20.83,
   "per_p75": 30.28,
-  "low": 220,
-  "high": 310,
-  "asOf": "2026-11-20",
+  "low": 215,
+  "high": 315,
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

@@ -1,80 +1,86 @@
 {
  "ticker": "MMM",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 26.18,
+   "current": 28.13,
+   "currentFull": 28.1294,
    "min": 23.53,
    "p10": 24.2,
    "median": 26.42,
    "p90": 30.13,
    "max": 32.36,
    "mean": 26.76,
-   "percentile": 44.6,
-   "score": 55.4,
+   "percentile": 77.3,
+   "score": 22.7,
    "eps": 6.7982
   },
   "PSR": {
    "days": 251,
-   "current": 3.64,
+   "current": 3.91,
+   "currentFull": 3.9139,
    "min": 2.95,
    "p10": 3.06,
    "median": 3.41,
-   "p90": 3.69,
+   "p90": 3.7,
    "max": 3.97,
-   "mean": 3.4,
-   "percentile": 81.7,
-   "score": 18.3
+   "mean": 3.41,
+   "percentile": 99.2,
+   "score": 0.8
   },
   "PBR": {
    "days": 251,
-   "current": 22.29,
+   "current": 23.94,
+   "currentFull": 23.9433,
    "min": 15.82,
    "p10": 17.09,
-   "median": 23.0,
+   "median": 23.2,
    "p90": 30.16,
    "max": 32.11,
-   "mean": 23.14,
-   "percentile": 44.2,
-   "score": 55.8
+   "mean": 23.2,
+   "percentile": 57.4,
+   "score": 42.6
   },
   "PCR": {
    "days": 251,
-   "current": 34.36,
+   "current": 36.91,
+   "currentFull": 36.9123,
    "min": 20.7,
    "p10": 21.78,
-   "median": 39.64,
+   "median": 39.17,
    "p90": 57.9,
    "max": 65.88,
-   "mean": 41.49,
-   "percentile": 29.5,
-   "score": 70.5
+   "mean": 41.16,
+   "percentile": 40.6,
+   "score": 59.4
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 16.69,
+   "current": 17.8,
+   "currentFull": 17.7993,
    "min": 13.44,
    "p10": 13.95,
    "median": 15.45,
-   "p90": 16.93,
+   "p90": 17.0,
    "max": 18.03,
-   "mean": 15.44,
-   "percentile": 85.7,
-   "score": 14.3
+   "mean": 15.46,
+   "percentile": 99.2,
+   "score": 0.8
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
   "per_p25": 25.12,
-  "per_p75": 27.85,
+  "per_p75": 27.92,
   "low": 170,
   "high": 190,
-  "asOf": "2026-11-20",
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

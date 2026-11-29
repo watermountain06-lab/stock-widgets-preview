@@ -978,7 +978,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 11/20 종가(HST 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1078,7 +1078,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 57.1%; background: var(--green);"></div><div data-an-bar="hold" style="width: 42.9%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$26.16</span> <span class="op-sub op-up" data-an="upside">+4.3%</span></span>
       </div>
       <div class="op-cell">
@@ -1283,62 +1283,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 11/20 종가(HST 막대는 11/27)',
+    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 11/27 종가',
     unit: 'PER', max: 50, hstValue: null,
     peers: [
-      { name:'SPG', value:16.2, status:'reference' },
-      { name:'O', value:40.0, status:'reference' },
-      { name:'VICI', value:11.1, status:'reference' },
-      { name:'KIM', value:23.7, status:'reference' },
-      { name:'REG', value:26.4, status:'reference' },
-      { name:'PLD', value:27.2, status:'reference' }
+      { name:'SPG', value:17.0, status:'reference' },
+      { name:'O', value:41.7, status:'reference' },
+      { name:'VICI', value:11.5, status:'reference' },
+      { name:'KIM', value:30.3, status:'reference' },
+      { name:'REG', value:25.5, status:'reference' },
+      { name:'PLD', value:28.2, status:'reference' }
     ]
   },
   pbr: {
-    title: '리츠 PBR 비교 · 11/20 종가(HST 막대는 11/27)',
+    title: '리츠 PBR 비교 · 11/27 종가',
     unit: 'PBR', max: 25, hstValue: null,
     peers: [
-      { name:'SPG', value:17.9, status:'reference' },
-      { name:'O', value:1.4, status:'reference' },
+      { name:'SPG', value:18.8, status:'reference' },
+      { name:'O', value:1.5, status:'reference' },
       { name:'VICI', value:0.9, status:'reference' },
-      { name:'KIM', value:1.7, status:'reference' },
-      { name:'REG', value:2.0, status:'reference' },
-      { name:'PLD', value:2.1, status:'reference' }
+      { name:'KIM', value:1.8, status:'reference' },
+      { name:'REG', value:2.1, status:'reference' },
+      { name:'PLD', value:2.2, status:'reference' }
     ]
   },
   psr: {
-    title: '리츠 PSR 비교 · 11/20 종가(HST 막대는 11/27)',
+    title: '리츠 PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 15, hstValue: null,
     peers: [
-      { name:'SPG', value:11.9, status:'reference' },
-      { name:'O', value:8.9, status:'reference' },
-      { name:'VICI', value:6.4, status:'reference' },
-      { name:'KIM', value:7.7, status:'reference' },
-      { name:'REG', value:8.2, status:'reference' },
-      { name:'PLD', value:12.4, status:'reference' }
+      { name:'SPG', value:12.4, status:'reference' },
+      { name:'O', value:9.3, status:'reference' },
+      { name:'VICI', value:6.7, status:'reference' },
+      { name:'KIM', value:7.9, status:'reference' },
+      { name:'REG', value:8.4, status:'reference' },
+      { name:'PLD', value:12.9, status:'reference' }
     ]
   },
   pcr: {
-    title: '리츠 PCR(FCF) 비교 (PLD 값 없음) · 11/20 종가(HST 막대는 11/27)',
+    title: '리츠 PCR(FCF) 비교 (PLD 값 없음) · 11/27 종가',
     unit: 'PCR(FCF)', max: 40, hstValue: null,
     peers: [
-      { name:'SPG', value:25.3, status:'reference' },
-      { name:'O', value:13.9, status:'reference' },
-      { name:'VICI', value:9.9, status:'reference' },
-      { name:'KIM', value:19.9, status:'reference' },
-      { name:'REG', value:32.7, status:'reference' }
+      { name:'SPG', value:26.5, status:'reference' },
+      { name:'O', value:14.5, status:'reference' },
+      { name:'VICI', value:10.2, status:'reference' },
+      { name:'KIM', value:20.4, status:'reference' },
+      { name:'REG', value:33.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: '리츠 EV/EBITDA 비교 · 11/20 종가(HST 막대는 11/27)',
+    title: '리츠 EV/EBITDA 비교 · 11/27 종가',
     unit: 'EV/EBITDA', max: 30, hstValue: null,
     peers: [
-      { name:'SPG', value:22.1, status:'reference' },
-      { name:'O', value:17.7, status:'reference' },
-      { name:'VICI', value:11.0, status:'reference' },
-      { name:'KIM', value:18.6, status:'reference' },
-      { name:'REG', value:17.9, status:'reference' },
-      { name:'PLD', value:19.8, status:'reference' }
+      { name:'SPG', value:22.9, status:'reference' },
+      { name:'O', value:18.1, status:'reference' },
+      { name:'VICI', value:11.2, status:'reference' },
+      { name:'KIM', value:18.9, status:'reference' },
+      { name:'REG', value:18.2, status:'reference' },
+      { name:'PLD', value:20.3, status:'reference' }
     ]
   }
 };
@@ -1796,7 +1796,7 @@ const HST_FUNDAMENTAL = {"ticker": "HST", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py HST --self v2/HST_multiples.json --card
 /* VALUATION:BEGIN */
-const HST_VALUATION = {"peer": {"score": 78.3, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 85.2, "rank": 5, "peers": 27}, {"metric": "pbr", "score": 40.0, "rank": 16, "peers": 25}, {"metric": "psr", "score": 89.3, "rank": 4, "peers": 28}, {"metric": "pcr", "score": 81.0, "rank": 5, "peers": 21}, {"metric": "evebitda", "score": 96.0, "rank": 2, "peers": 25}]}, "self": {"score": 24.4, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 26.9, "percentile": 73.1, "current": 18.3, "min": 12.83, "median": 16.98, "max": 58.78, "days": 1145, "currentNote": null}, {"metric": "pbr", "score": 1.2, "percentile": 98.8, "current": 2.71, "min": 1.34, "median": 1.87, "max": 2.8, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 24.4, "percentile": 75.6, "current": 2.75, "min": 1.56, "median": 2.38, "max": 6.39, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 46.9, "percentile": 53.1, "current": 14.92, "min": 9.35, "median": 14.73, "max": 103.59, "days": 1145, "currentNote": null}, {"metric": "evebitda", "score": 22.8, "percentile": 77.2, "current": 12.32, "min": 8.29, "median": 10.82, "max": 112.31, "days": 1255, "currentNote": null}]}};
+const HST_VALUATION = {"peer": {"score": 78.3, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 85.2, "rank": 5, "peers": 27}, {"metric": "pbr", "score": 40.0, "rank": 16, "peers": 25}, {"metric": "psr", "score": 89.3, "rank": 4, "peers": 28}, {"metric": "pcr", "score": 81.0, "rank": 5, "peers": 21}, {"metric": "evebitda", "score": 96.0, "rank": 2, "peers": 25}]}, "self": {"score": 24.4, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 26.9, "percentile": 73.1, "current": 18.2993, "min": 12.83, "median": 16.98, "max": 58.78, "days": 1145, "currentNote": null}, {"metric": "pbr", "score": 1.2, "percentile": 98.8, "current": 2.7089, "min": 1.34, "median": 1.87, "max": 2.8, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 24.4, "percentile": 75.6, "current": 2.7549, "min": 1.56, "median": 2.38, "max": 6.39, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 46.9, "percentile": 53.1, "current": 14.9234, "min": 9.35, "median": 14.73, "max": 103.59, "days": 1145, "currentNote": null}, {"metric": "evebitda", "score": 22.8, "percentile": 77.2, "current": 12.3217, "min": 8.29, "median": 10.82, "max": 112.31, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2085,7 +2085,7 @@ const HST_ACTIVITY = {"ticker": "HST", "status": "N/A", "reason": "리츠라 재
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/hst/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const HST_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 17, mean: 26.16, median: 27,
+const HST_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 17, mean: 26.16, median: 27,
   low: 23, high: 28, strongBuy: 11, buy: 1, hold: 9, sell: 0, strongSell: 0 };
 (function(){
   const A = HST_ANALYST, last = (typeof HST_DAILY !== 'undefined' && HST_DAILY.length) ? HST_DAILY[HST_DAILY.length - 1] : null;

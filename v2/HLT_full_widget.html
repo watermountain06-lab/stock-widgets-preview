@@ -971,7 +971,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">호텔·여행 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 11/20 종가(HLT 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">호텔·여행 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1085,13 +1085,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 19</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 20</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">19</span> · 유지 <span data-an="hold">9</span> · 매도 <span data-an="sell">1</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 65.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 31%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.4%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$375.21</span> <span class="op-sub op-up" data-an="upside">+1.4%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$375.95</span> <span class="op-sub op-up" data-an="upside">+1.6%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1295,60 +1295,60 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '호텔·여행 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 11/20 종가(HLT 막대는 11/27)',
+    title: '호텔·여행 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 11/27 종가',
     unit: 'PER', max: 60, hltValue: null,
     peers: [
-      { name:'MAR', value:40.6, status:'reference' },
-      { name:'BKNG', value:15.7, status:'reference' },
-      { name:'EXPE', value:13.7, status:'reference' },
-      { name:'RCL', value:17.6, status:'reference' },
-      { name:'CCL', value:11.6, status:'reference' },
-      { name:'MCD', value:21.6, status:'reference' }
+      { name:'MAR', value:43.5, status:'reference' },
+      { name:'BKNG', value:16.3, status:'reference' },
+      { name:'EXPE', value:15.4, status:'reference' },
+      { name:'RCL', value:19.5, status:'reference' },
+      { name:'CCL', value:12.2, status:'reference' },
+      { name:'MCD', value:23.0, status:'reference' }
     ]
   },
   pbr: {
-    title: '호텔·여행 PBR 비교 (MAR 값 없음·BKNG 값 없음·MCD 값 없음) · 11/20 종가(HLT 막대는 11/27)',
-    unit: 'PBR', max: 20, hltValue: null,
+    title: '호텔·여행 PBR 비교 (MAR 값 없음·BKNG 값 없음·MCD 값 없음) · 11/27 종가',
+    unit: 'PBR', max: 25, hltValue: null,
     peers: [
-      { name:'EXPE', value:16.9, status:'reference' },
-      { name:'RCL', value:6.8, status:'reference' },
-      { name:'CCL', value:2.5, status:'reference' }
+      { name:'EXPE', value:17.7, status:'reference' },
+      { name:'RCL', value:7.2, status:'reference' },
+      { name:'CCL', value:2.7, status:'reference' }
     ]
   },
   psr: {
-    title: '호텔·여행 PSR 비교 · 11/20 종가(HLT 막대는 11/27)',
+    title: '호텔·여행 PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 10, hltValue: null,
     peers: [
-      { name:'MAR', value:3.8, status:'reference' },
-      { name:'BKNG', value:3.8, status:'reference' },
-      { name:'EXPE', value:1.7, status:'reference' },
-      { name:'RCL', value:4.1, status:'reference' },
-      { name:'CCL', value:1.3, status:'reference' },
-      { name:'MCD', value:6.9, status:'reference' }
+      { name:'MAR', value:4.0, status:'reference' },
+      { name:'BKNG', value:4.0, status:'reference' },
+      { name:'EXPE', value:1.8, status:'reference' },
+      { name:'RCL', value:4.4, status:'reference' },
+      { name:'CCL', value:1.4, status:'reference' },
+      { name:'MCD', value:7.2, status:'reference' }
     ]
   },
   pcr: {
-    title: '호텔·여행 PCR(FCF) 비교 · 11/20 종가(HLT 막대는 11/27)',
+    title: '호텔·여행 PCR(FCF) 비교 · 11/27 종가',
     unit: 'PCR(FCF)', max: 65, hltValue: null,
     peers: [
-      { name:'MAR', value:30.1, status:'reference' },
-      { name:'BKNG', value:11.7, status:'reference' },
-      { name:'EXPE', value:7.4, status:'reference' },
-      { name:'RCL', value:52.5, status:'reference' },
-      { name:'CCL', value:11.3, status:'reference' },
-      { name:'MCD', value:25.7, status:'reference' }
+      { name:'MAR', value:31.1, status:'reference' },
+      { name:'BKNG', value:12.1, status:'reference' },
+      { name:'EXPE', value:7.8, status:'reference' },
+      { name:'RCL', value:55.9, status:'reference' },
+      { name:'CCL', value:11.9, status:'reference' },
+      { name:'MCD', value:26.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: '호텔·여행 EV/EBITDA 비교 · 11/20 종가(HLT 막대는 11/27)',
+    title: '호텔·여행 EV/EBITDA 비교 · 11/27 종가',
     unit: 'EV/EBITDA', max: 35, hltValue: null,
     peers: [
-      { name:'MAR', value:26.2, status:'reference' },
-      { name:'BKNG', value:11.4, status:'reference' },
-      { name:'EXPE', value:7.8, status:'reference' },
-      { name:'RCL', value:14.1, status:'reference' },
-      { name:'CCL', value:8.0, status:'reference' },
-      { name:'MCD', value:15.3, status:'reference' }
+      { name:'MAR', value:27.0, status:'reference' },
+      { name:'BKNG', value:11.8, status:'reference' },
+      { name:'EXPE', value:8.2, status:'reference' },
+      { name:'RCL', value:14.8, status:'reference' },
+      { name:'CCL', value:8.3, status:'reference' },
+      { name:'MCD', value:15.7, status:'reference' }
     ]
   }
 };
@@ -1804,7 +1804,7 @@ const HLT_FUNDAMENTAL = {"ticker": "HLT", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py HLT --self v2/HLT_multiples.json --card
 /* VALUATION:BEGIN */
-const HLT_VALUATION = {"peer": {"score": 37.0, "sector": "Consumer Discretionary + Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "psr", "score": 61.3, "rank": 13, "peers": 31}, {"metric": "pcr", "score": 33.3, "rank": 19, "peers": 27}, {"metric": "evebitda", "score": 32.1, "rank": 20, "peers": 28}]}, "self": {"score": 15.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 23.3, "percentile": 76.7, "current": 49.99, "min": 29.04, "median": 43.27, "max": 1128.57, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 9.6, "percentile": 90.4, "current": 6.49, "min": 3.78, "median": 5.23, "max": 9.1, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 10.1, "percentile": 89.9, "current": 42.63, "min": 20.73, "median": 29.35, "max": 615.39, "days": 1200, "currentNote": null}, {"metric": "evebitda", "score": 19.4, "percentile": 80.6, "current": 29.25, "min": 18.44, "median": 26.52, "max": 74.99, "days": 1255, "currentNote": null}]}};
+const HLT_VALUATION = {"peer": {"score": 37.0, "sector": "Consumer Discretionary + Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "psr", "score": 61.3, "rank": 13, "peers": 31}, {"metric": "pcr", "score": 33.3, "rank": 19, "peers": 27}, {"metric": "evebitda", "score": 32.1, "rank": 20, "peers": 28}]}, "self": {"score": 15.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 23.3, "percentile": 76.7, "current": 49.9919, "min": 29.04, "median": 43.27, "max": 1128.57, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 9.6, "percentile": 90.4, "current": 6.4865, "min": 3.78, "median": 5.23, "max": 9.1, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 10.1, "percentile": 89.9, "current": 42.6273, "min": 20.73, "median": 29.35, "max": 615.39, "days": 1200, "currentNote": null}, {"metric": "evebitda", "score": 19.4, "percentile": 80.6, "current": 29.2543, "min": 18.44, "median": 26.52, "max": 74.99, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2103,7 +2103,7 @@ const HLT_ACTIVITY = {"ticker": "HLT", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/hlt/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const HLT_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 19, mean: 375.21, median: 380,
+const HLT_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 20, mean: 375.95, median: 382,
   low: 295, high: 421, strongBuy: 15, buy: 4, hold: 9, sell: 0, strongSell: 1 };
 (function(){
   const A = HLT_ANALYST, last = (typeof HLT_DAILY !== 'undefined' && HLT_DAILY.length) ? HLT_DAILY[HLT_DAILY.length - 1] : null;

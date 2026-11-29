@@ -958,7 +958,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PBR <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">7.3x</span>
+            <span class="val-number" data-hist="cur">7.4x</span>
             <span class="hist-badge good" data-hist="badge">5년 중 하위 1%</span>
           </div>
         </div>
@@ -1111,13 +1111,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">49명 · 목표가 33</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">49명 · 목표가 41</span>명</span>
         <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">44</span> · 유지 <span data-an="hold">3</span> · 매도 <span data-an="sell">2</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 89.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 6.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 4.1%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$159.91</span> <span class="op-sub op-up" data-an="upside">+72.3%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$157.27</span> <span class="op-sub op-up" data-an="upside">+69.5%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1832,7 +1832,7 @@ const NOW_FUNDAMENTAL = {"ticker": "NOW", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py NOW --self v2/NOW_multiples.json --card
 /* VALUATION:BEGIN */
-const NOW_VALUATION = {"peer": {"score": 48.3, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 16.0, "rank": 22, "peers": 25}, {"metric": "pbr", "score": 62.5, "rank": 10, "peers": 24}, {"metric": "psr", "score": 67.9, "rank": 10, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 97.2, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 91.6, "percentile": 8.4, "current": 66.67, "min": 49.7, "median": 170.52, "max": 611.64, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 99.2, "percentile": 0.8, "current": 7.35, "min": 6.7, "median": 18.81, "max": 37.89, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 99.5, "percentile": 0.5, "current": 6.24, "min": 5.89, "median": 15.06, "max": 24.21, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 98.5, "percentile": 1.5, "current": 20.28, "min": 18.87, "median": 49.18, "max": 83.34, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 97.2, "percentile": 2.8, "current": 35.95, "min": 30.88, "median": 108.24, "max": 195.05, "days": 1255, "currentNote": null}]}};
+const NOW_VALUATION = {"peer": {"score": 48.3, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 16.0, "rank": 22, "peers": 25}, {"metric": "pbr", "score": 62.5, "rank": 10, "peers": 24}, {"metric": "psr", "score": 67.9, "rank": 10, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 97.2, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 91.6, "percentile": 8.4, "current": 66.6667, "min": 49.7, "median": 170.52, "max": 611.64, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 99.2, "percentile": 0.8, "current": 7.3548, "min": 6.7, "median": 18.81, "max": 37.89, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 99.5, "percentile": 0.5, "current": 6.2419, "min": 5.89, "median": 15.06, "max": 24.21, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 98.5, "percentile": 1.5, "current": 20.2776, "min": 18.87, "median": 49.18, "max": 83.34, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 97.2, "percentile": 2.8, "current": 35.955, "min": 30.88, "median": 108.24, "max": 195.05, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2121,7 +2121,7 @@ const NOW_ACTIVITY = {"ticker": "NOW", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/now/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const NOW_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 49, nTargets: 33, mean: 159.91, median: 160,
+const NOW_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 49, nTargets: 41, mean: 157.27, median: 157,
   low: 72, high: 266, strongBuy: 35, buy: 9, hold: 3, sell: 1, strongSell: 1 };
 (function(){
   const A = NOW_ANALYST, last = (typeof NOW_DAILY !== 'undefined' && NOW_DAILY.length) ? NOW_DAILY[NOW_DAILY.length - 1] : null;

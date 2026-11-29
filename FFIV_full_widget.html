@@ -981,7 +981,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PCR (FCF, TTM) <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">21.1x</span>
+            <span class="val-number" data-hist="cur">21.2x</span>
             <span class="hist-badge bad" data-hist="badge">5년 중 상위 23%</span>
           </div>
         </div>
@@ -1097,8 +1097,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 30.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 61.5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 7.7%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$445.78</span> <span class="op-sub op-up" data-an="upside">+38.1%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$434.67</span> <span class="op-sub op-up" data-an="upside">+34.6%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1813,7 +1813,7 @@ const FFIV_FUNDAMENTAL = {"ticker": "FFIV", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py FFIV --self v2/FFIV_multiples.json --card
 /* VALUATION:BEGIN */
-const FFIV_VALUATION = {"peer": {"score": 74.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 72.0, "rank": 8, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 75.0, "rank": 8, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 64.0, "rank": 10, "peers": 25}]}, "self": {"score": 38.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 69.3, "percentile": 30.7, "current": 25.79, "min": 19.73, "median": 27.34, "max": 46.4, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 39.8, "percentile": 60.2, "current": 4.59, "min": 2.96, "median": 4.23, "max": 7.05, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 27.5, "percentile": 72.5, "current": 5.38, "min": 2.89, "median": 4.51, "max": 8.21, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 23.3, "percentile": 76.7, "current": 21.15, "min": 13.47, "median": 18.76, "max": 28.02, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 33.1, "percentile": 66.9, "current": 18.36, "min": 12.66, "median": 16.97, "max": 28.72, "days": 1255, "currentNote": null}]}};
+const FFIV_VALUATION = {"peer": {"score": 74.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 72.0, "rank": 8, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 75.0, "rank": 8, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 64.0, "rank": 10, "peers": 25}]}, "self": {"score": 38.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 69.3, "percentile": 30.7, "current": 25.7875, "min": 19.73, "median": 27.34, "max": 46.4, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 39.8, "percentile": 60.2, "current": 4.5896, "min": 2.96, "median": 4.23, "max": 7.05, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 27.5, "percentile": 72.5, "current": 5.3802, "min": 2.89, "median": 4.51, "max": 8.21, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 23.3, "percentile": 76.7, "current": 21.1549, "min": 13.47, "median": 18.76, "max": 28.02, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 33.1, "percentile": 66.9, "current": 18.3569, "min": 12.66, "median": 16.97, "max": 28.72, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2102,7 +2102,7 @@ const FFIV_ACTIVITY = {"ticker": "FFIV", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ffiv/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const FFIV_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 13, nTargets: 9, mean: 445.78, median: 448,
+const FFIV_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 13, nTargets: 9, mean: 434.67, median: 435,
   low: 300, high: 540, strongBuy: 1, buy: 3, hold: 8, sell: 1, strongSell: 0 };
 (function(){
   const A = FFIV_ANALYST, last = (typeof FFIV_DAILY !== 'undefined' && FFIV_DAILY.length) ? FFIV_DAILY[FFIV_DAILY.length - 1] : null;

@@ -1,68 +1,73 @@
 {
  "ticker": "EQIX",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 62.31,
+   "current": 63.38,
+   "currentFull": 63.3764,
    "min": 61.3,
-   "p10": 65.28,
+   "p10": 65.1,
    "median": 70.1,
    "p90": 75.28,
    "max": 81.05,
-   "mean": 70.42,
-   "percentile": 1.2,
-   "score": 98.8,
+   "mean": 70.33,
+   "percentile": 3.2,
+   "score": 96.8,
    "eps": 15.54
   },
   "PSR": {
    "days": 251,
-   "current": 9.53,
+   "current": 9.69,
+   "currentFull": 9.6909,
    "min": 7.87,
-   "p10": 8.29,
+   "p10": 8.42,
    "median": 10.37,
    "p90": 11.32,
    "max": 11.89,
-   "mean": 10.16,
-   "percentile": 21.9,
-   "score": 78.1
+   "mean": 10.19,
+   "percentile": 22.3,
+   "score": 77.7
   },
   "PBR": {
    "days": 251,
-   "current": 6.59,
+   "current": 6.71,
+   "currentFull": 6.7064,
    "min": 5.04,
-   "p10": 5.31,
+   "p10": 5.39,
    "median": 6.99,
    "p90": 7.47,
    "max": 7.74,
-   "mean": 6.73,
-   "percentile": 25.5,
-   "score": 74.5
+   "mean": 6.75,
+   "percentile": 31.5,
+   "score": 68.5
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 26.44,
+   "current": 26.81,
+   "currentFull": 26.8126,
    "min": 21.64,
    "p10": 24.26,
    "median": 27.82,
    "p90": 30.7,
    "max": 31.65,
-   "mean": 27.6,
-   "percentile": 29.9,
-   "score": 70.1
+   "mean": 27.61,
+   "percentile": 32.7,
+   "score": 67.3
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 67.4,
+  "per_p25": 67.16,
   "per_p75": 73.69,
-  "low": 1050,
+  "low": 1040,
   "high": 1150,
-  "asOf": "2026-11-20",
+  "unit": 10,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

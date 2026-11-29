@@ -1110,8 +1110,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 42.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 47.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 9.5%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$952.94</span> <span class="op-sub op-up" data-an="upside">+34.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$945.31</span> <span class="op-sub op-up" data-an="upside">+33.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1821,7 +1821,7 @@ const FICO_FUNDAMENTAL = {"ticker": "FICO", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py FICO --self v2/FICO_multiples.json --card
 /* VALUATION:BEGIN */
-const FICO_VALUATION = {"peer": {"score": 80.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 80.0, "rank": 6, "peers": 25}, {"metric": "psr", "score": 75.0, "rank": 8, "peers": 28}, {"metric": "pcr", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "evebitda", "score": 76.0, "rank": 7, "peers": 25}]}, "self": {"score": 99.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 99.0, "percentile": 1.0, "current": 19.51, "min": 17.11, "median": 52.73, "max": 116.5, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 99.1, "percentile": 0.9, "current": 5.98, "min": 5.35, "median": 14.71, "max": 33.77, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 99.3, "percentile": 0.7, "current": 14.16, "min": 12.85, "median": 45.76, "max": 92.95, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 99.1, "percentile": 0.9, "current": 15.74, "min": 14.48, "median": 36.75, "max": 80.34, "days": 1255, "currentNote": null}]}};
+const FICO_VALUATION = {"peer": {"score": 80.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 80.0, "rank": 6, "peers": 25}, {"metric": "psr", "score": 75.0, "rank": 8, "peers": 28}, {"metric": "pcr", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "evebitda", "score": 76.0, "rank": 7, "peers": 25}]}, "self": {"score": 99.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 99.0, "percentile": 1.0, "current": 19.5091, "min": 17.11, "median": 52.73, "max": 116.5, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 99.1, "percentile": 0.9, "current": 5.9766, "min": 5.35, "median": 14.71, "max": 33.77, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 99.3, "percentile": 0.7, "current": 14.1598, "min": 12.85, "median": 45.76, "max": 92.95, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 99.1, "percentile": 0.9, "current": 15.7449, "min": 14.48, "median": 36.75, "max": 80.34, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2120,7 +2120,7 @@ const FICO_ACTIVITY = {"ticker": "FICO", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/fico/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const FICO_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 16, mean: 952.94, median: 875,
+const FICO_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 16, mean: 945.31, median: 826,
   low: 650, high: 1658, strongBuy: 6, buy: 3, hold: 10, sell: 0, strongSell: 2 };
 (function(){
   const A = FICO_ANALYST, last = (typeof FICO_DAILY !== 'undefined' && FICO_DAILY.length) ? FICO_DAILY[FICO_DAILY.length - 1] : null;

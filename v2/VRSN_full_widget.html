@@ -1102,7 +1102,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 60%; background: var(--green);"></div><div data-an-bar="hold" style="width: 20%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 20%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$352</span> <span class="op-sub op-up" data-an="upside">+9.9%</span></span>
       </div>
       <div class="op-cell">
@@ -1818,7 +1818,7 @@ const VRSN_FUNDAMENTAL = {"ticker": "VRSN", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py VRSN --self v2/VRSN_multiples.json --card
 /* VALUATION:BEGIN */
-const VRSN_VALUATION = {"peer": {"score": 48.1, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 48.0, "rank": 14, "peers": 25}, {"metric": "psr", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "pcr", "score": 75.0, "rank": 7, "peers": 24}, {"metric": "evebitda", "score": 48.0, "rank": 14, "peers": 25}]}, "self": {"score": 13.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 12.2, "percentile": 87.8, "current": 34.43, "min": 20.59, "median": 29.05, "max": 47.05, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 13.8, "percentile": 86.2, "current": 16.59, "min": 11.01, "median": 14.6, "max": 21.74, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 16.8, "percentile": 83.2, "current": 28.05, "min": 18.15, "median": 25.19, "max": 37.9, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 10.3, "percentile": 89.7, "current": 25.07, "min": 16.62, "median": 21.85, "max": 32.36, "days": 1255, "currentNote": null}]}};
+const VRSN_VALUATION = {"peer": {"score": 48.1, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 48.0, "rank": 14, "peers": 25}, {"metric": "psr", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "pcr", "score": 75.0, "rank": 7, "peers": 24}, {"metric": "evebitda", "score": 48.0, "rank": 14, "peers": 25}]}, "self": {"score": 13.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 12.2, "percentile": 87.8, "current": 34.4301, "min": 20.59, "median": 29.05, "max": 47.05, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 13.8, "percentile": 86.2, "current": 16.585, "min": 11.01, "median": 14.6, "max": 21.74, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 16.8, "percentile": 83.2, "current": 28.0542, "min": 18.15, "median": 25.19, "max": 37.9, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 10.3, "percentile": 89.7, "current": 25.0745, "min": 16.62, "median": 21.85, "max": 32.36, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2117,7 +2117,7 @@ const VRSN_ACTIVITY = {"ticker": "VRSN", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/vrsn/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const VRSN_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 5, nTargets: 4, mean: 352, median: 367,
+const VRSN_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 5, nTargets: 4, mean: 352, median: 367,
   low: 316, high: 380, strongBuy: 3, buy: 0, hold: 1, sell: 1, strongSell: 0 };
 (function(){
   const A = VRSN_ANALYST, last = (typeof VRSN_DAILY !== 'undefined' && VRSN_DAILY.length) ? VRSN_DAILY[VRSN_DAILY.length - 1] : null;

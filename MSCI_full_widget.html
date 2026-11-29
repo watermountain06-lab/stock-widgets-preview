@@ -972,7 +972,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">거래소·금융 데이터 6곳 PER 비교 · 11/20 종가(MSCI 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">거래소·금융 데이터 6곳 PER 비교 · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1062,13 +1062,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">18명 · 목표가 14</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">18명 · 목표가 15</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">16</span> · 유지 <span data-an="hold">1</span> · 매도 <span data-an="sell">1</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 88.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 5.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 5.6%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$702.14</span> <span class="op-sub op-up" data-an="upside">+10.2%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$703.93</span> <span class="op-sub op-up" data-an="upside">+10.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1272,62 +1272,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '거래소·금융 데이터 6곳 PER 비교 · 11/20 종가(MSCI 막대는 11/27)',
+    title: '거래소·금융 데이터 6곳 PER 비교 · 11/27 종가',
     unit: 'PER', max: 45, msciValue: null,
     peers: [
-      { name:'SPGI', value:25.8, status:'reference' },
-      { name:'MCO', value:28.4, status:'reference' },
-      { name:'ICE', value:23.2, status:'reference' },
-      { name:'NDAQ', value:28.1, status:'reference' },
-      { name:'CME', value:25.2, status:'reference' },
-      { name:'CBOE', value:27.9, status:'reference' }
+      { name:'SPGI', value:27.1, status:'reference' },
+      { name:'MCO', value:31.0, status:'reference' },
+      { name:'ICE', value:25.2, status:'reference' },
+      { name:'NDAQ', value:29.8, status:'reference' },
+      { name:'CME', value:26.6, status:'reference' },
+      { name:'CBOE', value:27.4, status:'reference' }
     ]
   },
   pbr: {
-    title: '거래소·금융 데이터 PBR 비교 · 11/20 종가(MSCI 막대는 11/27)',
+    title: '거래소·금융 데이터 PBR 비교 · 11/27 종가',
     unit: 'PBR', max: 30, msciValue: null,
     peers: [
-      { name:'SPGI', value:6.5, status:'reference' },
-      { name:'MCO', value:24.6, status:'reference' },
-      { name:'ICE', value:3.2, status:'reference' },
-      { name:'NDAQ', value:4.8, status:'reference' },
+      { name:'SPGI', value:6.8, status:'reference' },
+      { name:'MCO', value:25.7, status:'reference' },
+      { name:'ICE', value:3.3, status:'reference' },
+      { name:'NDAQ', value:5.0, status:'reference' },
       { name:'CME', value:4.2, status:'reference' },
-      { name:'CBOE', value:6.6, status:'reference' }
+      { name:'CBOE', value:6.5, status:'reference' }
     ]
   },
   psr: {
-    title: '거래소·금융 데이터 PSR 비교 · 11/20 종가(MSCI 막대는 11/27)',
+    title: '거래소·금융 데이터 PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 20, msciValue: null,
     peers: [
-      { name:'SPGI', value:8.0, status:'reference' },
-      { name:'MCO', value:9.8, status:'reference' },
-      { name:'ICE', value:6.8, status:'reference' },
-      { name:'NDAQ', value:6.2, status:'reference' },
-      { name:'CME', value:15.9, status:'reference' },
-      { name:'CBOE', value:7.4, status:'reference' }
+      { name:'SPGI', value:8.4, status:'reference' },
+      { name:'MCO', value:10.3, status:'reference' },
+      { name:'ICE', value:7.1, status:'reference' },
+      { name:'NDAQ', value:6.6, status:'reference' },
+      { name:'CME', value:16.1, status:'reference' },
+      { name:'CBOE', value:7.2, status:'reference' }
     ]
   },
   pcr: {
-    title: '거래소·금융 데이터 PCR(FCF) 비교 · 11/20 종가(MSCI 막대는 11/27)',
+    title: '거래소·금융 데이터 PCR(FCF) 비교 · 11/27 종가',
     unit: 'PCR(FCF)', max: 45, msciValue: null,
     peers: [
-      { name:'SPGI', value:24.2, status:'reference' },
-      { name:'MCO', value:27.0, status:'reference' },
-      { name:'ICE', value:18.0, status:'reference' },
-      { name:'NDAQ', value:25.3, status:'reference' },
-      { name:'CME', value:25.5, status:'reference' },
-      { name:'CBOE', value:39.0, status:'reference' }
+      { name:'SPGI', value:25.4, status:'reference' },
+      { name:'MCO', value:28.3, status:'reference' },
+      { name:'ICE', value:18.9, status:'reference' },
+      { name:'NDAQ', value:26.8, status:'reference' },
+      { name:'CME', value:26.0, status:'reference' },
+      { name:'CBOE', value:38.3, status:'reference' }
     ]
   },
   evebitda: {
-    title: '거래소·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 11/20 종가(MSCI 막대는 11/27)',
+    title: '거래소·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 11/27 종가',
     unit: 'EV/EBITDA', max: 30, msciValue: null,
     peers: [
-      { name:'MCO', value:20.8, status:'reference' },
-      { name:'ICE', value:16.2, status:'reference' },
-      { name:'NDAQ', value:19.3, status:'reference' },
-      { name:'CME', value:22.7, status:'reference' },
-      { name:'CBOE', value:19.4, status:'reference' }
+      { name:'MCO', value:21.6, status:'reference' },
+      { name:'ICE', value:16.8, status:'reference' },
+      { name:'NDAQ', value:20.3, status:'reference' },
+      { name:'CME', value:23.1, status:'reference' },
+      { name:'CBOE', value:19.1, status:'reference' }
     ]
   }
 };
@@ -1780,7 +1780,7 @@ const MSCI_FUNDAMENTAL = {"ticker": "MSCI", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py MSCI --self v2/MSCI_multiples.json --card
 /* VALUATION:BEGIN */
-const MSCI_VALUATION = {"peer": {"score": 18.2, "sector": "Financials", "asOf": ["2026-09-03", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 18.2, "rank": 10, "peers": 11}]}, "self": {"score": 83.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 82.1, "percentile": 17.9, "current": 35.02, "min": 30.44, "median": 39.93, "max": 78.31, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 87.7, "percentile": 12.3, "current": 13.28, "min": 11.69, "median": 16.26, "max": 27.5, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 76.6, "percentile": 23.4, "current": 31.33, "min": 25.78, "median": 35.64, "max": 63.47, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 88.0, "percentile": 12.0, "current": 24.68, "min": 21.96, "median": 30.05, "max": 49.74, "days": 1255, "currentNote": null}]}};
+const MSCI_VALUATION = {"peer": {"score": 18.2, "sector": "Financials", "asOf": ["2026-09-03", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 18.2, "rank": 10, "peers": 11}]}, "self": {"score": 83.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 82.1, "percentile": 17.9, "current": 35.0225, "min": 30.44, "median": 39.93, "max": 78.31, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 87.7, "percentile": 12.3, "current": 13.2781, "min": 11.69, "median": 16.26, "max": 27.5, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 76.6, "percentile": 23.4, "current": 31.3306, "min": 25.78, "median": 35.64, "max": 63.47, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 88.0, "percentile": 12.0, "current": 24.6825, "min": 21.96, "median": 30.05, "max": 49.74, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2078,7 +2078,7 @@ const MSCI_ACTIVITY = {"ticker": "MSCI", "status": "stale", "asOf": "2021-12-31"
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/msci/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const MSCI_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 18, nTargets: 14, mean: 702.14, median: 710,
+const MSCI_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 18, nTargets: 15, mean: 703.93, median: 710,
   low: 618, high: 760, strongBuy: 12, buy: 4, hold: 1, sell: 1, strongSell: 0 };
 (function(){
   const A = MSCI_ANALYST, last = (typeof MSCI_DAILY !== 'undefined' && MSCI_DAILY.length) ? MSCI_DAILY[MSCI_DAILY.length - 1] : null;

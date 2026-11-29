@@ -58,8 +58,8 @@ NEWS = [
     ('green', '2026년 2월 4일 장 전 — 2025년 연간 실적', '2026-02-04',
      '4분기 GAAP 희석 EPS $1.04 · 조정 EPS $1.41 · 4분기 FCF $883M(연간 $688M) · CAM 매각 계약($1.8B) 발표 뒤 첫 실적 — 그날 주가 +4.5%', 'q4', 'Stanley Black & Decker 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Hold', 'n': 15, 'nt': 8, 'mean': 111.38, 'median': 115, 'low': 96, 'high': 140, 'sb': 3, 'b': 0, 'h': 12, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-11-23'
+ANALYST = {'rating': 'Hold', 'n': 15, 'nt': 10, 'mean': 107.4, 'median': 105, 'low': 88, 'high': 140, 'sb': 3, 'b': 0, 'h': 12, 's': 0, 'ss': 0}
+ANALYST_ASOF = '2026-11-29'
 
 AUTO = True
 SEG_MAP = {

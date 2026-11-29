@@ -1124,13 +1124,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">62명 · 목표가 41</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">62명 · 목표가 43</span>명</span>
         <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">55</span> · 유지 <span data-an="hold">6</span> · 매도 <span data-an="sell">1</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 88.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 9.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width:1.6%;background:var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$851.29</span> <span class="op-sub op-up" data-an="upside">+35.3%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$844.72</span> <span class="op-sub op-up" data-an="upside">+34.3%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1840,7 +1840,7 @@ const META_FUNDAMENTAL = {"ticker": "META", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py META --self v2/META_multiples.json --card
 /* VALUATION:BEGIN */
-const META_VALUATION = {"peer": {"score": 58.6, "sector": "Communication Services + Information Technology", "asOf": ["2026-08-27", "2026-09-14"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 70.0, "rank": 10, "peers": 30}, {"metric": "pbr", "score": 72.4, "rank": 9, "peers": 29}, {"metric": "psr", "score": 57.6, "rank": 15, "peers": 33}, {"metric": "pcr", "score": 20.7, "rank": 24, "peers": 29}, {"metric": "evebitda", "score": 72.4, "rank": 9, "peers": 29}]}, "self": {"score": 48.0, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 51.2, "percentile": 48.8, "current": 24.61, "min": 8.5, "median": 24.8, "max": 39.16, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 63.6, "percentile": 36.4, "current": 5.88, "min": 1.9, "median": 6.71, "max": 10.38, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 62.7, "percentile": 37.3, "current": 6.63, "min": 2.0, "median": 7.63, "max": 11.35, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.6, "percentile": 99.4, "current": 55.93, "min": 8.96, "median": 28.97, "max": 57.7, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 61.9, "percentile": 38.1, "current": 15.37, "min": 4.69, "median": 16.45, "max": 22.4, "days": 1255, "currentNote": null}]}};
+const META_VALUATION = {"peer": {"score": 58.6, "sector": "Communication Services + Information Technology", "asOf": ["2026-08-27", "2026-09-14"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 70.0, "rank": 10, "peers": 30}, {"metric": "pbr", "score": 72.4, "rank": 9, "peers": 29}, {"metric": "psr", "score": 57.6, "rank": 15, "peers": 33}, {"metric": "pcr", "score": 20.7, "rank": 24, "peers": 29}, {"metric": "evebitda", "score": 72.4, "rank": 9, "peers": 29}]}, "self": {"score": 48.0, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 51.2, "percentile": 48.8, "current": 24.6072, "min": 8.5, "median": 24.8, "max": 39.16, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 63.6, "percentile": 36.4, "current": 5.8824, "min": 1.9, "median": 6.71, "max": 10.38, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 62.7, "percentile": 37.3, "current": 6.6318, "min": 2.0, "median": 7.63, "max": 11.35, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.6, "percentile": 99.4, "current": 55.9279, "min": 8.96, "median": 28.97, "max": 57.7, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 61.9, "percentile": 38.1, "current": 15.3739, "min": 4.69, "median": 16.45, "max": 22.4, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2129,7 +2129,7 @@ const META_ACTIVITY = {"ticker": "META", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/meta/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const META_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 62, nTargets: 41, mean: 851.29, median: 860,
+const META_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 62, nTargets: 43, mean: 844.72, median: 850,
   low: 580, high: 1000, strongBuy: 45, buy: 10, hold: 6, sell: 0, strongSell: 1 };
 (function(){
   const A = META_ANALYST, last = (typeof META_DAILY !== 'undefined' && META_DAILY.length) ? META_DAILY[META_DAILY.length - 1] : null;

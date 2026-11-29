@@ -538,7 +538,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="axpFairBand" style="font-size:22px;color:var(--green);">$340 ~ $390</span>
+      <span class="meta-value" id="axpFairBand" style="font-size:22px;color:var(--green);">$345 ~ $390</span>
     </div>
   </div>
   </div>
@@ -1094,13 +1094,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 21</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">14</span> · 유지 <span data-an="hold">15</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 48.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 51.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 24</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">15</span> · 유지 <span data-an="hold">14</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 51.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 48.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$365.43</span> <span class="op-sub op-up" data-an="upside">+15.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$363.08</span> <span class="op-sub op-up" data-an="upside">+14.8%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1837,7 +1837,7 @@ const AXP_FUNDAMENTAL = {"ticker": "AXP", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py AXP --self v2/AXP_multiples.json --card
 /* VALUATION:BEGIN */
-const AXP_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 59.4, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 62.9, "percentile": 37.1, "current": 17.83, "min": 13.24, "median": 18.88, "max": 25.83, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 55.9, "percentile": 44.1, "current": 7.26, "min": 4.73, "median": 7.42, "max": 10.0, "days": 1255, "gapDays": 0}]}};
+const AXP_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 59.4, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 62.9, "percentile": 37.1, "current": 17.8254, "min": 13.24, "median": 18.88, "max": 25.83, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 55.9, "percentile": 44.1, "current": 7.262, "min": 4.73, "median": 7.42, "max": 10.0, "days": 1255, "gapDays": 0}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2149,8 +2149,8 @@ const AXP_ACTIVITY = {"ticker": "AXP", "status": "na", "reason": "은행이라 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/axp/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AXP_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 21, mean: 365.43, median: 365,
-  low: 315, high: 425, strongBuy: 9, buy: 5, hold: 15, sell: 0, strongSell: 0 };
+const AXP_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 24, mean: 363.08, median: 370,
+  low: 280, high: 425, strongBuy: 10, buy: 5, hold: 14, sell: 0, strongSell: 0 };
 (function(){
   const A = AXP_ANALYST, last = (typeof AXP_DAILY !== 'undefined' && AXP_DAILY.length) ? AXP_DAILY[AXP_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

@@ -1081,13 +1081,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">26명 · 목표가 21</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">26명 · 목표가 24</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">20</span> · 유지 <span data-an="hold">6</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 76.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 23.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$1048.05</span> <span class="op-sub op-up" data-an="upside">+103.7%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$1061.63</span> <span class="op-sub op-up" data-an="upside">+106.3%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1807,7 +1807,7 @@ const LITE_FUNDAMENTAL = {"ticker": "LITE", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py LITE --self v2/LITE_multiples.json --card
 /* VALUATION:BEGIN */
-const LITE_VALUATION = {"peer": {"score": 19.8, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 41.7, "rank": 15, "peers": 24}, {"metric": "psr", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "pcr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 27.2, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 16.13, "median": 123.32, "max": 931.65, "days": 611, "currentNote": "per_na"}, {"metric": "pbr", "score": 23.6, "percentile": 76.4, "current": 11.26, "min": 1.77, "median": 3.59, "max": 114.86, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 19.8, "percentile": 80.2, "current": 13.75, "min": 1.36, "median": 3.5, "max": 46.19, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 22.0, "percentile": 78.0, "current": 144.44, "min": 8.61, "median": 17.04, "max": 963.94, "days": 632, "currentNote": null}, {"metric": "evebitda", "score": 43.5, "percentile": 56.5, "current": 44.0, "min": 8.01, "median": 22.96, "max": 365.2, "days": 873, "currentNote": null}]}, "perNA": {"netMargin": -1.7578, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const LITE_VALUATION = {"peer": {"score": 19.8, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 41.7, "rank": 15, "peers": 24}, {"metric": "psr", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "pcr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 27.2, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 16.13, "median": 123.32, "max": 931.65, "days": 611, "currentNote": "per_na"}, {"metric": "pbr", "score": 23.6, "percentile": 76.4, "current": 11.2552, "min": 1.77, "median": 3.59, "max": 114.86, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 19.8, "percentile": 80.2, "current": 13.7506, "min": 1.36, "median": 3.5, "max": 46.19, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 22.0, "percentile": 78.0, "current": 144.4448, "min": 8.61, "median": 17.04, "max": 963.94, "days": 632, "currentNote": null}, {"metric": "evebitda", "score": 43.5, "percentile": 56.5, "current": 43.9959, "min": 8.01, "median": 22.96, "max": 365.2, "days": 873, "currentNote": null}]}, "perNA": {"netMargin": -1.7578, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2097,7 +2097,7 @@ const LITE_ACTIVITY = {"ticker": "LITE", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/lite/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const LITE_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 26, nTargets: 21, mean: 1048.05, median: 1070,
+const LITE_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 26, nTargets: 24, mean: 1061.63, median: 1100,
   low: 685, high: 1400, strongBuy: 17, buy: 3, hold: 6, sell: 0, strongSell: 0 };
 (function(){
   const A = LITE_ANALYST, last = (typeof LITE_DAILY !== 'undefined' && LITE_DAILY.length) ? LITE_DAILY[LITE_DAILY.length - 1] : null;

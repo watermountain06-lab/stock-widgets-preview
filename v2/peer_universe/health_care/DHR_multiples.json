@@ -1,80 +1,86 @@
 {
  "ticker": "DHR",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 39.21,
+   "current": 40.73,
+   "currentFull": 40.7278,
    "min": 31.38,
    "p10": 34.45,
    "median": 38.78,
-   "p90": 47.1,
+   "p90": 47.02,
    "max": 49.8,
-   "mean": 39.73,
-   "percentile": 55.0,
-   "score": 45.0,
+   "mean": 39.63,
+   "percentile": 66.5,
+   "score": 33.5,
    "eps": 5.62
   },
   "PSR": {
    "days": 251,
-   "current": 6.05,
+   "current": 6.29,
+   "currentFull": 6.2883,
    "min": 4.62,
    "p10": 5.09,
    "median": 5.88,
-   "p90": 6.66,
+   "p90": 6.65,
    "max": 7.05,
    "mean": 5.89,
-   "percentile": 58.6,
-   "score": 41.4
+   "percentile": 70.5,
+   "score": 29.5
   },
   "PBR": {
    "days": 251,
-   "current": 2.89,
+   "current": 3.0,
+   "currentFull": 3.0031,
    "min": 2.16,
    "p10": 2.39,
    "median": 2.8,
-   "p90": 3.17,
+   "p90": 3.16,
    "max": 3.35,
    "mean": 2.79,
-   "percentile": 59.4,
-   "score": 40.6
+   "percentile": 71.7,
+   "score": 28.3
   },
   "PCR": {
    "days": 251,
-   "current": 27.07,
+   "current": 28.12,
+   "currentFull": 28.1179,
    "min": 21.66,
    "p10": 23.84,
    "median": 27.2,
-   "p90": 32.23,
+   "p90": 32.18,
    "max": 34.08,
-   "mean": 27.59,
-   "percentile": 48.6,
-   "score": 51.4
+   "mean": 27.52,
+   "percentile": 61.0,
+   "score": 39.0
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 22.41,
+   "current": 23.17,
+   "currentFull": 23.1706,
    "min": 17.59,
    "p10": 19.24,
    "median": 22.17,
-   "p90": 25.18,
+   "p90": 25.14,
    "max": 26.49,
-   "mean": 22.19,
-   "percentile": 52.6,
-   "score": 47.4
+   "mean": 22.16,
+   "percentile": 64.1,
+   "score": 35.9
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
   "per_p25": 36.36,
-  "per_p75": 42.09,
-  "low": 200,
-  "high": 240,
-  "asOf": "2026-11-20",
+  "per_p75": 41.82,
+  "low": 205,
+  "high": 235,
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

@@ -998,7 +998,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">EV/EBITDA <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">7.8x</span>
+            <span class="val-number" data-hist="cur">7.7x</span>
             <span class="hist-badge good" data-hist="badge">5년 중 하위 15%</span>
           </div>
         </div>
@@ -1008,7 +1008,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">헬스케어 6곳 PER 비교 — HUM·CNC·MCK는 순이익률 2% 미만이라 PER 없음 (HUM 값 없음) · 11/20 종가(CVS 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">헬스케어 6곳 PER 비교 — HUM·CNC·MCK는 순이익률 2% 미만이라 PER 없음 (HUM 값 없음) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1115,7 +1115,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 89.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 10.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$109.90</span> <span class="op-sub op-up" data-an="upside">+33.0%</span></span>
       </div>
       <div class="op-cell">
@@ -1320,60 +1320,60 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '헬스케어 6곳 PER 비교 — HUM·CNC·MCK는 순이익률 2% 미만이라 PER 없음 (HUM 값 없음) · 11/20 종가(CVS 막대는 11/27)',
+    title: '헬스케어 6곳 PER 비교 — HUM·CNC·MCK는 순이익률 2% 미만이라 PER 없음 (HUM 값 없음) · 11/27 종가',
     unit: 'PER', max: 35, cvsValue: null,
     peers: [
-      { name:'UNH', value:19.4, status:'reference' },
+      { name:'UNH', value:20.0, status:'reference' },
       { name:'ELV', value:16.8, status:'reference' },
-      { name:'CI', value:11.9, status:'reference' },
-      { name:'CNC', value:21.8, status:'reference' },
-      { name:'MCK', value:27.5, status:'reference' }
+      { name:'CI', value:12.0, status:'reference' },
+      { name:'CNC', value:22.5, status:'reference' },
+      { name:'MCK', value:27.7, status:'reference' }
     ]
   },
   pbr: {
-    title: '헬스케어 PBR 비교 (MCK 값 없음) · 11/20 종가(CVS 막대는 11/27)',
+    title: '헬스케어 PBR 비교 (MCK 값 없음) · 11/27 종가',
     unit: 'PBR', max: 5, cvsValue: null,
     peers: [
-      { name:'UNH', value:3.1, status:'reference' },
+      { name:'UNH', value:3.2, status:'reference' },
       { name:'ELV', value:1.9, status:'reference' },
       { name:'CI', value:1.6, status:'reference' },
-      { name:'HUM', value:2.5, status:'reference' },
-      { name:'CNC', value:1.4, status:'reference' }
+      { name:'HUM', value:2.6, status:'reference' },
+      { name:'CNC', value:1.5, status:'reference' }
     ]
   },
   psr: {
-    title: '헬스케어 PSR 비교 · 11/20 종가(CVS 막대는 11/27)',
+    title: '헬스케어 PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 5, cvsValue: null,
     peers: [
       { name:'UNH', value:0.7, status:'reference' },
       { name:'ELV', value:0.4, status:'reference' },
       { name:'CI', value:0.2, status:'reference' },
       { name:'HUM', value:0.3, status:'reference' },
-      { name:'CNC', value:0.1, status:'reference' },
+      { name:'CNC', value:0.2, status:'reference' },
       { name:'MCK', value:0.3, status:'reference' }
     ]
   },
   pcr: {
-    title: '헬스케어 PCR(FCF) 비교 (CI 값 없음) · 11/20 종가(CVS 막대는 11/27)',
+    title: '헬스케어 PCR(FCF) 비교 (CI 값 없음) · 11/27 종가',
     unit: 'PCR(FCF)', max: 25, cvsValue: null,
     peers: [
-      { name:'UNH', value:13.3, status:'reference' },
-      { name:'ELV', value:13.1, status:'reference' },
-      { name:'HUM', value:14.9, status:'reference' },
-      { name:'CNC', value:8.0, status:'reference' },
-      { name:'MCK', value:17.4, status:'reference' }
+      { name:'UNH', value:13.8, status:'reference' },
+      { name:'ELV', value:13.0, status:'reference' },
+      { name:'HUM', value:15.5, status:'reference' },
+      { name:'CNC', value:8.3, status:'reference' },
+      { name:'MCK', value:17.5, status:'reference' }
     ]
   },
   evebitda: {
-    title: '헬스케어 EV/EBITDA 비교 · 11/20 종가(CVS 막대는 11/27)',
-    unit: 'EV/EBITDA', max: 20, cvsValue: null,
+    title: '헬스케어 EV/EBITDA 비교 · 11/27 종가',
+    unit: 'EV/EBITDA', max: 25, cvsValue: null,
     peers: [
-      { name:'UNH', value:12.6, status:'reference' },
-      { name:'ELV', value:8.8, status:'reference' },
+      { name:'UNH', value:13.0, status:'reference' },
+      { name:'ELV', value:8.7, status:'reference' },
       { name:'CI', value:7.4, status:'reference' },
-      { name:'HUM', value:11.0, status:'reference' },
-      { name:'CNC', value:10.6, status:'reference' },
-      { name:'MCK', value:17.3, status:'reference' }
+      { name:'HUM', value:11.6, status:'reference' },
+      { name:'CNC', value:11.0, status:'reference' },
+      { name:'MCK', value:17.4, status:'reference' }
     ]
   }
 };
@@ -1834,7 +1834,7 @@ const CVS_FUNDAMENTAL = {"ticker": "CVS", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py CVS --self v2/CVS_multiples.json --card
 /* VALUATION:BEGIN */
-const CVS_VALUATION = {"peer": {"score": 98.2, "sector": "Health Care (S&P500 59종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 98.0, "rank": 2, "peers": 50}, {"metric": "pbr", "score": 100.0, "rank": 1, "peers": 53}, {"metric": "psr", "score": 96.6, "rank": 3, "peers": 58}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 56}, {"metric": "evebitda", "score": 96.4, "rank": 3, "peers": 55}]}, "self": {"score": 70.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 68.4, "percentile": 31.6, "current": 11.67, "min": 8.36, "median": 13.1, "max": 23.2, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 49.6, "percentile": 50.4, "current": 1.31, "min": 0.74, "median": 1.31, "max": 1.97, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 63.2, "percentile": 36.8, "current": 0.25, "min": 0.15, "median": 0.27, "max": 0.51, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 85.2, "percentile": 14.8, "current": 6.79, "min": 4.74, "median": 9.19, "max": 45.96, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 85.3, "percentile": 14.7, "current": 7.75, "min": 6.95, "median": 10.33, "max": 18.29, "days": 1255, "currentNote": null}]}};
+const CVS_VALUATION = {"peer": {"score": 98.2, "sector": "Health Care (S&P500 59종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 98.0, "rank": 2, "peers": 50}, {"metric": "pbr", "score": 100.0, "rank": 1, "peers": 53}, {"metric": "psr", "score": 96.6, "rank": 3, "peers": 58}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 56}, {"metric": "evebitda", "score": 96.4, "rank": 3, "peers": 55}]}, "self": {"score": 70.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 68.4, "percentile": 31.6, "current": 11.6681, "min": 8.36, "median": 13.1, "max": 23.2, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 49.6, "percentile": 50.4, "current": 1.3131, "min": 0.74, "median": 1.31, "max": 1.97, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 63.2, "percentile": 36.8, "current": 0.2513, "min": 0.15, "median": 0.27, "max": 0.51, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 85.2, "percentile": 14.8, "current": 6.7898, "min": 4.74, "median": 9.19, "max": 45.96, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 85.3, "percentile": 14.7, "current": 7.7464, "min": 6.95, "median": 10.33, "max": 18.29, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2123,7 +2123,7 @@ const CVS_ACTIVITY = {"ticker": "CVS", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/cvs/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CVS_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 28, nTargets: 21, mean: 109.9, median: 110,
+const CVS_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 28, nTargets: 21, mean: 109.9, median: 110,
   low: 92, high: 120, strongBuy: 18, buy: 7, hold: 3, sell: 0, strongSell: 0 };
 (function(){
   const A = CVS_ANALYST, last = (typeof CVS_DAILY !== 'undefined' && CVS_DAILY.length) ? CVS_DAILY[CVS_DAILY.length - 1] : null;

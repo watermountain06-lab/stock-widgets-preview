@@ -1107,8 +1107,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 90%; background: var(--green);"></div><div data-an-bar="hold" style="width: 5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 5%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$152.83</span> <span class="op-sub op-up" data-an="upside">+50.6%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$151.44</span> <span class="op-sub op-up" data-an="upside">+49.3%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1827,7 +1827,7 @@ const P_FUNDAMENTAL = {"ticker": "P", "basis": "quarter", "asOf": "2026-08-02", 
 //
 // 갱신: python3 v2/build_peer_score.py P --self v2/P_multiples.json --card
 /* VALUATION:BEGIN */
-const P_VALUATION = {"peer": {"score": 17.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 4.0, "rank": 25, "peers": 25}, {"metric": "pbr", "score": 12.5, "rank": 22, "peers": 24}, {"metric": "psr", "score": 64.3, "rank": 11, "peers": 28}, {"metric": "pcr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "evebitda", "score": 4.0, "rank": 25, "peers": 25}]}, "self": {"score": 29.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 76.9, "percentile": 23.1, "current": 138.99, "min": 100.8, "median": 179.25, "max": 1339.0, "days": 926, "currentNote": null}, {"metric": "pbr", "score": 7.2, "percentile": 92.8, "current": 21.94, "min": 7.27, "median": 12.77, "max": 33.95, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 9.6, "percentile": 90.4, "current": 7.93, "min": 2.49, "median": 5.37, "max": 12.27, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 3.5, "percentile": 96.5, "current": 263.79, "min": 11.24, "median": 31.77, "max": 408.11, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 52.4, "percentile": 47.6, "current": 86.8, "min": 34.23, "median": 88.36, "max": 194.98, "days": 1117, "currentNote": null}]}};
+const P_VALUATION = {"peer": {"score": 17.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 4.0, "rank": 25, "peers": 25}, {"metric": "pbr", "score": 12.5, "rank": 22, "peers": 24}, {"metric": "psr", "score": 64.3, "rank": 11, "peers": 28}, {"metric": "pcr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "evebitda", "score": 4.0, "rank": 25, "peers": 25}]}, "self": {"score": 29.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 76.9, "percentile": 23.1, "current": 138.9863, "min": 100.8, "median": 179.25, "max": 1339.0, "days": 926, "currentNote": null}, {"metric": "pbr", "score": 7.2, "percentile": 92.8, "current": 21.9421, "min": 7.27, "median": 12.77, "max": 33.95, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 9.6, "percentile": 90.4, "current": 7.9324, "min": 2.49, "median": 5.37, "max": 12.27, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 3.5, "percentile": 96.5, "current": 263.7864, "min": 11.24, "median": 31.77, "max": 408.11, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 52.4, "percentile": 47.6, "current": 86.7967, "min": 34.23, "median": 88.36, "max": 194.98, "days": 1117, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2116,7 +2116,7 @@ const P_ACTIVITY = {"ticker": "P", "status": "ok", "asOf": "2026-08-02", "prevAs
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/p/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const P_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 20, nTargets: 18, mean: 152.83, median: 160,
+const P_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 20, nTargets: 18, mean: 151.44, median: 160,
   low: 89, high: 215, strongBuy: 13, buy: 5, hold: 1, sell: 0, strongSell: 1 };
 (function(){
   const A = P_ANALYST, last = (typeof P_DAILY !== 'undefined' && P_DAILY.length) ? P_DAILY[P_DAILY.length - 1] : null;

@@ -1,43 +1,46 @@
 {
  "ticker": "ARE",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PSR": {
    "days": 251,
-   "current": 2.54,
+   "current": 2.74,
+   "currentFull": 2.7373,
    "min": 2.4,
    "p10": 2.59,
-   "median": 2.91,
+   "median": 2.9,
    "p90": 3.23,
    "max": 3.46,
-   "mean": 2.91,
-   "percentile": 5.6,
-   "score": 94.4
+   "mean": 2.9,
+   "percentile": 27.1,
+   "score": 72.9
   },
   "PBR": {
    "days": 251,
-   "current": 0.47,
+   "current": 0.51,
+   "currentFull": 0.5101,
    "min": 0.45,
    "p10": 0.48,
    "median": 0.54,
    "p90": 0.6,
    "max": 0.65,
    "mean": 0.54,
-   "percentile": 4.8,
-   "score": 95.2
+   "percentile": 25.9,
+   "score": 74.1
   },
   "EV/EBITDA": {
-   "days": 42,
+   "days": 38,
    "current": null,
+   "currentFull": null,
    "min": 18.86,
-   "p10": 19.05,
-   "median": 19.45,
-   "p90": 20.48,
+   "p10": 19.02,
+   "median": 19.39,
+   "p90": 20.5,
    "max": 20.76,
-   "mean": 19.64,
+   "mean": 19.63,
    "percentile": 100.0,
    "score": 0.0,
    "currentNote": "negative"

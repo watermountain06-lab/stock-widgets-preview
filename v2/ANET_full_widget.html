@@ -1104,7 +1104,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 100%; background: var(--green);"></div><div data-an-bar="hold" style="width: 0%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$241.84</span> <span class="op-sub op-up" data-an="upside">+38.4%</span></span>
       </div>
       <div class="op-cell">
@@ -1819,7 +1819,7 @@ const ANET_FUNDAMENTAL = {"ticker": "ANET", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py ANET --self v2/ANET_multiples.json --card
 /* VALUATION:BEGIN */
-const ANET_VALUATION = {"peer": {"score": 22.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 16.7, "rank": 21, "peers": 24}, {"metric": "pbr", "score": 34.8, "rank": 16, "peers": 23}, {"metric": "psr", "score": 11.1, "rank": 25, "peers": 27}, {"metric": "pcr", "score": 34.8, "rank": 16, "peers": 23}, {"metric": "evebitda", "score": 12.5, "rank": 22, "peers": 24}]}, "self": {"score": 40.7, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 41.2, "percentile": 58.8, "current": 47.1, "min": 27.65, "median": 44.2, "max": 68.59, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 33.9, "percentile": 66.1, "current": 13.42, "min": 6.71, "median": 11.75, "max": 18.68, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 32.8, "percentile": 67.2, "current": 18.57, "min": 8.43, "median": 15.28, "max": 25.93, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 54.4, "percentile": 45.6, "current": 44.0, "min": 22.08, "median": 44.76, "max": 115.81, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 41.1, "percentile": 58.9, "current": 38.91, "min": 20.83, "median": 36.49, "max": 56.04, "days": 1255, "currentNote": null}]}};
+const ANET_VALUATION = {"peer": {"score": 22.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 16.7, "rank": 21, "peers": 24}, {"metric": "pbr", "score": 34.8, "rank": 16, "peers": 23}, {"metric": "psr", "score": 11.1, "rank": 25, "peers": 27}, {"metric": "pcr", "score": 34.8, "rank": 16, "peers": 23}, {"metric": "evebitda", "score": 12.5, "rank": 22, "peers": 24}]}, "self": {"score": 40.7, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 41.2, "percentile": 58.8, "current": 47.097, "min": 27.65, "median": 44.2, "max": 68.59, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 33.9, "percentile": 66.1, "current": 13.4224, "min": 6.71, "median": 11.75, "max": 18.68, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 32.8, "percentile": 67.2, "current": 18.5662, "min": 8.43, "median": 15.28, "max": 25.93, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 54.4, "percentile": 45.6, "current": 43.9977, "min": 22.08, "median": 44.76, "max": 115.81, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 41.1, "percentile": 58.9, "current": 38.9117, "min": 20.83, "median": 36.49, "max": 56.04, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2108,7 +2108,7 @@ const ANET_ACTIVITY = {"ticker": "ANET", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/anet/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ANET_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 30, nTargets: 19, mean: 241.84, median: 245,
+const ANET_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 30, nTargets: 19, mean: 241.84, median: 245,
   low: 164, high: 291, strongBuy: 21, buy: 9, hold: 0, sell: 0, strongSell: 0 };
 (function(){
   const A = ANET_ANALYST, last = (typeof ANET_DAILY !== 'undefined' && ANET_DAILY.length) ? ANET_DAILY[ANET_DAILY.length - 1] : null;

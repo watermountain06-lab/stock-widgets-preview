@@ -1009,7 +1009,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">화학·소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 11/20 종가(APD 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">화학·소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1110,13 +1110,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">24명 · 목표가 15</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">24명 · 목표가 17</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">15</span> · 유지 <span data-an="hold">9</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 62.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 37.5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$343.53</span> <span class="op-sub op-up" data-an="upside">+7.7%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$344</span> <span class="op-sub op-up" data-an="upside">+7.8%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1320,62 +1320,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '화학·소재 6곳 PER 비교 (점수는 S&P500 소재 기준) · 11/20 종가(APD 막대는 11/27)',
-    unit: 'PER', max: 290, apdValue: null,
+    title: '화학·소재 6곳 PER 비교 (점수는 S&P500 소재 기준) · 11/27 종가',
+    unit: 'PER', max: 310, apdValue: null,
     peers: [
-      { name:'LIN', value:33.4, status:'reference' },
-      { name:'ECL', value:40.1, status:'reference' },
-      { name:'SHW', value:31.2, status:'reference' },
-      { name:'DD', value:26.8, status:'reference' },
-      { name:'PPG', value:16.4, status:'reference' },
-      { name:'IFF', value:248.8, status:'reference' }
+      { name:'LIN', value:34.4, status:'reference' },
+      { name:'ECL', value:41.8, status:'reference' },
+      { name:'SHW', value:33.5, status:'reference' },
+      { name:'DD', value:29.0, status:'reference' },
+      { name:'PPG', value:17.9, status:'reference' },
+      { name:'IFF', value:266.3, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/20 종가(APD 막대는 11/27)',
-    unit: 'PBR', max: 25, apdValue: null,
+    title: 'PBR 비교 · 11/27 종가',
+    unit: 'PBR', max: 30, apdValue: null,
     peers: [
-      { name:'LIN', value:5.9, status:'reference' },
-      { name:'ECL', value:7.9, status:'reference' },
-      { name:'SHW', value:20.6, status:'reference' },
-      { name:'DD', value:1.4, status:'reference' },
-      { name:'PPG', value:3.0, status:'reference' },
-      { name:'IFF', value:1.5, status:'reference' }
+      { name:'LIN', value:6.2, status:'reference' },
+      { name:'ECL', value:8.4, status:'reference' },
+      { name:'SHW', value:22.1, status:'reference' },
+      { name:'DD', value:1.5, status:'reference' },
+      { name:'PPG', value:3.2, status:'reference' },
+      { name:'IFF', value:1.6, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/20 종가(APD 막대는 11/27)',
+    title: 'PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 10, apdValue: null,
     peers: [
-      { name:'LIN', value:6.4, status:'reference' },
-      { name:'ECL', value:4.8, status:'reference' },
-      { name:'SHW', value:3.3, status:'reference' },
-      { name:'DD', value:2.7, status:'reference' },
+      { name:'LIN', value:6.8, status:'reference' },
+      { name:'ECL', value:5.0, status:'reference' },
+      { name:'SHW', value:3.5, status:'reference' },
+      { name:'DD', value:3.0, status:'reference' },
       { name:'PPG', value:1.6, status:'reference' },
-      { name:'IFF', value:2.2, status:'reference' }
+      { name:'IFF', value:2.3, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 11/20 종가(APD 막대는 11/27)',
+    title: 'PCR(FCF) 비교 · 11/27 종가',
     unit: 'PCR(FCF)', max: 175, apdValue: null,
     peers: [
-      { name:'LIN', value:45.4, status:'reference' },
-      { name:'ECL', value:46.0, status:'reference' },
-      { name:'SHW', value:26.7, status:'reference' },
-      { name:'DD', value:79.3, status:'reference' },
-      { name:'PPG', value:20.1, status:'reference' },
-      { name:'IFF', value:39.8, status:'reference' }
+      { name:'LIN', value:48.1, status:'reference' },
+      { name:'ECL', value:48.7, status:'reference' },
+      { name:'SHW', value:28.5, status:'reference' },
+      { name:'DD', value:85.8, status:'reference' },
+      { name:'PPG', value:21.5, status:'reference' },
+      { name:'IFF', value:42.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (DD 값 없음) · 11/20 종가(APD 막대는 11/27)',
+    title: 'EV/EBITDA 비교 (DD 값 없음) · 11/27 종가',
     unit: 'EV/EBITDA', max: 70, apdValue: null,
     peers: [
-      { name:'LIN', value:19.6, status:'reference' },
-      { name:'ECL', value:23.9, status:'reference' },
-      { name:'SHW', value:19.6, status:'reference' },
-      { name:'PPG', value:11.3, status:'reference' },
-      { name:'IFF', value:17.2, status:'reference' }
+      { name:'LIN', value:20.7, status:'reference' },
+      { name:'ECL', value:25.1, status:'reference' },
+      { name:'SHW', value:20.8, status:'reference' },
+      { name:'PPG', value:12.0, status:'reference' },
+      { name:'IFF', value:18.1, status:'reference' }
     ]
   }
 };
@@ -1836,7 +1836,7 @@ const APD_FUNDAMENTAL = {"ticker": "APD", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py APD --self v2/APD_multiples.json --card
 /* VALUATION:BEGIN */
-const APD_VALUATION = {"peer": {"score": 6.0, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 5.0, "rank": 20, "peers": 20}, {"metric": "pbr", "score": 16.7, "rank": 21, "peers": 24}, {"metric": "psr", "score": 4.2, "rank": 24, "peers": 24}, {"metric": "pcr", "score": 4.3, "rank": 23, "peers": 23}, {"metric": "evebitda", "score": 0.0, "rank": 23, "peers": 22}]}, "self": {"score": 17.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 0.1, "percentile": 99.9, "current": 133.51, "min": 14.39, "median": 27.15, "max": 133.51, "days": 1067, "currentNote": null}, {"metric": "pbr", "score": 5.1, "percentile": 94.9, "current": 4.98, "min": 3.22, "median": 4.18, "max": 5.49, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 14.9, "percentile": 85.1, "current": 5.47, "min": 3.85, "median": 5.02, "max": 6.55, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 52.2, "percentile": 47.8, "current": 149.03, "min": 54.87, "median": 181.57, "max": 8447.69, "days": 368, "currentNote": null}, {"metric": "evebitda", "score": 15.1, "percentile": 84.9, "current": 58.49, "min": 11.82, "median": 18.74, "max": 113.09, "days": 1255, "currentNote": null}]}};
+const APD_VALUATION = {"peer": {"score": 6.0, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 5.0, "rank": 20, "peers": 20}, {"metric": "pbr", "score": 16.7, "rank": 21, "peers": 24}, {"metric": "psr", "score": 4.2, "rank": 24, "peers": 24}, {"metric": "pcr", "score": 4.3, "rank": 23, "peers": 23}, {"metric": "evebitda", "score": 0.0, "rank": 23, "peers": 22}]}, "self": {"score": 17.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 0.1, "percentile": 99.9, "current": 133.5105, "min": 14.39, "median": 27.15, "max": 133.51, "days": 1067, "currentNote": null}, {"metric": "pbr", "score": 5.1, "percentile": 94.9, "current": 4.9759, "min": 3.22, "median": 4.18, "max": 5.49, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 14.9, "percentile": 85.1, "current": 5.4699, "min": 3.85, "median": 5.02, "max": 6.55, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 52.2, "percentile": 47.8, "current": 149.0336, "min": 54.87, "median": 181.57, "max": 8447.69, "days": 368, "currentNote": null}, {"metric": "evebitda", "score": 15.1, "percentile": 84.9, "current": 58.4884, "min": 11.82, "median": 18.74, "max": 113.09, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2134,7 +2134,7 @@ const APD_ACTIVITY = {"ticker": "APD", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/apd/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const APD_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 15, mean: 343.53, median: 342,
+const APD_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 17, mean: 344, median: 345,
   low: 320, high: 375, strongBuy: 11, buy: 4, hold: 9, sell: 0, strongSell: 0 };
 (function(){
   const A = APD_ANALYST, last = (typeof APD_DAILY !== 'undefined' && APD_DAILY.length) ? APD_DAILY[APD_DAILY.length - 1] : null;

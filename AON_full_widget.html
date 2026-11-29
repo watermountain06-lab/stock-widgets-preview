@@ -973,7 +973,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/20 종가(AON 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1094,13 +1094,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">21명 · 목표가 15</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">21명 · 목표가 16</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">12</span> · 유지 <span data-an="hold">7</span> · 매도 <span data-an="sell">2</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 57.1%; background: var(--green);"></div><div data-an-bar="hold" style="width: 33.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 9.5%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$380.20</span> <span class="op-sub op-up" data-an="upside">+9.1%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$381.13</span> <span class="op-sub op-up" data-an="upside">+9.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1304,62 +1304,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/20 종가(AON 막대는 11/27)',
-    unit: 'PER', max: 50, aonValue: null,
+    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/27 종가',
+    unit: 'PER', max: 60, aonValue: null,
     peers: [
-      { name:'MRSH', value:24.7, status:'reference' },
-      { name:'AJG', value:42.7, status:'reference' },
-      { name:'BRO', value:23.1, status:'reference' },
-      { name:'WTW', value:20.2, status:'reference' },
-      { name:'SPGI', value:25.8, status:'reference' },
-      { name:'MCO', value:28.4, status:'reference' }
+      { name:'MRSH', value:26.1, status:'reference' },
+      { name:'AJG', value:48.5, status:'reference' },
+      { name:'BRO', value:25.0, status:'reference' },
+      { name:'WTW', value:22.3, status:'reference' },
+      { name:'SPGI', value:27.1, status:'reference' },
+      { name:'MCO', value:31.0, status:'reference' }
     ]
   },
   pbr: {
-    title: '보험 중개·금융 데이터 PBR 비교 · 11/20 종가(AON 막대는 11/27)',
+    title: '보험 중개·금융 데이터 PBR 비교 · 11/27 종가',
     unit: 'PBR', max: 30, aonValue: null,
     peers: [
-      { name:'MRSH', value:6.7, status:'reference' },
-      { name:'AJG', value:3.0, status:'reference' },
-      { name:'BRO', value:1.9, status:'reference' },
-      { name:'WTW', value:3.9, status:'reference' },
-      { name:'SPGI', value:6.5, status:'reference' },
-      { name:'MCO', value:24.6, status:'reference' }
+      { name:'MRSH', value:7.1, status:'reference' },
+      { name:'AJG', value:3.1, status:'reference' },
+      { name:'BRO', value:2.1, status:'reference' },
+      { name:'WTW', value:4.3, status:'reference' },
+      { name:'SPGI', value:6.8, status:'reference' },
+      { name:'MCO', value:25.7, status:'reference' }
     ]
   },
   psr: {
-    title: '보험 중개·금융 데이터 PSR 비교 · 11/20 종가(AON 막대는 11/27)',
+    title: '보험 중개·금융 데이터 PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 15, aonValue: null,
     peers: [
-      { name:'MRSH', value:3.5, status:'reference' },
-      { name:'AJG', value:4.4, status:'reference' },
-      { name:'BRO', value:3.5, status:'reference' },
-      { name:'WTW', value:3.0, status:'reference' },
-      { name:'SPGI', value:8.0, status:'reference' },
-      { name:'MCO', value:9.8, status:'reference' }
+      { name:'MRSH', value:3.6, status:'reference' },
+      { name:'AJG', value:4.6, status:'reference' },
+      { name:'BRO', value:3.8, status:'reference' },
+      { name:'WTW', value:3.2, status:'reference' },
+      { name:'SPGI', value:8.4, status:'reference' },
+      { name:'MCO', value:10.3, status:'reference' }
     ]
   },
   pcr: {
-    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 11/20 종가(AON 막대는 11/27)',
+    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 11/27 종가',
     unit: 'PCR(FCF)', max: 35, aonValue: null,
     peers: [
-      { name:'MRSH', value:23.6, status:'reference' },
-      { name:'AJG', value:24.8, status:'reference' },
-      { name:'BRO', value:16.3, status:'reference' },
-      { name:'WTW', value:17.5, status:'reference' },
-      { name:'SPGI', value:24.2, status:'reference' },
-      { name:'MCO', value:27.0, status:'reference' }
+      { name:'MRSH', value:25.0, status:'reference' },
+      { name:'AJG', value:26.0, status:'reference' },
+      { name:'BRO', value:17.5, status:'reference' },
+      { name:'WTW', value:19.0, status:'reference' },
+      { name:'SPGI', value:25.4, status:'reference' },
+      { name:'MCO', value:28.3, status:'reference' }
     ]
   },
   evebitda: {
-    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 11/20 종가(AON 막대는 11/27)',
+    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 11/27 종가',
     unit: 'EV/EBITDA', max: 25, aonValue: null,
     peers: [
-      { name:'MRSH', value:16.7, status:'reference' },
-      { name:'AJG', value:19.7, status:'reference' },
-      { name:'BRO', value:13.2, status:'reference' },
-      { name:'WTW', value:13.1, status:'reference' },
-      { name:'MCO', value:20.8, status:'reference' }
+      { name:'MRSH', value:17.5, status:'reference' },
+      { name:'AJG', value:20.5, status:'reference' },
+      { name:'BRO', value:14.0, status:'reference' },
+      { name:'WTW', value:14.1, status:'reference' },
+      { name:'MCO', value:21.6, status:'reference' }
     ]
   }
 };
@@ -1812,7 +1812,7 @@ const AON_FUNDAMENTAL = {"ticker": "AON", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py AON --self v2/AON_multiples.json --card
 /* VALUATION:BEGIN */
-const AON_VALUATION = {"peer": {"score": 18.6, "sector": "Financials", "asOf": ["2026-09-03", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 27.3, "rank": 9, "peers": 11}, {"metric": "pbr", "score": 10.0, "rank": 10, "peers": 10}]}, "self": {"score": 77.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 66.9, "percentile": 33.1, "current": 25.23, "min": 19.4, "median": 26.56, "max": 36.1, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 87.3, "percentile": 12.7, "current": 7.32, "min": 5.96, "median": 12.53, "max": 1067.45, "days": 883, "currentNote": null}, {"metric": "psr", "score": 87.7, "percentile": 12.3, "current": 4.18, "min": 3.25, "median": 4.81, "max": 5.85, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 57.1, "percentile": 42.9, "current": 22.63, "min": 17.6, "median": 23.51, "max": 35.14, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 88.4, "percentile": 11.6, "current": 15.7, "min": 12.79, "median": 18.76, "max": 34.11, "days": 1255, "currentNote": null}]}};
+const AON_VALUATION = {"peer": {"score": 18.6, "sector": "Financials", "asOf": ["2026-09-03", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 27.3, "rank": 9, "peers": 11}, {"metric": "pbr", "score": 10.0, "rank": 10, "peers": 10}]}, "self": {"score": 77.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 66.9, "percentile": 33.1, "current": 25.2341, "min": 19.4, "median": 26.56, "max": 36.1, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 87.3, "percentile": 12.7, "current": 7.3183, "min": 5.96, "median": 12.53, "max": 1067.45, "days": 883, "currentNote": null}, {"metric": "psr", "score": 87.7, "percentile": 12.3, "current": 4.1809, "min": 3.25, "median": 4.81, "max": 5.85, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 57.1, "percentile": 42.9, "current": 22.6338, "min": 17.6, "median": 23.51, "max": 35.14, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 88.4, "percentile": 11.6, "current": 15.7037, "min": 12.79, "median": 18.76, "max": 34.11, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2100,7 +2100,7 @@ const AON_ACTIVITY = {"ticker": "AON", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/aon/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AON_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 15, mean: 380.2, median: 380,
+const AON_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 16, mean: 381.13, median: 380,
   low: 317, high: 436, strongBuy: 9, buy: 3, hold: 7, sell: 1, strongSell: 1 };
 (function(){
   const A = AON_ANALYST, last = (typeof AON_DAILY !== 'undefined' && AON_DAILY.length) ? AON_DAILY[AON_DAILY.length - 1] : null;

@@ -11,7 +11,7 @@ CUR, YO, QO = '2026-08-01', '2025-08-02', '2026-05-02'
 QLABEL, YL, QQL = 'Q2 FY26', 'Q2 FY25', 'Q1 FY26'
 L8 = ['Q3 FY24', 'Q4 FY24', 'Q1 FY25', 'Q2 FY25', 'Q3 FY25', 'Q4 FY25', 'Q1 FY26', 'Q2 FY26']
 FY_ENDS, FY_LABEL = ('2026-01-31', '2025-02-01'), 'FY2025'
-VOTES, VERDICT = (0, 0, -2), '적정~고평가'
+VOTES, VERDICT = (0, 1, -2), '적정~고평가'
 CO = 'Dollar Tree'
 S_ = 'https://www.sec.gov/Archives/edgar/data/935703/'
 SEC = S_
@@ -58,8 +58,8 @@ NEWS = [
     ('green', '2025년 12월 3일 장 전 — Q3 FY25 실적', '2025-12-03',
      '기존점 +4.2% · 계속사업 희석 EPS $1.20 · 연간 조정 EPS 전망 $5.60~5.80으로 상향 · 연초 이후 자사주 $1.5B — 그날 주가 +3.6%', 'q3', 'Dollar Tree 실적 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Hold', 'n': 30, 'nt': 20, 'mean': 135.45, 'median': 140, 'low': 98, 'high': 165, 'sb': 8, 'b': 3, 'h': 15, 's': 3, 'ss': 1}
-ANALYST_ASOF = '2026-11-23'
+ANALYST = {'rating': 'Hold', 'n': 30, 'nt': 23, 'mean': 146.43, 'median': 149, 'low': 87, 'high': 180, 'sb': 8, 'b': 3, 'h': 15, 's': 3, 'ss': 1}
+ANALYST_ASOF = '2026-11-29'
 
 AUTO = True
 SEG_MAP = {

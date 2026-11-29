@@ -1114,13 +1114,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">19명 · 목표가 12</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">19명 · 목표가 13</span>명</span>
         <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">15</span> · 유지 <span data-an="hold">4</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 78.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 21.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$172.75</span> <span class="op-sub op-up" data-an="upside">+64.4%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$167.15</span> <span class="op-sub op-up" data-an="upside">+59.1%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1840,7 +1840,7 @@ const GLW_FUNDAMENTAL = {"ticker": "GLW", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py GLW --self v2/GLW_multiples.json --card
 /* VALUATION:BEGIN */
-const GLW_VALUATION = {"peer": {"score": 58.4, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 24.0, "rank": 20, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 78.6, "rank": 7, "peers": 28}, {"metric": "pcr", "score": 50.0, "rank": 13, "peers": 24}, {"metric": "evebitda", "score": 56.0, "rank": 12, "peers": 25}]}, "self": {"score": 38.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 62.2, "percentile": 37.8, "current": 42.72, "min": 12.24, "median": 48.56, "max": 301.39, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 18.7, "percentile": 81.3, "current": 6.62, "min": 1.99, "median": 2.91, "max": 18.63, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 19.4, "percentile": 80.6, "current": 5.11, "min": 1.68, "median": 2.59, "max": 13.48, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 66.7, "percentile": 33.3, "current": 36.78, "min": 15.99, "median": 42.65, "max": 146.7, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 27.3, "percentile": 72.7, "current": 21.94, "min": 8.34, "median": 16.62, "max": 59.05, "days": 1255, "currentNote": null}]}};
+const GLW_VALUATION = {"peer": {"score": 58.4, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 24.0, "rank": 20, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 78.6, "rank": 7, "peers": 28}, {"metric": "pcr", "score": 50.0, "rank": 13, "peers": 24}, {"metric": "evebitda", "score": 56.0, "rank": 12, "peers": 25}]}, "self": {"score": 38.9, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 62.2, "percentile": 37.8, "current": 42.7154, "min": 12.24, "median": 48.56, "max": 301.39, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 18.7, "percentile": 81.3, "current": 6.621, "min": 1.99, "median": 2.91, "max": 18.63, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 19.4, "percentile": 80.6, "current": 5.1084, "min": 1.68, "median": 2.59, "max": 13.48, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 66.7, "percentile": 33.3, "current": 36.7802, "min": 15.99, "median": 42.65, "max": 146.7, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 27.3, "percentile": 72.7, "current": 21.9393, "min": 8.34, "median": 16.62, "max": 59.05, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2129,7 +2129,7 @@ const GLW_ACTIVITY = {"ticker": "GLW", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/glw/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const GLW_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 19, nTargets: 12, mean: 172.75, median: 180,
+const GLW_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 19, nTargets: 13, mean: 167.15, median: 165,
   low: 120, high: 220, strongBuy: 14, buy: 1, hold: 4, sell: 0, strongSell: 0 };
 (function(){
   const A = GLW_ANALYST, last = (typeof GLW_DAILY !== 'undefined' && GLW_DAILY.length) ? GLW_DAILY[GLW_DAILY.length - 1] : null;

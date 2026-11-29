@@ -1,13 +1,14 @@
 {
  "ticker": "APD",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 62,
    "current": null,
+   "currentFull": null,
    "min": 28.56,
    "p10": 29.34,
    "median": 30.87,
@@ -20,51 +21,55 @@
   },
   "PSR": {
    "days": 251,
-   "current": 5.09,
+   "current": 5.47,
+   "currentFull": 5.4699,
    "min": 4.27,
-   "p10": 4.78,
-   "median": 5.18,
-   "p90": 5.45,
+   "p10": 4.81,
+   "median": 5.21,
+   "p90": 5.46,
    "max": 5.63,
-   "mean": 5.14,
-   "percentile": 41.0,
-   "score": 59.0
+   "mean": 5.15,
+   "percentile": 91.6,
+   "score": 8.4
   },
   "PBR": {
    "days": 251,
-   "current": 4.63,
+   "current": 4.98,
+   "currentFull": 4.9759,
    "min": 3.42,
-   "p10": 3.83,
-   "median": 4.21,
-   "p90": 4.91,
+   "p10": 3.86,
+   "median": 4.22,
+   "p90": 4.92,
    "max": 5.11,
-   "mean": 4.28,
-   "percentile": 75.7,
-   "score": 24.3
+   "mean": 4.3,
+   "percentile": 95.2,
+   "score": 4.8
   },
   "PCR": {
-   "days": 2,
-   "current": 138.76,
+   "days": 6,
+   "current": 149.03,
+   "currentFull": 149.0336,
    "min": 138.76,
-   "p10": 139.07,
-   "median": 140.33,
-   "p90": 141.59,
-   "max": 141.91,
-   "mean": 140.33,
-   "percentile": 0.0,
-   "score": 100.0
+   "p10": 140.33,
+   "median": 143.1,
+   "p90": 147.91,
+   "max": 149.03,
+   "mean": 143.78,
+   "percentile": 83.3,
+   "score": 16.7
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 55.32,
+   "current": 58.49,
+   "currentFull": 58.4884,
    "min": 20.69,
    "p10": 21.74,
-   "median": 92.58,
-   "p90": 110.12,
+   "median": 92.34,
+   "p90": 109.61,
    "max": 113.09,
-   "mean": 80.39,
-   "percentile": 24.7,
-   "score": 75.3
+   "mean": 79.55,
+   "percentile": 26.7,
+   "score": 73.3
   }
  },
  "perBasis": "diluted",

@@ -1103,7 +1103,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 36.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 57.9%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 5.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$462.67</span> <span class="op-sub op-down" data-an="upside">−4.5%</span></span>
       </div>
       <div class="op-cell">
@@ -1812,7 +1812,7 @@ const ROP_FUNDAMENTAL = {"ticker": "ROP", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py ROP --self v2/ROP_multiples.json --card
 /* VALUATION:BEGIN */
-const ROP_VALUATION = {"peer": {"score": 79.6, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 80.0, "rank": 6, "peers": 25}, {"metric": "pbr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "psr", "score": 75.0, "rank": 8, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 68.0, "rank": 9, "peers": 25}]}, "self": {"score": 84.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 93.6, "percentile": 6.4, "current": 19.12, "min": 14.47, "median": 41.41, "max": 54.34, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 78.5, "percentile": 21.5, "current": 2.5, "min": 1.7, "median": 3.16, "max": 4.58, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 83.0, "percentile": 17.0, "current": 5.69, "min": 3.93, "median": 8.15, "max": 10.01, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 82.6, "percentile": 17.4, "current": 19.09, "min": 12.81, "median": 27.46, "max": 101.91, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 83.0, "percentile": 17.0, "current": 17.43, "min": 13.15, "median": 23.87, "max": 27.31, "days": 1255, "currentNote": null}]}};
+const ROP_VALUATION = {"peer": {"score": 79.6, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 80.0, "rank": 6, "peers": 25}, {"metric": "pbr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "psr", "score": 75.0, "rank": 8, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 68.0, "rank": 9, "peers": 25}]}, "self": {"score": 84.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 93.6, "percentile": 6.4, "current": 19.118, "min": 14.47, "median": 41.41, "max": 54.34, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 78.5, "percentile": 21.5, "current": 2.5024, "min": 1.7, "median": 3.16, "max": 4.58, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 83.0, "percentile": 17.0, "current": 5.6883, "min": 3.93, "median": 8.15, "max": 10.01, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 82.6, "percentile": 17.4, "current": 19.0867, "min": 12.81, "median": 27.46, "max": 101.91, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 83.0, "percentile": 17.0, "current": 17.428, "min": 13.15, "median": 23.87, "max": 27.31, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2100,7 +2100,7 @@ const ROP_ACTIVITY = {"ticker": "ROP", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/rop/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ROP_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 19, nTargets: 15, mean: 462.67, median: 479,
+const ROP_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 19, nTargets: 15, mean: 462.67, median: 479,
   low: 335, high: 550, strongBuy: 7, buy: 0, hold: 11, sell: 0, strongSell: 1 };
 (function(){
   const A = ROP_ANALYST, last = (typeof ROP_DAILY !== 'undefined' && ROP_DAILY.length) ? ROP_DAILY[ROP_DAILY.length - 1] : null;

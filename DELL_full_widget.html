@@ -1119,13 +1119,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 20</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 22</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">20</span> · 유지 <span data-an="hold">9</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 69%; background: var(--green);"></div><div data-an-bar="hold" style="width: 31%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$582.85</span> <span class="op-sub op-up" data-an="upside">+83.9%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$502.64</span> <span class="op-sub op-up" data-an="upside">+58.6%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1831,7 +1831,7 @@ const DELL_FUNDAMENTAL = {"ticker": "DELL", "basis": "quarter", "asOf": "2026-07
 //
 // 갱신: python3 v2/build_peer_score.py DELL --self v2/DELL_multiples.json --card
 /* VALUATION:BEGIN */
-const DELL_VALUATION = {"peer": {"score": 88.5, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 87.5, "rank": 4, "peers": 24}, {"metric": "psr", "score": 96.3, "rank": 2, "peers": 27}, {"metric": "pcr", "score": 82.6, "rank": 5, "peers": 23}, {"metric": "evebitda", "score": 87.5, "rank": 4, "peers": 24}]}, "self": {"score": 33.1, "window": ["2022-03-24", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 63.7, "percentile": 36.3, "current": 18.43, "min": 5.08, "median": 20.13, "max": 53.62, "days": 1175, "currentNote": null}, {"metric": "psr", "score": 11.7, "percentile": 88.3, "current": 1.34, "min": 0.23, "median": 0.79, "max": 2.68, "days": 1175, "currentNote": null}, {"metric": "pcr", "score": 39.1, "percentile": 60.9, "current": 23.7, "min": 4.04, "median": 19.08, "max": 61.8, "days": 1175, "currentNote": null}, {"metric": "evebitda", "score": 17.8, "percentile": 82.2, "current": 13.05, "min": 5.14, "median": 10.32, "max": 28.97, "days": 1175, "currentNote": null}]}};
+const DELL_VALUATION = {"peer": {"score": 88.5, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 87.5, "rank": 4, "peers": 24}, {"metric": "psr", "score": 96.3, "rank": 2, "peers": 27}, {"metric": "pcr", "score": 82.6, "rank": 5, "peers": 23}, {"metric": "evebitda", "score": 87.5, "rank": 4, "peers": 24}]}, "self": {"score": 33.1, "window": ["2022-03-24", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 63.7, "percentile": 36.3, "current": 18.4279, "min": 5.08, "median": 20.13, "max": 53.62, "days": 1175, "currentNote": null}, {"metric": "psr", "score": 11.7, "percentile": 88.3, "current": 1.3417, "min": 0.23, "median": 0.79, "max": 2.68, "days": 1175, "currentNote": null}, {"metric": "pcr", "score": 39.1, "percentile": 60.9, "current": 23.6979, "min": 4.04, "median": 19.08, "max": 61.8, "days": 1175, "currentNote": null}, {"metric": "evebitda", "score": 17.8, "percentile": 82.2, "current": 13.0545, "min": 5.14, "median": 10.32, "max": 28.97, "days": 1175, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2130,8 +2130,8 @@ const DELL_ACTIVITY = {"ticker": "DELL", "status": "ok", "asOf": "2026-07-31", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/dell/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const DELL_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 20, mean: 582.85, median: 590,
-  low: 403, high: 735, strongBuy: 14, buy: 6, hold: 9, sell: 0, strongSell: 0 };
+const DELL_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 22, mean: 502.64, median: 510,
+  low: 325, high: 735, strongBuy: 14, buy: 6, hold: 9, sell: 0, strongSell: 0 };
 (function(){
   const A = DELL_ANALYST, last = (typeof DELL_DAILY !== 'undefined' && DELL_DAILY.length) ? DELL_DAILY[DELL_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

@@ -1065,12 +1065,12 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">24명 · 목표가 16</span>명</span>
-        <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">22</span> · 유지 <span data-an="hold">2</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 91.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 8.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">25명 · 목표가 16</span>명</span>
+        <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">24</span> · 유지 <span data-an="hold">1</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 96%; background: var(--green);"></div><div data-an-bar="hold" style="width: 4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$413.81</span> <span class="op-sub op-up" data-an="upside">+36.2%</span></span>
       </div>
       <div class="op-cell">
@@ -1791,7 +1791,7 @@ const CDNS_FUNDAMENTAL = {"ticker": "CDNS", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py CDNS --self v2/CDNS_multiples.json --card
 /* VALUATION:BEGIN */
-const CDNS_VALUATION = {"peer": {"score": 24.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 16.0, "rank": 22, "peers": 25}, {"metric": "pbr", "score": 37.5, "rank": 16, "peers": 24}, {"metric": "psr", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "pcr", "score": 29.2, "rank": 18, "peers": 24}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 88.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 84.7, "percentile": 15.3, "current": 60.42, "min": 49.97, "median": 72.16, "max": 100.91, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 98.9, "percentile": 1.1, "current": 12.13, "min": 11.0, "median": 17.62, "max": 27.25, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 89.1, "percentile": 10.9, "current": 13.6, "min": 11.37, "median": 16.63, "max": 21.79, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 77.5, "percentile": 22.5, "current": 47.28, "min": 32.18, "median": 57.88, "max": 93.47, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 91.3, "percentile": 8.7, "current": 39.07, "min": 32.38, "median": 50.6, "max": 66.73, "days": 1255, "currentNote": null}]}};
+const CDNS_VALUATION = {"peer": {"score": 24.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 16.0, "rank": 22, "peers": 25}, {"metric": "pbr", "score": 37.5, "rank": 16, "peers": 24}, {"metric": "psr", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "pcr", "score": 29.2, "rank": 18, "peers": 24}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 88.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 84.7, "percentile": 15.3, "current": 60.4195, "min": 49.97, "median": 72.16, "max": 100.91, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 98.9, "percentile": 1.1, "current": 12.1285, "min": 11.0, "median": 17.62, "max": 27.25, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 89.1, "percentile": 10.9, "current": 13.5984, "min": 11.37, "median": 16.63, "max": 21.79, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 77.5, "percentile": 22.5, "current": 47.281, "min": 32.18, "median": 57.88, "max": 93.47, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 91.3, "percentile": 8.7, "current": 39.0737, "min": 32.38, "median": 50.6, "max": 66.73, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2080,8 +2080,8 @@ const CDNS_ACTIVITY = {"ticker": "CDNS", "status": "N/A", "reason": "소프트�
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/cdns/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CDNS_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 24, nTargets: 16, mean: 413.81, median: 425,
-  low: 300, high: 470, strongBuy: 18, buy: 4, hold: 2, sell: 0, strongSell: 0 };
+const CDNS_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 25, nTargets: 16, mean: 413.81, median: 425,
+  low: 300, high: 470, strongBuy: 19, buy: 5, hold: 1, sell: 0, strongSell: 0 };
 (function(){
   const A = CDNS_ANALYST, last = (typeof CDNS_DAILY !== 'undefined' && CDNS_DAILY.length) ? CDNS_DAILY[CDNS_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

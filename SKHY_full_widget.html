@@ -1125,7 +1125,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 100%; background: var(--green);"></div><div data-an-bar="hold" style="width: 0%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$259.20</span> <span class="op-sub op-up" data-an="upside">+116.9%</span></span>
       </div>
       <div class="op-cell">
@@ -1833,7 +1833,7 @@ const SKHY_FUNDAMENTAL = {"ticker": "SKHY", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py SKHY --self v2/SKHY_multiples.json --card
 /* VALUATION:BEGIN */
-const SKHY_VALUATION = {"peer": {"score": 93.1, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 91.3, "rank": 3, "peers": 23}, {"metric": "psr", "score": 85.2, "rank": 5, "peers": 27}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 23}, {"metric": "evebitda", "score": 95.8, "rank": 2, "peers": 24}]}, "self": {"score": 52.2, "window": ["2021-11-29", "2026-11-27"], "perBasis": "core", "metrics": [{"metric": "per", "score": 69.0, "percentile": 31.0, "current": 7.29, "min": 4.68, "median": 9.99, "max": 34.51, "days": 898, "currentNote": null}, {"metric": "pbr", "score": 20.1, "percentile": 79.9, "current": 3.7, "min": 0.75, "median": 1.84, "max": 12.58, "days": 1206, "currentNote": null}, {"metric": "psr", "score": 22.0, "percentile": 78.0, "current": 4.24, "min": 1.05, "median": 2.56, "max": 15.65, "days": 1206, "currentNote": null}, {"metric": "pcr", "score": 89.6, "percentile": 10.4, "current": 9.23, "min": 5.92, "median": 15.56, "max": 53.63, "days": 917, "currentNote": null}, {"metric": "evebitda", "score": 60.5, "percentile": 39.5, "current": 4.83, "min": 2.49, "median": 6.54, "max": 35.26, "days": 1206, "currentNote": null}]}};
+const SKHY_VALUATION = {"peer": {"score": 93.1, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 91.3, "rank": 3, "peers": 23}, {"metric": "psr", "score": 85.2, "rank": 5, "peers": 27}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 23}, {"metric": "evebitda", "score": 95.8, "rank": 2, "peers": 24}]}, "self": {"score": 52.2, "window": ["2021-11-29", "2026-11-27"], "perBasis": "core", "metrics": [{"metric": "per", "score": 69.0, "percentile": 31.0, "current": 7.2889, "min": 4.68, "median": 9.99, "max": 34.51, "days": 898, "currentNote": null}, {"metric": "pbr", "score": 20.1, "percentile": 79.9, "current": 3.6978, "min": 0.75, "median": 1.84, "max": 12.58, "days": 1206, "currentNote": null}, {"metric": "psr", "score": 22.0, "percentile": 78.0, "current": 4.2354, "min": 1.05, "median": 2.56, "max": 15.65, "days": 1206, "currentNote": null}, {"metric": "pcr", "score": 89.6, "percentile": 10.4, "current": 9.2274, "min": 5.92, "median": 15.56, "max": 53.63, "days": 917, "currentNote": null}, {"metric": "evebitda", "score": 60.5, "percentile": 39.5, "current": 4.8312, "min": 2.49, "median": 6.54, "max": 35.26, "days": 1206, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2122,7 +2122,7 @@ const SKHY_ACTIVITY = {"ticker": "SKHY", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/skhy/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const SKHY_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 15, nTargets: 10, mean: 259.2, median: 250,
+const SKHY_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 15, nTargets: 10, mean: 259.2, median: 250,
   low: 200, high: 400, strongBuy: 9, buy: 6, hold: 0, sell: 0, strongSell: 0 };
 (function(){
   const A = SKHY_ANALYST, last = (typeof SKHY_DAILY !== 'undefined' && SKHY_DAILY.length) ? SKHY_DAILY[SKHY_DAILY.length - 1] : null;

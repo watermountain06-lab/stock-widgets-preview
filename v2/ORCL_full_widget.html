@@ -1084,13 +1084,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">42명 · 목표가 32</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">42명 · 목표가 36</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">36</span> · 유지 <span data-an="hold">5</span> · 매도 <span data-an="sell">1</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 85.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 11.9%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 2.4%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$240.63</span> <span class="op-sub op-up" data-an="upside">+124.6%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$239.31</span> <span class="op-sub op-up" data-an="upside">+123.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1810,7 +1810,7 @@ const ORCL_FUNDAMENTAL = {"ticker": "ORCL", "basis": "quarter", "asOf": "2026-08
 //
 // 갱신: python3 v2/build_peer_score.py ORCL --self v2/ORCL_multiples.json --card
 /* VALUATION:BEGIN */
-const ORCL_VALUATION = {"peer": {"score": 68.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "pbr", "score": 82.6, "rank": 5, "peers": 23}, {"metric": "psr", "score": 81.5, "rank": 6, "peers": 27}, {"metric": "pcr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "evebitda", "score": 87.5, "rank": 4, "peers": 24}]}, "self": {"score": 78.7, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 99.8, "percentile": 0.2, "current": 16.79, "min": 15.86, "median": 32.36, "max": 76.0, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 99.8, "percentile": 0.2, "current": 4.9, "min": 4.63, "median": 34.31, "max": 320.53, "days": 865, "currentNote": null}, {"metric": "psr", "score": 94.3, "percentile": 5.7, "current": 4.56, "min": 3.73, "median": 6.28, "max": 15.81, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 19.23, "median": 33.43, "max": 103.84, "days": 891, "currentNote": "negative"}, {"metric": "evebitda", "score": 99.8, "percentile": 0.2, "current": 12.1, "min": 11.57, "median": 19.75, "max": 43.54, "days": 1195, "currentNote": null}]}};
+const ORCL_VALUATION = {"peer": {"score": 68.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "pbr", "score": 82.6, "rank": 5, "peers": 23}, {"metric": "psr", "score": 81.5, "rank": 6, "peers": 27}, {"metric": "pcr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "evebitda", "score": 87.5, "rank": 4, "peers": 24}]}, "self": {"score": 78.7, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 99.8, "percentile": 0.2, "current": 16.7915, "min": 15.86, "median": 32.36, "max": 76.0, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 99.8, "percentile": 0.2, "current": 4.9014, "min": 4.63, "median": 34.31, "max": 320.53, "days": 865, "currentNote": null}, {"metric": "psr", "score": 94.3, "percentile": 5.7, "current": 4.5597, "min": 3.73, "median": 6.28, "max": 15.81, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 19.23, "median": 33.43, "max": 103.84, "days": 891, "currentNote": "negative"}, {"metric": "evebitda", "score": 99.8, "percentile": 0.2, "current": 12.0993, "min": 11.57, "median": 19.75, "max": 43.54, "days": 1195, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2099,7 +2099,7 @@ const ORCL_ACTIVITY = {"ticker": "ORCL", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/orcl/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ORCL_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 42, nTargets: 32, mean: 240.63, median: 240,
+const ORCL_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 42, nTargets: 36, mean: 239.31, median: 240,
   low: 110, high: 400, strongBuy: 29, buy: 7, hold: 5, sell: 0, strongSell: 1 };
 (function(){
   const A = ORCL_ANALYST, last = (typeof ORCL_DAILY !== 'undefined' && ORCL_DAILY.length) ? ORCL_DAILY[ORCL_DAILY.length - 1] : null;

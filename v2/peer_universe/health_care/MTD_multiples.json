@@ -1,70 +1,75 @@
 {
  "ticker": "MTD",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 37.58,
+   "current": 37.88,
+   "currentFull": 37.883,
    "min": 24.09,
    "p10": 27.34,
    "median": 31.99,
-   "p90": 37.25,
+   "p90": 37.58,
    "max": 39.73,
-   "mean": 32.34,
-   "percentile": 90.4,
-   "score": 9.6,
+   "mean": 32.36,
+   "percentile": 92.4,
+   "score": 7.6,
    "eps": 44.36
   },
   "PSR": {
    "days": 251,
-   "current": 7.9,
+   "current": 7.96,
+   "currentFull": 7.9614,
    "min": 5.07,
    "p10": 5.75,
    "median": 6.84,
-   "p90": 7.88,
+   "p90": 7.94,
    "max": 8.35,
-   "mean": 6.84,
+   "mean": 6.85,
    "percentile": 90.0,
    "score": 10.0
   },
   "PBR": {
-   "days": 80,
-   "current": 426.92,
-   "min": 426.92,
-   "p10": 447.69,
-   "median": 2232.09,
-   "p90": 2621.9,
+   "days": 84,
+   "current": 430.4,
+   "currentFull": 430.4043,
+   "min": 426.32,
+   "p10": 442.66,
+   "median": 2223.98,
+   "p90": 2620.4,
    "max": 2692.65,
-   "mean": 2069.5,
-   "percentile": 0.0,
-   "score": 100.0
+   "mean": 1991.61,
+   "percentile": 2.4,
+   "score": 97.6
   },
   "PCR": {
    "days": 251,
-   "current": 38.08,
+   "current": 38.4,
+   "currentFull": 38.3952,
    "min": 26.11,
    "p10": 29.05,
    "median": 32.48,
-   "p90": 37.7,
+   "p90": 38.08,
    "max": 40.26,
-   "mean": 32.64,
-   "percentile": 90.8,
-   "score": 9.2
+   "mean": 32.72,
+   "percentile": 90.0,
+   "score": 10.0
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 26.48,
+   "current": 26.68,
+   "currentFull": 26.6835,
    "min": 18.24,
    "p10": 20.48,
    "median": 23.54,
-   "p90": 26.69,
+   "p90": 26.82,
    "max": 28.19,
-   "mean": 23.68,
-   "percentile": 87.6,
-   "score": 12.4
+   "mean": 23.69,
+   "percentile": 88.8,
+   "score": 11.2
   }
  },
  "perBasis": "diluted",
@@ -74,7 +79,8 @@
   "per_p75": 35.17,
   "low": 1330,
   "high": 1560,
-  "asOf": "2026-11-20",
+  "unit": 10,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

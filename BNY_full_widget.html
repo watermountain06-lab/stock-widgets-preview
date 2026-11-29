@@ -538,7 +538,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="bnyFairBand" style="font-size:22px;color:var(--green);">$150 ~ $160</span>
+      <span class="meta-value" id="bnyFairBand" style="font-size:22px;color:var(--green);">$150 ~ $165</span>
     </div>
   </div>
   </div>
@@ -1100,7 +1100,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 52.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 47.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$166.11</span> <span class="op-sub op-up" data-an="upside">+11.0%</span></span>
       </div>
       <div class="op-cell">
@@ -1838,7 +1838,7 @@ const BNY_FUNDAMENTAL = {"ticker": "BNY", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py BNY --self v2/BNY_multiples.json --card
 /* VALUATION:BEGIN */
-const BNY_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 17.0, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 28.8, "percentile": 71.2, "current": 16.56, "min": 9.46, "median": 14.97, "max": 20.14, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 5.1, "percentile": 94.9, "current": 5.09, "min": 1.87, "median": 2.65, "max": 5.6, "days": 1255, "gapDays": 0}]}};
+const BNY_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 17.0, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 28.8, "percentile": 71.2, "current": 16.5553, "min": 9.46, "median": 14.97, "max": 20.14, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 5.1, "percentile": 94.9, "current": 5.0869, "min": 1.87, "median": 2.65, "max": 5.6, "days": 1255, "gapDays": 0}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2150,7 +2150,7 @@ const BNY_ACTIVITY = {"ticker": "BNY", "status": "na", "reason": "은행이라 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/bny/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const BNY_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 17, nTargets: 14, mean: 166.11, median: 165,
+const BNY_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 17, nTargets: 14, mean: 166.11, median: 165,
   low: 150, high: 182, strongBuy: 6, buy: 3, hold: 8, sell: 0, strongSell: 0 };
 (function(){
   const A = BNY_ANALYST, last = (typeof BNY_DAILY !== 'undefined' && BNY_DAILY.length) ? BNY_DAILY[BNY_DAILY.length - 1] : null;

@@ -1,80 +1,86 @@
 {
  "ticker": "CHD",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 35.64,
+   "current": 36.21,
+   "currentFull": 36.2122,
    "min": 25.66,
-   "p10": 26.81,
-   "median": 31.62,
-   "p90": 34.11,
+   "p10": 26.89,
+   "median": 31.63,
+   "p90": 34.33,
    "max": 36.89,
-   "mean": 31.33,
-   "percentile": 95.6,
-   "score": 4.4,
+   "mean": 31.48,
+   "percentile": 98.4,
+   "score": 1.6,
    "eps": 3.11
   },
   "PSR": {
    "days": 251,
-   "current": 4.19,
+   "current": 4.26,
+   "currentFull": 4.2561,
    "min": 3.19,
-   "p10": 3.33,
-   "median": 3.68,
-   "p90": 4.0,
+   "p10": 3.34,
+   "median": 3.7,
+   "p90": 4.01,
    "max": 4.34,
-   "mean": 3.7,
-   "percentile": 95.6,
-   "score": 4.4
+   "mean": 3.72,
+   "percentile": 98.4,
+   "score": 1.6
   },
   "PBR": {
    "days": 251,
-   "current": 5.83,
+   "current": 5.93,
+   "currentFull": 5.9282,
    "min": 4.64,
-   "p10": 4.85,
-   "median": 5.5,
-   "p90": 5.89,
+   "p10": 4.86,
+   "median": 5.51,
+   "p90": 5.9,
    "max": 6.23,
-   "mean": 5.45,
-   "percentile": 87.3,
-   "score": 12.7
+   "mean": 5.47,
+   "percentile": 92.0,
+   "score": 8.0
   },
   "PCR": {
-   "days": 16,
-   "current": 24.73,
+   "days": 20,
+   "current": 25.13,
+   "currentFull": 25.1294,
    "min": 23.93,
-   "p10": 24.38,
-   "median": 24.89,
-   "p90": 25.16,
+   "p10": 24.39,
+   "median": 24.93,
+   "p90": 25.22,
    "max": 25.6,
-   "mean": 24.81,
-   "percentile": 31.2,
-   "score": 68.8
+   "mean": 24.86,
+   "percentile": 80.0,
+   "score": 20.0
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 20.17,
+   "current": 20.47,
+   "currentFull": 20.4729,
    "min": 16.37,
-   "p10": 17.04,
-   "median": 18.59,
-   "p90": 19.91,
+   "p10": 17.09,
+   "median": 18.63,
+   "p90": 19.99,
    "max": 20.83,
-   "mean": 18.63,
-   "percentile": 95.2,
-   "score": 4.8
+   "mean": 18.68,
+   "percentile": 98.0,
+   "score": 2.0
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 30.65,
-  "per_p75": 32.58,
-  "low": 100,
+  "per_p25": 30.74,
+  "per_p75": 32.84,
+  "low": 95,
   "high": 100,
-  "asOf": "2026-11-20",
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

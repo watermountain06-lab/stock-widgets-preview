@@ -1104,7 +1104,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 64.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 35.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$407.25</span> <span class="op-sub op-up" data-an="upside">+22.9%</span></span>
       </div>
       <div class="op-cell">
@@ -1824,7 +1824,7 @@ const ZBRA_FUNDAMENTAL = {"ticker": "ZBRA", "basis": "quarter", "asOf": "2026-10
 //
 // 갱신: python3 v2/build_peer_score.py ZBRA --self v2/ZBRA_multiples.json --card
 /* VALUATION:BEGIN */
-const ZBRA_VALUATION = {"peer": {"score": 81.5, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 68.0, "rank": 9, "peers": 25}, {"metric": "pbr", "score": 87.5, "rank": 4, "peers": 24}, {"metric": "psr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "pcr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "evebitda", "score": 76.0, "rank": 7, "peers": 25}]}, "self": {"score": 72.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 73.9, "percentile": 26.1, "current": 26.76, "min": 15.9, "median": 30.41, "max": 85.26, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 66.6, "percentile": 33.4, "current": 4.37, "min": 2.73, "median": 4.93, "max": 11.66, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 65.3, "percentile": 34.7, "current": 2.54, "min": 1.82, "median": 2.84, "max": 6.01, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 80.6, "percentile": 19.4, "current": 15.8, "min": 11.5, "median": 23.0, "max": 283.29, "days": 1204, "currentNote": null}, {"metric": "evebitda", "score": 76.6, "percentile": 23.4, "current": 15.77, "min": 11.54, "median": 19.05, "max": 37.86, "days": 1255, "currentNote": null}]}};
+const ZBRA_VALUATION = {"peer": {"score": 81.5, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 68.0, "rank": 9, "peers": 25}, {"metric": "pbr", "score": 87.5, "rank": 4, "peers": 24}, {"metric": "psr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "pcr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "evebitda", "score": 76.0, "rank": 7, "peers": 25}]}, "self": {"score": 72.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 73.9, "percentile": 26.1, "current": 26.7554, "min": 15.9, "median": 30.41, "max": 85.26, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 66.6, "percentile": 33.4, "current": 4.3749, "min": 2.73, "median": 4.93, "max": 11.66, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 65.3, "percentile": 34.7, "current": 2.5418, "min": 1.82, "median": 2.84, "max": 6.01, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 80.6, "percentile": 19.4, "current": 15.7991, "min": 11.5, "median": 23.0, "max": 283.29, "days": 1204, "currentNote": null}, {"metric": "evebitda", "score": 76.6, "percentile": 23.4, "current": 15.7743, "min": 11.54, "median": 19.05, "max": 37.86, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2113,7 +2113,7 @@ const ZBRA_ACTIVITY = {"ticker": "ZBRA", "status": "ok", "asOf": "2026-10-03", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/zbra/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ZBRA_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 17, nTargets: 12, mean: 407.25, median: 430,
+const ZBRA_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 17, nTargets: 12, mean: 407.25, median: 430,
   low: 317, high: 450, strongBuy: 8, buy: 3, hold: 6, sell: 0, strongSell: 0 };
 (function(){
   const A = ZBRA_ANALYST, last = (typeof ZBRA_DAILY !== 'undefined' && ZBRA_DAILY.length) ? ZBRA_DAILY[ZBRA_DAILY.length - 1] : null;

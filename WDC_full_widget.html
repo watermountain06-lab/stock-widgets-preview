@@ -938,7 +938,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PSR (TTM) <span class="hist-note" data-hist="note">유효 이력 1.3년(적자·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">7.5x</span>
+            <span class="val-number" data-hist="cur">7.6x</span>
             <span class="hist-badge mid" data-hist="badge">1.3년 중 하위 37%</span>
           </div>
         </div>
@@ -1091,13 +1091,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">26명 · 목표가 18</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">26명 · 목표가 19</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">22</span> · 유지 <span data-an="hold">4</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 84.6%; background: var(--green);"></div><div data-an-bar="hold" style="width: 15.4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$605.44</span> <span class="op-sub op-up" data-an="upside">+107.3%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$588.84</span> <span class="op-sub op-up" data-an="upside">+101.6%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1810,7 +1810,7 @@ const WDC_FUNDAMENTAL = {"ticker": "WDC", "basis": "quarter", "asOf": "2026-10-0
 //
 // 갱신: python3 v2/build_peer_score.py WDC --self v2/WDC_multiples.json --card
 /* VALUATION:BEGIN */
-const WDC_VALUATION = {"peer": {"score": 62.3, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 41.7, "rank": 15, "peers": 24}, {"metric": "psr", "score": 64.3, "rank": 11, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 64.0, "rank": 10, "peers": 25}]}, "self": {"score": 77.1, "window": ["2025-08-14", "2026-11-27"], "perBasis": "core", "metrics": [{"metric": "per", "score": 89.2, "percentile": 10.8, "current": 22.17, "min": 15.52, "median": 38.82, "max": 94.98, "days": 325, "currentNote": null}, {"metric": "pbr", "score": 65.2, "percentile": 34.8, "current": 11.7, "min": 4.88, "median": 13.84, "max": 26.57, "days": 325, "currentNote": null}, {"metric": "psr", "score": 63.4, "percentile": 36.6, "current": 7.55, "min": 2.72, "median": 8.99, "max": 21.84, "days": 325, "currentNote": null}, {"metric": "pcr", "score": 91.1, "percentile": 8.9, "current": 25.49, "min": 20.25, "median": 40.25, "max": 88.54, "days": 325, "currentNote": null}, {"metric": "evebitda", "score": 76.6, "percentile": 23.4, "current": 17.84, "min": 10.23, "median": 27.12, "max": 65.3, "days": 325, "currentNote": null}]}};
+const WDC_VALUATION = {"peer": {"score": 62.3, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 41.7, "rank": 15, "peers": 24}, {"metric": "psr", "score": 64.3, "rank": 11, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 64.0, "rank": 10, "peers": 25}]}, "self": {"score": 77.1, "window": ["2025-08-14", "2026-11-27"], "perBasis": "core", "metrics": [{"metric": "per", "score": 89.2, "percentile": 10.8, "current": 22.166, "min": 15.52, "median": 38.82, "max": 94.98, "days": 325, "currentNote": null}, {"metric": "pbr", "score": 65.2, "percentile": 34.8, "current": 11.697, "min": 4.88, "median": 13.84, "max": 26.57, "days": 325, "currentNote": null}, {"metric": "psr", "score": 63.4, "percentile": 36.6, "current": 7.5503, "min": 2.72, "median": 8.99, "max": 21.84, "days": 325, "currentNote": null}, {"metric": "pcr", "score": 91.1, "percentile": 8.9, "current": 25.494, "min": 20.25, "median": 40.25, "max": 88.54, "days": 325, "currentNote": null}, {"metric": "evebitda", "score": 76.6, "percentile": 23.4, "current": 17.845, "min": 10.23, "median": 27.12, "max": 65.3, "days": 325, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2099,8 +2099,8 @@ const WDC_ACTIVITY = {"ticker": "WDC", "status": "N/A", "reason": "SanDisk 분�
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/wdc/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const WDC_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 26, nTargets: 18, mean: 605.44, median: 620,
-  low: 405, high: 1050, strongBuy: 17, buy: 5, hold: 4, sell: 0, strongSell: 0 };
+const WDC_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 26, nTargets: 19, mean: 588.84, median: 600,
+  low: 300, high: 1050, strongBuy: 17, buy: 5, hold: 4, sell: 0, strongSell: 0 };
 (function(){
   const A = WDC_ANALYST, last = (typeof WDC_DAILY !== 'undefined' && WDC_DAILY.length) ? WDC_DAILY[WDC_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

@@ -970,7 +970,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 11/20 종가(AWK 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1071,7 +1071,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 16.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 66.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 16.7%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$147</span> <span class="op-sub op-down" data-an="upside">−4.4%</span></span>
       </div>
       <div class="op-cell">
@@ -1276,19 +1276,19 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 11/20 종가(AWK 막대는 11/27)',
+    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 11/27 종가',
     unit: 'PER', max: 35, awkValue: null,
     peers: [
-      { name:'XEL', value:18.5, status:'reference' },
-      { name:'DUK', value:19.9, status:'reference' },
-      { name:'ED', value:19.1, status:'reference' },
-      { name:'WEC', value:21.2, status:'reference' },
-      { name:'AEE', value:19.7, status:'reference' },
-      { name:'SO', value:23.8, status:'reference' }
+      { name:'XEL', value:22.3, status:'reference' },
+      { name:'DUK', value:20.3, status:'reference' },
+      { name:'ED', value:19.8, status:'reference' },
+      { name:'WEC', value:21.7, status:'reference' },
+      { name:'AEE', value:20.2, status:'reference' },
+      { name:'SO', value:24.3, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/20 종가(AWK 막대는 11/27)',
+    title: 'PBR 비교 · 11/27 종가',
     unit: 'PBR', max: 5, awkValue: null,
     peers: [
       { name:'XEL', value:2.0, status:'reference' },
@@ -1296,38 +1296,38 @@ const MULTIPLE_DATA = {
       { name:'ED', value:1.7, status:'reference' },
       { name:'WEC', value:2.6, status:'reference' },
       { name:'AEE', value:2.3, status:'reference' },
-      { name:'SO', value:2.8, status:'reference' }
+      { name:'SO', value:2.9, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/20 종가(AWK 막대는 11/27)',
+    title: 'PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 10, awkValue: null,
     peers: [
-      { name:'XEL', value:3.4, status:'reference' },
-      { name:'DUK', value:3.0, status:'reference' },
+      { name:'XEL', value:3.5, status:'reference' },
+      { name:'DUK', value:3.1, status:'reference' },
       { name:'ED', value:2.5, status:'reference' },
-      { name:'WEC', value:3.7, status:'reference' },
-      { name:'AEE', value:3.5, status:'reference' },
+      { name:'WEC', value:3.8, status:'reference' },
+      { name:'AEE', value:3.6, status:'reference' },
       { name:'SO', value:3.5, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (XEL 값 없음·DUK 값 없음·ED 적자·WEC 값 없음·AEE 값 없음·SO 값 없음) · 11/20 종가(AWK 막대는 11/27)',
+    title: 'PCR(FCF) 비교 (XEL 값 없음·DUK 값 없음·ED 적자·WEC 값 없음·AEE 값 없음·SO 값 없음) · 11/27 종가',
     unit: 'PCR(FCF)', max: 5, awkValue: null,
     peers: [
 
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/20 종가(AWK 막대는 11/27)',
+    title: 'EV/EBITDA 비교 · 11/27 종가',
     unit: 'EV/EBITDA', max: 20, awkValue: null,
     peers: [
-      { name:'XEL', value:14.3, status:'reference' },
-      { name:'DUK', value:11.4, status:'reference' },
+      { name:'XEL', value:14.5, status:'reference' },
+      { name:'DUK', value:11.5, status:'reference' },
       { name:'ED', value:12.6, status:'reference' },
-      { name:'WEC', value:15.6, status:'reference' },
-      { name:'AEE', value:13.8, status:'reference' },
-      { name:'SO', value:13.5, status:'reference' }
+      { name:'WEC', value:15.7, status:'reference' },
+      { name:'AEE', value:14.0, status:'reference' },
+      { name:'SO', value:13.7, status:'reference' }
     ]
   }
 };
@@ -1783,7 +1783,7 @@ const AWK_FUNDAMENTAL = {"ticker": "AWK", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py AWK --self v2/AWK_multiples.json --card
 /* VALUATION:BEGIN */
-const AWK_VALUATION = {"peer": {"score": 11.7, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 3.3, "rank": 30, "peers": 30}, {"metric": "pbr", "score": 23.3, "rank": 24, "peers": 30}, {"metric": "psr", "score": 6.7, "rank": 29, "peers": 30}, {"metric": "evebitda", "score": 13.3, "rank": 27, "peers": 30}]}, "self": {"score": 55.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 31.3, "percentile": 68.7, "current": 26.65, "min": 17.62, "median": 24.96, "max": 44.97, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 59.1, "percentile": 40.9, "current": 2.57, "min": 2.14, "median": 2.62, "max": 4.99, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 60.7, "percentile": 39.3, "current": 5.73, "min": 4.54, "median": 5.97, "max": 8.79, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 70.7, "percentile": 29.3, "current": 15.97, "min": 13.91, "median": 16.85, "max": 24.25, "days": 1255, "currentNote": null}]}};
+const AWK_VALUATION = {"peer": {"score": 11.7, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 3.3, "rank": 30, "peers": 30}, {"metric": "pbr", "score": 23.3, "rank": 24, "peers": 30}, {"metric": "psr", "score": 6.7, "rank": 29, "peers": 30}, {"metric": "evebitda", "score": 13.3, "rank": 27, "peers": 30}]}, "self": {"score": 55.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 31.3, "percentile": 68.7, "current": 26.6482, "min": 17.62, "median": 24.96, "max": 44.97, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 59.1, "percentile": 40.9, "current": 2.5659, "min": 2.14, "median": 2.62, "max": 4.99, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 60.7, "percentile": 39.3, "current": 5.7298, "min": 4.54, "median": 5.97, "max": 8.79, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 70.7, "percentile": 29.3, "current": 15.9727, "min": 13.91, "median": 16.85, "max": 24.25, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2081,7 +2081,7 @@ const AWK_ACTIVITY = {"ticker": "AWK", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/awk/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AWK_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 12, nTargets: 8, mean: 147, median: 149,
+const AWK_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 12, nTargets: 8, mean: 147, median: 149,
   low: 127, high: 165, strongBuy: 2, buy: 0, hold: 8, sell: 2, strongSell: 0 };
 (function(){
   const A = AWK_ANALYST, last = (typeof AWK_DAILY !== 'undefined' && AWK_DAILY.length) ? AWK_DAILY[AWK_DAILY.length - 1] : null;

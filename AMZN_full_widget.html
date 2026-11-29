@@ -970,7 +970,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PSR (TTM) <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">3.5x</span>
+            <span class="val-number" data-hist="cur">3.4x</span>
             <span class="hist-badge mid" data-hist="badge">5년 중 상위 34%</span>
           </div>
         </div>
@@ -1118,13 +1118,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">62명 · 목표가 49</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">62명 · 목표가 48</span>명</span>
         <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">59</span> · 유지 <span data-an="hold">3</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 95.2%; background: var(--green);"></div><div data-an-bar="hold" style="width: 4.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$324.84</span> <span class="op-sub op-up" data-an="upside">+27.8%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$325.77</span> <span class="op-sub op-up" data-an="upside">+28.2%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1835,7 +1835,7 @@ const AMZN_FUNDAMENTAL = {"ticker": "AMZN", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py AMZN --self v2/AMZN_multiples.json --card
 /* VALUATION:BEGIN */
-const AMZN_VALUATION = {"peer": {"score": 63.2, "sector": "Consumer Discretionary + Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 88.5, "rank": 4, "peers": 26}, {"metric": "psr", "score": 86.7, "rank": 5, "peers": 30}, {"metric": "pcr", "score": 0.0, "rank": 27, "peers": 26}, {"metric": "evebitda", "score": 77.8, "rank": 7, "peers": 27}]}, "self": {"score": 64.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "core", "metrics": [{"metric": "per", "score": 95.2, "percentile": 4.8, "current": 33.81, "min": 28.93, "median": 48.99, "max": 104.42, "days": 1197, "currentNote": null}, {"metric": "pbr", "score": 99.5, "percentile": 0.5, "current": 4.48, "min": 4.24, "median": 7.9, "max": 14.98, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 33.5, "percentile": 66.5, "current": 3.45, "min": 1.66, "median": 3.23, "max": 4.1, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 34.96, "median": 89.91, "max": 465.73, "days": 686, "currentNote": "negative"}, {"metric": "evebitda", "score": 96.0, "percentile": 4.0, "current": 15.32, "min": 14.25, "median": 19.2, "max": 29.44, "days": 1255, "currentNote": null}]}};
+const AMZN_VALUATION = {"peer": {"score": 63.2, "sector": "Consumer Discretionary + Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "pbr", "score": 88.5, "rank": 4, "peers": 26}, {"metric": "psr", "score": 86.7, "rank": 5, "peers": 30}, {"metric": "pcr", "score": 0.0, "rank": 27, "peers": 26}, {"metric": "evebitda", "score": 77.8, "rank": 7, "peers": 27}]}, "self": {"score": 64.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "core", "metrics": [{"metric": "per", "score": 95.2, "percentile": 4.8, "current": 33.8116, "min": 28.93, "median": 48.99, "max": 104.42, "days": 1197, "currentNote": null}, {"metric": "pbr", "score": 99.5, "percentile": 0.5, "current": 4.4782, "min": 4.24, "median": 7.9, "max": 14.98, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 33.5, "percentile": 66.5, "current": 3.4458, "min": 1.66, "median": 3.23, "max": 4.1, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 34.96, "median": 89.91, "max": 465.73, "days": 686, "currentNote": "negative"}, {"metric": "evebitda", "score": 96.0, "percentile": 4.0, "current": 15.3165, "min": 14.25, "median": 19.2, "max": 29.44, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2124,7 +2124,7 @@ const AMZN_ACTIVITY = {"ticker": "AMZN", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/amzn/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AMZN_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 62, nTargets: 49, mean: 324.84, median: 326,
+const AMZN_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 62, nTargets: 48, mean: 325.77, median: 330,
   low: 230, high: 400, strongBuy: 45, buy: 14, hold: 3, sell: 0, strongSell: 0 };
 (function(){
   const A = AMZN_ANALYST, last = (typeof AMZN_DAILY !== 'undefined' && AMZN_DAILY.length) ? AMZN_DAILY[AMZN_DAILY.length - 1] : null;

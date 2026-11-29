@@ -995,7 +995,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">EV/EBITDA <span class="hist-note" data-hist="note">유효 이력 4.0년(적자·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">29.9x</span>
+            <span class="val-number" data-hist="cur">29.8x</span>
             <span class="hist-badge mid" data-hist="badge">4.0년 중 상위 33%</span>
           </div>
         </div>
@@ -1107,13 +1107,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">27명 · 목표가 18</span>명</span>
-        <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">23</span> · 유지 <span data-an="hold">4</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 85.2%; background: var(--green);"></div><div data-an-bar="hold" style="width: 14.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">27명 · 목표가 20</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">22</span> · 유지 <span data-an="hold">5</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 81.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 18.5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$363.22</span> <span class="op-sub op-up" data-an="upside">+62.3%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$369.65</span> <span class="op-sub op-up" data-an="upside">+65.2%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1833,7 +1833,7 @@ const COHR_FUNDAMENTAL = {"ticker": "COHR", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py COHR --self v2/COHR_multiples.json --card
 /* VALUATION:BEGIN */
-const COHR_VALUATION = {"peer": {"score": 43.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 20.0, "rank": 21, "peers": 25}, {"metric": "pbr", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "psr", "score": 75.0, "rank": 8, "peers": 28}, {"metric": "pcr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "evebitda", "score": 32.0, "rank": 18, "peers": 25}]}, "self": {"score": 24.7, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 55.6, "percentile": 44.4, "current": 46.43, "min": 20.66, "median": 70.08, "max": 347.0, "days": 567, "currentNote": null}, {"metric": "pbr", "score": 19.2, "percentile": 80.8, "current": 3.89, "min": 0.8, "median": 2.15, "max": 7.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 15.6, "percentile": 84.4, "current": 5.57, "min": 0.8, "median": 2.18, "max": 12.65, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 12.62, "median": 48.29, "max": 488.18, "days": 1049, "currentNote": "negative"}, {"metric": "evebitda", "score": 32.9, "percentile": 67.1, "current": 29.85, "min": 12.26, "median": 26.3, "max": 72.57, "days": 1016, "currentNote": null}]}};
+const COHR_VALUATION = {"peer": {"score": 43.7, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 20.0, "rank": 21, "peers": 25}, {"metric": "pbr", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "psr", "score": 75.0, "rank": 8, "peers": 28}, {"metric": "pcr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "evebitda", "score": 32.0, "rank": 18, "peers": 25}]}, "self": {"score": 24.7, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 55.6, "percentile": 44.4, "current": 46.4295, "min": 20.66, "median": 70.08, "max": 347.0, "days": 567, "currentNote": null}, {"metric": "pbr", "score": 19.2, "percentile": 80.8, "current": 3.8903, "min": 0.8, "median": 2.15, "max": 7.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 15.6, "percentile": 84.4, "current": 5.5744, "min": 0.8, "median": 2.18, "max": 12.65, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 12.62, "median": 48.29, "max": 488.18, "days": 1049, "currentNote": "negative"}, {"metric": "evebitda", "score": 32.9, "percentile": 67.1, "current": 29.8463, "min": 12.26, "median": 26.3, "max": 72.57, "days": 1016, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2122,8 +2122,8 @@ const COHR_ACTIVITY = {"ticker": "COHR", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/cohr/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const COHR_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 27, nTargets: 18, mean: 363.22, median: 380,
-  low: 228, high: 500, strongBuy: 18, buy: 5, hold: 4, sell: 0, strongSell: 0 };
+const COHR_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 27, nTargets: 20, mean: 369.65, median: 385,
+  low: 228, high: 500, strongBuy: 18, buy: 4, hold: 5, sell: 0, strongSell: 0 };
 (function(){
   const A = COHR_ANALYST, last = (typeof COHR_DAILY !== 'undefined' && COHR_DAILY.length) ? COHR_DAILY[COHR_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

@@ -1,68 +1,73 @@
 {
  "ticker": "SBUX",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 44.07,
+   "current": 46.5,
+   "currentFull": 46.498,
    "min": 38.32,
-   "p10": 39.85,
-   "median": 46.02,
+   "p10": 40.02,
+   "median": 46.09,
    "p90": 50.51,
    "max": 52.48,
-   "mean": 45.75,
-   "percentile": 30.7,
-   "score": 69.3,
+   "mean": 45.85,
+   "percentile": 55.0,
+   "score": 45.0,
    "eps": 2.3399
   },
   "PSR": {
    "days": 251,
-   "current": 3.1,
+   "current": 3.27,
+   "currentFull": 3.272,
    "min": 2.52,
-   "p10": 2.65,
-   "median": 2.96,
-   "p90": 3.16,
+   "p10": 2.66,
+   "median": 2.97,
+   "p90": 3.17,
    "max": 3.28,
-   "mean": 2.95,
-   "percentile": 74.5,
-   "score": 25.5
+   "mean": 2.96,
+   "percentile": 99.2,
+   "score": 0.8
   },
   "PCR": {
    "days": 251,
-   "current": 31.57,
+   "current": 33.3,
+   "currentFull": 33.3019,
    "min": 28.41,
    "p10": 30.91,
    "median": 41.73,
    "p90": 47.55,
    "max": 49.45,
-   "mean": 39.96,
-   "percentile": 12.7,
-   "score": 87.3
+   "mean": 39.85,
+   "percentile": 27.5,
+   "score": 72.5
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 24.02,
+   "current": 25.25,
+   "currentFull": 25.2479,
    "min": 22.73,
-   "p10": 23.81,
+   "p10": 24.17,
    "median": 27.5,
    "p90": 28.71,
    "max": 29.52,
-   "mean": 26.85,
-   "percentile": 11.2,
-   "score": 88.8
+   "mean": 26.87,
+   "percentile": 20.7,
+   "score": 79.3
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 42.37,
+  "per_p25": 42.92,
   "per_p75": 49.08,
   "low": 100,
-  "high": 110,
-  "asOf": "2026-11-20",
+  "high": 115,
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

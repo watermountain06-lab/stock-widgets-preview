@@ -977,7 +977,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">생명과학 도구·진단 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) · 11/20 종가(TMO 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">생명과학 도구·진단 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1092,13 +1092,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">27명 · 목표가 24</span>명</span>
-        <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">23</span> · 유지 <span data-an="hold">3</span> · 매도 <span data-an="sell">1</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 85.2%; background: var(--green);"></div><div data-an-bar="hold" style="width: 11.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.7%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">28명 · 목표가 26</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">23</span> · 유지 <span data-an="hold">4</span> · 매도 <span data-an="sell">1</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 82.1%; background: var(--green);"></div><div data-an-bar="hold" style="width: 14.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.6%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$717.67</span> <span class="op-sub op-up" data-an="upside">+5.1%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$715.15</span> <span class="op-sub op-up" data-an="upside">+4.7%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1302,63 +1302,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '생명과학 도구·진단 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) · 11/20 종가(TMO 막대는 11/27)',
-    unit: 'PER', max: 75, tmoValue: null,
+    title: '생명과학 도구·진단 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) · 11/27 종가',
+    unit: 'PER', max: 80, tmoValue: null,
     peers: [
-      { name:'DHR', value:36.4, status:'reference' },
-      { name:'A', value:33.5, status:'reference' },
-      { name:'IQV', value:29.9, status:'reference' },
-      { name:'ABT', value:38.4, status:'reference' },
-      { name:'BDX', value:38.6, status:'reference' },
-      { name:'RVTY', value:64.8, status:'reference' }
+      { name:'DHR', value:37.8, status:'reference' },
+      { name:'A', value:35.4, status:'reference' },
+      { name:'IQV', value:30.3, status:'reference' },
+      { name:'ABT', value:40.3, status:'reference' },
+      { name:'BDX', value:43.4, status:'reference' },
+      { name:'RVTY', value:67.5, status:'reference' }
     ]
   },
   pbr: {
-    title: '생명과학 도구 PBR 비교 · 11/20 종가(TMO 막대는 11/27)',
+    title: '생명과학 도구 PBR 비교 · 11/27 종가',
     unit: 'PBR', max: 10, tmoValue: null,
     peers: [
-      { name:'DHR', value:2.9, status:'reference' },
-      { name:'A', value:6.5, status:'reference' },
-      { name:'IQV', value:6.1, status:'reference' },
-      { name:'ABT', value:3.5, status:'reference' },
+      { name:'DHR', value:3.0, status:'reference' },
+      { name:'A', value:6.9, status:'reference' },
+      { name:'IQV', value:6.2, status:'reference' },
+      { name:'ABT', value:3.7, status:'reference' },
       { name:'BDX', value:2.4, status:'reference' },
-      { name:'RVTY', value:2.2, status:'reference' }
+      { name:'RVTY', value:2.3, status:'reference' }
     ]
   },
   psr: {
-    title: '생명과학 도구 PSR 비교 · 11/20 종가(TMO 막대는 11/27)',
+    title: '생명과학 도구 PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 10, tmoValue: null,
     peers: [
-      { name:'DHR', value:6.0, status:'reference' },
-      { name:'A', value:6.5, status:'reference' },
-      { name:'IQV', value:2.3, status:'reference' },
-      { name:'ABT', value:3.7, status:'reference' },
-      { name:'BDX', value:2.8, status:'reference' },
-      { name:'RVTY', value:5.5, status:'reference' }
+      { name:'DHR', value:6.3, status:'reference' },
+      { name:'A', value:6.9, status:'reference' },
+      { name:'IQV', value:2.4, status:'reference' },
+      { name:'ABT', value:3.9, status:'reference' },
+      { name:'BDX', value:2.9, status:'reference' },
+      { name:'RVTY', value:5.7, status:'reference' }
     ]
   },
   pcr: {
-    title: '생명과학 도구 PCR(FCF) 비교 · 11/20 종가(TMO 막대는 11/27)',
-    unit: 'PCR(FCF)', max: 45, tmoValue: null,
+    title: '생명과학 도구 PCR(FCF) 비교 · 11/27 종가',
+    unit: 'PCR(FCF)', max: 50, tmoValue: null,
     peers: [
-      { name:'DHR', value:27.1, status:'reference' },
-      { name:'A', value:37.9, status:'reference' },
-      { name:'IQV', value:19.5, status:'reference' },
-      { name:'ABT', value:26.4, status:'reference' },
-      { name:'BDX', value:21.2, status:'reference' },
-      { name:'RVTY', value:27.0, status:'reference' }
+      { name:'DHR', value:28.1, status:'reference' },
+      { name:'A', value:40.1, status:'reference' },
+      { name:'IQV', value:19.8, status:'reference' },
+      { name:'ABT', value:27.7, status:'reference' },
+      { name:'BDX', value:20.3, status:'reference' },
+      { name:'RVTY', value:28.1, status:'reference' }
     ]
   },
   evebitda: {
-    title: '생명과학 도구 EV/EBITDA 비교 · 11/20 종가(TMO 막대는 11/27)',
+    title: '생명과학 도구 EV/EBITDA 비교 · 11/27 종가',
     unit: 'EV/EBITDA', max: 35, tmoValue: null,
     peers: [
-      { name:'DHR', value:22.4, status:'reference' },
-      { name:'A', value:26.3, status:'reference' },
-      { name:'IQV', value:15.8, status:'reference' },
-      { name:'ABT', value:19.5, status:'reference' },
-      { name:'BDX', value:16.2, status:'reference' },
-      { name:'RVTY', value:23.2, status:'reference' }
+      { name:'DHR', value:23.2, status:'reference' },
+      { name:'A', value:27.7, status:'reference' },
+      { name:'IQV', value:16.0, status:'reference' },
+      { name:'ABT', value:20.3, status:'reference' },
+      { name:'BDX', value:15.6, status:'reference' },
+      { name:'RVTY', value:24.1, status:'reference' }
     ]
   }
 };
@@ -1819,7 +1819,7 @@ const TMO_FUNDAMENTAL = {"ticker": "TMO", "basis": "quarter", "asOf": "2026-09-2
 //
 // 갱신: python3 v2/build_peer_score.py TMO --self v2/TMO_multiples.json --card
 /* VALUATION:BEGIN */
-const TMO_VALUATION = {"peer": {"score": 33.9, "sector": "Health Care (S&P500 59종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 34.0, "rank": 34, "peers": 50}, {"metric": "pbr", "score": 45.3, "rank": 30, "peers": 53}, {"metric": "psr", "score": 36.2, "rank": 38, "peers": 58}, {"metric": "pcr", "score": 25.0, "rank": 43, "peers": 56}, {"metric": "evebitda", "score": 29.1, "rank": 40, "peers": 55}]}, "self": {"score": 24.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 18.8, "percentile": 81.2, "current": 36.03, "min": 22.89, "median": 31.89, "max": 39.88, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 52.0, "percentile": 48.0, "current": 4.62, "min": 2.98, "median": 4.65, "max": 6.79, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 18.7, "percentile": 81.3, "current": 5.34, "min": 3.43, "median": 4.87, "max": 6.73, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 26.9, "percentile": 73.1, "current": 33.32, "min": 21.77, "median": 30.96, "max": 42.36, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 6.3, "percentile": 93.7, "current": 24.92, "min": 16.67, "median": 21.48, "max": 27.12, "days": 1255, "currentNote": null}]}};
+const TMO_VALUATION = {"peer": {"score": 33.9, "sector": "Health Care (S&P500 59종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 34.0, "rank": 34, "peers": 50}, {"metric": "pbr", "score": 45.3, "rank": 30, "peers": 53}, {"metric": "psr", "score": 36.2, "rank": 38, "peers": 58}, {"metric": "pcr", "score": 25.0, "rank": 43, "peers": 56}, {"metric": "evebitda", "score": 29.1, "rank": 40, "peers": 55}]}, "self": {"score": 24.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 18.8, "percentile": 81.2, "current": 36.0253, "min": 22.89, "median": 31.89, "max": 39.88, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 52.0, "percentile": 48.0, "current": 4.6215, "min": 2.98, "median": 4.65, "max": 6.79, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 18.7, "percentile": 81.3, "current": 5.3447, "min": 3.43, "median": 4.87, "max": 6.73, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 26.9, "percentile": 73.1, "current": 33.3172, "min": 21.77, "median": 30.96, "max": 42.36, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 6.3, "percentile": 93.7, "current": 24.9194, "min": 16.67, "median": 21.48, "max": 27.12, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2108,8 +2108,8 @@ const TMO_ACTIVITY = {"ticker": "TMO", "status": "N/A", "reason": "매출원가 
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/tmo/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const TMO_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 27, nTargets: 24, mean: 717.67, median: 748,
-  low: 535, high: 830, strongBuy: 20, buy: 3, hold: 3, sell: 1, strongSell: 0 };
+const TMO_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 28, nTargets: 26, mean: 715.15, median: 748,
+  low: 535, high: 830, strongBuy: 20, buy: 3, hold: 4, sell: 1, strongSell: 0 };
 (function(){
   const A = TMO_ANALYST, last = (typeof TMO_DAILY !== 'undefined' && TMO_DAILY.length) ? TMO_DAILY[TMO_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

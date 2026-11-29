@@ -1062,13 +1062,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">30명 · 목표가 19</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">30명 · 목표가 20</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">12</span> · 유지 <span data-an="hold">18</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 40%; background: var(--green);"></div><div data-an-bar="hold" style="width: 60%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$69.47</span> <span class="op-sub op-up" data-an="upside">+9.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$69.10</span> <span class="op-sub op-up" data-an="upside">+9.0%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1782,7 +1782,7 @@ const CTSH_FUNDAMENTAL = {"ticker": "CTSH", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py CTSH --self v2/CTSH_multiples.json --card
 /* VALUATION:BEGIN */
-const CTSH_VALUATION = {"peer": {"score": 96.8, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 100.0, "rank": 1, "peers": 25}, {"metric": "pbr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "psr", "score": 96.4, "rank": 2, "peers": 28}, {"metric": "pcr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "evebitda", "score": 96.0, "rank": 2, "peers": 25}]}, "self": {"score": 89.4, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 94.7, "percentile": 5.3, "current": 11.55, "min": 8.4, "median": 16.17, "max": 25.9, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 90.0, "percentile": 10.0, "current": 1.93, "min": 1.22, "median": 2.64, "max": 4.17, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 90.4, "percentile": 9.6, "current": 1.3, "min": 0.86, "median": 1.79, "max": 2.69, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 82.5, "percentile": 17.5, "current": 12.0, "min": 7.43, "median": 15.58, "max": 27.02, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 89.4, "percentile": 10.6, "current": 7.06, "min": 4.42, "median": 9.8, "max": 14.8, "days": 1255, "currentNote": null}]}};
+const CTSH_VALUATION = {"peer": {"score": 96.8, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 100.0, "rank": 1, "peers": 25}, {"metric": "pbr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "psr", "score": 96.4, "rank": 2, "peers": 28}, {"metric": "pcr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "evebitda", "score": 96.0, "rank": 2, "peers": 25}]}, "self": {"score": 89.4, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 94.7, "percentile": 5.3, "current": 11.5519, "min": 8.4, "median": 16.17, "max": 25.9, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 90.0, "percentile": 10.0, "current": 1.9252, "min": 1.22, "median": 2.64, "max": 4.17, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 90.4, "percentile": 9.6, "current": 1.2951, "min": 0.86, "median": 1.79, "max": 2.69, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 82.5, "percentile": 17.5, "current": 11.9977, "min": 7.43, "median": 15.58, "max": 27.02, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 89.4, "percentile": 10.6, "current": 7.0612, "min": 4.42, "median": 9.8, "max": 14.8, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2071,7 +2071,7 @@ const CTSH_ACTIVITY = {"ticker": "CTSH", "status": "N/A", "reason": "IT 서비�
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ctsh/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CTSH_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 30, nTargets: 19, mean: 69.47, median: 69,
+const CTSH_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 30, nTargets: 20, mean: 69.1, median: 68,
   low: 55, high: 82, strongBuy: 9, buy: 3, hold: 18, sell: 0, strongSell: 0 };
 (function(){
   const A = CTSH_ANALYST, last = (typeof CTSH_DAILY !== 'undefined' && CTSH_DAILY.length) ? CTSH_DAILY[CTSH_DAILY.length - 1] : null;

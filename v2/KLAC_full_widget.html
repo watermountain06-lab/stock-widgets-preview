@@ -994,7 +994,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">EV/EBITDA <span class="hist-note" data-hist="note">유효 이력 4.3년(적자·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">28.1x</span>
+            <span class="val-number" data-hist="cur">28.0x</span>
             <span class="hist-badge mid" data-hist="badge">4.3년 중 상위 33%</span>
           </div>
         </div>
@@ -1113,13 +1113,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 20</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 21</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">21</span> · 유지 <span data-an="hold">8</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 72.4%; background: var(--green);"></div><div data-an-bar="hold" style="width: 27.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$221.75</span> <span class="op-sub op-up" data-an="upside">+57.4%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$218.33</span> <span class="op-sub op-up" data-an="upside">+55.0%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1835,7 +1835,7 @@ const KLAC_FUNDAMENTAL = {"ticker": "KLAC", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py KLAC --self v2/KLAC_multiples.json --card
 /* VALUATION:BEGIN */
-const KLAC_VALUATION = {"peer": {"score": 29.5, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 45.8, "rank": 14, "peers": 24}, {"metric": "pbr", "score": 8.7, "rank": 22, "peers": 23}, {"metric": "psr", "score": 33.3, "rank": 19, "peers": 27}, {"metric": "pcr", "score": 30.4, "rank": 17, "peers": 23}, {"metric": "evebitda", "score": 29.2, "rank": 18, "peers": 24}]}, "self": {"score": 29.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 32.7, "percentile": 67.3, "current": 35.28, "min": 12.01, "median": 29.46, "max": 85.45, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 46.0, "percentile": 54.0, "current": 28.13, "min": 10.72, "median": 26.91, "max": 67.6, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 20.0, "percentile": 80.0, "current": 12.65, "min": 4.05, "median": 8.71, "max": 30.09, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 14.7, "percentile": 85.3, "current": 45.46, "min": 12.42, "median": 28.06, "max": 98.17, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 33.0, "percentile": 67.0, "current": 28.05, "min": 10.27, "median": 24.19, "max": 67.53, "days": 1083, "currentNote": null}]}};
+const KLAC_VALUATION = {"peer": {"score": 29.5, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 45.8, "rank": 14, "peers": 24}, {"metric": "pbr", "score": 8.7, "rank": 22, "peers": 23}, {"metric": "psr", "score": 33.3, "rank": 19, "peers": 27}, {"metric": "pcr", "score": 30.4, "rank": 17, "peers": 23}, {"metric": "evebitda", "score": 29.2, "rank": 18, "peers": 24}]}, "self": {"score": 29.3, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 32.7, "percentile": 67.3, "current": 35.2767, "min": 12.01, "median": 29.46, "max": 85.45, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 46.0, "percentile": 54.0, "current": 28.1349, "min": 10.72, "median": 26.91, "max": 67.6, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 20.0, "percentile": 80.0, "current": 12.6525, "min": 4.05, "median": 8.71, "max": 30.09, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 14.7, "percentile": 85.3, "current": 45.4563, "min": 12.42, "median": 28.06, "max": 98.17, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 33.0, "percentile": 67.0, "current": 28.0487, "min": 10.27, "median": 24.19, "max": 67.53, "days": 1083, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2124,8 +2124,8 @@ const KLAC_ACTIVITY = {"ticker": "KLAC", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/klac/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const KLAC_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 20, mean: 221.75, median: 225,
-  low: 180, high: 275, strongBuy: 15, buy: 6, hold: 8, sell: 0, strongSell: 0 };
+const KLAC_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 21, mean: 218.33, median: 225,
+  low: 145, high: 275, strongBuy: 15, buy: 6, hold: 8, sell: 0, strongSell: 0 };
 (function(){
   const A = KLAC_ANALYST, last = (typeof KLAC_DAILY !== 'undefined' && KLAC_DAILY.length) ? KLAC_DAILY[KLAC_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

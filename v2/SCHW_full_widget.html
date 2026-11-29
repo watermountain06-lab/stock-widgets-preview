@@ -538,7 +538,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="schwFairBand" style="font-size:22px;color:var(--green);">$105 ~ $124</span>
+      <span class="meta-value" id="schwFairBand" style="font-size:22px;color:var(--green);">$105 ~ $125</span>
     </div>
   </div>
   </div>
@@ -1095,13 +1095,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">24명 · 목표가 19</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">24명 · 목표가 21</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">18</span> · 유지 <span data-an="hold">5</span> · 매도 <span data-an="sell">1</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 75%; background: var(--green);"></div><div data-an-bar="hold" style="width: 20.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 4.2%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$116.37</span> <span class="op-sub op-up" data-an="upside">+23.7%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$116.71</span> <span class="op-sub op-up" data-an="upside">+24.1%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1838,7 +1838,7 @@ const SCHW_FUNDAMENTAL = {"ticker": "SCHW", "basis": "quarter", "asOf": "2026-06
 //
 // 갱신: python3 v2/build_peer_score.py SCHW --self v2/SCHW_multiples.json --card
 /* VALUATION:BEGIN */
-const SCHW_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 82.2, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 90.1, "percentile": 9.9, "current": 16.08, "min": 12.99, "median": 24.18, "max": 36.19, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 74.3, "percentile": 25.7, "current": 6.67, "min": 4.82, "median": 7.15, "max": 8.62, "days": 564, "gapDays": 691}]}};
+const SCHW_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-11-27", "2026-11-27"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 82.2, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-11-29", "2026-11-27"], "metrics": [{"metric": "per", "score": 90.1, "percentile": 9.9, "current": 16.0786, "min": 12.99, "median": 24.18, "max": 36.19, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 74.3, "percentile": 25.7, "current": 6.6724, "min": 4.82, "median": 7.15, "max": 8.62, "days": 564, "gapDays": 691}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2150,7 +2150,7 @@ const SCHW_ACTIVITY = {"ticker": "SCHW", "status": "na", "reason": "은행이라
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/schw/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const SCHW_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 19, mean: 116.37, median: 115,
+const SCHW_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 21, mean: 116.71, median: 117,
   low: 82, high: 147, strongBuy: 12, buy: 6, hold: 5, sell: 1, strongSell: 0 };
 (function(){
   const A = SCHW_ANALYST, last = (typeof SCHW_DAILY !== 'undefined' && SCHW_DAILY.length) ? SCHW_DAILY[SCHW_DAILY.length - 1] : null;

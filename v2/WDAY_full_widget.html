@@ -1086,12 +1086,12 @@ Chart.overrides.doughnut.animation = false;
     <div class="op-strip">
       <div class="op-cell">
         <span class="op-label">애널리스트 <span data-an="n">42명 · 목표가 31</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">19</span> · 유지 <span data-an="hold">20</span> · 매도 <span data-an="sell">3</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 45.2%; background: var(--green);"></div><div data-an-bar="hold" style="width: 47.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 7.1%; background: var(--red);"></div></div>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">19</span> · 유지 <span data-an="hold">21</span> · 매도 <span data-an="sell">2</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 45.2%; background: var(--green);"></div><div data-an-bar="hold" style="width: 50%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 4.8%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$209.19</span> <span class="op-sub op-up" data-an="upside">+15.0%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$201.13</span> <span class="op-sub op-up" data-an="upside">+10.6%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1806,7 +1806,7 @@ const WDAY_FUNDAMENTAL = {"ticker": "WDAY", "basis": "quarter", "asOf": "2026-10
 //
 // 갱신: python3 v2/build_peer_score.py WDAY --self v2/WDAY_multiples.json --card
 /* VALUATION:BEGIN */
-const WDAY_VALUATION = {"peer": {"score": 60.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 20.0, "rank": 21, "peers": 25}, {"metric": "pbr", "score": 70.8, "rank": 8, "peers": 24}, {"metric": "psr", "score": 85.7, "rank": 5, "peers": 28}, {"metric": "pcr", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "evebitda", "score": 32.0, "rank": 18, "peers": 25}]}, "self": {"score": 84.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 85.5, "percentile": 14.5, "current": 53.04, "min": 35.33, "median": 128.7, "max": 3136.67, "days": 877, "currentNote": null}, {"metric": "pbr", "score": 77.0, "percentile": 23.0, "current": 6.9, "min": 3.7, "median": 7.87, "max": 16.74, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 90.4, "percentile": 9.6, "current": 4.15, "min": 2.83, "median": 7.81, "max": 14.42, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 73.2, "percentile": 26.8, "current": 14.51, "min": 9.39, "median": 19.26, "max": 33.34, "days": 433, "currentNote": null}, {"metric": "evebitda", "score": 94.2, "percentile": 5.8, "current": 28.26, "min": 19.33, "median": 116.9, "max": 362.67, "days": 1255, "currentNote": null}]}};
+const WDAY_VALUATION = {"peer": {"score": 60.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 20.0, "rank": 21, "peers": 25}, {"metric": "pbr", "score": 70.8, "rank": 8, "peers": 24}, {"metric": "psr", "score": 85.7, "rank": 5, "peers": 28}, {"metric": "pcr", "score": 91.7, "rank": 3, "peers": 24}, {"metric": "evebitda", "score": 32.0, "rank": 18, "peers": 25}]}, "self": {"score": 84.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 85.5, "percentile": 14.5, "current": 53.0408, "min": 35.33, "median": 128.7, "max": 3136.67, "days": 877, "currentNote": null}, {"metric": "pbr", "score": 77.0, "percentile": 23.0, "current": 6.9003, "min": 3.7, "median": 7.87, "max": 16.74, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 90.4, "percentile": 9.6, "current": 4.1522, "min": 2.83, "median": 7.81, "max": 14.42, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 73.2, "percentile": 26.8, "current": 14.5056, "min": 9.39, "median": 19.26, "max": 33.34, "days": 433, "currentNote": null}, {"metric": "evebitda", "score": 94.2, "percentile": 5.8, "current": 28.2558, "min": 19.33, "median": 116.9, "max": 362.67, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2095,8 +2095,8 @@ const WDAY_ACTIVITY = {"ticker": "WDAY", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/wday/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const WDAY_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 42, nTargets: 31, mean: 209.19, median: 210,
-  low: 92, high: 275, strongBuy: 14, buy: 5, hold: 20, sell: 2, strongSell: 1 };
+const WDAY_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 42, nTargets: 31, mean: 201.13, median: 205,
+  low: 92, high: 275, strongBuy: 14, buy: 5, hold: 21, sell: 1, strongSell: 1 };
 (function(){
   const A = WDAY_ANALYST, last = (typeof WDAY_DAILY !== 'undefined' && WDAY_DAILY.length) ? WDAY_DAILY[WDAY_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

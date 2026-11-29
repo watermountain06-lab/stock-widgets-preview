@@ -993,7 +993,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">EV/EBITDA <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">11.7x</span>
+            <span class="val-number" data-hist="cur">11.6x</span>
             <span class="hist-badge good" data-hist="badge">5년 중 하위 14%</span>
           </div>
         </div>
@@ -1110,13 +1110,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">28명 · 목표가 22</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">11</span> · 유지 <span data-an="hold">17</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 39.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 60.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 23</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">12</span> · 유지 <span data-an="hold">17</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 41.4%; background: var(--green);"></div><div data-an-bar="hold" style="width: 58.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$232.59</span> <span class="op-sub op-down" data-an="upside">−3.8%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$234.04</span> <span class="op-sub op-down" data-an="upside">−3.2%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1830,7 +1830,7 @@ const ACN_FUNDAMENTAL = {"ticker": "ACN", "basis": "quarter", "asOf": "2026-08-3
 //
 // 갱신: python3 v2/build_peer_score.py ACN --self v2/ACN_multiples.json --card
 /* VALUATION:BEGIN */
-const ACN_VALUATION = {"peer": {"score": 90.4, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 92.0, "rank": 3, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "pcr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "evebitda", "score": 88.0, "rank": 4, "peers": 25}]}, "self": {"score": 85.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 85.9, "percentile": 14.1, "current": 17.83, "min": 9.94, "median": 27.12, "max": 43.18, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 85.4, "percentile": 14.6, "current": 4.72, "min": 2.4, "median": 7.59, "max": 13.16, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 85.5, "percentile": 14.5, "current": 2.01, "min": 1.05, "median": 3.0, "max": 4.99, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 85.3, "percentile": 14.7, "current": 12.81, "min": 6.09, "median": 21.26, "max": 37.03, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 85.7, "percentile": 14.3, "current": 11.65, "min": 6.05, "median": 17.83, "max": 29.12, "days": 1255, "currentNote": null}]}};
+const ACN_VALUATION = {"peer": {"score": 90.4, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 92.0, "rank": 3, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "pcr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "evebitda", "score": 88.0, "rank": 4, "peers": 25}]}, "self": {"score": 85.6, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 85.9, "percentile": 14.1, "current": 17.8348, "min": 9.94, "median": 27.12, "max": 43.18, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 85.4, "percentile": 14.6, "current": 4.7161, "min": 2.4, "median": 7.59, "max": 13.16, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 85.5, "percentile": 14.5, "current": 2.0069, "min": 1.05, "median": 3.0, "max": 4.99, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 85.3, "percentile": 14.7, "current": 12.8113, "min": 6.09, "median": 21.26, "max": 37.03, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 85.7, "percentile": 14.3, "current": 11.6493, "min": 6.05, "median": 17.83, "max": 29.12, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2119,8 +2119,8 @@ const ACN_ACTIVITY = {"ticker": "ACN", "status": "ok", "asOf": "2026-08-31", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/acn/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ACN_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 28, nTargets: 22, mean: 232.59, median: 235,
-  low: 175, high: 300, strongBuy: 9, buy: 2, hold: 17, sell: 0, strongSell: 0 };
+const ACN_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 23, mean: 234.04, median: 235,
+  low: 175, high: 300, strongBuy: 10, buy: 2, hold: 17, sell: 0, strongSell: 0 };
 (function(){
   const A = ACN_ANALYST, last = (typeof ACN_DAILY !== 'undefined' && ACN_DAILY.length) ? ACN_DAILY[ACN_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

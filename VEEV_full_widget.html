@@ -1098,13 +1098,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">30명 · 목표가 23</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">30명 · 목표가 24</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">20</span> · 유지 <span data-an="hold">9</span> · 매도 <span data-an="sell">1</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 66.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 30%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$319.57</span> <span class="op-sub op-up" data-an="upside">+17.7%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$318.50</span> <span class="op-sub op-up" data-an="upside">+17.3%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1814,7 +1814,7 @@ const VEEV_FUNDAMENTAL = {"ticker": "VEEV", "basis": "quarter", "asOf": "2026-07
 //
 // 갱신: python3 v2/build_peer_score.py VEEV --self v2/VEEV_multiples.json --card
 /* VALUATION:BEGIN */
-const VEEV_VALUATION = {"peer": {"score": 46.8, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 20.0, "rank": 21, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 35.7, "rank": 19, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 81.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 85.2, "percentile": 14.8, "current": 44.67, "min": 27.3, "median": 59.5, "max": 112.25, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 83.3, "percentile": 16.7, "current": 5.92, "min": 3.41, "median": 7.27, "max": 18.27, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 76.7, "percentile": 23.3, "current": 12.72, "min": 7.5, "median": 13.92, "max": 28.78, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 78.6, "percentile": 21.4, "current": 26.83, "min": 15.17, "median": 35.02, "max": 88.22, "days": 1001, "currentNote": null}, {"metric": "evebitda", "score": 85.3, "percentile": 14.7, "current": 34.16, "min": 17.65, "median": 49.27, "max": 94.81, "days": 1255, "currentNote": null}]}};
+const VEEV_VALUATION = {"peer": {"score": 46.8, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 20.0, "rank": 21, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 35.7, "rank": 19, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 81.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 85.2, "percentile": 14.8, "current": 44.6711, "min": 27.3, "median": 59.5, "max": 112.25, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 83.3, "percentile": 16.7, "current": 5.9173, "min": 3.41, "median": 7.27, "max": 18.27, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 76.7, "percentile": 23.3, "current": 12.7164, "min": 7.5, "median": 13.92, "max": 28.78, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 78.6, "percentile": 21.4, "current": 26.8338, "min": 15.17, "median": 35.02, "max": 88.22, "days": 1001, "currentNote": null}, {"metric": "evebitda", "score": 85.3, "percentile": 14.7, "current": 34.158, "min": 17.65, "median": 49.27, "max": 94.81, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2103,7 +2103,7 @@ const VEEV_ACTIVITY = {"ticker": "VEEV", "status": "ok", "asOf": "2026-07-31", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/veev/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const VEEV_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 30, nTargets: 23, mean: 319.57, median: 320,
+const VEEV_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 30, nTargets: 24, mean: 318.5, median: 320,
   low: 180, high: 400, strongBuy: 13, buy: 7, hold: 9, sell: 0, strongSell: 1 };
 (function(){
   const A = VEEV_ANALYST, last = (typeof VEEV_DAILY !== 'undefined' && VEEV_DAILY.length) ? VEEV_DAILY[VEEV_DAILY.length - 1] : null;

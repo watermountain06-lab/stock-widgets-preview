@@ -997,7 +997,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">EV/EBITDA <span class="hist-note" data-hist="note">유효 이력 3.8년(적자·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">14.8x</span>
+            <span class="val-number" data-hist="cur">14.9x</span>
             <span class="hist-badge mid" data-hist="badge">3.8년 중 상위 45%</span>
           </div>
         </div>
@@ -1007,7 +1007,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">여행·숙박 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 11/20 종가(RCL 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">여행·숙박 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1116,11 +1116,11 @@ Chart.overrides.doughnut.animation = false;
     <div class="op-strip">
       <div class="op-cell">
         <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 21</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">24</span> · 유지 <span data-an="hold">4</span> · 매도 <span data-an="sell">1</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 82.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 13.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.4%; background: var(--red);"></div></div>
+        <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">24</span> · 유지 <span data-an="hold">5</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 82.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 17.2%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$357.76</span> <span class="op-sub op-up" data-an="upside">+13.4%</span></span>
       </div>
       <div class="op-cell">
@@ -1325,59 +1325,59 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '여행·숙박 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 11/20 종가(RCL 막대는 11/27)',
-    unit: 'PER', max: 60, rclValue: null,
+    title: '여행·숙박 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 11/27 종가',
+    unit: 'PER', max: 65, rclValue: null,
     peers: [
-      { name:'CCL', value:11.6, status:'reference' },
-      { name:'NCLH', value:8.8, status:'reference' },
-      { name:'BKNG', value:15.7, status:'reference' },
-      { name:'MAR', value:40.6, status:'reference' },
-      { name:'HLT', value:48.1, status:'reference' },
-      { name:'EXPE', value:13.7, status:'reference' }
+      { name:'CCL', value:12.2, status:'reference' },
+      { name:'NCLH', value:9.1, status:'reference' },
+      { name:'BKNG', value:16.3, status:'reference' },
+      { name:'MAR', value:43.5, status:'reference' },
+      { name:'HLT', value:54.3, status:'reference' },
+      { name:'EXPE', value:15.4, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (BKNG 값 없음·MAR 값 없음·HLT 값 없음) · 11/20 종가(RCL 막대는 11/27)',
-    unit: 'PBR', max: 20, rclValue: null,
+    title: 'PBR 비교 (BKNG 값 없음·MAR 값 없음·HLT 값 없음) · 11/27 종가',
+    unit: 'PBR', max: 25, rclValue: null,
     peers: [
-      { name:'CCL', value:2.5, status:'reference' },
-      { name:'NCLH', value:2.3, status:'reference' },
-      { name:'EXPE', value:16.9, status:'reference' }
+      { name:'CCL', value:2.7, status:'reference' },
+      { name:'NCLH', value:2.5, status:'reference' },
+      { name:'EXPE', value:17.7, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/20 종가(RCL 막대는 11/27)',
+    title: 'PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 10, rclValue: null,
     peers: [
-      { name:'CCL', value:1.3, status:'reference' },
-      { name:'NCLH', value:0.7, status:'reference' },
-      { name:'BKNG', value:3.8, status:'reference' },
-      { name:'MAR', value:3.8, status:'reference' },
-      { name:'HLT', value:6.2, status:'reference' },
-      { name:'EXPE', value:1.7, status:'reference' }
+      { name:'CCL', value:1.4, status:'reference' },
+      { name:'NCLH', value:0.8, status:'reference' },
+      { name:'BKNG', value:4.0, status:'reference' },
+      { name:'MAR', value:4.0, status:'reference' },
+      { name:'HLT', value:6.5, status:'reference' },
+      { name:'EXPE', value:1.8, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (NCLH 값 없음) · 11/20 종가(RCL 막대는 11/27)',
+    title: 'PCR(FCF) 비교 (NCLH 값 없음) · 11/27 종가',
     unit: 'PCR(FCF)', max: 65, rclValue: null,
     peers: [
-      { name:'CCL', value:11.3, status:'reference' },
-      { name:'BKNG', value:11.7, status:'reference' },
-      { name:'MAR', value:30.1, status:'reference' },
-      { name:'HLT', value:41.0, status:'reference' },
-      { name:'EXPE', value:7.4, status:'reference' }
+      { name:'CCL', value:11.9, status:'reference' },
+      { name:'BKNG', value:12.1, status:'reference' },
+      { name:'MAR', value:31.1, status:'reference' },
+      { name:'HLT', value:42.6, status:'reference' },
+      { name:'EXPE', value:7.8, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/20 종가(RCL 막대는 11/27)',
+    title: 'EV/EBITDA 비교 · 11/27 종가',
     unit: 'EV/EBITDA', max: 35, rclValue: null,
     peers: [
-      { name:'CCL', value:8.0, status:'reference' },
-      { name:'NCLH', value:8.5, status:'reference' },
-      { name:'BKNG', value:11.4, status:'reference' },
-      { name:'MAR', value:26.2, status:'reference' },
-      { name:'HLT', value:28.3, status:'reference' },
-      { name:'EXPE', value:7.8, status:'reference' }
+      { name:'CCL', value:8.3, status:'reference' },
+      { name:'NCLH', value:8.6, status:'reference' },
+      { name:'BKNG', value:11.8, status:'reference' },
+      { name:'MAR', value:27.0, status:'reference' },
+      { name:'HLT', value:29.2, status:'reference' },
+      { name:'EXPE', value:8.2, status:'reference' }
     ]
   }
 };
@@ -1833,7 +1833,7 @@ const RCL_FUNDAMENTAL = {"ticker": "RCL", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py RCL --self v2/RCL_multiples.json --card
 /* VALUATION:BEGIN */
-const RCL_VALUATION = {"peer": {"score": 67.6, "sector": "Consumer Discretionary + Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 85.7, "rank": 5, "peers": 28}, {"metric": "pbr", "score": 70.4, "rank": 9, "peers": 27}, {"metric": "psr", "score": 77.4, "rank": 8, "peers": 31}, {"metric": "pcr", "score": 22.2, "rank": 22, "peers": 27}, {"metric": "evebitda", "score": 82.1, "rank": 6, "peers": 28}]}, "self": {"score": 43.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 68.0, "percentile": 32.0, "current": 18.67, "min": 14.23, "median": 20.03, "max": 40.62, "days": 775, "currentNote": null}, {"metric": "pbr", "score": 49.4, "percentile": 50.6, "current": 7.2, "min": 2.0, "median": 7.18, "max": 12.04, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 25.4, "percentile": 74.6, "current": 4.41, "min": 1.61, "median": 3.55, "max": 38.41, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 27.9, "percentile": 72.1, "current": 55.86, "min": 8.69, "median": 35.22, "max": 73.05, "days": 692, "currentNote": null}, {"metric": "evebitda", "score": 45.0, "percentile": 55.0, "current": 14.85, "min": 10.81, "median": 14.64, "max": 62.85, "days": 945, "currentNote": null}]}};
+const RCL_VALUATION = {"peer": {"score": 67.6, "sector": "Consumer Discretionary + Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 85.7, "rank": 5, "peers": 28}, {"metric": "pbr", "score": 70.4, "rank": 9, "peers": 27}, {"metric": "psr", "score": 77.4, "rank": 8, "peers": 31}, {"metric": "pcr", "score": 22.2, "rank": 22, "peers": 27}, {"metric": "evebitda", "score": 82.1, "rank": 6, "peers": 28}]}, "self": {"score": 43.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 68.0, "percentile": 32.0, "current": 18.6708, "min": 14.23, "median": 20.03, "max": 40.62, "days": 775, "currentNote": null}, {"metric": "pbr", "score": 49.4, "percentile": 50.6, "current": 7.2011, "min": 2.0, "median": 7.18, "max": 12.04, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 25.4, "percentile": 74.6, "current": 4.4082, "min": 1.61, "median": 3.55, "max": 38.41, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 27.9, "percentile": 72.1, "current": 55.8589, "min": 8.69, "median": 35.22, "max": 73.05, "days": 692, "currentNote": null}, {"metric": "evebitda", "score": 45.0, "percentile": 55.0, "current": 14.851, "min": 10.81, "median": 14.64, "max": 62.85, "days": 945, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2122,8 +2122,8 @@ const RCL_ACTIVITY = {"ticker": "RCL", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/rcl/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const RCL_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 21, mean: 357.76, median: 360,
-  low: 298, high: 425, strongBuy: 20, buy: 4, hold: 4, sell: 1, strongSell: 0 };
+const RCL_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 29, nTargets: 21, mean: 357.76, median: 360,
+  low: 298, high: 425, strongBuy: 20, buy: 4, hold: 5, sell: 0, strongSell: 0 };
 (function(){
   const A = RCL_ANALYST, last = (typeof RCL_DAILY !== 'undefined' && RCL_DAILY.length) ? RCL_DAILY[RCL_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

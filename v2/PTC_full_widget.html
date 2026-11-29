@@ -1101,7 +1101,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 0%; background: var(--green);"></div><div data-an-bar="hold" style="width: 100%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$183</span> <span class="op-sub op-down" data-an="upside">−7.0%</span></span>
       </div>
       <div class="op-cell">
@@ -1810,7 +1810,7 @@ const PTC_FUNDAMENTAL = {"ticker": "PTC", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py PTC --self v2/PTC_multiples.json --card
 /* VALUATION:BEGIN */
-const PTC_VALUATION = {"peer": {"score": 71.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 76.0, "rank": 7, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 64.3, "rank": 11, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 52.0, "rank": 13, "peers": 25}]}, "self": {"score": 70.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 86.2, "percentile": 13.8, "current": 22.04, "min": 10.78, "median": 46.53, "max": 96.1, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 57.8, "percentile": 42.2, "current": 6.27, "min": 3.36, "median": 6.45, "max": 8.23, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 53.5, "percentile": 46.5, "current": 7.82, "min": 4.33, "median": 7.98, "max": 10.76, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 76.7, "percentile": 23.3, "current": 24.5, "min": 13.98, "median": 30.88, "max": 42.13, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 79.8, "percentile": 20.2, "current": 22.88, "min": 10.89, "median": 30.19, "max": 42.45, "days": 1255, "currentNote": null}]}};
+const PTC_VALUATION = {"peer": {"score": 71.0, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 76.0, "rank": 7, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 64.3, "rank": 11, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 52.0, "rank": 13, "peers": 25}]}, "self": {"score": 70.8, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 86.2, "percentile": 13.8, "current": 22.0437, "min": 10.78, "median": 46.53, "max": 96.1, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 57.8, "percentile": 42.2, "current": 6.267, "min": 3.36, "median": 6.45, "max": 8.23, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 53.5, "percentile": 46.5, "current": 7.8232, "min": 4.33, "median": 7.98, "max": 10.76, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 76.7, "percentile": 23.3, "current": 24.5046, "min": 13.98, "median": 30.88, "max": 42.13, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 79.8, "percentile": 20.2, "current": 22.8842, "min": 10.89, "median": 30.19, "max": 42.45, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2098,7 +2098,7 @@ const PTC_ACTIVITY = {"ticker": "PTC", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ptc/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const PTC_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 17, nTargets: 14, mean: 183, median: 205,
+const PTC_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 17, nTargets: 14, mean: 183, median: 205,
   low: 115, high: 205, strongBuy: 0, buy: 0, hold: 17, sell: 0, strongSell: 0 };
 (function(){
   const A = PTC_ANALYST, last = (typeof PTC_DAILY !== 'undefined' && PTC_DAILY.length) ? PTC_DAILY[PTC_DAILY.length - 1] : null;

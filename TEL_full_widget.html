@@ -1109,7 +1109,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 68.4%; background: var(--green);"></div><div data-an-bar="hold" style="width: 31.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$260.69</span> <span class="op-sub op-up" data-an="upside">+19.7%</span></span>
       </div>
       <div class="op-cell">
@@ -1830,7 +1830,7 @@ const TEL_FUNDAMENTAL = {"ticker": "TEL", "basis": "quarter", "asOf": "2026-09-2
 //
 // 갱신: python3 v2/build_peer_score.py TEL --self v2/TEL_multiples.json --card
 /* VALUATION:BEGIN */
-const TEL_VALUATION = {"peer": {"score": 83.9, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 80.0, "rank": 6, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 84.0, "rank": 5, "peers": 25}]}, "self": {"score": 44.4, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 48.9, "percentile": 51.1, "current": 19.68, "min": 12.76, "median": 19.49, "max": 50.82, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 22.8, "percentile": 77.2, "current": 4.6, "min": 2.93, "median": 3.75, "max": 5.94, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 27.3, "percentile": 72.7, "current": 3.14, "min": 2.18, "median": 2.8, "max": 4.44, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 56.3, "percentile": 43.7, "current": 18.35, "min": 12.54, "median": 19.0, "max": 29.19, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 66.8, "percentile": 33.2, "current": 13.24, "min": 10.72, "median": 13.75, "max": 20.88, "days": 1255, "currentNote": null}]}};
+const TEL_VALUATION = {"peer": {"score": 83.9, "sector": "Information Technology", "asOf": ["2026-08-27", "2026-09-11"], "priceSession": "2026-11-27", "metrics": [{"metric": "per", "score": 80.0, "rank": 6, "peers": 25}, {"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "pcr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "evebitda", "score": 84.0, "rank": 5, "peers": 25}]}, "self": {"score": 44.4, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 48.9, "percentile": 51.1, "current": 19.6766, "min": 12.76, "median": 19.49, "max": 50.82, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 22.8, "percentile": 77.2, "current": 4.6009, "min": 2.93, "median": 3.75, "max": 5.94, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 27.3, "percentile": 72.7, "current": 3.1405, "min": 2.18, "median": 2.8, "max": 4.44, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 56.3, "percentile": 43.7, "current": 18.3508, "min": 12.54, "median": 19.0, "max": 29.19, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 66.8, "percentile": 33.2, "current": 13.2444, "min": 10.72, "median": 13.75, "max": 20.88, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2119,7 +2119,7 @@ const TEL_ACTIVITY = {"ticker": "TEL", "status": "ok", "asOf": "2026-09-25", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/tel/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const TEL_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 19, nTargets: 13, mean: 260.69, median: 260,
+const TEL_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 19, nTargets: 13, mean: 260.69, median: 260,
   low: 230, high: 304, strongBuy: 12, buy: 1, hold: 6, sell: 0, strongSell: 0 };
 (function(){
   const A = TEL_ANALYST, last = (typeof TEL_DAILY !== 'undefined' && TEL_DAILY.length) ? TEL_DAILY[TEL_DAILY.length - 1] : null;

@@ -969,7 +969,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">결제 6곳 PER 비교 (점수는 결제·거래소 비교군 기준) · 11/20 종가(PYPL 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">결제 6곳 PER 비교 (점수는 결제·거래소 비교군 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1059,13 +1059,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">43명 · 목표가 34</span>명</span>
-        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">6</span> · 유지 <span data-an="hold">32</span> · 매도 <span data-an="sell">5</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 14%; background: var(--green);"></div><div data-an-bar="hold" style="width: 74.4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 11.6%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">44명 · 목표가 35</span>명</span>
+        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">6</span> · 유지 <span data-an="hold">33</span> · 매도 <span data-an="sell">5</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 13.6%; background: var(--green);"></div><div data-an-bar="hold" style="width: 75%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 11.4%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$57.79</span> <span class="op-sub op-down" data-an="upside">−2.3%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$57.91</span> <span class="op-sub op-down" data-an="upside">−2.1%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1269,63 +1269,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '결제 6곳 PER 비교 (점수는 결제·거래소 비교군 기준) · 11/20 종가(PYPL 막대는 11/27)',
-    unit: 'PER', max: 40, pyplValue: null,
+    title: '결제 6곳 PER 비교 (점수는 결제·거래소 비교군 기준) · 11/27 종가',
+    unit: 'PER', max: 45, pyplValue: null,
     peers: [
-      { name:'V', value:32.6, status:'reference' },
-      { name:'MA', value:32.7, status:'reference' },
-      { name:'FIS', value:3.9, status:'reference' },
-      { name:'FISV', value:11.9, status:'reference' },
-      { name:'CPAY', value:23.7, status:'reference' },
-      { name:'JKHY', value:23.5, status:'reference' }
+      { name:'V', value:34.9, status:'reference' },
+      { name:'MA', value:34.9, status:'reference' },
+      { name:'FIS', value:4.2, status:'reference' },
+      { name:'FISV', value:13.1, status:'reference' },
+      { name:'CPAY', value:25.2, status:'reference' },
+      { name:'JKHY', value:25.0, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/20 종가(PYPL 막대는 11/27)',
-    unit: 'PBR', max: 95, pyplValue: null,
+    title: 'PBR 비교 · 11/27 종가',
+    unit: 'PBR', max: 100, pyplValue: null,
     peers: [
-      { name:'V', value:20.8, status:'reference' },
-      { name:'MA', value:81.2, status:'reference' },
-      { name:'FIS', value:0.8, status:'reference' },
-      { name:'FISV', value:1.4, status:'reference' },
-      { name:'CPAY', value:8.3, status:'reference' },
-      { name:'JKHY', value:5.7, status:'reference' }
+      { name:'V', value:22.2, status:'reference' },
+      { name:'MA', value:86.5, status:'reference' },
+      { name:'FIS', value:0.9, status:'reference' },
+      { name:'FISV', value:1.6, status:'reference' },
+      { name:'CPAY', value:8.9, status:'reference' },
+      { name:'JKHY', value:6.0, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/20 종가(PYPL 막대는 11/27)',
-    unit: 'PSR(TTM)', max: 20, pyplValue: null,
+    title: 'PSR 비교 · 11/27 종가',
+    unit: 'PSR(TTM)', max: 25, pyplValue: null,
     peers: [
-      { name:'V', value:16.4, status:'reference' },
-      { name:'MA', value:15.1, status:'reference' },
-      { name:'FIS', value:1.0, status:'reference' },
-      { name:'FISV', value:1.4, status:'reference' },
-      { name:'CPAY', value:5.3, status:'reference' },
-      { name:'JKHY', value:4.6, status:'reference' }
+      { name:'V', value:17.5, status:'reference' },
+      { name:'MA', value:16.1, status:'reference' },
+      { name:'FIS', value:1.1, status:'reference' },
+      { name:'FISV', value:1.6, status:'reference' },
+      { name:'CPAY', value:5.6, status:'reference' },
+      { name:'JKHY', value:4.9, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 11/20 종가(PYPL 막대는 11/27)',
-    unit: 'PCR(FCF)', max: 40, pyplValue: null,
+    title: 'PCR(FCF) 비교 · 11/27 종가',
+    unit: 'PCR(FCF)', max: 45, pyplValue: null,
     peers: [
-      { name:'V', value:34.0, status:'reference' },
-      { name:'MA', value:34.1, status:'reference' },
-      { name:'FIS', value:4.8, status:'reference' },
-      { name:'FISV', value:9.4, status:'reference' },
-      { name:'CPAY', value:20.6, status:'reference' },
-      { name:'JKHY', value:16.6, status:'reference' }
+      { name:'V', value:36.4, status:'reference' },
+      { name:'MA', value:36.3, status:'reference' },
+      { name:'FIS', value:5.2, status:'reference' },
+      { name:'FISV', value:10.4, status:'reference' },
+      { name:'CPAY', value:22.0, status:'reference' },
+      { name:'JKHY', value:17.7, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/20 종가(PYPL 막대는 11/27)',
-    unit: 'EV/EBITDA', max: 985, pyplValue: null,
+    title: 'EV/EBITDA 비교 · 11/27 종가',
+    unit: 'EV/EBITDA', max: 1035, pyplValue: null,
     peers: [
-      { name:'V', value:25.7, status:'reference' },
-      { name:'MA', value:25.0, status:'reference' },
-      { name:'FIS', value:7.3, status:'reference' },
-      { name:'FISV', value:852.6, status:'reference' },
-      { name:'CPAY', value:13.1, status:'reference' },
-      { name:'JKHY', value:13.7, status:'reference' }
+      { name:'V', value:27.4, status:'reference' },
+      { name:'MA', value:26.6, status:'reference' },
+      { name:'FIS', value:7.6, status:'reference' },
+      { name:'FISV', value:897.8, status:'reference' },
+      { name:'CPAY', value:13.7, status:'reference' },
+      { name:'JKHY', value:14.6, status:'reference' }
     ]
   }
 };
@@ -1778,7 +1778,7 @@ const PYPL_FUNDAMENTAL = {"ticker": "PYPL", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py PYPL --self v2/PYPL_multiples.json --card
 /* VALUATION:BEGIN */
-const PYPL_VALUATION = {"peer": {"score": 88.9, "sector": "Financials (S&P500 18종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 93.8, "rank": 2, "peers": 16}, {"metric": "pbr", "score": 68.8, "rank": 6, "peers": 16}, {"metric": "psr", "score": 94.1, "rank": 2, "peers": 17}, {"metric": "pcr", "score": 93.8, "rank": 2, "peers": 16}, {"metric": "evebitda", "score": 93.8, "rank": 2, "peers": 16}]}, "self": {"score": 85.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 84.4, "percentile": 15.6, "current": 11.29, "min": 7.22, "median": 17.33, "max": 58.67, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 85.0, "percentile": 15.0, "current": 2.52, "min": 1.78, "median": 3.43, "max": 10.5, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 86.8, "percentile": 13.2, "current": 1.43, "min": 1.06, "median": 2.3, "max": 9.44, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 87.0, "percentile": 13.0, "current": 7.8, "min": 6.47, "median": 13.34, "max": 47.29, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 84.1, "percentile": 15.9, "current": 7.7, "min": 5.06, "median": 11.05, "max": 41.83, "days": 1255, "currentNote": null}]}};
+const PYPL_VALUATION = {"peer": {"score": 88.9, "sector": "Financials (S&P500 18종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 93.8, "rank": 2, "peers": 16}, {"metric": "pbr", "score": 68.8, "rank": 6, "peers": 16}, {"metric": "psr", "score": 94.1, "rank": 2, "peers": 17}, {"metric": "pcr", "score": 93.8, "rank": 2, "peers": 16}, {"metric": "evebitda", "score": 93.8, "rank": 2, "peers": 16}]}, "self": {"score": 85.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 84.4, "percentile": 15.6, "current": 11.2863, "min": 7.22, "median": 17.33, "max": 58.67, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 85.0, "percentile": 15.0, "current": 2.5214, "min": 1.78, "median": 3.43, "max": 10.5, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 86.8, "percentile": 13.2, "current": 1.4324, "min": 1.06, "median": 2.3, "max": 9.44, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 87.0, "percentile": 13.0, "current": 7.7989, "min": 6.47, "median": 13.34, "max": 47.29, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 84.1, "percentile": 15.9, "current": 7.6971, "min": 5.06, "median": 11.05, "max": 41.83, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2066,8 +2066,8 @@ const PYPL_ACTIVITY = {"ticker": "PYPL", "status": "N/A", "reason": "결제 회�
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/pypl/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const PYPL_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 43, nTargets: 34, mean: 57.79, median: 59,
-  low: 45, high: 70, strongBuy: 3, buy: 3, hold: 32, sell: 2, strongSell: 3 };
+const PYPL_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 44, nTargets: 35, mean: 57.91, median: 59,
+  low: 45, high: 70, strongBuy: 3, buy: 3, hold: 33, sell: 2, strongSell: 3 };
 (function(){
   const A = PYPL_ANALYST, last = (typeof PYPL_DAILY !== 'undefined' && PYPL_DAILY.length) ? PYPL_DAILY[PYPL_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });
