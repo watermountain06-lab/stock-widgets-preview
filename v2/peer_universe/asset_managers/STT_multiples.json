@@ -1,50 +1,54 @@
 {
  "ticker": "STT",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 12.69,
-   "min": 12.14,
-   "p10": 13.17,
+   "current": 13.46,
+   "currentFull": 13.4551,
+   "min": 12.54,
+   "p10": 13.3,
    "median": 15.08,
    "p90": 17.22,
    "max": 18.94,
-   "mean": 15.14,
-   "percentile": 2.8,
-   "score": 97.2,
+   "mean": 15.16,
+   "percentile": 13.9,
+   "score": 86.1,
    "eps": 12.24
   },
   "PSR": {
    "days": 251,
-   "current": 2.72,
-   "min": 2.33,
-   "p10": 2.52,
+   "current": 2.89,
+   "currentFull": 2.8881,
+   "min": 2.4,
+   "p10": 2.53,
    "median": 2.98,
    "p90": 3.48,
    "max": 3.57,
-   "mean": 2.96,
-   "percentile": 35.5,
-   "score": 64.5
+   "mean": 2.97,
+   "percentile": 42.6,
+   "score": 57.4
   },
   "PBR": {
    "days": 251,
-   "current": 1.47,
-   "min": 1.16,
-   "p10": 1.25,
+   "current": 1.56,
+   "currentFull": 1.5607,
+   "min": 1.19,
+   "p10": 1.26,
    "median": 1.54,
    "p90": 1.83,
    "max": 1.89,
-   "mean": 1.53,
-   "percentile": 39.8,
-   "score": 60.2
+   "mean": 1.54,
+   "percentile": 50.6,
+   "score": 49.4
   },
   "PCR": {
    "days": 111,
    "current": null,
+   "currentFull": null,
    "min": 3.09,
    "p10": 3.17,
    "median": 22.99,
@@ -63,7 +67,8 @@
   "per_p75": 16.39,
   "low": 170,
   "high": 200,
-  "asOf": "2026-11-20",
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

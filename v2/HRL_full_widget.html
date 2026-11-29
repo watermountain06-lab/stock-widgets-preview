@@ -971,7 +971,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">포장식품 6곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (GIS 값 없음·KHC 값 없음) · 11/20 종가(HRL 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">포장식품 6곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (GIS 값 없음·KHC 값 없음) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1083,8 +1083,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 30%; background: var(--green);"></div><div data-an-bar="hold" style="width: 70%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$25.14</span> <span class="op-sub op-up" data-an="upside">+10.7%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$25.29</span> <span class="op-sub op-up" data-an="upside">+11.3%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1288,60 +1288,60 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '포장식품 6곳 PER 비교 (점수는 S&P500 필수소비재 기준) (GIS 값 없음·KHC 값 없음) · 11/20 종가(HRL 막대는 11/27)',
-    unit: 'PER', max: 75, hrlValue: null,
+    title: '포장식품 6곳 PER 비교 (점수는 S&P500 필수소비재 기준) (GIS 값 없음·KHC 값 없음) · 11/27 종가',
+    unit: 'PER', max: 70, hrlValue: null,
     peers: [
-      { name:'TSN', value:51.3, status:'reference' },
-      { name:'SJM', value:62.5, status:'reference' },
-      { name:'MKC', value:8.6, status:'reference' },
-      { name:'MDLZ', value:20.9, status:'reference' }
+      { name:'TSN', value:49.8, status:'reference' },
+      { name:'SJM', value:57.7, status:'reference' },
+      { name:'MKC', value:9.0, status:'reference' },
+      { name:'MDLZ', value:21.4, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/20 종가(HRL 막대는 11/27)',
+    title: 'PBR 비교 · 11/27 종가',
     unit: 'PBR', max: 5, hrlValue: null,
     peers: [
-      { name:'TSN', value:1.3, status:'reference' },
+      { name:'TSN', value:1.2, status:'reference' },
       { name:'GIS', value:2.6, status:'reference' },
-      { name:'SJM', value:2.5, status:'reference' },
-      { name:'KHC', value:0.8, status:'reference' },
-      { name:'MKC', value:1.8, status:'reference' },
-      { name:'MDLZ', value:3.1, status:'reference' }
+      { name:'SJM', value:2.3, status:'reference' },
+      { name:'KHC', value:0.9, status:'reference' },
+      { name:'MKC', value:1.9, status:'reference' },
+      { name:'MDLZ', value:3.2, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/20 종가(HRL 막대는 11/27)',
+    title: 'PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 5, hrlValue: null,
     peers: [
       { name:'TSN', value:0.4, status:'reference' },
-      { name:'GIS', value:1.0, status:'reference' },
-      { name:'SJM', value:1.6, status:'reference' },
-      { name:'KHC', value:1.2, status:'reference' },
+      { name:'GIS', value:1.1, status:'reference' },
+      { name:'SJM', value:1.5, status:'reference' },
+      { name:'KHC', value:1.3, status:'reference' },
       { name:'MKC', value:1.7, status:'reference' },
       { name:'MDLZ', value:2.1, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 11/20 종가(HRL 막대는 11/27)',
+    title: 'PCR(FCF) 비교 · 11/27 종가',
     unit: 'PCR(FCF)', max: 30, hrlValue: null,
     peers: [
-      { name:'TSN', value:13.5, status:'reference' },
+      { name:'TSN', value:13.1, status:'reference' },
       { name:'GIS', value:12.4, status:'reference' },
       { name:'SJM', value:9.0, status:'reference' },
-      { name:'KHC', value:8.5, status:'reference' },
-      { name:'MKC', value:13.8, status:'reference' },
-      { name:'MDLZ', value:22.9, status:'reference' }
+      { name:'KHC', value:8.9, status:'reference' },
+      { name:'MKC', value:14.4, status:'reference' },
+      { name:'MDLZ', value:23.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (KHC 값 없음) · 11/20 종가(HRL 막대는 11/27)',
+    title: 'EV/EBITDA 비교 (KHC 값 없음) · 11/27 종가',
     unit: 'EV/EBITDA', max: 110, hrlValue: null,
     peers: [
-      { name:'TSN', value:11.8, status:'reference' },
-      { name:'GIS', value:92.3, status:'reference' },
-      { name:'SJM', value:15.2, status:'reference' },
-      { name:'MKC', value:13.8, status:'reference' },
-      { name:'MDLZ', value:15.2, status:'reference' }
+      { name:'TSN', value:11.5, status:'reference' },
+      { name:'GIS', value:92.5, status:'reference' },
+      { name:'SJM', value:14.9, status:'reference' },
+      { name:'MKC', value:14.3, status:'reference' },
+      { name:'MDLZ', value:15.4, status:'reference' }
     ]
   }
 };
@@ -1797,7 +1797,7 @@ const HRL_FUNDAMENTAL = {"ticker": "HRL", "basis": "quarter", "asOf": "2026-07-2
 //
 // 갱신: python3 v2/build_peer_score.py HRL --self v2/HRL_multiples.json --card
 /* VALUATION:BEGIN */
-const HRL_VALUATION = {"peer": {"score": 58.2, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 25.9, "rank": 21, "peers": 27}, {"metric": "pbr", "score": 82.1, "rank": 6, "peers": 28}, {"metric": "psr", "score": 76.7, "rank": 8, "peers": 30}, {"metric": "pcr", "score": 65.5, "rank": 11, "peers": 29}, {"metric": "evebitda", "score": 40.7, "rank": 17, "peers": 27}]}, "self": {"score": 55.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 0.6, "percentile": 99.4, "current": 36.0635, "min": 15.54, "median": 23.62, "max": 37.37, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 89.2, "percentile": 10.8, "current": 1.5942, "min": 1.35, "median": 2.23, "max": 4.21, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 90.4, "percentile": 9.6, "current": 1.0294, "min": 0.87, "median": 1.45, "max": 2.5, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 94.3, "percentile": 5.7, "current": 16.0129, "min": 13.52, "median": 22.1, "max": 59.62, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.9, "percentile": 99.1, "current": 17.1555, "min": 10.96, "median": 15.25, "max": 17.69, "days": 940, "currentNote": null}]}};
+const HRL_VALUATION = {"peer": {"score": 58.2, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 25.9, "rank": 21, "peers": 27}, {"metric": "pbr", "score": 82.1, "rank": 6, "peers": 28}, {"metric": "psr", "score": 76.7, "rank": 8, "peers": 30}, {"metric": "pcr", "score": 65.5, "rank": 11, "peers": 29}, {"metric": "evebitda", "score": 40.7, "rank": 17, "peers": 27}]}, "self": {"score": 55.1, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 0.6, "percentile": 99.4, "current": 36.0635, "min": 15.54, "median": 23.62, "max": 37.37, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 89.2, "percentile": 10.8, "current": 1.5942, "min": 1.35, "median": 2.23, "max": 4.21, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 90.4, "percentile": 9.6, "current": 1.0294, "min": 0.87, "median": 1.45, "max": 2.5, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 94.3, "percentile": 5.7, "current": 16.0129, "min": 13.52, "median": 22.1, "max": 59.62, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.9, "percentile": 99.1, "current": 17.1555, "min": 10.96, "median": 15.25, "max": 17.69, "days": 940, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2085,7 +2085,7 @@ const HRL_ACTIVITY = {"ticker": "HRL", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/hrl/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const HRL_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 10, nTargets: 7, mean: 25.14, median: 24,
+const HRL_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 10, nTargets: 7, mean: 25.29, median: 24,
   low: 23, high: 29, strongBuy: 1, buy: 2, hold: 7, sell: 0, strongSell: 0 };
 (function(){
   const A = HRL_ANALYST, last = (typeof HRL_DAILY !== 'undefined' && HRL_DAILY.length) ? HRL_DAILY[HRL_DAILY.length - 1] : null;

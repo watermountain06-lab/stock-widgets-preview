@@ -1,80 +1,86 @@
 {
  "ticker": "ICE",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 24.01,
+   "current": 25.21,
+   "currentFull": 25.2105,
    "min": 17.89,
    "p10": 20.43,
    "median": 23.14,
    "p90": 29.62,
    "max": 31.89,
-   "mean": 24.79,
-   "percentile": 51.0,
-   "score": 49.0,
+   "mean": 24.74,
+   "percentile": 57.4,
+   "score": 42.6,
    "eps": 7.08
   },
   "PSR": {
    "days": 251,
-   "current": 6.76,
+   "current": 7.1,
+   "currentFull": 7.1002,
    "min": 5.32,
    "p10": 6.07,
    "median": 6.8,
    "p90": 7.47,
    "max": 7.97,
    "mean": 6.81,
-   "percentile": 47.4,
-   "score": 52.6
+   "percentile": 66.5,
+   "score": 33.5
   },
   "PBR": {
    "days": 251,
-   "current": 3.18,
+   "current": 3.34,
+   "currentFull": 3.3363,
    "min": 2.36,
    "p10": 2.69,
    "median": 3.05,
    "p90": 3.3,
    "max": 3.49,
    "mean": 3.03,
-   "percentile": 70.5,
-   "score": 29.5
+   "percentile": 93.6,
+   "score": 6.4
   },
   "PCR": {
    "days": 251,
-   "current": 18.0,
+   "current": 18.9,
+   "currentFull": 18.9029,
    "min": 14.88,
    "p10": 16.73,
-   "median": 18.68,
+   "median": 18.58,
    "p90": 21.76,
    "max": 22.44,
-   "mean": 18.97,
-   "percentile": 41.0,
-   "score": 59.0
+   "mean": 18.96,
+   "percentile": 55.8,
+   "score": 44.2
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 16.17,
+   "current": 16.82,
+   "currentFull": 16.8222,
    "min": 12.86,
    "p10": 14.28,
    "median": 15.8,
    "p90": 17.59,
    "max": 18.66,
-   "mean": 16.0,
-   "percentile": 51.4,
-   "score": 48.6
+   "mean": 15.99,
+   "percentile": 68.9,
+   "score": 31.1
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
   "per_p25": 21.8,
-  "per_p75": 28.39,
-  "low": 150,
+  "per_p75": 28.27,
+  "low": 155,
   "high": 200,
-  "asOf": "2026-11-20",
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

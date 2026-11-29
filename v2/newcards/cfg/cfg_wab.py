@@ -7,7 +7,7 @@ CUR, YO, QO = '2026-09-30', '2025-09-30', '2026-06-30'
 QLABEL, YL, QQL = 'Q3 2026', 'Q3 2025', 'Q2 2026'
 L8 = ['Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026']
 FY_ENDS, FY_LABEL = ('2025-12-31', '2024-12-31'), 'FY2025'
-VOTES, VERDICT = (-1, -1, -2), '고평가'
+VOTES, VERDICT = (-1, 0, -2), '고평가'
 CO = 'Wabtec'
 S_ = 'https://www.sec.gov/Archives/edgar/data/943452/'
 SEC = S_
@@ -53,8 +53,8 @@ NEWS = [
     ('neutral', '2026년 2월 10일 — 철도 연결기 회사 Dellner Couplers 인수 완료', '2026-02-10',
      '약 $1.05B — 2025년 7월 Evident 검사 기술(약 $1.8B), 12월 Frauscher(철도 신호)에 이은 세 번째 인수(별도 8-K 없음, 10-Q 인수 주석)', 'tenq', 'Wabtec Q3 2026 10-Q (SEC)'),
 ]
-ANALYST = {'rating': 'Strong Buy', 'n': 12, 'nt': 6, 'mean': 331, 'median': 332, 'low': 315, 'high': 355, 'sb': 9, 'b': 1, 'h': 2, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-11-23'
+ANALYST = {'rating': 'Strong Buy', 'n': 12, 'nt': 9, 'mean': 318.22, 'median': 320, 'low': 285, 'high': 355, 'sb': 9, 'b': 1, 'h': 2, 's': 0, 'ss': 0}
+ANALYST_ASOF = '2026-11-29'
 
 
 # ── 자동 카드 — 부문 2개(수동 지도). 원문 대조: Q3 2026 2,237/883(2026-10-23) ──

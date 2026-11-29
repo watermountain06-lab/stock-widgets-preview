@@ -537,7 +537,7 @@ Chart.overrides.doughnut.animation = false;
   <div class="header-meta" style="grid-template-columns:repeat(4,1fr);">
     <div class="meta-item">
       <span class="meta-label">종합 평가 (밸류에이션)</span>
-      <span class="meta-value" data-verdict style="font-size:22px;color:var(--red);">고평가</span>
+      <span class="meta-value" data-verdict style="font-size:22px;color:var(--gold);">적정~고평가</span>
     </div>
     <div class="meta-item">
       <span class="meta-label">현재가 요구 성장 (5년 · 실제 5년 연 1.3%)</span>
@@ -569,9 +569,9 @@ Chart.overrides.doughnut.animation = false;
       <div class="logic-head"><span class="logic-tag">기본적 분석 <span class="logic-denom">재무제표</span></span><span class="logic-verdict" id="wtwFundVerdict">보통</span></div>
       <div class="logic-score" id="wtwFundScore">54.1<span class="logic-denom">/100</span></div>
     </div>
-    <div class="logic-box logic-neutral" id="wtwPeerBox">
-      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="wtwPeerVerdict">중간</span></div>
-      <div class="logic-score" id="wtwPeerScore">67.9<span class="logic-denom">/100</span></div>
+    <div class="logic-box logic-positive" id="wtwPeerBox">
+      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="wtwPeerVerdict">싼 편</span></div>
+      <div class="logic-score" id="wtwPeerScore">70.7<span class="logic-denom">/100</span></div>
     </div>
     <div class="logic-box logic-negative" id="wtwSelfBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="wtwSelfVerdict">비싼 편</span></div>
@@ -891,17 +891,17 @@ Chart.overrides.doughnut.animation = false;
   <div class="section-title">밸류에이션 (Valuation Multiples) — 현재가 <span data-vs="price">$359.85</span></div>
 
   <div class="card val-summary">
-    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>고평가</span><span class="vs-asof"><span data-vs="asof">2026.11.27</span> 종가 기준</span></div>
+    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>적정~고평가</span><span class="vs-asof"><span data-vs="asof">2026.11.27</span> 종가 기준</span></div>
     <div class="vs-table-wrap"><div class="vs-table" id="valComp">
       <div></div><div></div><div class="vc-head">PER</div><div class="vc-head">PBR</div><div class="vc-head">PSR</div><div class="vc-head">PCR</div><div class="vc-head">EV/EBITDA</div><div></div>
       <div class="vs-name" title="지난 5년 WTW 자신의 배수보다 지금이 얼마나 낮은가. 높을수록 싸다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">24.4</div><div class="sc-tile lost" data-vc="self" data-m="per">46</div><div class="sc-tile low" data-vc="self" data-m="pbr">3</div><div class="sc-tile low" data-vc="self" data-m="psr">12</div><div class="sc-tile low" data-vc="self" data-m="pcr">3</div><div class="sc-tile lost" data-vc="self" data-m="evebitda">58</div><div class="vs-pill high" data-vs-pill="self">비싸다</div>
       <div class="vs-name" title="회사가 앞으로 벌어들일 현금만으로 계산한 주당 가치(기본 시나리오).">현금흐름 (내재가치)</div><div class="vs-val" data-vs="dcf">$161</div><div class="vs-note">현재가 <span data-vs="price">$359.85</span> 대비 <strong data-vs="upside">−55.4%</strong> · 기본 시나리오</div><div class="vs-pill-wrap"><div class="vs-pill high" data-vs-pill="dcf" title="현재가 ÷ 기본 내재가치 = 2.24
 시나리오 범위: 2.10 ~ 10.27(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 보험 중개사와 결제·거래소·금융 데이터 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">67.9</div><div class="sc-tile" data-vc="peer" data-m="per">81</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">52</div><div class="sc-tile" data-vc="peer" data-m="psr">77</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">62</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">67</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
+      <div class="vs-name" title="S&amp;P500 보험 중개사와 결제·거래소·금융 데이터 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">70.7</div><div class="sc-tile" data-vc="peer" data-m="per">86</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">52</div><div class="sc-tile" data-vc="peer" data-m="psr">77</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">62</div><div class="sc-tile" data-vc="peer" data-m="evebitda">76</div><div class="vs-pill" data-vs-pill="peer">싸다</div>
     </div></div>
-    <div class="vs-premise">PER 22.0배(4.2년 중앙값 21.3배)로 자기 이력 24.4점(비싸다), 동종업 67.9점(중간)이다. <strong>현금흐름 내재가치(기본 $160.66)는 현재가의 45%다</strong>.</div>
-    <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 −1 · 동종업 0 · 현금흐름 −2, 합계 −3 “고평가”이다. 현금흐름 내재가치(기본 $160.66)는 현재가의 45%다. 현재가를 정당화하려면 영업이익률이 38.2%까지 올라야 한다(최근 4분기 22.0%, 5년 중앙값 14.4%). 내재가치에서 차입금·금융리스 $6.5B를 빼고 현금·단기투자 $2.0B를 더한다. 자기 이력의 PCR은 FY2025 10-K(2026년 2월 25일) 뒤만 계산된다 — 그 전 설비투자가 회사 고유 태그로 나뉘어 있다가 한 줄로 합쳐져(소급 재분류) SEC 요약 자료에서 이어지지 않는다. 10-K가 연간 총 EPS를 중단영업 EPS 태그에도 붙여 두어(실제 중단영업은 없다) 4분기 EPS는 보도자료 값을 쓴다. 보수 시나리오가 낮은 것은 5년 영업이익률 중앙값에 2024년 TRANZACT 손상·처분손실이 들어 있고 최근 1년 인수 지출을 재투자로 세기 때문이다.</div>
+    <div class="vs-premise">PER 22.0배(4.2년 중앙값 21.3배)로 자기 이력 24.4점(비싸다), 동종업 70.7점(싸다)이다. <strong>현금흐름 내재가치(기본 $160.66)는 현재가의 45%다</strong>.</div>
+    <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 −1 · 동종업 +1 · 현금흐름 −2, 합계 −2 “적정~고평가”이다. 현금흐름 내재가치(기본 $160.66)는 현재가의 45%다. 현재가를 정당화하려면 영업이익률이 38.2%까지 올라야 한다(최근 4분기 22.0%, 5년 중앙값 14.4%). 내재가치에서 차입금·금융리스 $6.5B를 빼고 현금·단기투자 $2.0B를 더한다. 자기 이력의 PCR은 FY2025 10-K(2026년 2월 25일) 뒤만 계산된다 — 그 전 설비투자가 회사 고유 태그로 나뉘어 있다가 한 줄로 합쳐져(소급 재분류) SEC 요약 자료에서 이어지지 않는다. 10-K가 연간 총 EPS를 중단영업 EPS 태그에도 붙여 두어(실제 중단영업은 없다) 4분기 EPS는 보도자료 값을 쓴다. 보수 시나리오가 낮은 것은 5년 영업이익률 중앙값에 2024년 TRANZACT 손상·처분손실이 들어 있고 최근 1년 인수 지출을 재투자로 세기 때문이다.</div>
   </div>
 
   <div class="grid-2">
@@ -970,7 +970,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/20 종가(WTW 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -984,8 +984,8 @@ Chart.overrides.doughnut.animation = false;
 
   <div class="card">
     <div class="card-title">종합 해석</div>
-    <div class="verdict-summary-head">지배적 내러티브 · Q3 2026 매출 $2.5B(+7.5%), 영업이익률 17.4%(1년 전 18.3%). 주가는 1년 새 +12%<span class="tag">배수 비싼 쪽·매출 성장 비슷</span></div>
-    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 −1 · 동종업 0 · 현금흐름 −2, 합계 −3 “고평가”이다. 현금흐름 내재가치(기본 $160.66)는 현재가의 45%다.</div>
+    <div class="verdict-summary-head">지배적 내러티브 · Q3 2026 매출 $2.5B(+7.5%), 영업이익률 17.4%(1년 전 18.3%). 주가는 1년 새 +12%<span class="tag">배수 싼 쪽·매출 성장 비슷</span></div>
+    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 −1 · 동종업 +1 · 현금흐름 −2, 합계 −2 “적정~고평가”이다. 현금흐름 내재가치(기본 $160.66)는 현재가의 45%다.</div>
     <div class="verdict-summary-next">🔍 다음 확인 포인트 · 2027년 2월 2일 무렵 (예상) Q4 2026 실적 공시.</div>
   </div>
 
@@ -1060,13 +1060,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">21명 · 목표가 17</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">21명 · 목표가 18</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">14</span> · 유지 <span data-an="hold">7</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 66.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 33.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
-        <span class="op-val"><span data-an="mean">$378.12</span> <span class="op-sub op-up" data-an="upside">+5.1%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-val"><span data-an="mean">$376</span> <span class="op-sub op-up" data-an="upside">+4.5%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1270,62 +1270,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/20 종가(WTW 막대는 11/27)',
-    unit: 'PER', max: 50, wtwValue: null,
+    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/27 종가',
+    unit: 'PER', max: 55, wtwValue: null,
     peers: [
-      { name:'AJG', value:42.7, status:'reference' },
-      { name:'AON', value:24.1, status:'reference' },
-      { name:'MRSH', value:24.7, status:'reference' },
-      { name:'BRO', value:23.1, status:'reference' },
-      { name:'SPGI', value:25.8, status:'reference' },
-      { name:'MCO', value:28.4, status:'reference' }
+      { name:'AJG', value:44.7, status:'reference' },
+      { name:'AON', value:25.2, status:'reference' },
+      { name:'MRSH', value:26.1, status:'reference' },
+      { name:'BRO', value:24.8, status:'reference' },
+      { name:'SPGI', value:27.1, status:'reference' },
+      { name:'MCO', value:29.7, status:'reference' }
     ]
   },
   pbr: {
-    title: '보험 중개·금융 데이터 PBR 비교 · 11/20 종가(WTW 막대는 11/27)',
+    title: '보험 중개·금융 데이터 PBR 비교 · 11/27 종가',
     unit: 'PBR', max: 30, wtwValue: null,
     peers: [
-      { name:'AJG', value:3.0, status:'reference' },
-      { name:'AON', value:7.0, status:'reference' },
-      { name:'MRSH', value:6.7, status:'reference' },
-      { name:'BRO', value:1.9, status:'reference' },
-      { name:'SPGI', value:6.5, status:'reference' },
-      { name:'MCO', value:24.6, status:'reference' }
+      { name:'AJG', value:3.1, status:'reference' },
+      { name:'AON', value:7.3, status:'reference' },
+      { name:'MRSH', value:7.1, status:'reference' },
+      { name:'BRO', value:2.1, status:'reference' },
+      { name:'SPGI', value:6.8, status:'reference' },
+      { name:'MCO', value:25.7, status:'reference' }
     ]
   },
   psr: {
-    title: '보험 중개·금융 데이터 PSR 비교 · 11/20 종가(WTW 막대는 11/27)',
+    title: '보험 중개·금융 데이터 PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 15, wtwValue: null,
     peers: [
-      { name:'AJG', value:4.4, status:'reference' },
-      { name:'AON', value:4.0, status:'reference' },
-      { name:'MRSH', value:3.5, status:'reference' },
-      { name:'BRO', value:3.5, status:'reference' },
-      { name:'SPGI', value:8.0, status:'reference' },
-      { name:'MCO', value:9.8, status:'reference' }
+      { name:'AJG', value:4.6, status:'reference' },
+      { name:'AON', value:4.2, status:'reference' },
+      { name:'MRSH', value:3.6, status:'reference' },
+      { name:'BRO', value:3.8, status:'reference' },
+      { name:'SPGI', value:8.4, status:'reference' },
+      { name:'MCO', value:10.3, status:'reference' }
     ]
   },
   pcr: {
-    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 11/20 종가(WTW 막대는 11/27)',
+    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 11/27 종가',
     unit: 'PCR(FCF)', max: 35, wtwValue: null,
     peers: [
-      { name:'AJG', value:24.8, status:'reference' },
-      { name:'AON', value:21.6, status:'reference' },
-      { name:'MRSH', value:23.6, status:'reference' },
-      { name:'BRO', value:16.3, status:'reference' },
-      { name:'SPGI', value:24.2, status:'reference' },
-      { name:'MCO', value:27.0, status:'reference' }
+      { name:'AJG', value:26.0, status:'reference' },
+      { name:'AON', value:22.6, status:'reference' },
+      { name:'MRSH', value:25.0, status:'reference' },
+      { name:'BRO', value:17.5, status:'reference' },
+      { name:'SPGI', value:25.4, status:'reference' },
+      { name:'MCO', value:28.3, status:'reference' }
     ]
   },
   evebitda: {
-    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 11/20 종가(WTW 막대는 11/27)',
+    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 11/27 종가',
     unit: 'EV/EBITDA', max: 25, wtwValue: null,
     peers: [
-      { name:'AJG', value:19.7, status:'reference' },
-      { name:'AON', value:15.1, status:'reference' },
-      { name:'MRSH', value:16.7, status:'reference' },
-      { name:'BRO', value:13.2, status:'reference' },
-      { name:'MCO', value:20.8, status:'reference' }
+      { name:'AJG', value:20.5, status:'reference' },
+      { name:'AON', value:15.7, status:'reference' },
+      { name:'MRSH', value:17.5, status:'reference' },
+      { name:'BRO', value:14.0, status:'reference' },
+      { name:'MCO', value:21.6, status:'reference' }
     ]
   }
 };
@@ -1452,7 +1452,7 @@ const DCF_RULE_TEXT = '0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이�
 //       python3 v2/build_fundamental_score.py WTW
 const WTW_SCORES = {
   fundamental: 54.1,   // 재무건전성 + 성장·수익성 (밸류에이션 축 제외)
-  peer: 67.9,          // S&P500 보험 중개 + 결제·거래소·금융 데이터 대비 배수 순위 (v2/peer_universe/brokers_fees.json)
+  peer: 70.7,          // S&P500 보험 중개 + 결제·거래소·금융 데이터 대비 배수 순위 (v2/peer_universe/brokers_fees.json)
   selfHistory: 24.4,   // 자기 5년 배수 분포 백분위 (2021-11-29 ~ 2026-11-27)
   asOf: "2026-11-27",
   fundamentalAsOf: "2026-09-30",   // Q3 2026 10-Q
@@ -1783,7 +1783,7 @@ const WTW_FUNDAMENTAL = {"ticker": "WTW", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py WTW --self v2/WTW_multiples.json --card
 /* VALUATION:BEGIN */
-const WTW_VALUATION = {"peer": {"score": 67.9, "sector": "Financials (S&P500 24종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "per", "score": 81.0, "rank": 5, "peers": 21}, {"metric": "pbr", "score": 52.4, "rank": 11, "peers": 21}, {"metric": "psr", "score": 77.3, "rank": 6, "peers": 22}, {"metric": "pcr", "score": 61.9, "rank": 9, "peers": 21}, {"metric": "evebitda", "score": 66.7, "rank": 8, "peers": 21}]}, "self": {"score": 24.4, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 46.2, "percentile": 53.8, "current": 21.9555, "min": 12.19, "median": 21.32, "max": 239.68, "days": 1069, "currentNote": null}, {"metric": "pbr", "score": 2.8, "percentile": 97.2, "current": 4.2741, "min": 1.93, "median": 2.9, "max": 4.47, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 12.0, "percentile": 88.0, "current": 3.2299, "min": 2.27, "median": 2.9, "max": 3.48, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 2.6, "percentile": 97.4, "current": 19.0384, "min": 14.59, "median": 17.55, "max": 19.29, "days": 192, "currentNote": null}, {"metric": "evebitda", "score": 58.2, "percentile": 41.8, "current": 14.0468, "min": 8.02, "median": 15.53, "max": 38.43, "days": 1255, "currentNote": null}]}};
+const WTW_VALUATION = {"peer": {"score": 70.7, "sector": "Financials (S&P500 24종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 85.7, "rank": 4, "peers": 21}, {"metric": "pbr", "score": 52.4, "rank": 11, "peers": 21}, {"metric": "psr", "score": 77.3, "rank": 6, "peers": 22}, {"metric": "pcr", "score": 61.9, "rank": 9, "peers": 21}, {"metric": "evebitda", "score": 76.2, "rank": 6, "peers": 21}]}, "self": {"score": 24.4, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 46.2, "percentile": 53.8, "current": 21.9555, "min": 12.19, "median": 21.32, "max": 239.68, "days": 1069, "currentNote": null}, {"metric": "pbr", "score": 2.8, "percentile": 97.2, "current": 4.2741, "min": 1.93, "median": 2.9, "max": 4.47, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 12.0, "percentile": 88.0, "current": 3.2299, "min": 2.27, "median": 2.9, "max": 3.48, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 2.6, "percentile": 97.4, "current": 19.0384, "min": 14.59, "median": 17.55, "max": 19.29, "days": 192, "currentNote": null}, {"metric": "evebitda", "score": 58.2, "percentile": 41.8, "current": 14.0468, "min": 8.02, "median": 15.53, "max": 38.43, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2071,7 +2071,7 @@ const WTW_ACTIVITY = {"ticker": "WTW", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/wtw/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const WTW_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 17, mean: 378.12, median: 380,
+const WTW_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 18, mean: 376, median: 380,
   low: 332, high: 455, strongBuy: 12, buy: 2, hold: 7, sell: 0, strongSell: 0 };
 (function(){
   const A = WTW_ANALYST, last = (typeof WTW_DAILY !== 'undefined' && WTW_DAILY.length) ? WTW_DAILY[WTW_DAILY.length - 1] : null;

@@ -1,70 +1,75 @@
 {
  "ticker": "ALLE",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 22.87,
+   "current": 23.88,
+   "currentFull": 23.8817,
    "min": 17.17,
    "p10": 18.08,
    "median": 20.4,
-   "p90": 22.71,
+   "p90": 23.22,
    "max": 24.33,
-   "mean": 20.57,
-   "percentile": 90.0,
-   "score": 10.0,
+   "mean": 20.59,
+   "percentile": 96.0,
+   "score": 4.0,
    "eps": 8.03
   },
   "PSR": {
    "days": 251,
-   "current": 3.53,
+   "current": 3.68,
+   "currentFull": 3.6827,
    "min": 2.6,
    "p10": 2.73,
    "median": 3.11,
-   "p90": 3.59,
+   "p90": 3.61,
    "max": 3.89,
-   "mean": 3.18,
-   "percentile": 82.1,
-   "score": 17.9
+   "mean": 3.19,
+   "percentile": 95.2,
+   "score": 4.8
   },
   "PBR": {
    "days": 251,
-   "current": 7.13,
+   "current": 7.44,
+   "currentFull": 7.4435,
    "min": 5.14,
    "p10": 5.41,
    "median": 6.24,
-   "p90": 7.32,
+   "p90": 7.35,
    "max": 7.95,
    "mean": 6.4,
-   "percentile": 77.7,
-   "score": 22.3
+   "percentile": 95.2,
+   "score": 4.8
   },
   "PCR": {
    "days": 251,
-   "current": 20.92,
+   "current": 21.85,
+   "currentFull": 21.8547,
    "min": 15.82,
    "p10": 16.66,
    "median": 19.68,
-   "p90": 21.25,
+   "p90": 21.34,
    "max": 22.74,
-   "mean": 19.29,
-   "percentile": 82.9,
-   "score": 17.1
+   "mean": 19.31,
+   "percentile": 95.2,
+   "score": 4.8
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 15.77,
+   "current": 16.4,
+   "currentFull": 16.4005,
    "min": 12.55,
    "p10": 13.13,
    "median": 14.44,
-   "p90": 16.52,
+   "p90": 16.47,
    "max": 17.92,
    "mean": 14.84,
-   "percentile": 70.5,
-   "score": 29.5
+   "percentile": 87.3,
+   "score": 12.7
   }
  },
  "perBasis": "diluted",
@@ -72,9 +77,10 @@
  "fairBand": {
   "per_p25": 19.17,
   "per_p75": 21.87,
-  "low": 150,
-  "high": 180,
-  "asOf": "2026-11-20",
+  "low": 155,
+  "high": 175,
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

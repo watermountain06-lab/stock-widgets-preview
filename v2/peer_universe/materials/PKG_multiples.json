@@ -1,80 +1,86 @@
 {
  "ticker": "PKG",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 30.37,
+   "current": 32.58,
+   "currentFull": 32.585,
    "min": 19.47,
-   "p10": 21.06,
-   "median": 26.93,
-   "p90": 32.29,
+   "p10": 21.35,
+   "median": 27.06,
+   "p90": 32.37,
    "max": 33.61,
-   "mean": 26.86,
-   "percentile": 76.5,
-   "score": 23.5,
+   "mean": 27.04,
+   "percentile": 92.0,
+   "score": 8.0,
    "eps": 7.71
   },
   "PSR": {
    "days": 251,
-   "current": 2.12,
+   "current": 2.28,
+   "currentFull": 2.2787,
    "min": 1.96,
-   "p10": 2.08,
-   "median": 2.2,
+   "p10": 2.09,
+   "median": 2.21,
    "p90": 2.39,
    "max": 2.53,
    "mean": 2.22,
-   "percentile": 24.3,
-   "score": 75.7
+   "percentile": 71.7,
+   "score": 28.3
   },
   "PBR": {
    "days": 251,
-   "current": 4.34,
+   "current": 4.66,
+   "currentFull": 4.6579,
    "min": 3.64,
-   "p10": 3.94,
-   "median": 4.38,
+   "p10": 3.95,
+   "median": 4.39,
    "p90": 4.78,
    "max": 4.97,
-   "mean": 4.36,
-   "percentile": 42.6,
-   "score": 57.4
+   "mean": 4.37,
+   "percentile": 83.7,
+   "score": 16.3
   },
   "PCR": {
    "days": 251,
-   "current": 30.39,
+   "current": 32.6,
+   "currentFull": 32.6001,
    "min": 23.89,
-   "p10": 25.45,
-   "median": 27.93,
-   "p90": 30.76,
+   "p10": 25.59,
+   "median": 27.99,
+   "p90": 30.9,
    "max": 33.01,
-   "mean": 28.13,
-   "percentile": 84.9,
-   "score": 15.1
+   "mean": 28.24,
+   "percentile": 98.4,
+   "score": 1.6
   },
   "EV/EBITDA": {
    "days": 251,
-   "current": 12.73,
+   "current": 13.53,
+   "currentFull": 13.5261,
    "min": 11.39,
-   "p10": 12.13,
-   "median": 13.13,
+   "p10": 12.23,
+   "median": 13.14,
    "p90": 14.13,
    "max": 14.64,
-   "mean": 13.12,
-   "percentile": 28.3,
-   "score": 71.7
+   "mean": 13.14,
+   "percentile": 72.1,
+   "score": 27.9
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 24.14,
-  "per_p75": 30.26,
-  "low": 190,
-  "high": 230,
-  "asOf": "2026-11-20",
+  "per_p25": 24.18,
+  "per_p75": 30.36,
+  "low": 185,
+  "high": 235,
+  "unit": 5,
+  "asOf": "2026-11-27",
   "basis": "diluted"
  }
 }

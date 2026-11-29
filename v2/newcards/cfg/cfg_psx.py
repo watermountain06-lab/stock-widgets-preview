@@ -12,7 +12,7 @@ CUR, YO, QO = '2026-06-30', '2025-06-30', '2026-03-31'
 QLABEL, YL, QQL = 'Q2 2026', 'Q2 2025', 'Q1 2026'
 L8 = ['Q3 2024', 'Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026']
 FY_ENDS, FY_LABEL = ('2025-12-31', '2024-12-31'), 'FY2025'
-VOTES, VERDICT = (0, 0, -1), '적정~고평가'
+VOTES, VERDICT = (0, 1, -1), '적정'
 CO = 'Phillips 66'
 S_ = 'https://www.sec.gov/Archives/edgar/data/1534701/'
 SEC = S_
@@ -59,8 +59,8 @@ NEWS = [
      '2056년 만기 A종 $1.0B(연 5.875%)·B종 $1.0B(연 6.200%)', 'notes', 'Phillips 66 공시 (SEC 8-K)'),
 ]
 # fetch_analyst.py가 채운다(한 줄 dict, 줄 뒤 주석 금지)
-ANALYST = {'rating': 'Buy', 'n': 20, 'nt': 17, 'mean': 290.65, 'median': 297, 'low': 220, 'high': 346, 'sb': 8, 'b': 3, 'h': 8, 's': 1, 'ss': 0}
-ANALYST_ASOF = '2026-11-23'
+ANALYST = {'rating': 'Buy', 'n': 20, 'nt': 20, 'mean': 274.05, 'median': 290, 'low': 151, 'high': 346, 'sb': 8, 'b': 3, 'h': 8, 's': 1, 'ss': 0}
+ANALYST_ASOF = '2026-11-29'
 
 
 # ── 자동 카드 — 부문 지도는 seg_map_propose.py 1판(손 표와 일치). 원문 대조: 10-Q 부문 표 외부 고객 매출 Q2 2026 31,297/13,618/5,231/849, 본사 9, 화학 0(CPChem 지분법) — 화학은 ignore(2026-10-13) ──

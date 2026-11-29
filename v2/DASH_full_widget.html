@@ -973,7 +973,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">플랫폼·소비 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 11/20 종가(DASH 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">플랫폼·소비 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1080,7 +1080,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 87.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 12.2%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$249.28</span> <span class="op-sub op-up" data-an="upside">+48.5%</span></span>
       </div>
       <div class="op-cell">
@@ -1285,58 +1285,58 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '플랫폼·소비 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 11/20 종가(DASH 막대는 11/27)',
+    title: '플랫폼·소비 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 11/27 종가',
     unit: 'PER', max: 80, dashValue: null,
     peers: [
-      { name:'ABNB', value:31.9, status:'reference' },
-      { name:'BKNG', value:15.7, status:'reference' },
-      { name:'AMZN', value:32.8, status:'reference' },
-      { name:'EXPE', value:13.7, status:'reference' },
-      { name:'CMG', value:33.2, status:'reference' },
-      { name:'MCD', value:21.6, status:'reference' }
+      { name:'ABNB', value:33.5, status:'reference' },
+      { name:'BKNG', value:16.3, status:'reference' },
+      { name:'AMZN', value:33.8, status:'reference' },
+      { name:'EXPE', value:15.4, status:'reference' },
+      { name:'CMG', value:34.9, status:'reference' },
+      { name:'MCD', value:23.0, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (BKNG 값 없음·MCD 값 없음) · 11/20 종가(DASH 막대는 11/27)',
+    title: 'PBR 비교 (BKNG 값 없음·MCD 값 없음) · 11/27 종가',
     unit: 'PBR', max: 25, dashValue: null,
     peers: [
-      { name:'ABNB', value:10.9, status:'reference' },
-      { name:'AMZN', value:4.3, status:'reference' },
-      { name:'EXPE', value:16.9, status:'reference' },
-      { name:'CMG', value:18.3, status:'reference' }
+      { name:'ABNB', value:11.5, status:'reference' },
+      { name:'AMZN', value:4.5, status:'reference' },
+      { name:'EXPE', value:17.7, status:'reference' },
+      { name:'CMG', value:19.2, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/20 종가(DASH 막대는 11/27)',
+    title: 'PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 10, dashValue: null,
     peers: [
-      { name:'ABNB', value:7.3, status:'reference' },
-      { name:'BKNG', value:3.8, status:'reference' },
-      { name:'AMZN', value:3.4, status:'reference' },
-      { name:'EXPE', value:1.7, status:'reference' },
-      { name:'CMG', value:3.5, status:'reference' },
-      { name:'MCD', value:6.9, status:'reference' }
+      { name:'ABNB', value:7.7, status:'reference' },
+      { name:'BKNG', value:4.0, status:'reference' },
+      { name:'AMZN', value:3.5, status:'reference' },
+      { name:'EXPE', value:1.8, status:'reference' },
+      { name:'CMG', value:3.7, status:'reference' },
+      { name:'MCD', value:7.2, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (ABNB 값 없음·AMZN 적자) · 11/20 종가(DASH 막대는 11/27)',
-    unit: 'PCR(FCF)', max: 35, dashValue: null,
+    title: 'PCR(FCF) 비교 (ABNB 값 없음·AMZN 적자) · 11/27 종가',
+    unit: 'PCR(FCF)', max: 40, dashValue: null,
     peers: [
-      { name:'BKNG', value:11.7, status:'reference' },
-      { name:'EXPE', value:7.4, status:'reference' },
-      { name:'CMG', value:29.8, status:'reference' },
-      { name:'MCD', value:25.7, status:'reference' }
+      { name:'BKNG', value:12.1, status:'reference' },
+      { name:'EXPE', value:7.8, status:'reference' },
+      { name:'CMG', value:31.3, status:'reference' },
+      { name:'MCD', value:26.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (ABNB 값 없음) · 11/20 종가(DASH 막대는 11/27)',
+    title: 'EV/EBITDA 비교 (ABNB 값 없음) · 11/27 종가',
     unit: 'EV/EBITDA', max: 40, dashValue: null,
     peers: [
-      { name:'BKNG', value:11.4, status:'reference' },
-      { name:'AMZN', value:14.9, status:'reference' },
-      { name:'EXPE', value:7.8, status:'reference' },
-      { name:'CMG', value:20.2, status:'reference' },
-      { name:'MCD', value:15.3, status:'reference' }
+      { name:'BKNG', value:11.8, status:'reference' },
+      { name:'AMZN', value:15.3, status:'reference' },
+      { name:'EXPE', value:8.2, status:'reference' },
+      { name:'CMG', value:21.2, status:'reference' },
+      { name:'MCD', value:15.7, status:'reference' }
     ]
   }
 };
@@ -2086,7 +2086,7 @@ const DASH_ACTIVITY = {"ticker": "DASH", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/dash/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const DASH_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 41, nTargets: 36, mean: 249.28, median: 250,
+const DASH_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 41, nTargets: 36, mean: 249.28, median: 250,
   low: 185, high: 350, strongBuy: 28, buy: 8, hold: 5, sell: 0, strongSell: 0 };
 (function(){
   const A = DASH_ANALYST, last = (typeof DASH_DAILY !== 'undefined' && DASH_DAILY.length) ? DASH_DAILY[DASH_DAILY.length - 1] : null;

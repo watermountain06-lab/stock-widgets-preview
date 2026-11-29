@@ -972,7 +972,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">식품·농산물 6곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) · 11/20 종가(BG 막대는 11/27)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">식품·농산물 6곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) · 11/27 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1066,7 +1066,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 88.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 11.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-23</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
         <span class="op-val"><span data-an="mean">$142</span> <span class="op-sub op-up" data-an="upside">+55.4%</span></span>
       </div>
       <div class="op-cell">
@@ -1271,63 +1271,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '식품·농산물 6곳 PER 비교 (점수는 S&P500 필수소비재 기준) · 11/20 종가(BG 막대는 11/27)',
+    title: '식품·농산물 6곳 PER 비교 (점수는 S&P500 필수소비재 기준) · 11/27 종가',
     unit: 'PER', max: 40, bgValue: null,
     peers: [
-      { name:'ADM', value:13.1, status:'reference' },
-      { name:'MDLZ', value:20.9, status:'reference' },
-      { name:'SYY', value:20.8, status:'reference' },
-      { name:'PEP', value:17.7, status:'reference' },
-      { name:'KDP', value:32.0, status:'reference' },
-      { name:'HSY', value:19.9, status:'reference' }
+      { name:'ADM', value:13.2, status:'reference' },
+      { name:'MDLZ', value:24.8, status:'reference' },
+      { name:'SYY', value:22.8, status:'reference' },
+      { name:'PEP', value:18.9, status:'reference' },
+      { name:'KDP', value:32.5, status:'reference' },
+      { name:'HSY', value:20.7, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/20 종가(BG 막대는 11/27)',
+    title: 'PBR 비교 · 11/27 종가',
     unit: 'PBR', max: 15, bgValue: null,
     peers: [
-      { name:'ADM', value:1.3, status:'reference' },
-      { name:'MDLZ', value:3.1, status:'reference' },
-      { name:'SYY', value:9.5, status:'reference' },
-      { name:'PEP', value:8.6, status:'reference' },
+      { name:'ADM', value:1.4, status:'reference' },
+      { name:'MDLZ', value:3.2, status:'reference' },
+      { name:'SYY', value:10.2, status:'reference' },
+      { name:'PEP', value:8.8, status:'reference' },
       { name:'KDP', value:1.9, status:'reference' },
-      { name:'HSY', value:7.3, status:'reference' }
+      { name:'HSY', value:7.6, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/20 종가(BG 막대는 11/27)',
+    title: 'PSR 비교 · 11/27 종가',
     unit: 'PSR(TTM)', max: 5, bgValue: null,
     peers: [
       { name:'ADM', value:0.4, status:'reference' },
       { name:'MDLZ', value:2.1, status:'reference' },
       { name:'SYY', value:0.5, status:'reference' },
-      { name:'PEP', value:1.9, status:'reference' },
-      { name:'KDP', value:2.0, status:'reference' },
-      { name:'HSY', value:2.9, status:'reference' }
+      { name:'PEP', value:2.0, status:'reference' },
+      { name:'KDP', value:2.1, status:'reference' },
+      { name:'HSY', value:3.0, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 11/20 종가(BG 막대는 11/27)',
+    title: 'PCR(FCF) 비교 · 11/27 종가',
     unit: 'PCR(FCF)', max: 110, bgValue: null,
     peers: [
-      { name:'ADM', value:92.1, status:'reference' },
-      { name:'MDLZ', value:22.9, status:'reference' },
-      { name:'SYY', value:17.6, status:'reference' },
-      { name:'PEP', value:18.3, status:'reference' },
-      { name:'KDP', value:20.4, status:'reference' },
-      { name:'HSY', value:16.8, status:'reference' }
+      { name:'ADM', value:93.3, status:'reference' },
+      { name:'MDLZ', value:23.4, status:'reference' },
+      { name:'SYY', value:18.7, status:'reference' },
+      { name:'PEP', value:18.8, status:'reference' },
+      { name:'KDP', value:20.7, status:'reference' },
+      { name:'HSY', value:17.5, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/20 종가(BG 막대는 11/27)',
+    title: 'EV/EBITDA 비교 · 11/27 종가',
     unit: 'EV/EBITDA', max: 20, bgValue: null,
     peers: [
-      { name:'ADM', value:9.2, status:'reference' },
-      { name:'MDLZ', value:15.2, status:'reference' },
-      { name:'SYY', value:12.0, status:'reference' },
-      { name:'PEP', value:12.4, status:'reference' },
-      { name:'KDP', value:15.9, status:'reference' },
-      { name:'HSY', value:13.0, status:'reference' }
+      { name:'ADM', value:9.3, status:'reference' },
+      { name:'MDLZ', value:15.4, status:'reference' },
+      { name:'SYY', value:12.6, status:'reference' },
+      { name:'PEP', value:12.7, status:'reference' },
+      { name:'KDP', value:16.1, status:'reference' },
+      { name:'HSY', value:13.5, status:'reference' }
     ]
   }
 };
@@ -1783,7 +1783,7 @@ const BG_FUNDAMENTAL = {"ticker": "BG", "basis": "quarter", "asOf": "2026-09-30"
 //
 // 갱신: python3 v2/build_peer_score.py BG --self v2/BG_multiples.json --card
 /* VALUATION:BEGIN */
-const BG_VALUATION = {"peer": {"score": 69.5, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-11-20", "2026-11-20"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "psr", "score": 100.0, "rank": 1, "peers": 30}, {"metric": "pcr", "score": 0.0, "rank": 31, "peers": 30}, {"metric": "evebitda", "score": 85.2, "rank": 5, "peers": 27}]}, "self": {"score": 56.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 72.2, "current": 15.3613, "min": 6.06, "median": 10.21, "max": 30.49, "days": 695, "currentNote": "per_na"}, {"metric": "pbr", "score": 80.6, "percentile": 19.4, "current": 1.0777, "min": 0.93, "median": 1.35, "max": 1.8, "days": 695, "currentNote": null}, {"metric": "psr", "score": 94.7, "percentile": 5.3, "current": 0.1879, "min": 0.17, "median": 0.25, "max": 0.39, "days": 695, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 8.84, "median": 11.27, "max": 20.69, "days": 128, "currentNote": "negative"}, {"metric": "evebitda", "score": 50.7, "percentile": 49.3, "current": 10.8224, "min": 5.51, "median": 10.93, "max": 17.71, "days": 521, "currentNote": null}]}, "perNA": {"netMargin": 0.0124, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const BG_VALUATION = {"peer": {"score": 69.5, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "psr", "score": 100.0, "rank": 1, "peers": 30}, {"metric": "pcr", "score": 0.0, "rank": 31, "peers": 30}, {"metric": "evebitda", "score": 85.2, "rank": 5, "peers": 27}]}, "self": {"score": 56.5, "window": ["2021-11-29", "2026-11-27"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 72.2, "current": 15.3613, "min": 6.06, "median": 10.21, "max": 30.49, "days": 695, "currentNote": "per_na"}, {"metric": "pbr", "score": 80.6, "percentile": 19.4, "current": 1.0777, "min": 0.93, "median": 1.35, "max": 1.8, "days": 695, "currentNote": null}, {"metric": "psr", "score": 94.7, "percentile": 5.3, "current": 0.1879, "min": 0.17, "median": 0.25, "max": 0.39, "days": 695, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 8.84, "median": 11.27, "max": 20.69, "days": 128, "currentNote": "negative"}, {"metric": "evebitda", "score": 50.7, "percentile": 49.3, "current": 10.8224, "min": 5.51, "median": 10.93, "max": 17.71, "days": 521, "currentNote": null}]}, "perNA": {"netMargin": 0.0124, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2071,7 +2071,7 @@ const BG_ACTIVITY = {"ticker": "BG", "status": "N/A", "reason": "5년 비교 이
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/bg/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const BG_ANALYST = { asOf: '2026-11-23', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 9, nTargets: 7, mean: 142, median: 140,
+const BG_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 9, nTargets: 7, mean: 142, median: 140,
   low: 130, high: 155, strongBuy: 5, buy: 3, hold: 1, sell: 0, strongSell: 0 };
 (function(){
   const A = BG_ANALYST, last = (typeof BG_DAILY !== 'undefined' && BG_DAILY.length) ? BG_DAILY[BG_DAILY.length - 1] : null;

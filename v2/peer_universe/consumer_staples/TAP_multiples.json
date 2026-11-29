@@ -1,59 +1,63 @@
 {
  "ticker": "TAP",
  "window": [
-  "2025-11-21",
-  "2026-11-20"
+  "2025-11-28",
+  "2026-11-27"
  ],
  "multiples": {
   "PER": {
-   "days": 12,
-   "current": 8.17,
+   "days": 16,
+   "current": 8.42,
+   "currentFull": 8.4167,
    "min": 8.17,
-   "p10": 8.24,
-   "median": 8.37,
-   "p90": 8.58,
+   "p10": 8.26,
+   "median": 8.4,
+   "p90": 8.57,
    "max": 8.8,
-   "mean": 8.42,
-   "percentile": 0.0,
+   "mean": 8.41,
+   "percentile": 56.2,
    "score": null,
    "eps": 4.8,
    "currentNote": "per_na"
   },
   "PSR": {
    "days": 251,
-   "current": 0.56,
+   "current": 0.58,
+   "currentFull": 0.5787,
    "min": 0.52,
    "p10": 0.56,
    "median": 0.63,
    "p90": 0.73,
    "max": 0.82,
    "mean": 0.64,
-   "percentile": 9.6,
-   "score": 90.4
+   "percentile": 19.1,
+   "score": 80.9
   },
   "PBR": {
    "days": 251,
-   "current": 0.72,
+   "current": 0.74,
+   "currentFull": 0.7363,
    "min": 0.67,
    "p10": 0.72,
    "median": 0.8,
    "p90": 0.94,
    "max": 1.04,
    "mean": 0.82,
-   "percentile": 8.0,
-   "score": 92.0
+   "percentile": 17.1,
+   "score": 82.9
   },
   "PCR": {
    "days": 251,
-   "current": 6.86,
+   "current": 7.07,
+   "currentFull": 7.0675,
    "min": 6.32,
    "p10": 6.87,
-   "median": 7.7,
+   "median": 7.68,
    "p90": 8.9,
    "max": 9.84,
-   "mean": 7.8,
-   "percentile": 9.6,
-   "score": 90.4
+   "mean": 7.78,
+   "percentile": 19.1,
+   "score": 80.9
   }
  },
  "perBasis": "diluted",

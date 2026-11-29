@@ -15,7 +15,7 @@ CUR, YO, QO = '2026-09-30', '2025-09-30', '2026-06-30'
 QLABEL, YL, QQL = 'Q3 2026', 'Q3 2025', 'Q2 2026'
 L8 = ['Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026']
 FY_ENDS, FY_LABEL = ('2025-12-31', '2024-12-31'), 'FY2025'
-VOTES, VERDICT = (1, 0, -2), '적정~고평가'
+VOTES, VERDICT = (1, 1, -2), '적정'
 CO = 'Brown & Brown'
 S_ = 'https://www.sec.gov/Archives/edgar/data/79282/'
 SEC = S_
@@ -57,7 +57,7 @@ NEWS = [
      '매출 $1.61B(+35.7%, 인수 포함) · 희석 EPS $0.59(1년 전 $0.73) · 조정 EPS $0.93 — 다음 날 주가 −6.9%', 'q4', 'Brown & Brown 실적 보도자료 (SEC 8-K)'),
 ]
 ANALYST = {'rating': 'Buy', 'n': 21, 'nt': 16, 'mean': 75.44, 'median': 76, 'low': 60, 'high': 85, 'sb': 5, 'b': 3, 'h': 12, 's': 0, 'ss': 1}
-ANALYST_ASOF = '2026-11-23'
+ANALYST_ASOF = '2026-11-29'
 
 
 # ── 자동 카드 — 부문 지도는 seg_map_propose.py 1판(영업 부문 Revenues, 손 표와 일치, 2026-11-05) ──

@@ -9,7 +9,7 @@ CUR, YO, QO = '2026-09-30', '2025-09-30', '2026-06-30'
 QLABEL, YL, QQL = 'Q3 2026', 'Q3 2025', 'Q2 2026'
 L8 = ['Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026']
 FY_ENDS, FY_LABEL = ('2025-12-31', '2024-12-31'), 'FY2025'
-VOTES, VERDICT = (1, 0, -2), '적정~고평가'
+VOTES, VERDICT = (1, 1, -2), '적정'
 CO = 'Northrop Grumman'
 S_ = 'https://www.sec.gov/Archives/edgar/data/1133421/'
 SEC = S_
@@ -55,8 +55,8 @@ NEWS = [
     ('neutral', '2025년 10월 21일 — Q3 2025 실적', '2025-10-21',
      '매출 $10.4B(+4%) · 희석 EPS $7.67(1년 전 $7.00) · 2025년 EPS 전망 상향', 'q3_25', 'Northrop Grumman 실적 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Buy', 'n': 26, 'nt': 21, 'mean': 644.71, 'median': 655, 'low': 430, 'high': 815, 'sb': 13, 'b': 3, 'h': 9, 's': 1, 'ss': 0}
-ANALYST_ASOF = '2026-11-23'
+ANALYST = {'rating': 'Buy', 'n': 27, 'nt': 22, 'mean': 646.32, 'median': 662, 'low': 430, 'high': 815, 'sb': 14, 'b': 3, 'h': 9, 's': 1, 'ss': 0}
+ANALYST_ASOF = '2026-11-29'
 
 
 # ── 자동 카드 — 부문 지도는 seg_map_propose.py 1판(부문 4개, 부문 간 거래 포함 총액 — 차감은 SEG_ADJ, TMO와 같은 처리). 원문 대조: Q3 2026 3,575/3,155/2,749/2,307, 1년 전 3,142/3,093/2,698/2,059(2026-10-22) ──

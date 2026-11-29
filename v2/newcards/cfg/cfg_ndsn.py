@@ -8,7 +8,7 @@ CUR, YO, QO = '2026-07-31', '2025-07-31', '2026-04-30'
 QLABEL, YL, QQL = 'Q3 FY26', 'Q3 FY25', 'Q2 FY26'
 L8 = ['Q4 FY24', 'Q1 FY25', 'Q2 FY25', 'Q3 FY25', 'Q4 FY25', 'Q1 FY26', 'Q2 FY26', 'Q3 FY26']
 FY_ENDS, FY_LABEL = ('2025-10-31', '2024-10-31'), 'FY2025'
-VOTES, VERDICT = (-1, -1, -2), '고평가'
+VOTES, VERDICT = (-1, 0, -2), '고평가'
 CO = 'Nordson'
 S_ = 'https://www.sec.gov/Archives/edgar/data/72331/'
 SEC = S_
@@ -48,8 +48,8 @@ NEWS = [
     ('neutral', '2025년 12월 10일 장 마감 뒤 — Q4 FY25 실적', '2025-12-11',
      '매출 $752M · 순이익 $152M · 희석 EPS $2.69(1년 전 $2.12) · FY2025 EPS $8.51', 'q4', 'Nordson 실적 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Buy', 'n': 7, 'nt': 4, 'mean': 364, 'median': 370, 'low': 351, 'high': 375, 'sb': 4, 'b': 0, 'h': 2, 's': 1, 'ss': 0}
-ANALYST_ASOF = '2026-11-23'
+ANALYST = {'rating': 'Buy', 'n': 7, 'nt': 6, 'mean': 341.83, 'median': 360, 'low': 270, 'high': 375, 'sb': 4, 'b': 0, 'h': 2, 's': 1, 'ss': 0}
+ANALYST_ASOF = '2026-11-29'
 
 
 # ── 자동 카드 — 부문 3개(수동 지도, 영업 부문 차원). 원문 대조: Q3 FY26 367.2/230.5/219.9(2026-10-25) ──
