@@ -663,3 +663,19 @@ div.pf-sgline{cursor:default;opacity:.6}
 .pf-tabbar .pf-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
 .pf-tabs button{padding:0 4px;min-height:44px;font-size:13px;white-space:nowrap}
 }
+
+/* 키움 달 매수 카드 묶음 화면(시안 A, 2026-11-30): 살 종목 / 모으는 중 / 이번 달엔 못 삼, 종목 고르기 접는 칸, 주문 내보내기 */
+.pf-ka{display:grid;gap:12px}
+.pf-kasec{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.pf-kahead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.pf-kahead h4{margin:0;font-size:14px;font-weight:800}.pf-kahead .pf-note,.pf-kasec>.pf-note{margin:0}
+.pf-karow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.pf-kasec>.pf-karow+.pf-karow{border-top:1px solid var(--line);padding-top:10px}
+.pf-kamiss{min-height:0}.pf-kasec>.pf-kamiss+.pf-kamiss{border-top:0;padding-top:0}
+.pf-kapair{font-size:14px;white-space:nowrap}.pf-kapair .pf-note{font-size:14px}
+.pf-kasave{display:grid;gap:4px}.pf-kasave .pf-karow{min-height:0}.pf-kasave .pf-note{margin:0}
+.pf-kabar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pf-kabar i{display:block;height:100%;border-radius:4px;background:#5b46c8}
+details.pf-kapick{margin:0;padding:0;border:0;border-radius:0;background:none;display:block}
+details.pf-kapick>summary{cursor:pointer;font-size:13px;font-weight:700;color:#4f3aa8;min-height:44px;display:flex;align-items:center}
+details.pf-kapick[open]{display:grid;gap:14px}
+.pf-exrow{display:flex;justify-content:flex-end;margin-top:4px}.pf-exrow .pf-btn{min-height:44px}
+.pf-exmsg{text-align:right}
+.pf-emnote{margin:0}

@@ -1092,3 +1092,120 @@ test('전략 비교 판: 내 계좌는 맨 앞, 같은 값은 같은 순위, 내
   assert.deepEqual(splitParams({ a: 'x · y' }), { common: [], own: { a: ['x', 'y'] } });
   assert.deepEqual(splitParams({}), { common: [], own: {} });
 });
+
+// ── 키움 1주 단위·종목별 적립(2026-11-29, kiwoom-trader DESIGN E-1) ──
+import { minOrderOf, earmarkOf, earmarkCap } from '../../preview-only-portfolio-home.js';
+
+test('적립 없음: earmark·minOf를 안 주거나 비우면 결과가 예전과 똑같다', () => {
+  const cases = [
+    { cands: ['A', 'B', 'C'], picked: ['A', 'B', 'C'], budget: 200, rounds: 4 },
+    { cands: ['A', 'B', 'C'], picked: ['A', 'B'], budget: 1000, spent: 333.5, bought: { A: 333.5 }, boughtNow: { A: 333.5 }, rounds: 4, roundsLeft: 3, minOrder: 10 },
+    { cands: ['A', 'B'], picked: ['A', 'B'], budget: 50, rounds: 4, roundsLeft: 2, minOrder: 10, bought: { A: 3 }, spent: 40 },
+    { cands: ['A', 'B', 'C'], picked: ['A', 'B', 'C'], budget: 100, rounds: 4, minOrder: 10, caps: { A: 3e12, B: 1e12, C: 5e11 } },
+  ];
+  for (const c of cases) assert.deepEqual(buyPlan({ ...c, earmark: {}, minOf: {} }), buyPlan(c));
+});
+
+test('종목별 최소 주문: max($10, 올림(종가 × 1.005 × (1 + 수수료율)))', () => {
+  assert.equal(minOrderOf(647, 0), 650.24);          // 64700 × 1.005 = 65023.5 → 65024센트
+  assert.equal(minOrderOf(5, 0), 10);                // 1주 값이 $10 미만이면 $10
+  assert.equal(minOrderOf(100, 0.0025), 100.76);     // 10000 × 1.005 × 1.0025 = 10075.125 → 10076
+  assert.equal(minOrderOf(0, 0), null);
+  assert.equal(minOrderOf(undefined, 0), null);
+});
+
+test('적립 예(DESIGN E-1 7): 적립 $600 + 일반 몫 $100, 1주 $650.24 → 625·633·650은 건너뛰고 4회차에 $700', () => {
+  const base = { cands: ['MU', 'A', 'B', 'C', 'D'], picked: ['MU', 'A', 'B', 'C', 'D'], budget: 1100, rounds: 4, minOrder: 10, earmark: { MU: 600 }, minOf: { MU: 650.24 } };
+  const r1 = buyPlan({ ...base, roundsLeft: 4 });
+  assert.equal(r1.by.equal.MU, 700); assert.equal(r1.by.equal.A, 100);
+  assert.equal(r1.round.equal.MU, 625); assert.equal(r1.todo.equal.MU, 0);
+  assert.deepEqual(r1.skip.equal.MU, { kind: 'next', amt: 625, lt: 'share' });
+  assert.deepEqual(r1.sched.equal.MU, [0, 0, 0, 700]);
+  assert.equal(r1.todo.equal.A, 25);
+  assert.equal(buyPlan({ ...base, roundsLeft: 3 }).round.equal.MU, 633.33);
+  const r3 = buyPlan({ ...base, roundsLeft: 2 });
+  assert.equal(r3.round.equal.MU, 650); assert.equal(r3.todo.equal.MU, 0);
+  const r4 = buyPlan({ ...base, roundsLeft: 1 });
+  assert.equal(r4.round.equal.MU, 700); assert.equal(r4.todo.equal.MU, 700); assert.equal(r4.skip.equal.MU, undefined);
+});
+
+test('적립: 적립이 1주 값을 넘으면 1회차에 통째로 쓴다, 산 뒤에는 일반 몫만 남은 회차로', () => {
+  const base = { cands: ['X', 'A'], picked: ['X', 'A'], budget: 1000, rounds: 4, minOrder: 10, earmark: { X: 600 }, minOf: { X: 500 } };
+  const r1 = buyPlan({ ...base, roundsLeft: 4 });
+  assert.equal(r1.by.equal.X, 800);                       // (1000 − 600) ÷ 2 + 600
+  assert.equal(r1.round.equal.X, 650); assert.equal(r1.todo.equal.X, 650);   // 600 + 200 ÷ 4
+  // 1회차에 $640 삼(같은 회차): 회차 금액은 그대로 650, 더 살 돈 10
+  const mid = buyPlan({ ...base, roundsLeft: 4, spent: 640, bought: { X: 640 }, boughtNow: { X: 640 } });
+  assert.equal(mid.round.equal.X, 650); assert.equal(mid.todo.equal.X, 10);
+  // 2회차: 적립은 다 썼고 남은 160을 3회로 → 53.33, 1주 값 미만이라 건너뜀
+  const r2 = buyPlan({ ...base, roundsLeft: 3, spent: 640, bought: { X: 640 } });
+  assert.equal(r2.round.equal.X, 53.33); assert.equal(r2.todo.equal.X, 0);
+  assert.equal(r2.skip.equal.X.lt, 'share');
+});
+
+test('적립: 남은 돈이 모자란 달에도 회차 금액은 남은 몫을 넘지 않는다(dr r4 반례)', () => {
+  // 한도 1100, 적립 600, 고르지 않은 종목에 900 지출 → 남은 돈 200
+  const r = buyPlan({ cands: ['MU', 'A', 'B', 'C', 'D'], picked: ['MU', 'A', 'B', 'C', 'D'], budget: 1100, spent: 900, rounds: 4, roundsLeft: 4, earmark: { MU: 600 } });
+  const tot = Object.values(r.round.equal).reduce((a, b) => a + Math.round(b * 100), 0);
+  assert.ok(tot <= 20000, `회차 합 ${tot}`);
+  assert.ok(r.round.equal.MU <= 200); assert.ok(r.todo.equal.MU <= r.rest.equal.MU);
+});
+
+test('적립: 합이 한도를 넘게 들어와도 달 몫 합은 한도 안, 업종 먼저 나누기에서는 쓰지 않는다', () => {
+  const r = buyPlan({ cands: ['A', 'B'], picked: ['A', 'B'], budget: 100, rounds: 4, earmark: { A: 500 } });
+  assert.ok(Math.round((r.by.equal.A + r.by.equal.B) * 100) <= 10000);
+  const g = { cands: ['A', 'B'], picked: ['A', 'B'], budget: 100, rounds: 4, groupOf: (t) => t, order: ['A', 'B'] };
+  assert.deepEqual(buyPlan({ ...g, earmark: { A: 60 } }), buyPlan(g));   // 회차 금액·일정까지 전부 같아야 한다
+});
+
+test('적립 후보·상한: 한 푼도 안 산 종목만, 합 0이면 0(나눗셈 없음), 잔금·한도보다 크면 정수 비례 내림', () => {
+  assert.deepEqual(earmarkOf({ prevPicked: ['MU', 'A', 'B'], prevRest: { MU: 100, A: 40, B: 0 }, prevBought: { A: 60 }, picked: ['MU', 'A', 'B', 'N'] }), { MU: 100 });
+  assert.deepEqual(earmarkOf({ prevPicked: ['MU'], prevRest: { MU: 100 }, prevBought: {}, picked: ['A'] }), {});   // 다시 고르지 않으면 풀림
+  assert.deepEqual(earmarkOf({ prevPicked: ['MU'], prevRest: { MU: 100 }, prevBought: { MU: 0.01 }, picked: ['MU'] }), {});   // 1센트라도 샀으면 적립 아님
+  assert.deepEqual(earmarkCap({}, 500, 1000), {});
+  assert.deepEqual(earmarkCap({ MU: 0 }, 500, 1000), { MU: 0 });
+  assert.deepEqual(earmarkCap({ MU: 100, X: 50 }, 500, 1000), { MU: 100, X: 50 });
+  assert.deepEqual(earmarkCap({ MU: 100, X: 50 }, 100, 1000), { MU: 66.66, X: 33.33 });   // 10000×10000÷15000 = 6666, 5000×10000÷15000 = 3333
+  assert.deepEqual(earmarkCap({ MU: 100, X: 50 }, 500, 90), { MU: 60, X: 30 });
+  assert.deepEqual(earmarkCap({ MU: 100 }, 0, 1000), { MU: 0 });   // 시작 구간(잔금 0)
+});
+
+// ---- 화면 연결(2026-11-30, kiwoom-trader DESIGN E-1·E-2 1): 문구·자동 주문 상태·내보내기 지문 ----
+test('skipTxt: $10 미만·1주 값 미만·적립 후보', async () => {
+  const H = await import('../../preview-only-portfolio-home.js');
+  assert.equal(H.skipTxt({ kind: 'next', amt: 5 }), '$5.00 · $10 미만, 다음 회차로');
+  assert.equal(H.skipTxt({ kind: 'month', amt: 5 }), '$5.00 · $10 미만, 다음 달로');
+  assert.equal(H.skipTxt({ kind: 'next', amt: 625, lt: 'share' }), '$625.00 · 1주 값 미만, 다음 회차로');
+  assert.equal(H.skipTxt({ kind: 'month', amt: 100, lt: 'share', cand: true }), '$100.00 · 1주 값 미만, 적립 후보로');
+});
+test('autoOpen: 그달 끝나지 않은 키만, 모르는 상태는 끝나지 않은 것', async () => {
+  const H = await import('../../preview-only-portfolio-home.js');
+  const log = { a: { month: '2026-12', state: 'RECORDED' }, b: { month: '2026-12', state: 'CLOSED' }, c: { month: '2026-12', state: '새상태' },
+    d: { month: '2027-01', state: 'OPEN' }, e: { month: '2026-12', state: 'NOT_SENT' }, f: null };
+  assert.deepEqual(H.autoOpen(log, '2026-12'), ['b', 'c']);
+  assert.deepEqual(H.autoOpen(undefined, '2026-12'), []);
+});
+test('canon: 키 정렬·백만분의 1 정수·undefined 제외(Python과 공통 벡터)', async () => {
+  const H = await import('../../preview-only-portfolio-home.js');
+  assert.equal(H.canon({ b: 1, a: [0.1, 'x', true, null], c: undefined, 가: { z: 647.005, y: -2.5 } }), '{"a":[100000,"x",true,null],"b":1000000,"가":{"y":-2500000,"z":647005000}}');
+  assert.equal(H.canon(0.0025), '2500');
+  assert.equal(H.canon(1.0000005), '1000001');   // 반은 올림(내림(x × 1e6 + 0.5))
+  assert.throws(() => H.canon(NaN));
+  assert.equal(await H.sha256Hex('abc'), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+});
+test('orderExport: 지문은 기초 자료가 같으면 같고(기록 시각·시각 무관) 바뀌면 다르다', async () => {
+  const H = await import('../../preview-only-portfolio-home.js');
+  const items = [{ ticker: 'MU', order: 1, todoC: 70000, roundC: 70000, restC: 70000, earmarkC: 60000, pC: 64700, minC: 65024, tier: '저평가', tierDate: '2026-12-21', priceDate: '2026-12-21', buyable: true }];
+  const src = { deposits: { 'b1:d1': { amount: 500, recordedAt: '2026-12-01T00:00:00.000Z' } }, ledger: {}, entries: { t1: { date: '2026-12-01', ticker: 'AAPL', side: 'buy', qty: 0.5, price: 200, recordedAt: 'x' } }, picks: ['MU'], earmark: { MU: { amt: 600, from: '2026-11' } } };
+  const base = { month: '2026-12', round: 4, rounds: 4, fee: 0.0025, engineVersion: 'e1', items };
+  const a = await H.orderExport({ ...base, now: Date.UTC(2026, 11, 22, 15), source: src });
+  const b = await H.orderExport({ ...base, now: Date.UTC(2026, 11, 22, 16), source: { ...src, entries: { t1: { ...src.entries.t1, recordedAt: 'y' } } } });
+  const c = await H.orderExport({ ...base, now: Date.UTC(2026, 11, 22, 15), source: { ...src, entries: { t1: { ...src.entries.t1, qty: 0.6 } } } });
+  const d = await H.orderExport({ ...base, fee: 0.003, now: Date.UTC(2026, 11, 22, 15), source: src });
+  assert.equal(a.inputDigest, b.inputDigest);
+  assert.notEqual(a.inputDigest, c.inputDigest);
+  assert.notEqual(a.inputDigest, d.inputDigest);
+  assert.match(a.inputDigest, /^[0-9a-f]{64}$/);
+  assert.equal(a.etDate, '2026-12-22'); assert.equal(a.method, 'equal'); assert.equal(a.sector, false); assert.equal(a.kind, 'kiwoom-orders');
+  assert.deepEqual(a.items, items);
+});

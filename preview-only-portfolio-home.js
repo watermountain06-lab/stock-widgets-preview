@@ -241,7 +241,13 @@ export function depositsSince(all, base, today) {
 // sched: 회차별 계획 — [0] = 이번 회차 고정 몫(skip이면 0), 뒤는 이번 회차 뒤 남을 몫을 남은 회차로 나누며 minOrder 미만이면 0(뒤로 넘김). 엔진은 최소 주문이 없다(사용자: 비교 안 함).
 export const MIN_ORDER = 10;
 export const BUY_METHODS = [['equal', '균등'], ['cap', '시총 비중'], ['tier', '판정 가중']];
-export const skipTxt = (s) => `${usd(s.amt)} · $${MIN_ORDER} 미만, ${s.kind === 'next' ? '다음 회차로' : '다음 달로'}`;
+// 키움 1주 단위·균등 고정·적립(원칙 3 개정 2026-11-29, kiwoom-trader DESIGN E-1)은 이 달 계획부터. 수수료율은 주문 프로그램과 같은 값(실제 이상으로 잡는다)
+export const KIWOOM_FROM = '2026-12';
+export const KIWOOM_FEE = 0.0025;
+// 적립은 이 달에 못 산 몫부터 넘긴다(2026-11-30 사용자 결정: 11월 몫도 12월로 넘긴다). 11월 몫은 그달 체크 종목 균등 기준으로 다시 계산한다
+export const EARMARK_FROM = '2026-11';
+// lt 'share' = 1주 값 미만, cand = 그달 한 푼도 안 산 종목의 남은 몫(다음 달에도 고르면 적립)
+export const skipTxt = (s) => `${usd(s.amt)} · ${s.lt === 'share' ? '1주 값' : `$${MIN_ORDER}`} 미만, ${s.kind === 'next' ? '다음 회차로' : s.cand ? '적립 후보로' : '다음 달로'}`;
 // 회차별 합(달러, 센트로 더함): sched[방법]과 더할 종목 → [이번 회차, 다음, …], sched가 없으면 null
 export function roundTotals(sched, tickers) {
   if (!sched) return null;
@@ -253,20 +259,73 @@ export const byCap = (list, caps = {}) => [...list].sort((a, b) => (caps[b] || 0
 const toC = (v) => Math.max(0, Math.round((v || 0) * 100));
 // a × b ÷ c 내림을 정확히(정수만, BigInt — 실수 비율로 하면 3/11 같은 무게에서 1센트가 빠진다, dr r2)
 const mulDiv = (a, b, c) => Number((BigInt(a) * BigInt(b)) / BigInt(c));
-export function buyPlan({ cands, picked, budget, spent = 0, bought = {}, boughtNow = {}, tiers = {}, caps = {}, rounds = 4, roundsLeft = rounds, weights = tierWeights('9999-12'), minOrder = 0, groupOf = null, order = null }) {
+// 키움 1주 단위(2026-11-29, kiwoom-trader DESIGN E-1): 종목별 최소 주문(달러) = max($10, 올림(종가 × 1.005 × (1 + 수수료율))). 정수 계산(종가 센트, 수수료율 0.0001 단위)
+export function minOrderOf(close, fee = 0, floor = MIN_ORDER) {
+  const pC = toC(close), fBp = Math.max(0, Math.ceil(fee * 10000 - 1e-9));   // 수수료율은 0.0001 단위로 올림(실제 이상)
+  if (!(pC > 0)) return null;
+  const num = BigInt(pC) * 1005n * BigInt(10000 + fBp), den = 10000000n;
+  return Math.max(toC(floor), Number((num + den - 1n) / den)) / 100;
+}
+// 적립 후보 E(달러): 지난달 고른 종목 가운데 그달 한 푼도 안 샀고(두 계좌 합) picked에도 있는 종목 → 지난달 남은 몫(적립 포함). 화면은 picked에 지난달 체크 전체를 넘겨 한 번 적어 두고, 쓸 때 지금 체크로 거른다. prevRest·prevBought {티커: 달러}
+export function earmarkOf({ prevPicked = [], prevRest = {}, prevBought = {}, picked = [] }) {
+  const out = {};
+  for (const t of picked) if (prevPicked.includes(t) && !(toC(prevBought[t]) > 0) && toC(prevRest[t]) > 0) out[t] = toC(prevRest[t]) / 100;
+  return out;
+}
+// 적립 상한 E*(달러): 잔금(carry)과 그달 한도(budget) 안에서만. 합이 0이면 모두 0(나눗셈 없음), 넘으면 정수 비례 내림
+export function earmarkCap(E = {}, carry = 0, budget = 0) {
+  const ks = Object.keys(E), c = Object.fromEntries(ks.map((t) => [t, toC(E[t])])), sum = ks.reduce((a, t) => a + c[t], 0);
+  if (!(sum > 0)) return Object.fromEntries(ks.map((t) => [t, 0]));
+  const cap = Math.max(0, Math.min(toC(carry), toC(budget)));
+  return Object.fromEntries(ks.map((t) => [t, (sum <= cap ? c[t] : mulDiv(c[t], cap, sum)) / 100]));
+}
+// 자동 주문 기록(trades.autoLog, kiwoom-trader DESIGN E-2 6) 가운데 그달(month 필드) 끝나지 않은 키. 모르는 상태도 끝나지 않은 것으로 본다
+const NO_PRICE = 1e9;   // 가격 없는 종목의 최소 주문(달러) — 닿을 수 없는 값이라 buyPlan이 건너뛴다
+export const AUTO_DONE = ['REJECTED', 'NOT_SENT', 'DONE', 'RECORDED'];
+export const autoOpen = (autoLog, month) => Object.entries(autoLog || {}).filter(([, v]) => v && v.month === month && !AUTO_DONE.includes(v.state)).map(([k]) => k).sort();
+// 주문 내보내기의 지문(inputDigest)용 정규화: 키 정렬, 빈칸 없음, 숫자는 백만분의 1 단위 정수(내림(x × 1e6 + 0.5)), undefined는 뺀다.
+// 주문 프로그램(Python)이 Firestore에서 같은 자료를 읽어 같은 문자열을 만든다(공통 시험 벡터: test_strategy_view.mjs)
+export function canon(v) {
+  if (v === null || v === undefined) return 'null';
+  if (typeof v === 'number') { if (!Number.isFinite(v)) throw new Error('지문에 넣을 수 없는 숫자'); return String(Math.floor(v * 1e6 + 0.5)); }
+  if (typeof v === 'boolean') return String(v);
+  if (typeof v === 'string') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  return '{' + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+}
+export async function sha256Hex(text) {
+  const buf = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+// 이번 회차 주문 내보내기(DESIGN E-2 1). items [{ticker, order, todoC, roundC, restC, earmarkC, pC, minC, tier, tierDate, priceDate, buyable}] — 금액은 센트.
+// source = 계획의 기초 자료(입금·매매 기록·체크·적립) — 지문만 싣는다. 내보낸 뒤 자료가 바뀌면 프로그램이 멈춘다
+export async function orderExport({ now, month, round, rounds, fee, engineVersion, items, source }) {
+  const settings = { fee, method: 'equal', sector: false, engineVersion };
+  const rows = items.map(({ ticker, pC, tier, tierDate, priceDate }) => ({ ticker, pC, tier, tierDate, priceDate }));
+  const strip = (m) => Object.fromEntries(Object.entries(m || {}).map(([k, x]) => { const { recordedAt, ...r } = x || {}; return [k, r]; }));
+  const src = { v: 1, month, deposits: source.deposits || {}, ledger: strip(source.ledger), entries: strip(source.entries), picks: source.picks || [], earmark: source.earmark || {}, settings, rows };
+  return { kind: 'kiwoom-orders', v: 1, createdAt: new Date(now).toISOString(), etDate: etDate(now), month, round, rounds, ...settings, items, inputDigest: await sha256Hex(canon(src)) };
+}
+export function buyPlan({ cands, picked, budget, spent = 0, bought = {}, boughtNow = {}, tiers = {}, caps = {}, rounds = 4, roundsLeft = rounds, weights = tierWeights('9999-12'), minOrder = 0, groupOf = null, order = null, earmark = null, minOf = null }) {
   const sel = cands.filter((t) => picked.includes(t));
   const cents = toC(budget), left = Math.max(0, cents - toC(spent)), passed = Math.max(0, rounds - roundsLeft);
   const plan = (w) => {
     const wt = Object.fromEntries(sel.map((t) => [t, Math.round(w(t))]));   // 시총은 달러 정수로(1e13대까지 안전 정수)
     if (!sel.length || sel.some((t) => !(wt[t] > 0) || !Number.isSafeInteger(wt[t]))) return null;
     const minC = toC(minOrder);
+    // 종목별 최소 주문(키움 1주 단위, 2026-11-29): minOf[t](달러)가 있으면 max(minOrder, minOf[t]) — 1주 값이 안 되면 건너뛴다
+    const minOfC = (t) => Math.max(minC, toC(minOf?.[t]));
+    // 적립(2026-11-29 사용자 결정, dr): earmark[t](달러, 상한 적용 뒤 E*)는 그 종목 몫에 통째로 더하고 1회차부터 쓴다. 업종 먼저 나누기에서는 쓰지 않는다(내보내기도 막음).
+    let eC = Object.fromEntries(sel.map((t) => [t, groupOf ? 0 : toC(earmark?.[t])]));
+    let eSum = sel.reduce((a, t) => a + eC[t], 0);
+    if (eSum > cents) { eC = Object.fromEntries(sel.map((t) => [t, mulDiv(eC[t], cents, eSum)])); eSum = sel.reduce((a, t) => a + eC[t], 0); }   // 방어: 적립 합은 한도를 넘지 않는다
     const boughtC = (t) => toC(bought[t]);
     const nowC = Object.fromEntries(Object.entries(boughtNow).map(([t, v]) => [t, toC(v)])), nowAll = Object.values(nowC).reduce((a, b) => a + b, 0);
     let share, rest, rest0, groups = null;
     const cut = new Set();   // 업종 한도 때문에 줄거나 0이 된 종목(why 'group')
     if (!groupOf) {
       const tot = sel.reduce((a, t) => a + wt[t], 0);
-      share = Object.fromEntries(sel.map((t) => [t, mulDiv(cents, wt[t], tot)]));
+      share = Object.fromEntries(sel.map((t) => [t, mulDiv(cents - eSum, wt[t], tot) + eC[t]]));
       rest = Object.fromEntries(sel.map((t) => [t, Math.max(0, share[t] - boughtC(t))]));
       // 회차 금액은 회차가 시작될 때 고정(사용자 결정 2026-11-09): 이번 회차에 산 돈(boughtNow)을 빼기 전 남은 몫 ÷ 남은 회차.
       // 예전에는 산 뒤 남은 몫을 다시 나눠 같은 회차 금액이 줄었다($333.5 사고 나면 $667÷3 = $222.3). todo = 이번 회차에 더 살 돈
@@ -324,18 +383,23 @@ export function buyPlan({ cands, picked, budget, spent = 0, bought = {}, boughtN
     const left0 = Math.min(cents, left + nowAll);
     const sum0 = sel.reduce((a, t) => a + rest0[t], 0);
     if (sum0 > left0) rest0 = Object.fromEntries(sel.map((t) => [t, mulDiv(rest0[t], left0, sum0)]));
-    const round = roundsLeft > 0 ? Object.fromEntries(sel.map((t) => [t, Math.floor(rest0[t] / roundsLeft)])) : null;
+    // 회차 금액 = 남은 적립(통째) + 남은 일반 몫 ÷ 남은 회차. 남은 적립 = min(rest0, 적립 − 이번 회차 전까지 산 돈). 적립이 0이면 예전 식과 같다
+    const eLeft = Object.fromEntries(sel.map((t) => [t, Math.min(rest0[t], Math.max(0, eC[t] - (boughtC(t) - (nowC[t] || 0))))]));
+    const round = roundsLeft > 0 ? Object.fromEntries(sel.map((t) => [t, eLeft[t] + Math.floor((rest0[t] - eLeft[t]) / roundsLeft)])) : null;
     const todo = round ? Object.fromEntries(sel.map((t) => [t, Math.min(rest[t], Math.max(0, round[t] - (nowC[t] || 0)))])) : null;
     // 놓친 몫: 지난 회차까지 계획(달 몫 × 지난 회차 ÷ 회차 수)보다 그 종목에 덜 샀다
-    const missed = round && passed > 0 ? sel.filter((t) => toC(bought[t]) < mulDiv(share[t], passed, rounds)) : [];
+    const missed = round && passed > 0 ? sel.filter((t) => Math.max(0, toC(bought[t]) - eC[t]) < mulDiv(share[t] - eC[t], passed, rounds)) : [];   // 일반 몫 기준(적립분은 회차 계획이 아니다)
     const skip = round ? {} : null, sched = round ? {} : null;
     if (round) for (const t of sel) {
       const fresh = !(nowC[t] > 0);
-      if (minC > 0 && fresh && todo[t] > 0 && todo[t] < minC) { skip[t] = rest[t] < minC ? { kind: 'month', amt: rest[t] } : { kind: 'next', amt: todo[t] }; todo[t] = 0; }
+      const mC = minOfC(t);
+      // lt 'share' = $10은 넘지만 1주 값(minOf) 미만(결과에는 이때만 싣는다 — 예전 결과 모양 유지)
+      if (mC > 0 && fresh && todo[t] > 0 && todo[t] < mC) { const lt = todo[t] < minC || mC === minC ? 'min' : 'share'; skip[t] = rest[t] < mC ? { kind: 'month', amt: rest[t], lt } : { kind: 'next', amt: todo[t], lt }; todo[t] = 0; }
       // 이번 회차에 산 종목의 남은 todo는 화면에 살 금액으로 안 보이므로(보유 수만) 뒤 회차로 간다고 본다(dr r3 Fable)
       let rem = rest[t] - (fresh ? todo[t] : 0);
       const a = [skip[t] ? 0 : round[t]];
-      for (let k = roundsLeft - 1; k >= 1; k--) { const x = Math.floor(rem / k); if (x >= minC) { a.push(x); rem -= x; } else a.push(0); }
+      let eRem = Math.min(rem, fresh ? Math.max(0, eLeft[t] - todo[t]) : Math.max(0, eC[t] - boughtC(t)));   // 이번 회차 뒤 남는 적립
+      for (let k = roundsLeft - 1; k >= 1; k--) { const x = eRem + Math.floor((rem - eRem) / k); if (x >= mC) { a.push(x); rem -= x; eRem = 0; } else a.push(0); }
       sched[t] = a;
     }
     return { share, rest, round, todo, missed, capped, skip, sched, why, groups };
@@ -345,7 +409,7 @@ export function buyPlan({ cands, picked, budget, spent = 0, bought = {}, boughtN
   for (const [k, w] of [['equal', () => 1], ['cap', (t) => caps[t]], ['tier', (t) => weights[tiers[t]]]]) {
     const r = plan(w);
     out.by[k] = usdOf(r?.share); out.round[k] = usdOf(r?.round); out.todo[k] = usdOf(r?.todo); out.rest[k] = usdOf(r?.rest); out.missed[k] = r ? r.missed : []; out.capped[k] = !!r?.capped;
-    out.skip[k] = r?.skip ? Object.fromEntries(Object.entries(r.skip).map(([t, x]) => [t, { kind: x.kind, amt: x.amt / 100 }])) : null;
+    out.skip[k] = r?.skip ? Object.fromEntries(Object.entries(r.skip).map(([t, x]) => [t, { kind: x.kind, amt: x.amt / 100, ...(x.lt === 'share' ? { lt: 'share' } : {}) }])) : null;
     out.sched[k] = r?.sched ? Object.fromEntries(Object.entries(r.sched).map(([t, a]) => [t, a.map((c) => c / 100)])) : null;
     out.why[k] = r ? r.why : null;
     out.groups[k] = r?.groups ? r.groups.map((g) => ({ ...g, cap: g.cap / 100, bought: g.bought / 100, left: g.left / 100 })) : null;
@@ -864,7 +928,7 @@ export function renderHome(root, model, handlers) {
     buySlot.appendChild(buyBox({ model: { ...model, lastCards: lastFull?.cards }, handlers, held, holdVal: myVal, mv: live ? mv : null, dlg, close, tierOf, planTier, hasRec: !!rec, nowBuyable, nowHold,
       waiting, preview, checkDay, month: target, today, cash: cur.hasCash ? cur.cash : null, cashBy: cur.kwUsed ? cur.cashBy : null,
       // 총자산(두 계좌 주식 + 현금, 현금 10% 목표용) — 가격 없는 종목은 빼고 개수를 알린다
-      total: cur.hasCash ? Math.round(([...myVal.values()].reduce((a, v) => a + v, 0) + cur.cash) * 100) / 100 : null, totalMissing: cur.holdings.filter((x) => closeNow(x.ticker) == null).length, income: inc, depMap, startMonth: startMonth0, deps: target === month ? deps : monthDeposits(depMap, target) }));
+      total: cur.hasCash ? Math.round(([...myVal.values()].reduce((a, v) => a + v, 0) + cur.cash) * 100) / 100 : null, totalMissing: cur.holdings.filter((x) => closeNow(x.ticker) == null).length, income: inc, depMap, startMonth: startMonth0, recDay: lastFull?.session || null, deps: target === month ? deps : monthDeposits(depMap, target) }));
   } else buySlot.remove();
   if (!buyPane.children.length) buyPane.appendChild(el('p', 'pf-note', '이번 달 살 계획이 아직 없습니다.'));
   left.appendChild(next);
@@ -1022,6 +1086,7 @@ try { buyMethod = localStorage.getItem('pf-buy-method') || sessionStorage.getIte
 if (!BUY_METHODS.some(([k]) => k === buyMethod)) buyMethod = null;
 let buySector = false;   // 업종 먼저 나누기(2026-11-19) — 저장값이 없으면 꺼짐
 try { buySector = localStorage.getItem('pf-buy-sector') === '1'; } catch (_) { /* 꺼짐 */ }
+let pickOpen = false;   // 키움 달 묶음 화면의 '종목 고르기' 펼침(이 페이지에서만)
 let secTab = 'all', secAll = false;   // 고른 업종 탭·'후보 모두 보기' 펼침(이 페이지에서만)
 // 스위치 한 줄(매수 칸·미리 보기 공용). list 안 checkbox로 만들지 않는다 — 체크 저장이 list 안 checkbox를 모두 읽는다
 function sectorSwitch(rebuild) {
@@ -1040,7 +1105,7 @@ function sectorSwitch(rebuild) {
 // 나누는 방법(기본값 없음), 원칙 1·6을 통과한 구매 후보(체크). 넣은 돈 = 반영일이 이번 달인 입금 기록(내 자산 현금·전략 비교에도 들어간다).
 // 방법을 고르면 체크한 종목마다 이번 회차 금액(buyPlan — 남은 몫 ÷ 남은 회차)과 기록 버튼이 나온다.
 // mv가 null이면(첫 점검일 전·이번 달 결정 대기) 돈 칸과 점검 미리 보기(previewSection)가 보인다(사용자 결정 10-22 Q1·B안).
-function buyBox(args) {
+export function buyBox(args) {
   const { model, handlers, mv, dlg, close, tierOf, planTier, hasRec, nowBuyable, nowHold, today, deps } = args;
   const box = el('div', 'pf-buy');
   const month = args.month || today.slice(0, 7);   // 미리 보기면 다음 점검 달(그달 쓸 돈·체크)
@@ -1194,7 +1259,9 @@ function buyBox(args) {
   if (!cands.length) { const act0 = plan.rounds.filter((r) => !r.dropped); fillCells({ week: null, weekLabel: '이번 주 매수', weekNote: '후보 없음', future: null, dates: act0.map((r) => r.date), next: mv.next ? mv.next.date : null }); box.appendChild(el('p', 'pf-note', '이번 달 원칙 1·6을 통과한 구매 후보가 없습니다.')); freshSection(args, box, plan, bought); return box; }
 
   // 2) 나누는 방법(기본값 없음 — 다시 누르면 끈다)
-  const method = buyMethod;
+  // 키움 1주 단위·균등 고정·적립은 KIWOOM_FROM 달 계획부터(시연 달 제외)
+  const kiwoom = month >= KIWOOM_FROM && !mv.demo;
+  const method = kiwoom ? 'equal' : buyMethod;
   const active = plan.rounds.filter((r) => !r.dropped);   // 다음 점검일 뒤로 밀린 회차는 빼고 센다
   const rounds = active.length || 1;
   const roundsLeft = mv.next ? active.filter((r) => r.date >= mv.next.date).length : 0;
@@ -1212,7 +1279,43 @@ function buyBox(args) {
   const hiddenPicked = picked.filter((t) => !shownCands.includes(t));
   // 업종 먼저 나누기: 묶음 키와 순위(화면에 보이는 순서 + 숨겨진 체크 종목)를 모든 계산에 똑같이 넘긴다
   const sectorOn = buySector, gOf = sectorOn ? buyGroup : null, gOrder = sectorOn ? byCap([...shownCands, ...hiddenPicked], model.caps || {}) : null;   // 업종 안 순위 = 시총 큰 순(2026-11-19)
-  const planArgs = { cands, budget, spent, bought: Object.fromEntries([...bought].map(([t, b]) => [t, b.amount])), boughtNow: nowBought, tiers, caps: model.caps || {}, rounds, roundsLeft, weights, minOrder: MIN_ORDER };
+  // 적립(DESIGN E-1 1·2): 지난달 고르고 한 푼도 안 산 종목의 남은 몫. 처음 체크를 저장하거나 주문을 내보낼 때 지난달 값을 한 번 적어 두고(trades.earmark.<달>),
+  // 그 뒤로는 다시 계산하지 않는다. 쓰는 값 = 적어 둔 값 가운데 지금 체크한 종목 → 잔금·한도 안으로 줄인 E*. 현금 기준 한도(ct)에서는 쓰지 않는다
+  const pm = prevMonth(month);
+  let em = null;
+  if (kiwoom && !ct) {
+    const soldOf = (m) => monthSells(model.trades, m, today, args.income);
+    const carryOf = (m) => carryIn(m, args.startMonth, { net: netOf, sold: soldOf, spent: spentOf });
+    const stored = model.earmark?.[month] || null, open = autoOpen(model.autoLog, pm);
+    const amts = (m) => Object.fromEntries(Object.entries(m || {}).filter(([, v]) => v?.amt > 0).map(([t, v]) => [t, v.amt]));
+    // freshOf(m): m달에 넘어올 적립 후보 = 지난달(p) 체크 종목 가운데 p달에 한 푼도 안 산 종목의 남은 몫(p달 적립 포함, 균등·회차 끝 기준).
+    // p달 적립은 적어 둔 값이 있으면 그것을, 없으면(그달 체크 저장·내보내기가 한 번도 없었던 달) 같은 식으로 거슬러 구한다(dr r14) — EARMARK_FROM에서 멈춘다
+    const freshMemo = new Map();
+    const freshOf = (m) => {
+      if (freshMemo.has(m)) return freshMemo.get(m);
+      const p = prevMonth(m), pp = p >= EARMARK_FROM ? model.picks?.[p] || [] : [];
+      let out = {};
+      if (pp.length) {
+        const pb = Object.fromEntries([...monthBuys(model.trades, p, today)].map(([t, x]) => [t, x.amount]));
+        const pG = Math.max(0, Math.round((netOf(p) + soldOf(prevMonth(p)) + carryOf(p)) * 100) / 100);
+        const pS = model.earmark?.[p] ? amts(model.earmark[p]) : freshOf(p);
+        const pE = earmarkCap(Object.fromEntries(Object.entries(pS).filter(([t]) => pp.includes(t))), carryOf(p), pG);
+        const pr = buyPlan({ cands: pp, picked: pp, budget: pG, spent: spentOf(p), bought: pb, rounds: 4, roundsLeft: 0, earmark: pE }).rest.equal || {};
+        out = earmarkOf({ prevPicked: pp, prevRest: pr, prevBought: pb, picked: pp });
+      }
+      freshMemo.set(m, out);
+      return out;
+    };
+    const fresh = freshOf(month);
+    const snap = stored ? amts(stored) : open.length ? {} : fresh;
+    const patch = !stored && !open.length ? Object.fromEntries(Object.entries(fresh).map(([t, a]) => [t, { amt: a, from: pm, computedAt: new Date(model.now ?? Date.now()).toISOString(), engineVersion: ENGINE_VERSION }])) : undefined;
+    em = { stored, open, fresh, patch, amts, drift: !!stored && canon(amts(stored)) !== canon(fresh),
+      star: earmarkCap(Object.fromEntries(Object.entries(snap).filter(([t]) => picked.includes(t))), carry, budget) };
+  }
+  // 가격이 없으면 1주 값을 모른다 → 키움 달에는 사지 않는다(NO_PRICE: 닿을 수 없는 최소 주문, dr r14). 화면에는 '가격 없음'으로
+  const minPx = (t) => (minOf && minOf[t] < NO_PRICE ? minOf[t] : null);
+  const minOf = kiwoom ? Object.fromEntries(cands.map((t) => [t, minOrderOf(close(t), KIWOOM_FEE) ?? NO_PRICE])) : null;
+  const planArgs = { cands, budget, spent, bought: Object.fromEntries([...bought].map(([t, b]) => [t, b.amount])), boughtNow: nowBought, tiers, caps: model.caps || {}, rounds, roundsLeft, weights, minOrder: MIN_ORDER, minOf, earmark: em ? em.star : null };
   const bp = method ? buyPlan({ ...planArgs, picked, groupOf: gOf, order: gOrder }) : null;
   // 체크 안 한 줄에도 '체크하면' 금액을 흐리게(사용자 결정 2026-10-25): 아무것도 안 골랐으면 전부 체크한 것으로, 골랐으면 그 종목을 더한 것으로 계산
   const hintPlans = new Map();
@@ -1224,13 +1327,24 @@ function buyBox(args) {
     return r > 0 ? `체크하면 ${shareTxt(r, c)}${usd(r)}` : null;
   };
   const nG = new Set(picked.map(buyGroup)).size;
-  mh.appendChild(el('span', 'pf-note', !method ? '아직 원칙으로 정하지 않음' : !mv.next ? '이번 달 회차 끝'
+  mh.appendChild(el('span', 'pf-note', !method ? '아직 원칙으로 정하지 않음' : !mv.next ? '이번 달 회차 끝' + (kiwoom ? ' · 균등(원칙 3)' : '')
     : (sectorOn ? (nG ? `업종 ${nG}개에 똑같이 → ` : '') + `업종 안은 ${BUY_METHODS.find(([k]) => k === method)[1]} · 남은 회차 ${roundsLeft}회에 나눠 · 회차 안에서는 고정`
       : `(종목 달 몫 − 지난 회차까지 산 돈) ÷ 남은 회차 ${roundsLeft}회 · 회차 안에서는 고정`) + (bp?.capped[method] ? ' · 남은 돈에 맞춰 비례로 줄임' : '')
-      + (method === 'cap' ? ' · 시총은 오늘 기준' : method === 'tier' ? ` · 무게는 점검일 판정 ${wText}` : '')));
-  box.appendChild(mh);
+      + (method === 'cap' ? ' · 시총은 오늘 기준' : method === 'tier' ? ` · 무게는 점검일 판정 ${wText}` : '')
+      + (kiwoom ? ' · 균등으로 고정(원칙 3) · 1주 값이 모이는 회차에 삼' : '')));
+  // 키움 달 묶음 화면(시안 A, 2026-11-30 사용자 결정): 살 종목 / 1주 값을 모으는 중 / 이번 달엔 못 삼 세 묶음을 먼저 보이고,
+  // 체크 목록과 업종 스위치는 '종목 고르기' 접는 칸에 둔다. 업종 먼저 나누기를 켜면 예전 화면(업종 탭) 그대로다
+  const modeA = kiwoom && !sectorOn && !!mv.next;
+  const gA = el('div', 'pf-ka'), pickHost = modeA ? el('details', 'pf-kapick') : box;
+  if (modeA) {
+    box.appendChild(gA);
+    pickHost.open = pickOpen || !picked.length;
+    pickHost.appendChild(el('summary', null, `종목 고르기 · ${picked.length}개 선택됨`));
+    pickHost.addEventListener('toggle', () => { pickOpen = pickHost.open; });
+    box.appendChild(pickHost);
+  } else box.appendChild(mh);
   const seg = el('div', 'pf-buyseg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '나누는 방법');
-  for (const [k, t] of BUY_METHODS) {
+  if (!kiwoom) for (const [k, t] of BUY_METHODS) {
     const btn = el('button', null, t); btn.type = 'button'; btn.setAttribute('aria-pressed', String(k === method)); btn.disabled = pickSaving;
     btn.addEventListener('click', () => {
       buyMethod = k === method ? null : k;
@@ -1240,11 +1354,11 @@ function buyBox(args) {
     });
     seg.appendChild(btn);
   }
-  box.appendChild(seg);
+  if (!kiwoom) box.appendChild(seg);
   const rebuild = () => { const typed = amt.value; const nb = buyBox(args); box.replaceWith(nb); const ni = nb.querySelector('.pf-receiptadd input'); if (ni) ni.value = typed; };
   const swRow = el('div', 'pf-sgrow');
   swRow.appendChild(sectorSwitch(rebuild));
-  box.appendChild(swRow);
+  pickHost.appendChild(swRow);
 
   // 3) 내 기준대로 구매 후보
   // 점검일 뒤 판정이 바뀌어 지금 살 단계가 아닌 후보(예: 적정)는 숨긴다(사용자 결정 2026-11-03). 판정이 돌아오면 다시 보이고,
@@ -1268,7 +1382,7 @@ function buyBox(args) {
     lh.appendChild(el('span', 'pf-note', mv.demo ? `시연 · ${md(plan.decisionDate)} 점검으로 보고 ${md(plan.record)} 첫 기록 판정 · 체크는 저장하지 않음`
       : `원칙 1·6 통과 · ${md(plan.decisionDate)} 점검 · 체크한 종목만 삽니다`));
   }
-  box.appendChild(lh);
+  pickHost.appendChild(lh);
   const list = el('div', 'pf-buylist');
   const pickMsg = msgLine();
   const rowOf = new Map();
@@ -1285,7 +1399,7 @@ function buyBox(args) {
       const segBtns = [...seg.querySelectorAll('button'), ...box.querySelectorAll('.pf-sgswitch')];
       pickSaving = true; [...boxes, ...segBtns].forEach((c) => { c.disabled = true; });
       pickMsg.textContent = '저장 중…';
-      try { await handlers.pick?.(month, nx); pickMsg.textContent = ''; picked.splice(0, picked.length, ...nx); } catch (e) {
+      try { await handlers.pick?.(month, nx, em?.patch); pickMsg.textContent = ''; picked.splice(0, picked.length, ...nx); } catch (e) {
         boxes.forEach((c) => { c.checked = picked.includes(c.value); });
         pickMsg.textContent = e.message || '저장하지 못했습니다.';
       } finally {
@@ -1303,6 +1417,7 @@ function buyBox(args) {
     const now = tierOf(t);
     if (now && now !== tiers[t]) nm.appendChild(el('span', 'pf-note', `지금 ${now}`));
     if (promoted.includes(t)) nm.appendChild(el('span', 'pf-badge', '올림'));
+    if (on && !sectorOn && em?.star[t] > 0) { const eb = el('span', 'pf-badge', `적립 ${usd0(em.star[t])}`); eb.title = `${+pm.slice(5)}월에 사지 못한 몫 ${usd(em.star[t])} — 이번 달 몫에 더해 1회차부터 씁니다`; nm.appendChild(eb); }
     const hq = args.held?.get(t) || 0, heldTxt = hq > 0 ? qty2(hq) + '주' : null;   // 보유 주식 수(소수 둘째 자리)
     if (heldTxt) nm.appendChild(el('span', 'pf-note pf-heldnote', '보유 ' + heldTxt));   // 금액과 붙어 읽히지 않게 이름 옆으로(2026-11-19 시안)
     row.appendChild(nm);
@@ -1318,7 +1433,12 @@ function buyBox(args) {
     else {
       const r = bp.todo[method][t], fix = bp.round[method][t], got = nowBought[t] || 0;
       if (got > 0 && fix > 0) note(`${usd(got)} 삼`);   // 이번 회차에 이미 삼 — 남은 몇 센트는 살 수 없던 몫(사용자 결정 2026-11-10), 보유 수는 이름 옆
-      else if (bp.skip[method]?.[t]) { const sk = bp.skip[method][t]; const sn = el('span', 'pf-note pf-skipnote', skipTxt(sk)); sn.dataset.amt = usd(sk.amt); act.appendChild(sn); row.dataset.skip = sk.kind; }   // 최소 주문 미만(2026-11-18) — 아래 묶음으로
+      else if (modeA && (bp.skip[method]?.[t] || r > 0)) { /* 금액은 위 묶음에서 보여 준다 */ }
+      else if (bp.skip[method]?.[t]) {
+        // 남은 몫 전체가 최소 주문(1주 값) 미만이고 이번 달 한 푼도 안 샀으면 다음 달 적립 후보(키움 달만)
+        const sk = { ...bp.skip[method][t], cand: !!em && !sectorOn && bp.skip[method][t].kind === 'month' && !(bought.get(t)?.amount > 0) };
+        const sn = el('span', 'pf-note pf-skipnote', skipTxt(sk)); sn.dataset.amt = usd(sk.amt); act.appendChild(sn); row.dataset.skip = sk.kind; if (sk.cand) row.dataset.cand = '1';
+      }   // 최소 주문 미만(2026-11-18) — 아래 묶음으로
       else if (!(r > 0) && sectorOn && bp.why[method]?.[t] === 'done') note('달 몫을 다 샀음');
       else if (!(r > 0) && sectorOn && bp.why[method]?.[t] === 'group') { note('업종 몫이 참'); row.dataset.full = '1'; }
       else if (!(r > 0)) note(bp.rest[method][t] > 0 ? '회차 몫 1센트 미만' : leftUsd <= 0 || bp.capped[method] ? '남은 돈 없음' : '달 몫을 다 샀음');
@@ -1347,11 +1467,13 @@ function buyBox(args) {
   if (skipped.length) {
     const allMonth = skipped.every((r) => r.dataset.skip === 'month');
     const sh = el('div', 'pf-skiphead');
-    sh.appendChild(el('strong', null, `${allMonth ? '다음 달로' : '다음 회차로'} ${skipped.length}`));
-    sh.appendChild(el('span', 'pf-note', `이번 금액이 $${MIN_ORDER} 미만`));
+    const allCand = allMonth && skipped.every((r) => r.dataset.cand);
+    const mixedK = kiwoom && !allMonth && skipped.some((r) => r.dataset.skip === 'month');   // 다음 회차로 갈 것과 이번 달엔 못 살 것이 섞임
+    sh.appendChild(el('strong', null, `${allCand ? '적립 후보로' : allMonth ? '다음 달로' : mixedK ? '이번 회차 건너뜀' : '다음 회차로'} ${skipped.length}`));
+    sh.appendChild(el('span', 'pf-note', kiwoom ? `이번 금액이 최소 주문($${MIN_ORDER}·1주 값) 미만` : `이번 금액이 $${MIN_ORDER} 미만`));
     list.appendChild(sh);
     // 까닭은 묶음 제목에 한 번만 — 줄에는 금액만(묶음 안에 '다음 달로'가 섞였으면 그 줄에만 붙인다)
-    for (const r of skipped) { const sn = r.querySelector('.pf-skipnote'); if (sn) sn.textContent = sn.dataset.amt + (r.dataset.skip === 'month' && !allMonth ? ' · 다음 달로' : ''); list.appendChild(r); }
+    for (const r of skipped) { const sn = r.querySelector('.pf-skipnote'); if (sn) sn.textContent = sn.dataset.amt + (r.dataset.cand && !allCand ? ' · 적립 후보로' : r.dataset.skip === 'month' && !allMonth ? ' · 다음 달로' : mixedK ? ' · 다음 회차로' : ''); list.appendChild(r); }
   }
   // 칸 2: 체크한 종목 가운데 이번 회차에 살 수 있는 종목의 회차 금액 합(체크·방법을 바꾸면 바로 바뀜), 앞으로 = 남은 몫 합
   const ok = bp && bp.round[method] && mv.next ? picked.filter((t) => nowBuyable(t)) : [];
@@ -1445,8 +1567,125 @@ function buyBox(args) {
     apply();
     box.appendChild(tabs); box.appendChild(over); box.appendChild(more);
   }
-  box.appendChild(list);
+  pickHost.appendChild(list);
+  let shownA = null;   // 세 묶음에 나온 종목
+  if (modeA) {
+    const E = method, live = bp && bp.by[E] && budget > 0 ? picked.filter((t) => nowBuyable(t)) : [];
+    const sk = bp?.skip[E] || {}, sc = bp?.sched[E] || {}, td = bp?.todo[E] || {};
+    const left4 = active.filter((r) => r.date >= mv.next.date);
+    const sec = (title, right) => { const x = el('section', 'pf-kasec'), h = el('div', 'pf-kahead'); h.appendChild(el('h4', null, title)); if (right) h.appendChild(el('span', 'pf-note', right)); x.appendChild(h); gA.appendChild(x); return x; };
+    const nameOf = (t) => {
+      const n = el('span', 'pf-buyname'); n.appendChild(tickName(t));
+      n.appendChild(el('span', 'pf-chip ' + (TIER_CLS[tiers[t]] || 'pf-t-none'), tiers[t] || '판정 없음'));
+      if (em?.star[t] > 0) { const eb = el('span', 'pf-badge', `적립 ${usd0(em.star[t])}`); eb.title = `${+pm.slice(5)}월에 사지 못한 몫 ${usd(em.star[t])} — 이번 달 몫에 더해 1회차부터 씁니다`; n.appendChild(eb); }
+      return n;
+    };
+    const pair = (a, m) => { const x = el('span', 'pf-kapair'); x.appendChild(el('strong', null, usd0(a))); x.appendChild(el('span', 'pf-note', ` / ${m == null ? '가격 없음' : usd0(m)}`)); return x; };
+    const done = live.filter((t) => nowBought[t] > 0), buy = live.filter((t) => !(nowBought[t] > 0) && td[t] > 0 && !sk[t]);
+    const later = (t) => (sc[t] || []).findIndex((x, i) => i > 0 && x > 0);   // 1주 값이 모이는 뒤 회차(없으면 −1)
+    const saving = live.filter((t) => sk[t] && minPx(t) != null && later(t) > 0), miss = live.filter((t) => sk[t] && minPx(t) != null && !(later(t) > 0));   // 가격 없는 종목은 아래 '해당 없음'으로
+    shownA = new Set([...done, ...buy, ...saving, ...miss]);
+    // 1) 이번 회차에 살 종목
+    const s1 = sec(`이번 회차에 살 종목${done.length + buy.length ? ' · ' + (done.length + buy.length) : ''}`, '균등 · 1주 단위' + (bp?.capped[E] ? ' · 남은 돈에 맞춰 줄임' : ''));
+    if (!done.length && !buy.length) s1.appendChild(el('p', 'pf-note', !picked.length ? '아래에서 종목을 고르세요.' : !(budget > 0) ? '쓸 돈이 없습니다.' : '오늘은 1주 값이 모인 종목이 없습니다.'));
+    for (const t of [...done, ...buy]) {
+      const row = el('div', 'pf-karow'); row.appendChild(nameOf(t));
+      const act = el('span', 'pf-buyact');
+      if (done.includes(t)) act.appendChild(el('span', 'pf-note', `${usd(nowBought[t])} 삼`));
+      else {
+        const c = close(t), m = minOrderOf(c, KIWOOM_FEE, 0), n = m ? Math.floor(Math.round(td[t] * 100) / Math.round(m * 100)) : 0;   // m = 1주 예상 비용($10 바닥 없이 — 싼 종목의 주식 수, dr r14)
+        const ab = el('span', 'pf-buyamt'); ab.appendChild(el('strong', null, usd(td[t]))); ab.appendChild(el('span', 'pf-s', c == null ? '가격 없음' : `${n}주 · 약 ${usd0(n * m)}`)); act.appendChild(ab);
+        if (c != null && n > 0) {
+          const go = el('button', 'pf-btn pf-btn-quiet', '기록'); go.type = 'button'; go.title = '직접 산 경우 매수 기록 창을 엽니다(주문 프로그램으로 사면 체결이 자동으로 기록됩니다)';
+          go.addEventListener('click', () => dlg.open(t, { qty: n, price: c })); act.appendChild(go);
+        }
+      }
+      row.appendChild(act); s1.appendChild(row);
+    }
+    // 2) 1주 값을 모으는 중: 이번 회차 금액 / 1주 값 막대와 살 수 있는 회차
+    if (saving.length) {
+      const s2 = sec(`1주 값을 모으는 중 · ${saving.length}`, '모인 돈 / 1주 값');
+      for (const t of saving) {
+        const row = el('div', 'pf-kasave'), top = el('div', 'pf-karow'); top.appendChild(nameOf(t)); top.appendChild(pair(sk[t].amt, minPx(t))); row.appendChild(top);
+        const bar = el('div', 'pf-kabar'), fill = el('i'); fill.style.width = Math.max(2, Math.min(100, minPx(t) ? (sk[t].amt / minPx(t)) * 100 : 0)) + '%'; bar.appendChild(fill); row.appendChild(bar);
+        const i = later(t), d = left4[i]?.date;
+        row.appendChild(el('span', 'pf-note', `${nextIdx + i}회차${d ? `(${md(d)})` : ''}에 1주 값이 모입니다`));
+        s2.appendChild(row);
+      }
+    }
+    // 3) 이번 달엔 못 삼: 남은 몫 전체가 1주 값 미만. 이번 달 한 푼도 안 산 종목은 다음 달 적립 후보
+    if (miss.length) {
+      const cand = (t) => !!em && !(bought.get(t)?.amount > 0), allC = miss.every(cand);
+      const s3 = sec(`이번 달엔 못 삼${allC ? ' → 다음 달 적립' : ''} · ${miss.length}`, '남은 몫 / 1주 값');
+      for (const t of miss) {
+        const row = el('div', 'pf-karow pf-kamiss'); const n = el('span', 'pf-buyname'); n.appendChild(tickName(t));
+        if (!allC) n.appendChild(el('span', 'pf-note', cand(t) ? '다음 달 적립' : '일부 삼 · 다음 달 쓸 돈으로'));
+        row.appendChild(n); row.appendChild(pair(sk[t].amt, minPx(t))); s3.appendChild(row);
+      }
+      if (miss.some(cand)) s3.appendChild(el('p', 'pf-note', '다음 달에도 고르면 이 몫이 그 종목 몫으로 넘어갑니다(지난달 잔금 안에서).'));
+    }
+  }
+  if (modeA && bp && bp.by[method] && budget > 0) {
+    // 세 묶음 어디에도 없는 체크 종목(살 단계 아님·보류, 달 몫을 다 삼, 남은 돈 없음)도 한 줄로 알린다(dr r14)
+    const rest = picked.filter((t) => !shownA.has(t));
+    if (rest.length) {
+      const x = el('section', 'pf-kasec'), h = el('div', 'pf-kahead'); h.appendChild(el('h4', null, `이번 회차 해당 없음 · ${rest.length}`)); x.appendChild(h);
+      for (const t of rest) { const row = el('div', 'pf-karow pf-kamiss'); const n = el('span', 'pf-buyname'); n.appendChild(tickName(t)); if (em?.star[t] > 0) n.appendChild(el('span', 'pf-badge', `적립 ${usd0(em.star[t])}`)); row.appendChild(n);
+        row.appendChild(el('span', 'pf-note', !nowBuyable(t) ? (nowHold(t) ? '보류(원칙 6)' : '살 단계 벗어남(원칙 2)') : minPx(t) == null ? '가격 없음 — 가격이 들어오면 다시 계산' : bp.rest[method][t] > 0 ? '이번 회차 몫 없음' : '달 몫을 다 샀거나 남은 돈 없음')); x.appendChild(row); }
+      gA.appendChild(x);
+    }
+  }
   box.appendChild(pickMsg);
+  if (em) {
+    // 적립 경고 한 줄(있을 때만). 묶음 화면에서는 '확정 예정' 안내를 빼고 문제만 알린다
+    const eTxt = em.open.length && !em.stored ? `${+pm.slice(5)}월 자동 주문 ${em.open.length}건이 끝나지 않아 적립을 정하지 못했습니다 — 주문 정리 먼저`
+      : em.stored && em.drift ? '적립 기록이 지금 계산과 다릅니다(지난달 기록이 바뀜) — 적어 둔 값을 그대로 씁니다'
+      : !modeA && !em.stored && Object.keys(em.fresh).length ? `${+pm.slice(5)}월에 사지 못한 몫이 있습니다(${Object.keys(em.fresh).join(' · ')}) — 체크를 저장하거나 주문을 내보낼 때 적립으로 확정` : null;
+    if (eTxt) box.appendChild(el('p', 'pf-note pf-emnote', eTxt));
+    // 이번 회차 주문 내보내기(kiwoom-trader DESIGN E-2 1): 주문 프로그램이 읽을 JSON 파일. 업종 먼저 나누기에서는 막는다
+    if (mv.next) {
+      const exRow = el('div', 'pf-exrow'), exMsg = msgLine();
+      const seq = [...ordered, ...byCap(base.filter((t) => !ordered.includes(t)), model.caps || {}), ...promoted];   // 원칙 3 순서(판정 → 카드 점수)
+      const C = (v) => Math.round((v || 0) * 100);
+      const items = bp?.todo.equal ? picked.map((t) => ({ ticker: t, order: (seq.indexOf(t) + 1) || seq.length + 1, todoC: nowBuyable(t) && !(nowBought[t] > 0) && close(t) != null ? C(bp.todo.equal[t]) : 0,   // 이번 회차에 이미 산 종목·가격 없는 종목은 내보내지 않는다(화면과 같은 기준, dr r14)
+        roundC: C(bp.round.equal[t]), restC: C(bp.rest.equal[t]),
+        earmarkC: C(em.star[t]), pC: close(t) == null ? null : C(close(t)), minC: minPx(t) == null ? null : C(minPx(t)), tier: tierOf(t), tierDate: args.recDay || null, priceDate: args.recDay || null, buyable: !!nowBuyable(t) })).sort((a, b) => a.order - b.order) : [];
+      const sumC = items.reduce((a, x) => a + x.todoC, 0), nOrd = items.filter((x) => x.todoC > 0).length;
+      const no = sectorOn ? '업종 먼저 나누기를 끄면 주문을 내보낼 수 있습니다' : em.open.length ? '지난달 주문 정리 먼저' : null;
+      const can = !no && sumC > 0;
+      const eb = el('button', 'pf-btn' + (can ? '' : ' pf-btn-quiet'), can ? `주문 ${nOrd}건 내보내기 · ${usd0(sumC / 100)}` : no ? '주문 내보내기' : '오늘은 낼 주문이 없습니다'); eb.type = 'button';
+      eb.disabled = !can;   // 체크 저장 중인지는 누를 때 본다(저장 중에 그려진 버튼이 꺼진 채 남지 않게, dr r16)
+      exMsg.textContent = (em.open.length && !em.stored ? '' : no) || (can ? '파일을 내려받아 주문 프로그램에서 엽니다. 주문은 종목마다 승인해야 나갑니다.' : '');
+      eb.addEventListener('click', async () => {
+        eb.disabled = true; exMsg.textContent = '만드는 중…';
+        try {
+          if (pickSaving) throw new Error('체크를 저장하는 중입니다. 잠시 뒤 다시 누르세요.');
+          // 오래 열어 둔 화면은 프로그램의 '같은 ET 날짜·3시간 안' 검사에 걸릴 파일만 만든다 — 미리 막는다(dr r15)
+          const t0 = model.now ?? Date.now();
+          if (Date.now() - t0 > 3 * 3600e3 || etDate(Date.now()) !== etDate(t0)) throw new Error('화면을 불러온 지 오래됐습니다. 새로 고친 뒤 내보내세요.');
+          const picks0 = canon(model.picks?.[month] || []);
+          if (!em.stored) {
+            // 적립만 먼저 적는다(체크 목록은 다시 저장하지 않는다). 서버가 정한 값을 돌려받아, 이 화면의 계산과 다르면 파일을 만들지 않는다(dr r15)
+            const got = await handlers.earmark?.(month, em.patch);
+            if (!got) throw new Error('지난달 자동 주문이 끝나지 않아 적립을 정하지 못했습니다. 새로 고친 뒤 확인하세요.');
+            if (canon(em.amts(got)) !== canon(em.amts(em.patch))) throw new Error('적립이 다른 값으로 이미 확정돼 있습니다. 새로 고친 뒤 다시 내보내세요.');
+            em.stored = got;
+            // 기다리는 사이 체크가 바뀌었으면 이 화면의 금액은 옛것이다(dr r16)
+            if (pickSaving || canon(model.picks?.[month] || []) !== picks0) throw new Error('체크가 바뀌었습니다. 화면을 확인하고 다시 내보내세요.');
+          }
+          const doc = await orderExport({ now: model.now ?? Date.now(), month,   // 생성 시각 = 이 화면의 자료를 불러온 시각(오래 열어 둔 탭은 프로그램의 3시간 검사에 걸린다)
+            round: nextIdx, rounds, fee: KIWOOM_FEE, engineVersion: ENGINE_VERSION, items,
+            source: { deposits: model.allDeposits, ledger: model.ledger, entries: model.trades, picks: model.picks?.[month] || [], earmark: em.stored || em.patch || {} } });
+          const name = `kiwoom-orders-${month}-r${nextIdx}.json`;
+          const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 1)], { type: 'application/json' })); a.download = name;
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          exMsg.textContent = `내보냄: ${name} · ${nOrd}종목 · 합 ${usd(sumC / 100)} · ${new Date(t0 + 3 * 3600e3).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}까지 프로그램에서 여세요`;
+        } catch (e) { exMsg.textContent = e.message || '내보내지 못했습니다.'; }
+        eb.disabled = false;
+      });
+      exRow.appendChild(eb); box.appendChild(exRow); exMsg.classList.add('pf-exmsg'); box.appendChild(exMsg);
+    }
+  }
   const tot = ok.length ? roundTotals(bp.sched[method], ok) : null;   // [이번 회차, 다음, …] — skip 종목은 0
   const week = tot ? tot[0] : null;
   const allSkip = week === 0 && ok.some((t) => bp.skip[method]?.[t]);   // 이번 주 $0인 까닭이 최소 주문일 때
@@ -1454,7 +1693,7 @@ function buyBox(args) {
   const future = bp && bp.rest[method] ? Math.round(picked.reduce((a, t) => a + (bp.rest[method][t] || 0), 0) * 100) / 100 : null;
   fillCells({ week, weekLeft, pending: !!mv.next && (!method || !picked.length), weekLabel: mv.next ? `이번 주 매수(${nextIdx}/${rounds}회)` : '이번 주 매수',
     weekNote: !mv.next ? '회차 끝' : !method || !picked.length ? '종목·방법을 고르세요'
-      : bp && !bp.by[method] ? (method === 'cap' ? '시총 없는 종목이 있음' : '무게 밖 판정이 있음') : allSkip ? `$${MIN_ORDER} 미만은 건너뜀` : null,
+      : bp && !bp.by[method] ? (method === 'cap' ? '시총 없는 종목이 있음' : '무게 밖 판정이 있음') : allSkip ? (kiwoom ? '최소 주문 미만은 건너뜀' : `$${MIN_ORDER} 미만은 건너뜀`) : null,
     future, ahead: tot ? tot.slice(1) : null, dates: active.map((r) => r.date), next: mv.next ? mv.next.date : null });
   freshSection(args, box, plan, bought);
   return box;
@@ -1470,9 +1709,11 @@ function previewSection(args, box, month, budget, pn = 4) {
   ph.appendChild(el('span', 'pf-note', `원칙 1·6 통과 · 점검일에 확정 · 체크는 ${+month.slice(5)}월 몫으로 저장`));
   box.appendChild(ph);
   if (!cands.length) { box.appendChild(el('p', 'pf-note', '지금 판정으로는 살 단계인 종목이 없습니다.')); return { week: null, note: '후보 없음', month: 0 }; }
-  const method = buyMethod;
+  const kiwoom = month >= KIWOOM_FROM;   // 균등 고정·1주 최소 주문(적립은 점검 뒤 확정이라 미리 보기에는 넣지 않는다)
+  const method = kiwoom ? 'equal' : buyMethod;
+  const minOf = kiwoom ? Object.fromEntries(cands.map((t) => [t, minOrderOf(close(t), KIWOOM_FEE) ?? NO_PRICE])) : null;   // 가격이 없으면 사지 않는다(매수 카드와 같은 기준)
   const seg = el('div', 'pf-buyseg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '나누는 방법');
-  for (const [k, t] of BUY_METHODS) {
+  if (!kiwoom) for (const [k, t] of BUY_METHODS) {
     const btn = el('button', null, t); btn.type = 'button'; btn.setAttribute('aria-pressed', String(k === method)); btn.disabled = pickSaving;
     btn.addEventListener('click', () => {
       buyMethod = k === method ? null : k;
@@ -1482,7 +1723,7 @@ function previewSection(args, box, month, budget, pn = 4) {
     });
     seg.appendChild(btn);
   }
-  box.appendChild(seg);
+  if (kiwoom) box.appendChild(el('p', 'pf-note', '나누는 방법: 균등으로 고정(원칙 3) · 1주 값이 모이는 회차에 삼')); else box.appendChild(seg);
   // 업종 먼저 나누기: 미리 보기는 금액만 바뀐다(탭 없음)
   const swRow = el('div', 'pf-sgrow');
   swRow.appendChild(sectorSwitch(() => { const typed = box.querySelector('.pf-receiptadd input')?.value || ''; const nb = buyBox(args); box.replaceWith(nb); const ni = nb.querySelector('.pf-receiptadd input'); if (ni) ni.value = typed; }));
@@ -1492,12 +1733,12 @@ function previewSection(args, box, month, budget, pn = 4) {
   const tiers = Object.fromEntries(cands.map((t) => [t, tierOf(t)]));
   const bought = monthBuys(model.trades, month, args.today);   // 같은 달 결정 대기 중 이미 산 돈은 다시 나누지 않는다(dr)
   const spent = Math.round([...bought.values()].reduce((a, b) => a + b.amount, 0) * 100) / 100;
-  const bp = method ? buyPlan({ cands, picked, budget, spent, bought: Object.fromEntries([...bought].map(([t, b]) => [t, b.amount])), tiers, caps: model.caps || {}, rounds: pn, roundsLeft: pn, minOrder: MIN_ORDER, groupOf: gOf, order: gOrder }) : null;
+  const bp = method ? buyPlan({ cands, picked, budget, spent, bought: Object.fromEntries([...bought].map(([t, b]) => [t, b.amount])), tiers, caps: model.caps || {}, rounds: pn, roundsLeft: pn, minOrder: MIN_ORDER, minOf, groupOf: gOf, order: gOrder }) : null;
   const hintPlans = new Map();   // 체크 안 한 줄의 '체크하면' 금액(라이브 카드와 같은 규칙)
   const hint = (t, c) => {
     if (!method || !(budget > 0)) return null;
     const hp = picked.length ? [...picked, t] : cands, key = picked.length ? t : '*';
-    if (!hintPlans.has(key)) hintPlans.set(key, buyPlan({ cands, picked: hp, budget, spent, bought: Object.fromEntries([...bought].map(([x, b]) => [x, b.amount])), tiers, caps: model.caps || {}, rounds: pn, roundsLeft: pn, minOrder: MIN_ORDER, groupOf: gOf, order: gOrder }));
+    if (!hintPlans.has(key)) hintPlans.set(key, buyPlan({ cands, picked: hp, budget, spent, bought: Object.fromEntries([...bought].map(([x, b]) => [x, b.amount])), tiers, caps: model.caps || {}, rounds: pn, roundsLeft: pn, minOrder: MIN_ORDER, minOf, groupOf: gOf, order: gOrder }));
     const r = hintPlans.get(key)?.todo[method]?.[t];
     return r > 0 ? `체크하면 ${shareTxt(r, c)}${usd(r)}` : null;
   };
