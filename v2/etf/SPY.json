@@ -2,35 +2,30 @@
  "etf": "SPY",
  "name": "SPDR S&P 500 ETF Trust",
  "status": "held",
- "reason": "file_date",
- "reasonText": "보유 파일 날짜",
+ "reason": "code_sig",
+ "reasonText": "카드 판정 코드 변경 — 승인 필요",
  "reasons": [
-  {
-   "key": "file_date",
-   "text": "보유 파일 날짜",
-   "detail": "보유 파일 기준일 2026-11-25 ≠ 허용 ['2026-11-27'] (P=2026-11-27, 규칙 same)"
-  },
   {
    "key": "code_sig",
    "text": "카드 판정 코드 변경 — 승인 필요",
-   "detail": "승인 목록에 없는 판정 코드 해시 391장: A, AAPL, ABBV, ABT, ACGL, ACN, ADBE, ADI"
+   "detail": "승인 목록에 없는 판정 코드 해시 394장: A, AAPL, ABBV, ABT, ACGL, ACN, ADBE, ADI"
   }
  ],
- "detail": "보유 파일 기준일 2026-11-25 ≠ 허용 ['2026-11-27'] (P=2026-11-27, 규칙 same)",
+ "detail": "승인 목록에 없는 판정 코드 해시 394장: A, AAPL, ABBV, ABT, ACGL, ACN, ADBE, ADI",
  "verdict": null,
  "nbar": null,
- "coverage": 0.8875701801627974,
+ "coverage": 0.8903922011975758,
  "range": null,
  "edgeNear": false,
  "bar": {
-  "저평가": 0.0026593037359826316,
-  "적정~저평가": 0.09039069281372089,
-  "적정": 0.025740053520782544,
-  "적정~고평가": 0.4160992016256457,
-  "고평가": 0.3526809284666655,
-  "카드 없음": 0.05948965515333897,
-  "판정 보류": 0.051631998251983405,
-  "그 밖 제외": 0.0013081664318801544,
+  "저평가": 0.0026518618725754842,
+  "적정~저평가": 0.09129644735428463,
+  "적정": 0.025794579243030347,
+  "적정~고평가": 0.41712528797207077,
+  "고평가": 0.3535240247556144,
+  "카드 없음": 0.05716744221996872,
+  "판정 보류": 0.05112863566383536,
+  "그 밖 제외": 0.0013117209186201207,
   "분류 안 됨": 0
  },
  "top10": [
@@ -40,7 +35,7 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.08383402717061879,
+   "weight": 0.0832037320597149,
    "card": "AAPL",
    "verdict": "고평가",
    "n": -4.0,
@@ -52,7 +47,7 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.05877094526879773,
+   "weight": 0.05819230717544662,
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -64,7 +59,7 @@
    "lines": [
     "NVDA"
    ],
-   "weight": 0.058368253680788906,
+   "weight": 0.05790907887548895,
    "card": "NVDA",
    "verdict": "적정~저평가",
    "n": 2.0,
@@ -77,7 +72,7 @@
     "GOOGL",
     "GOOG"
    ],
-   "weight": 0.04670014867240348,
+   "weight": 0.04625030052233239,
    "card": "GOOGL",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -89,7 +84,7 @@
    "lines": [
     "AMZN"
    ],
-   "weight": 0.038758043184243446,
+   "weight": 0.0396614219776282,
    "card": "AMZN",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -101,7 +96,7 @@
    "lines": [
     "AVGO"
    ],
-   "weight": 0.023125293984200147,
+   "weight": 0.023630477730071334,
    "card": "AVGO",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -113,10 +108,22 @@
    "lines": [
     "META"
    ],
-   "weight": 0.021727778602521897,
+   "weight": 0.022055099854585824,
    "card": "META",
    "verdict": "적정~고평가",
    "n": -1.0,
+   "excluded": []
+  },
+  {
+   "company": "TSLA",
+   "name": "TESLA INC",
+   "lines": [
+    "TSLA"
+   ],
+   "weight": 0.01792601745705681,
+   "card": "TSLA",
+   "verdict": "고평가",
+   "n": -4.0,
    "excluded": []
   },
   {
@@ -125,7 +132,7 @@
    "lines": [
     "LLY"
    ],
-   "weight": 0.017996938846456152,
+   "weight": 0.017716184198987465,
    "card": "LLY",
    "verdict": "고평가",
    "n": -3.0,
@@ -137,33 +144,21 @@
    "lines": [
     "BRK.B"
    ],
-   "weight": 0.01743057112598296,
+   "weight": 0.017200234290923176,
    "card": "BRKB",
    "verdict": "판정 보류",
    "n": null,
    "excluded": [
     "판정 보류"
    ]
-  },
-  {
-   "company": "TSLA",
-   "name": "TESLA INC",
-   "lines": [
-    "TSLA"
-   ],
-   "weight": 0.017307941796835438,
-   "card": "TSLA",
-   "verdict": "고평가",
-   "n": -4.0,
-   "excluded": []
   }
  ],
  "counts": {
   "lines": 505,
   "nonEquity": 2,
   "companies": 500,
-  "cardsMatched": 403,
-  "cardsUsed": 328,
+  "cardsMatched": 406,
+  "cardsUsed": 331,
   "cardsExcluded": {
    "추출 오류": 0,
    "규칙 불일치": 1,
@@ -1319,6 +1314,13 @@
    ]
   },
   {
+   "card": "FITB",
+   "verdict": "고평가",
+   "n": -3.0,
+   "date": "2026-11-27",
+   "excluded": []
+  },
+  {
    "card": "FIX",
    "verdict": "적정",
    "n": 0.0,
@@ -1474,6 +1476,13 @@
    "card": "HAS",
    "verdict": "적정~고평가",
    "n": -2.0,
+   "date": "2026-11-27",
+   "excluded": []
+  },
+  {
+   "card": "HBAN",
+   "verdict": "적정~저평가",
+   "n": 1.0,
    "date": "2026-11-27",
    "excluded": []
   },
@@ -2716,6 +2725,13 @@
    "excluded": []
   },
   {
+   "card": "TFC",
+   "verdict": "적정~고평가",
+   "n": -1.0,
+   "date": "2026-11-27",
+   "excluded": []
+  },
+  {
    "card": "TGT",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -3144,7 +3160,7 @@
    "excluded": []
   }
  ],
- "S": "2026-11-25",
+ "S": "2026-11-27",
  "builtFor": "2026-11-27",
  "expense": {
   "pct": 0.0945,
@@ -3155,10 +3171,10 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-11-29T03:10:46Z",
- "fetchedAt": "2026-11-29T03:10:46Z",
+ "runAt": "2026-12-01T05:14:39Z",
+ "fetchedAt": "2026-12-01T05:14:40Z",
  "inputHash": {
-  "xlsx": "45eaa2f867c41cf064693d0483f5902e2cdf76bda78d0533e57ec05b65b4e9b0",
+  "xlsx": "95423fed1bebb9f14330d5dbb80bc04c8a72ad21b896120bbb783a67badbf7b5",
   "alias": "cd884e524b4f6045",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
@@ -3167,16 +3183,15 @@
  "evaluation": {
   "status": "held",
   "holds": [
-   "file_date",
    "code_sig"
   ],
-  "S": "2026-11-25"
+  "S": "2026-11-27"
  },
- "runId": "46219141789.1",
+ "runId": "46581473650.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "bad",
+  "file_date": "ok",
   "tools": "ok",
   "code_sig": "bad",
   "sig_err": "ok",
@@ -3191,12 +3206,15 @@
    ],
    "409848507062": [
     "CFG",
+    "FITB",
+    "HBAN",
     "KEY",
     "MTB",
     "PNC",
     "RF",
     "RJF",
-    "SYF"
+    "SYF",
+    "TFC"
    ],
    "42206c42fd9e": [
     "AES",

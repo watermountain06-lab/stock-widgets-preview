@@ -3516,82 +3516,82 @@
  ],
  "crossCheck": {
   "status": "ok",
-  "text": "State Street DIA NAV 이력과 5784일(2003-12-01~2026-11-25) 대조: 거래일마다 NAV 있음(장이 쉰 날 NAV만 3일), 종가와 NAV 차이 최대 -1.81%(2008-10-27), 최근 250세션 최대 0.18% · 마지막 2026-11-27 종가는 NAV 게시 전이라 대조 전(Yahoo 값)"
+  "text": "State Street DIA NAV 이력과 5785일(2003-12-01~2026-11-27) 대조: 거래일마다 NAV 있음(장이 쉰 날 NAV만 3일), 종가와 NAV 차이 최대 -1.81%(2008-10-27), 최근 250세션 최대 0.18%"
  },
  "constituents": {
   "holdings": {
-   "S": "2026-11-25",
+   "S": "2026-11-27",
    "held": true,
-   "reasonText": "보유 파일 날짜",
+   "reasonText": "카드 판정 코드 변경 — 승인 필요",
    "bar": null,
    "top10": [
     {
      "company": "GS",
      "name": "GOLDMAN SACHS GROUP INC",
-     "weight": 0.09487290501644412,
+     "weight": 0.09515275326622213,
      "card": "GS",
      "verdict": "적정~고평가"
     },
     {
      "company": "CAT",
      "name": "CATERPILLAR INC",
-     "weight": 0.06439391035756752,
+     "weight": 0.06575603864893834,
      "card": "CAT",
      "verdict": "고평가"
     },
     {
      "company": "MSFT",
      "name": "MICROSOFT CORP",
-     "weight": 0.05802664703418552,
+     "weight": 0.05769192780742515,
      "card": "MSFT",
      "verdict": "적정~고평가"
     },
     {
      "company": "AMGN",
      "name": "AMGEN INC",
-     "weight": 0.05557614615913602,
+     "weight": 0.0554947490848958,
      "card": "AMGN",
      "verdict": "고평가"
     },
     {
      "company": "V",
      "name": "VISA INC CLASS A SHARES",
-     "weight": 0.05026417406368923,
+     "weight": 0.05028334200848766,
      "card": "V",
      "verdict": "고평가"
     },
     {
      "company": "TRV",
      "name": "TRAVELERS COS INC/THE",
-     "weight": 0.04818794671521842,
+     "weight": 0.047676462636123317,
      "card": "TRV",
      "verdict": "판정 보류"
     },
     {
-     "company": "HD",
-     "name": "HOME DEPOT INC",
-     "weight": 0.04278714970474722,
-     "card": "HD",
-     "verdict": "적정~고평가"
-    },
-    {
      "company": "SHW",
      "name": "SHERWIN WILLIAMS CO/THE",
-     "weight": 0.042758718926966206,
+     "weight": 0.04252006458421734,
      "card": "SHW",
      "verdict": "고평가"
     },
     {
+     "company": "HD",
+     "name": "HOME DEPOT INC",
+     "weight": 0.042392474068953995,
+     "card": "HD",
+     "verdict": "적정~고평가"
+    },
+    {
      "company": "AAPL",
      "name": "APPLE INC",
-     "weight": 0.042114418059005884,
+     "weight": 0.04196989428240182,
      "card": "AAPL",
      "verdict": "고평가"
     },
     {
      "company": "UNH",
      "name": "UNITEDHEALTH GROUP INC",
-     "weight": 0.04100227528282219,
+     "weight": 0.04113527218479334,
      "card": "UNH",
      "verdict": "적정"
     }
@@ -3716,58 +3716,58 @@
    ]
   },
   "sectors": {
-   "asOf": "2026-11-25",
+   "asOf": "2026-11-27",
    "rows": [
     [
      "Financials",
-     26.78
+     26.8
     ],
     [
      "Information Technology",
-     18.12
+     18.09
     ],
     [
      "Health Care",
-     14.56
+     14.54
     ],
     [
      "Industrials",
-     13.3
+     13.45
     ],
     [
      "Consumer Discretionary",
-     10.97
+     10.96
     ],
     [
      "Consumer Staples",
-     4.77
-    ],
-    [
-     "Communication Services",
      4.72
     ],
     [
+     "Communication Services",
+     4.71
+    ],
+    [
      "Materials",
-     4.28
+     4.25
     ],
     [
      "Energy",
-     2.5
+     2.49
     ]
    ]
   },
   "chars": {
-   "pe": 19.75,
-   "peAsOf": "2026-11-25"
+   "pe": 19.98,
+   "peAsOf": "2026-11-27"
   },
   "dgs10": {
-   "date": "2026-11-25",
-   "value": 0.0485
+   "date": "2026-11-27",
+   "value": 0.0494
   }
  },
  "index": "DIA",
  "name": "DIA",
- "runId": "46219141789.1",
- "runAt": "2026-11-29T03:10:59Z",
+ "runId": "46581473650.1",
+ "runAt": "2026-12-01T05:14:53Z",
  "source": "Yahoo Finance DIA 일봉 종가"
 }

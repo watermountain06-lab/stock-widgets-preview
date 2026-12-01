@@ -3957,84 +3957,84 @@
  ],
  "crossCheck": {
   "status": "ok",
-  "text": "State Street SPY NAV 이력과 5784일(2003-12-01~2026-11-25) 대조: 거래일마다 NAV 있음(장이 쉰 날 NAV만 3일), 종가와 NAV 차이 최대 -1.61%(2008-10-10), 최근 250세션 최대 0.49% · 마지막 2026-11-27 종가는 NAV 게시 전이라 대조 전(Yahoo 값)"
+  "text": "State Street SPY NAV 이력과 5785일(2003-12-01~2026-11-27) 대조: 거래일마다 NAV 있음(장이 쉰 날 NAV만 3일), 종가와 NAV 차이 최대 -1.61%(2008-10-10), 최근 250세션 최대 0.49%"
  },
  "constituents": {
   "holdings": {
-   "S": "2026-11-25",
+   "S": "2026-11-27",
    "held": true,
-   "reasonText": "보유 파일 날짜",
+   "reasonText": "카드 판정 코드 변경 — 승인 필요",
    "bar": null,
    "top10": [
     {
      "company": "AAPL",
      "name": "APPLE INC",
-     "weight": 0.08383402717061879,
+     "weight": 0.0832037320597149,
      "card": "AAPL",
      "verdict": "고평가"
     },
     {
      "company": "MSFT",
      "name": "MICROSOFT CORP",
-     "weight": 0.05877094526879773,
+     "weight": 0.05819230717544662,
      "card": "MSFT",
      "verdict": "적정~고평가"
     },
     {
      "company": "NVDA",
      "name": "NVIDIA CORP",
-     "weight": 0.058368253680788906,
+     "weight": 0.05790907887548895,
      "card": "NVDA",
      "verdict": "적정~저평가"
     },
     {
      "company": "GOOGL",
      "name": "ALPHABET INC CL A",
-     "weight": 0.04670014867240348,
+     "weight": 0.04625030052233239,
      "card": "GOOGL",
      "verdict": "적정~고평가"
     },
     {
      "company": "AMZN",
      "name": "AMAZON.COM INC",
-     "weight": 0.038758043184243446,
+     "weight": 0.0396614219776282,
      "card": "AMZN",
      "verdict": "적정~고평가"
     },
     {
      "company": "AVGO",
      "name": "BROADCOM INC",
-     "weight": 0.023125293984200147,
+     "weight": 0.023630477730071334,
      "card": "AVGO",
      "verdict": "적정~고평가"
     },
     {
      "company": "META",
      "name": "META PLATFORMS INC CLASS A",
-     "weight": 0.021727778602521897,
+     "weight": 0.022055099854585824,
      "card": "META",
      "verdict": "적정~고평가"
     },
     {
+     "company": "TSLA",
+     "name": "TESLA INC",
+     "weight": 0.01792601745705681,
+     "card": "TSLA",
+     "verdict": "고평가"
+    },
+    {
      "company": "LLY",
      "name": "ELI LILLY + CO",
-     "weight": 0.017996938846456152,
+     "weight": 0.017716184198987465,
      "card": "LLY",
      "verdict": "고평가"
     },
     {
      "company": "BRKB",
      "name": "BERKSHIRE HATHAWAY INC CL B",
-     "weight": 0.01743057112598296,
+     "weight": 0.017200234290923176,
      "card": "BRKB",
      "verdict": "판정 보류"
-    },
-    {
-     "company": "TSLA",
-     "name": "TESLA INC",
-     "weight": 0.017307941796835438,
-     "card": "TSLA",
-     "verdict": "고평가"
     }
    ],
    "cards": [
@@ -4655,6 +4655,10 @@
      "판정 보류"
     ],
     [
+     "FITB",
+     "고평가"
+    ],
+    [
      "FIX",
      "적정"
     ],
@@ -4733,6 +4737,10 @@
     [
      "HAS",
      "적정~고평가"
+    ],
+    [
+     "HBAN",
+     "적정~저평가"
     ],
     [
      "HCA",
@@ -5415,6 +5423,10 @@
      "적정~고평가"
     ],
     [
+     "TFC",
+     "적정~고평가"
+    ],
+    [
      "TGT",
      "적정~고평가"
     ],
@@ -5649,27 +5661,27 @@
    ]
   },
   "sectors": {
-   "asOf": "2026-11-25",
+   "asOf": "2026-11-27",
    "rows": [
     [
      "Information Technology",
-     34.64
+     34.86
     ],
     [
      "Financials",
-     12.83
+     12.77
     ],
     [
      "Health Care",
-     10.72
+     10.58
     ],
     [
      "Consumer Discretionary",
-     9.66
+     9.76
     ],
     [
      "Communication Services",
-     8.92
+     8.91
     ],
     [
      "Industrials",
@@ -5677,38 +5689,38 @@
     ],
     [
      "Consumer Staples",
-     5.42
+     5.36
     ],
     [
      "Energy",
-     3.56
+     3.55
     ],
     [
      "Utilities",
-     2.2
+     2.17
     ],
     [
      "Real Estate",
-     1.92
+     1.9
     ],
     [
      "Materials",
-     1.78
+     1.79
     ]
    ]
   },
   "chars": {
-   "pe": 21.91,
-   "peAsOf": "2026-11-25"
+   "pe": 22.26,
+   "peAsOf": "2026-11-27"
   },
   "dgs10": {
-   "date": "2026-11-25",
-   "value": 0.0485
+   "date": "2026-11-27",
+   "value": 0.0494
   }
  },
  "index": "SPY",
  "name": "SPY",
- "runId": "46219141789.1",
- "runAt": "2026-11-29T03:10:55Z",
+ "runId": "46581473650.1",
+ "runAt": "2026-12-01T05:14:49Z",
  "source": "Yahoo Finance SPY 일봉 종가"
 }
