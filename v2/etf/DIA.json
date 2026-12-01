@@ -14,18 +14,18 @@
  "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX",
  "verdict": null,
  "nbar": null,
- "coverage": 0.9255781736679636,
+ "coverage": 0.8494945548125142,
  "range": null,
  "edgeNear": false,
  "bar": {
   "저평가": 0.0,
-  "적정~저평가": 0.017616027161989258,
-  "적정": 0.06870589133342977,
-  "적정~고평가": 0.4366723140730498,
-  "고평가": 0.4025839410994948,
-  "카드 없음": 0.026745363695913158,
-  "판정 보류": 0.047676462636123317,
-  "그 밖 제외": 0.0,
+  "적정~저평가": 0.017846005402828515,
+  "적정": 0.06838336672149259,
+  "적정~고평가": 0.40480900007871173,
+  "고평가": 0.3584561826094814,
+  "카드 없음": 0.02669355978360457,
+  "판정 보류": 0.04721968734083791,
+  "그 밖 제외": 0.07659219806304329,
   "분류 안 됨": 0
  },
  "top10": [
@@ -35,10 +35,10 @@
    "lines": [
     "GS"
    ],
-   "weight": 0.09515275326622213,
+   "weight": 0.09715925811106736,
    "card": "GS",
    "verdict": "적정~고평가",
-   "n": -1.0,
+   "n": -2.0,
    "excluded": []
   },
   {
@@ -47,7 +47,7 @@
    "lines": [
     "CAT"
    ],
-   "weight": 0.06575603864893834,
+   "weight": 0.0669479766861586,
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
@@ -59,10 +59,10 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.05769192780742515,
+   "weight": 0.056994924721505656,
    "card": "MSFT",
    "verdict": "적정~고평가",
-   "n": -2.0,
+   "n": -1.0,
    "excluded": []
   },
   {
@@ -71,7 +71,7 @@
    "lines": [
     "AMGN"
    ],
-   "weight": 0.0554947490848958,
+   "weight": 0.054575683379645905,
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
@@ -83,7 +83,7 @@
    "lines": [
     "V"
    ],
-   "weight": 0.05028334200848766,
+   "weight": 0.050157166649984354,
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
@@ -95,7 +95,7 @@
    "lines": [
     "TRV"
    ],
-   "weight": 0.047676462636123317,
+   "weight": 0.04721968734083791,
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
@@ -109,11 +109,13 @@
    "lines": [
     "SHW"
    ],
-   "weight": 0.04252006458421734,
+   "weight": 0.04206300434291825,
    "card": "SHW",
    "verdict": "고평가",
-   "n": -3.0,
-   "excluded": []
+   "n": null,
+   "excluded": [
+    "날짜 불일치"
+   ]
   },
   {
    "company": "HD",
@@ -121,22 +123,10 @@
    "lines": [
     "HD"
    ],
-   "weight": 0.042392474068953995,
+   "weight": 0.04156347579732093,
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "excluded": []
-  },
-  {
-   "company": "AAPL",
-   "name": "APPLE INC",
-   "lines": [
-    "AAPL"
-   ],
-   "weight": 0.04196989428240182,
-   "card": "AAPL",
-   "verdict": "고평가",
-   "n": -4.0,
    "excluded": []
   },
   {
@@ -145,10 +135,22 @@
    "lines": [
     "UNH"
    ],
-   "weight": 0.04113527218479334,
+   "weight": 0.04154475636524007,
    "card": "UNH",
    "verdict": "적정",
    "n": 0.0,
+   "excluded": []
+  },
+  {
+   "company": "AAPL",
+   "name": "APPLE INC",
+   "lines": [
+    "AAPL"
+   ],
+   "weight": 0.04141256914565303,
+   "card": "AAPL",
+   "verdict": "고평가",
+   "n": -3.0,
    "excluded": []
   }
  ],
@@ -157,11 +159,11 @@
   "nonEquity": 1,
   "companies": 30,
   "cardsMatched": 29,
-  "cardsUsed": 28,
+  "cardsUsed": 26,
   "cardsExcluded": {
    "추출 오류": 0,
    "규칙 불일치": 0,
-   "날짜 불일치": 0,
+   "날짜 불일치": 2,
    "판정 보류": 1
   }
  },
@@ -169,183 +171,187 @@
   {
    "card": "AAPL",
    "verdict": "고평가",
-   "n": -4.0,
-   "date": "2026-11-27",
+   "n": -3.0,
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "AMZN",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "AXP",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "BA",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "CRM",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "CSCO",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "CVX",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "DIS",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "GOOGL",
    "verdict": "적정~고평가",
-   "n": -2.0,
+   "n": null,
    "date": "2026-11-27",
-   "excluded": []
+   "excluded": [
+    "날짜 불일치"
+   ]
   },
   {
    "card": "GS",
    "verdict": "적정~고평가",
-   "n": -1.0,
-   "date": "2026-11-27",
+   "n": -2.0,
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "IBM",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "JNJ",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "JPM",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "KO",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "MCD",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "MMM",
    "verdict": "고평가",
-   "n": -4.0,
-   "date": "2026-11-27",
+   "n": -3.0,
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "MRK",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "MSFT",
    "verdict": "적정~고평가",
-   "n": -2.0,
-   "date": "2026-11-27",
+   "n": -1.0,
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "NKE",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "NVDA",
    "verdict": "적정~저평가",
    "n": 2.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "PG",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "SHW",
    "verdict": "고평가",
-   "n": -3.0,
+   "n": null,
    "date": "2026-11-27",
-   "excluded": []
+   "excluded": [
+    "날짜 불일치"
+   ]
   },
   {
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": [
     "판정 보류"
    ]
@@ -354,26 +360,26 @@
    "card": "UNH",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   },
   {
    "card": "WMT",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "excluded": []
   }
  ],
- "S": "2026-11-27",
- "builtFor": "2026-11-27",
+ "S": "2026-11-30",
+ "builtFor": "2026-11-30",
  "expense": {
   "pct": 0.16,
   "source": "SEC 485BPOS 2026-02-24 제출(accession 0001193125-26-067237) Total Expenses(Trustee 0.05 + DJIA License 0.04 + Marketing 0.06 + Other 0.01)",
@@ -383,10 +389,10 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-01T05:14:43Z",
- "fetchedAt": "2026-12-01T05:14:43Z",
+ "runAt": "2026-12-01T13:24:48Z",
+ "fetchedAt": "2026-12-01T13:24:48Z",
  "inputHash": {
-  "xlsx": "8dfac47b33e76d07b7bb0356d64a29931224c216d1d0376f85fd7eed427f2646",
+  "xlsx": "9033d2c791c8a8b25079c72520d826f2c7cb37e81121685c4dad48e9039d5b0d",
   "alias": "cd884e524b4f6045",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
@@ -397,9 +403,9 @@
   "holds": [
    "code_sig"
   ],
-  "S": "2026-11-27"
+  "S": "2026-11-30"
  },
- "runId": "46581473650.1",
+ "runId": "46655965327.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
