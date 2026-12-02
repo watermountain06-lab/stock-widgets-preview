@@ -1,86 +1,86 @@
 {
  "ticker": "NDSN",
  "window": [
-  "2021-11-30",
-  "2026-11-30"
+  "2021-12-01",
+  "2026-12-01"
  ],
  "multiples": {
   "PER": {
    "days": 1255,
-   "current": 32.86,
-   "currentFull": 32.8595,
+   "current": 33.87,
+   "currentFull": 33.8716,
    "min": 21.31,
    "p10": 25.27,
    "median": 28.2,
    "p90": 32.01,
    "max": 43.87,
    "mean": 28.61,
-   "percentile": 94.3,
-   "score": 5.7,
+   "percentile": 98.3,
+   "score": 1.7,
    "eps": 9.89
   },
   "PSR": {
    "days": 1255,
-   "current": 6.07,
-   "currentFull": 6.0746,
+   "current": 6.26,
+   "currentFull": 6.2617,
    "min": 3.57,
    "p10": 4.53,
    "median": 5.24,
    "p90": 5.86,
    "max": 6.78,
    "mean": 5.19,
-   "percentile": 95.5,
-   "score": 4.5
+   "percentile": 98.6,
+   "score": 1.4
   },
   "PBR": {
    "days": 1255,
-   "current": 5.54,
-   "currentFull": 5.5371,
+   "current": 5.71,
+   "currentFull": 5.7077,
    "min": 3.31,
    "p10": 4.18,
    "median": 5.17,
    "p90": 6.01,
    "max": 7.62,
    "mean": 5.18,
-   "percentile": 68.3,
-   "score": 31.7
+   "percentile": 79.8,
+   "score": 20.2
   },
   "PCR": {
    "days": 1255,
-   "current": 25.0,
-   "currentFull": 25.0012,
+   "current": 25.77,
+   "currentFull": 25.7713,
    "min": 19.53,
    "p10": 22.13,
    "median": 24.89,
-   "p90": 28.0,
+   "p90": 27.98,
    "max": 31.07,
    "mean": 24.95,
-   "percentile": 52.0,
-   "score": 48.0
+   "percentile": 65.1,
+   "score": 34.9
   },
   "EV/EBITDA": {
    "days": 1255,
-   "current": 20.79,
-   "currentFull": 20.7896,
+   "current": 21.38,
+   "currentFull": 21.3775,
    "min": 14.57,
    "p10": 16.8,
    "median": 18.28,
    "p90": 20.98,
    "max": 26.92,
    "mean": 18.76,
-   "percentile": 87.7,
-   "score": 12.3
+   "percentile": 94.8,
+   "score": 5.2
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 30.11,
-  "per_p75": 32.61,
+  "per_p25": 30.13,
+  "per_p75": 32.62,
   "low": 300,
   "high": 325,
   "unit": 5,
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "basis": "diluted"
  }
 }
