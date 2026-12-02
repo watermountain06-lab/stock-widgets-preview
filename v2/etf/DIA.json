@@ -2,34 +2,29 @@
  "etf": "DIA",
  "name": "SPDR Dow Jones Industrial Average ETF Trust",
  "status": "held",
- "reason": "file_date",
- "reasonText": "보유 파일 날짜",
+ "reason": "code_sig",
+ "reasonText": "카드 판정 코드 변경 — 승인 필요",
  "reasons": [
-  {
-   "key": "file_date",
-   "text": "보유 파일 날짜",
-   "detail": "보유 파일 기준일 2026-11-30 ≠ 허용 ['2026-12-01'] (P=2026-12-01, 규칙 same)"
-  },
   {
    "key": "code_sig",
    "text": "카드 판정 코드 변경 — 승인 필요",
    "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX"
   }
  ],
- "detail": "보유 파일 기준일 2026-11-30 ≠ 허용 ['2026-12-01'] (P=2026-12-01, 규칙 same)",
+ "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX",
  "verdict": null,
  "nbar": null,
- "coverage": 0.9260867528755575,
+ "coverage": 0.9259830516032752,
  "range": null,
  "edgeNear": false,
  "bar": {
   "저평가": 0.0,
-  "적정~저평가": 0.02204107017371523,
-  "적정": 0.06418830195060587,
-  "적정~고평가": 0.43933819379883676,
-  "고평가": 0.40051918695239963,
-  "카드 없음": 0.02669355978360457,
-  "판정 보류": 0.04721968734083791,
+  "적정~저평가": 0.022392368121096816,
+  "적정": 0.06364509324695253,
+  "적정~고평가": 0.44017210627422904,
+  "고평가": 0.3997734839609969,
+  "카드 없음": 0.02730565790476911,
+  "판정 보류": 0.04671129049195561,
   "그 밖 제외": 0.0,
   "분류 안 됨": 0
  },
@@ -40,7 +35,7 @@
    "lines": [
     "GS"
    ],
-   "weight": 0.09715925811106736,
+   "weight": 0.0985483697844688,
    "card": "GS",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -52,7 +47,7 @@
    "lines": [
     "CAT"
    ],
-   "weight": 0.0669479766861586,
+   "weight": 0.06888998767135093,
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
@@ -64,7 +59,7 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.056994924721505656,
+   "weight": 0.055515050138950216,
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -76,7 +71,7 @@
    "lines": [
     "AMGN"
    ],
-   "weight": 0.054575683379645905,
+   "weight": 0.05448404677778971,
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
@@ -88,7 +83,7 @@
    "lines": [
     "V"
    ],
-   "weight": 0.050157166649984354,
+   "weight": 0.04961979754027204,
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
@@ -100,7 +95,7 @@
    "lines": [
     "TRV"
    ],
-   "weight": 0.04721968734083791,
+   "weight": 0.04671129049195561,
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
@@ -114,7 +109,7 @@
    "lines": [
     "SHW"
    ],
-   "weight": 0.04206300434291825,
+   "weight": 0.041546958386332045,
    "card": "SHW",
    "verdict": "고평가",
    "n": -3.0,
@@ -126,22 +121,10 @@
    "lines": [
     "HD"
    ],
-   "weight": 0.04156347579732093,
+   "weight": 0.0414827429162754,
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "excluded": []
-  },
-  {
-   "company": "UNH",
-   "name": "UNITEDHEALTH GROUP INC",
-   "lines": [
-    "UNH"
-   ],
-   "weight": 0.04154475636524007,
-   "card": "UNH",
-   "verdict": "적정",
-   "n": 0.0,
    "excluded": []
   },
   {
@@ -150,10 +133,22 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.04141256914565303,
+   "weight": 0.041005188561901613,
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
+   "excluded": []
+  },
+  {
+   "company": "UNH",
+   "name": "UNITEDHEALTH GROUP INC",
+   "lines": [
+    "UNH"
+   ],
+   "weight": 0.04093630542548303,
+   "card": "UNH",
+   "verdict": "적정",
+   "n": 0.0,
    "excluded": []
   }
  ],
@@ -377,7 +372,7 @@
    "excluded": []
   }
  ],
- "S": "2026-11-30",
+ "S": "2026-12-01",
  "builtFor": "2026-12-01",
  "expense": {
   "pct": 0.16,
@@ -388,10 +383,10 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-02T05:23:43Z",
- "fetchedAt": "2026-12-02T05:23:43Z",
+ "runAt": "2026-12-02T12:44:32Z",
+ "fetchedAt": "2026-12-02T12:44:32Z",
  "inputHash": {
-  "xlsx": "9033d2c791c8a8b25079c72520d826f2c7cb37e81121685c4dad48e9039d5b0d",
+  "xlsx": "876986ea34d8b1a05c0bdcd0ee6ab42376734bc9b1fc7917a397298aca3770a9",
   "alias": "cd884e524b4f6045",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
@@ -400,16 +395,15 @@
  "evaluation": {
   "status": "held",
   "holds": [
-   "file_date",
    "code_sig"
   ],
-  "S": "2026-11-30"
+  "S": "2026-12-01"
  },
- "runId": "46816733840.1",
+ "runId": "46884079657.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "bad",
+  "file_date": "ok",
   "tools": "ok",
   "code_sig": "bad",
   "sig_err": "ok",
