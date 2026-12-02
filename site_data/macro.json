@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-01T10:59:30Z",
-  "priceSession": "2026-11-30",
+  "generatedAt": "2026-12-02T03:20:19Z",
+  "priceSession": "2026-12-01",
   "indicators": {
     "sp500": {
-      "value": 7344.73,
-      "changePct": 0.65,
-      "asOf": "2026-11-30",
+      "value": 7404.2,
+      "changePct": 0.81,
+      "asOf": "2026-12-01",
       "status": "fresh",
       "source": "Yahoo ^GSPC daily close"
     },
     "vix": {
-      "value": 21.96,
-      "changePct": -7.77,
-      "asOf": "2026-11-30",
+      "value": 19.26,
+      "changePct": -12.3,
+      "asOf": "2026-12-01",
       "status": "fresh",
       "source": "Yahoo ^VIX daily close"
     },
     "usdkrw": {
-      "value": 1325.44,
-      "changePct": -0.61,
-      "asOf": "2026-11-30",
+      "value": 1327.23,
+      "changePct": 0.14,
+      "asOf": "2026-12-01",
       "status": "fresh",
       "source": "Yahoo KRW=X hourly bar ending 16:00 ET"
     },
     "fedTarget": {
       "lower": 3.75,
       "upper": 4.0,
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-01",
       "status": "fresh",
       "source": "FRED API DFEDTARL/DFEDTARU"
     },
@@ -130,6 +130,10 @@
       [
         "2026-11-30",
         7344.73
+      ],
+      [
+        "2026-12-01",
+        7404.2
       ]
     ],
     "vix": [
@@ -216,6 +220,10 @@
       [
         "2026-11-30",
         21.96
+      ],
+      [
+        "2026-12-01",
+        19.26
       ]
     ],
     "usdkrw": [
@@ -302,11 +310,15 @@
       [
         "2026-11-30",
         1325.44
+      ],
+      [
+        "2026-12-01",
+        1327.23
       ]
     ],
     "fedTarget": [
       [
-        "2024-11-30",
+        "2024-12-01",
         4.5,
         4.75
       ],
