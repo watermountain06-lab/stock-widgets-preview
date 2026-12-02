@@ -1387,29 +1387,46 @@ export function buyBox(args) {
   const list = el('div', 'pf-buylist');
   const pickMsg = msgLine();
   const rowOf = new Map();
+  // 저장하는 동안 목록 전체를 잠그고, 보낼 목록은 지금 화면의 체크 상태로 만든다(dr r1 — 연달아 누르면 앞 체크가 지워지던 문제)
+  const bulkBtns = [];
+  const saveBoxes = async () => {
+    const boxes = [...list.querySelectorAll('input[type=checkbox]')];
+    const nx = [...hiddenPicked, ...boxes.filter((c) => c.checked).map((c) => c.value)];
+    if (mv.demo) { demoPicks = nx; box.replaceWith(buyBox(args)); return; }   // 시연 달 체크는 저장하지 않고 화면에서만(dr)
+    const segBtns = [...seg.querySelectorAll('button'), ...box.querySelectorAll('.pf-sgswitch'), ...bulkBtns];
+    pickSaving = true; [...boxes, ...segBtns].forEach((c) => { c.disabled = true; });
+    pickMsg.textContent = '저장 중…';
+    try { await handlers.pick?.(month, nx, em?.patch); pickMsg.textContent = ''; picked.splice(0, picked.length, ...nx); } catch (e) {
+      boxes.forEach((c) => { c.checked = picked.includes(c.value); });
+      pickMsg.textContent = e.message || '저장하지 못했습니다.';
+    } finally {
+      // 저장 중에 페이지가 다시 그려지면(실제 페이지는 저장 뒤 다시 불러와 그린 다음에야 끝난다) 잠긴 새 목록이 화면에 있다 —
+      // 옛 요소와 지금 화면의 요소를 모두 푼다(dr r3)
+      pickSaving = false;
+      [...boxes, ...segBtns, ...document.querySelectorAll('.pf-buylist input[type=checkbox], .pf-buyseg button, .pf-sgswitch, .pf-bulk button')].forEach((c) => { c.disabled = false; });
+    }
+  };
+  // 전체 선택·전체 해제(2026-12-02 사용자 요청): 보이는 후보 전부를 한 번에 — 저장은 한 번. 숨긴 종목의 체크는 건드리지 않는다
+  if (shownCands.length > 1) {
+    const bulk = el('span', 'pf-bulk');
+    for (const [txt, val] of [['전체 선택', true], ['전체 해제', false]]) {
+      const bb = el('button', 'pf-linkbtn', txt); bb.type = 'button'; bb.disabled = pickSaving;
+      bb.addEventListener('click', () => {
+        const boxes = [...list.querySelectorAll('input[type=checkbox]')];
+        if (boxes.every((x) => x.checked === val)) return;
+        boxes.forEach((x) => { x.checked = val; });
+        saveBoxes();
+      });
+      bulkBtns.push(bb); bulk.appendChild(bb);
+    }
+    lh.insertBefore(bulk, lh.children[1] || null);
+  }
   for (const [ri, t] of shownCands.entries()) {
     const on = picked.includes(t);
     const row = el('label', 'pf-buyrow' + (on ? ' pf-on' : ''));
     rowOf.set(t, row);
     const cb = el('input'); cb.type = 'checkbox'; cb.checked = on; cb.value = t; cb.disabled = pickSaving;
-    // 저장하는 동안 목록 전체를 잠그고, 보낼 목록은 지금 화면의 체크 상태로 만든다(dr r1 — 연달아 누르면 앞 체크가 지워지던 문제)
-    cb.addEventListener('change', async () => {
-      const boxes = [...list.querySelectorAll('input[type=checkbox]')];
-      const nx = [...hiddenPicked, ...boxes.filter((c) => c.checked).map((c) => c.value)];
-      if (mv.demo) { demoPicks = nx; box.replaceWith(buyBox(args)); return; }   // 시연 달 체크는 저장하지 않고 화면에서만(dr)
-      const segBtns = [...seg.querySelectorAll('button'), ...box.querySelectorAll('.pf-sgswitch')];
-      pickSaving = true; [...boxes, ...segBtns].forEach((c) => { c.disabled = true; });
-      pickMsg.textContent = '저장 중…';
-      try { await handlers.pick?.(month, nx, em?.patch); pickMsg.textContent = ''; picked.splice(0, picked.length, ...nx); } catch (e) {
-        boxes.forEach((c) => { c.checked = picked.includes(c.value); });
-        pickMsg.textContent = e.message || '저장하지 못했습니다.';
-      } finally {
-        // 저장 중에 페이지가 다시 그려지면(실제 페이지는 저장 뒤 다시 불러와 그린 다음에야 끝난다) 잠긴 새 목록이 화면에 있다 —
-        // 옛 요소와 지금 화면의 요소를 모두 푼다(dr r3)
-        pickSaving = false;
-        [...boxes, ...segBtns, ...document.querySelectorAll('.pf-buylist input[type=checkbox], .pf-buyseg button, .pf-sgswitch')].forEach((c) => { c.disabled = false; });
-      }
-    });
+    cb.addEventListener('change', saveBoxes);
     row.appendChild(cb);
     const nm = el('span', 'pf-buyname');
     if (sectorOn) nm.appendChild(el('span', 'pf-sgrank', String(ri + 1)));   // 업종 안 시총 순위 — 묶음으로 배열할 때 다시 매긴다

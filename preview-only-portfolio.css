@@ -676,6 +676,10 @@ div.pf-sgline{cursor:default;opacity:.6}
 details.pf-kapick{margin:0;padding:0;border:0;border-radius:0;background:none;display:block}
 details.pf-kapick>summary{cursor:pointer;font-size:13px;font-weight:700;color:#4f3aa8;min-height:44px;display:flex;align-items:center}
 details.pf-kapick[open]{display:grid;gap:14px}
+/* 후보 머리줄: 꼬리표가 목록 첫 줄의 선에 닿지 않게(2026-12-02 사용자 지적) + 전체 선택·전체 해제 */
+details.pf-kapick .pf-buysechead{margin-bottom:0;align-items:center;padding-bottom:4px}
+.pf-bulk{display:inline-flex;gap:14px;margin-right:auto;padding-left:4px}
+.pf-bulk .pf-linkbtn{padding:2px 0}.pf-bulk .pf-linkbtn:disabled{opacity:.5;cursor:default}
 .pf-exrow{display:flex;justify-content:flex-end;margin-top:4px}.pf-exrow .pf-btn{min-height:44px}
 .pf-exmsg{text-align:right}
 .pf-emnote{margin:0}
