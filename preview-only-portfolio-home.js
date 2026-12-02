@@ -1170,7 +1170,8 @@ export function buyBox(args) {
   const laterIn = Math.round(deps.later.filter((d) => d.amount > 0 && (d.rec || d.day) <= today).reduce((a, d) => a + d.amount, 0) * 100) / 100;
   const mLabel = ahead ? `${+month.slice(5)}월` : '이번 달';
   const strip = el('div', 'pf-strip');
-  const fillCells = ({ week, weekLeft = null, weekLabel, weekNote, future, dates, next, preview, pending, ahead = null, plan = null }) => {   // weekLeft: 이번 회차에 더 살 돈(고정 몫 − 산 돈, 2026-11-09)
+  // 인자 ahead(뒤 회차 금액 목록)는 안에서 later로 받는다 — 바깥의 ahead(다음 달 미리 보기 여부)를 가려, 종목을 고르면 돈 칸에 '(예상)'이 잘못 붙었다(2026-12-02)
+  const fillCells = ({ week, weekLeft = null, weekLabel, weekNote, future, dates, next, preview, pending, ahead: later = null, plan = null }) => {   // weekLeft: 이번 회차에 더 살 돈(고정 몫 − 산 돈, 2026-11-09)
     // 돈 칸 아래 문장은 뺐다(사용자 결정 2026-11-10) — 제목과 금액만, 설명은 마우스를 올리면
     const cell = (k, v, sub, cls) => { const d = el('div', 'pf-receiptcell' + (cls ? ' ' + cls : '')); d.appendChild(el('span', 'pf-k', k)); d.appendChild(el('strong', null, v)); if (sub) d.title = sub; cells.appendChild(d); return d; };
     const laterSum = deps.later.reduce((a, d) => a + d.amount, 0);
@@ -1214,7 +1215,7 @@ export function buyBox(args) {
     const leftNow = weekLeft ?? (est != null ? Math.max(0, Math.round((est - doneNow) * 100) / 100) : null);   // 이번 회차에 더 살 돈
     const rs = roundStrip(dates, preview ? null : next, mbl, each, preview ? null : budget);
     if (preview) rs.rounds = rs.rounds.map((r, i) => (r.amount > 0 ? r : { ...r, state: i === 0 ? 'first' : 'plan', amount: plan?.[i] ?? each }));   // 점검 전: 모두 예정(첫 회차만 표시), 금액은 회차별 계획(최소 주문)
-    else if (ahead) { const k0 = rs.rounds.findIndex((r) => r.state === 'now'); if (k0 >= 0) rs.rounds = rs.rounds.map((r, i) => (r.state === 'plan' ? { ...r, amount: ahead[i - k0 - 1] ?? r.amount } : r)); }   // 예정 칸 = 회차별 계획(0도 그대로)
+    else if (later) { const k0 = rs.rounds.findIndex((r) => r.state === 'now'); if (k0 >= 0) rs.rounds = rs.rounds.map((r, i) => (r.state === 'plan' ? { ...r, amount: later[i - k0 - 1] ?? r.amount } : r)); }   // 예정 칸 = 회차별 계획(0도 그대로)
     strip.appendChild(el('div', 'pf-k', `${mLabel} ${dates.length}회 매수`));
     const row = el('div', 'pf-striprow');
     const TXT = { done: '샀음', missed: next ? '놓침 → 남은 회차에' : '놓침', now: '이번 주', plan: preview ? '예정(예상)' : '예정', first: '1회차(예상)' };
