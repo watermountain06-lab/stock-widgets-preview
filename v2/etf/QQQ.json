@@ -8,7 +8,7 @@
   {
    "key": "file_date",
    "text": "보유 파일 날짜",
-   "detail": "보유 파일 기준일 2026-11-26 ≠ 허용 ['2026-11-27'] (P=2026-11-27, 규칙 same)"
+   "detail": "보유 파일 기준일 2026-11-30 ≠ 허용 ['2026-12-01'] (P=2026-12-01, 규칙 same)"
   },
   {
    "key": "code_sig",
@@ -16,21 +16,21 @@
    "detail": "승인 목록에 없는 판정 코드 해시 76장: AAPL, ADBE, ADI, ADP, ADSK, AEP, AMAT, AMD"
   }
  ],
- "detail": "보유 파일 기준일 2026-11-26 ≠ 허용 ['2026-11-27'] (P=2026-11-27, 규칙 same)",
+ "detail": "보유 파일 기준일 2026-11-30 ≠ 허용 ['2026-12-01'] (P=2026-12-01, 규칙 same)",
  "verdict": null,
  "nbar": null,
- "coverage": 0.9010049897108933,
+ "coverage": 0.9025928051722926,
  "range": null,
  "edgeNear": false,
  "bar": {
-  "저평가": 0.0069463397251150055,
-  "적정~저평가": 0.11911697134369664,
-  "적정": 0.016907729681093008,
-  "적정~고평가": 0.31803706793703945,
-  "고평가": 0.43999688102394924,
-  "카드 없음": 0.0635604307066436,
-  "판정 보류": 0.032912125723249364,
-  "그 밖 제외": 0.002522453859213734,
+  "저평가": 0.006620556338696236,
+  "적정~저평가": 0.12175688480315619,
+  "적정": 0.012072770377172564,
+  "적정~고평가": 0.29776153976160535,
+  "고평가": 0.46438105389166207,
+  "카드 없음": 0.06349203871568958,
+  "판정 보류": 0.033915156112017855,
+  "그 밖 제외": 0.0,
   "분류 안 됨": 0
  },
  "top10": [
@@ -40,22 +40,10 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.09196013337467271,
+   "weight": 0.08811058570094349,
    "card": "AAPL",
    "verdict": "고평가",
-   "n": -4.0,
-   "excluded": []
-  },
-  {
-   "company": "MSFT",
-   "name": "Microsoft Corp",
-   "lines": [
-    "MSFT"
-   ],
-   "weight": 0.06459574412954532,
-   "card": "MSFT",
-   "verdict": "적정~고평가",
-   "n": -2.0,
+   "n": -3.0,
    "excluded": []
   },
   {
@@ -64,10 +52,22 @@
    "lines": [
     "NVDA"
    ],
-   "weight": 0.0637615942493098,
+   "weight": 0.06270098674925169,
    "card": "NVDA",
    "verdict": "적정~저평가",
    "n": 2.0,
+   "excluded": []
+  },
+  {
+   "company": "MSFT",
+   "name": "Microsoft Corp",
+   "lines": [
+    "MSFT"
+   ],
+   "weight": 0.061821813320761185,
+   "card": "MSFT",
+   "verdict": "적정~고평가",
+   "n": -1.0,
    "excluded": []
   },
   {
@@ -77,7 +77,7 @@
     "GOOGL",
     "GOOG"
    ],
-   "weight": 0.054938932917915725,
+   "weight": 0.05704243220998631,
    "card": "GOOGL",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -89,7 +89,7 @@
    "lines": [
     "AMZN"
    ],
-   "weight": 0.04672076342665774,
+   "weight": 0.047597236310032695,
    "card": "AMZN",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -101,7 +101,7 @@
    "lines": [
     "TSLA"
    ],
-   "weight": 0.035388023218069414,
+   "weight": 0.037067406995011015,
    "card": "TSLA",
    "verdict": "고평가",
    "n": -4.0,
@@ -113,7 +113,7 @@
    "lines": [
     "MU"
    ],
-   "weight": 0.03322004851613703,
+   "weight": 0.03671525133962983,
    "card": "MU",
    "verdict": "적정~저평가",
    "n": 2.0,
@@ -125,10 +125,10 @@
    "lines": [
     "AMD"
    ],
-   "weight": 0.032426848212325214,
+   "weight": 0.032879841498636785,
    "card": "AMD",
    "verdict": "고평가",
-   "n": -3.0,
+   "n": -4.0,
    "excluded": []
   },
   {
@@ -137,7 +137,7 @@
    "lines": [
     "META"
    ],
-   "weight": 0.03213749790458814,
+   "weight": 0.0321254709537823,
    "card": "META",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -149,7 +149,7 @@
    "lines": [
     "WMT"
    ],
-   "weight": 0.03139093406214101,
+   "weight": 0.029773787594217144,
    "card": "WMT",
    "verdict": "고평가",
    "n": -4.0,
@@ -161,11 +161,11 @@
   "nonEquity": 5,
   "companies": 100,
   "cardsMatched": 77,
-  "cardsUsed": 72,
+  "cardsUsed": 73,
   "cardsExcluded": {
    "추출 오류": 0,
    "규칙 불일치": 0,
-   "날짜 불일치": 1,
+   "날짜 불일치": 0,
    "판정 보류": 4
   }
  },
@@ -173,94 +173,92 @@
   {
    "card": "AAPL",
    "verdict": "고평가",
-   "n": -4.0,
-   "date": "2026-11-27",
+   "n": -3.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "ADBE",
    "verdict": "저평가",
    "n": 3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "ADI",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "ADP",
-   "verdict": "고평가",
-   "n": -3.0,
-   "date": "2026-11-27",
+   "verdict": "적정~고평가",
+   "n": -2.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "ADSK",
    "verdict": "적정~고평가",
-   "n": null,
-   "date": "2026-11-25",
-   "excluded": [
-    "날짜 불일치"
-   ]
+   "n": -1.0,
+   "date": "2026-12-01",
+   "excluded": []
   },
   {
    "card": "AEP",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "AMAT",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "AMD",
    "verdict": "고평가",
-   "n": -3.0,
-   "date": "2026-11-27",
+   "n": -4.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "AMZN",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "ASML",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "AVGO",
-   "verdict": "적정~고평가",
-   "n": -2.0,
-   "date": "2026-11-27",
+   "verdict": "고평가",
+   "n": -3.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "AXON",
    "verdict": "판정 보류",
    "n": null,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": [
     "판정 보류"
    ]
@@ -269,91 +267,91 @@
    "card": "BKNG",
    "verdict": "적정~저평가",
    "n": 2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "CDNS",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "CEG",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "COST",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "CRWD",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "CSCO",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "CSX",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "CTAS",
    "verdict": "고평가",
-   "n": -4.0,
-   "date": "2026-11-27",
+   "n": -3.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "DASH",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "DDOG",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "DXCM",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "EXC",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "FANG",
    "verdict": "판정 보류",
    "n": null,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": [
     "판정 보류"
    ]
@@ -362,245 +360,245 @@
    "card": "FAST",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "FTNT",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "GEHC",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "GILD",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "GOOGL",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "IDXX",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "INTC",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "INTU",
    "verdict": "적정~저평가",
    "n": 2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "ISRG",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "KLAC",
    "verdict": "고평가",
-   "n": -4.0,
-   "date": "2026-11-27",
+   "n": -3.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "LIN",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "LITE",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "LRCX",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "MAR",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "MCHP",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "MDLZ",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "META",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "MNST",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "MRNA",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "MRVL",
-   "verdict": "적정~고평가",
-   "n": -2.0,
-   "date": "2026-11-27",
+   "verdict": "고평가",
+   "n": -3.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "MSFT",
    "verdict": "적정~고평가",
-   "n": -2.0,
-   "date": "2026-11-27",
+   "n": -1.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "MU",
    "verdict": "적정~저평가",
    "n": 2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "NFLX",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "NVDA",
    "verdict": "적정~저평가",
    "n": 2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "ODFL",
-   "verdict": "적정~고평가",
-   "n": -2.0,
-   "date": "2026-11-27",
+   "verdict": "고평가",
+   "n": -3.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "ORLY",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "PANW",
    "verdict": "고평가",
-   "n": -3.0,
-   "date": "2026-11-27",
+   "n": -4.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "PAYX",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "PCAR",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "PEP",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "PLTR",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "PYPL",
    "verdict": "저평가",
    "n": 3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "QCOM",
    "verdict": "적정~고평가",
-   "n": -2.0,
-   "date": "2026-11-27",
+   "n": -1.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "REGN",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "ROP",
    "verdict": "판정 보류",
    "n": null,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": [
     "판정 보류"
    ]
@@ -608,36 +606,36 @@
   {
    "card": "ROST",
    "verdict": "적정~고평가",
-   "n": -2.0,
-   "date": "2026-11-27",
+   "n": -1.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "SBUX",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "SNDK",
    "verdict": "적정~저평가",
    "n": 2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "SNPS",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "SPCX",
    "verdict": "판정 보류",
    "n": null,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": [
     "판정 보류"
    ]
@@ -646,82 +644,82 @@
    "card": "STX",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "TER",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "TMUS",
    "verdict": "적정~저평가",
    "n": 2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "TSLA",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "TTWO",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "TXN",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "VRTX",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "WDAY",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "WDC",
-   "verdict": "적정",
-   "n": 0.0,
-   "date": "2026-11-27",
+   "verdict": "적정~고평가",
+   "n": -1.0,
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "WMT",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   },
   {
    "card": "XEL",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "excluded": []
   }
  ],
- "S": "2026-11-26",
- "builtFor": "2026-11-27",
+ "S": "2026-11-30",
+ "builtFor": "2026-12-01",
  "expense": {
   "pct": 0.18,
   "source": "SEC 485BPOS 2025-12-19 제출(accession 0001104659-25-123273) Total Annual Fund Operating Expenses",
@@ -731,10 +729,10 @@
  "inputFormat": "invesco_json",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-11-29T03:10:48Z",
- "fetchedAt": "2026-11-29T03:10:48Z",
+ "runAt": "2026-12-02T05:23:39Z",
+ "fetchedAt": "2026-12-02T05:23:40Z",
  "inputHash": {
-  "json": "75eda7a2bb5b6a5fc147f279c3ba1c3907e551079a6512967f6da7c2ceeae582",
+  "json": "d864efe3953310df3fae078878f21f6995e367c71e66460d5632df224bfc4286",
   "alias": "cd884e524b4f6045",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
@@ -746,9 +744,9 @@
    "file_date",
    "code_sig"
   ],
-  "S": "2026-11-26"
+  "S": "2026-11-30"
  },
- "runId": "46219141789.1",
+ "runId": "46816733840.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
