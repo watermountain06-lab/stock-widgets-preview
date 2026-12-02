@@ -80,7 +80,10 @@ SEG_MAP = {
  "concepts": ["us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"],
  "axis": "srt:ProductOrServiceAxis",
  "extra": {},
- "members": {"adsk:ArchitectureEngineeringConstructionAndOperationsMember": ["건축·건설·운영(AECO)", "#0696d7"], "adsk:AutoCADandAutoCADLTFamilyMember": ["AutoCAD·LT", "#5cbbe6"],
-             "adsk:ManufacturingMember": ["제조(MFG)", "#045e87"], "adsk:MediaAndEntertainmentMember": ["미디어·엔터", "#9fd8f2"], "adsk:OtherMember": ["기타", "#c9c9c9"]},
+ # Q3 FY27 10-Q(2026-10-31 분기)부터 회사가 제품군 표시를 바꿨다(주석 2 각주): 새 '기타 제품'에 미디어·엔터와 운영 솔루션이 들어가고,
+ # 옛 '기타'는 나머지 제품군으로 나뉘었다. 다섯 줄 → 네 줄. 1년 전 값도 같은 공시에 새 기준으로 다시 실려 있다(922·473·358·100 = 1,853).
+ # 옛 멤버(…ConstructionAndOperationsMember, MediaAndEntertainmentMember, OtherMember)는 Q2 FY27 10-Q까지만 나온다.
+ "members": {"adsk:ArchitectureEngineeringAndConstructionMember": ["건축·엔지니어링·건설(AEC)", "#0696d7"], "adsk:AutoCADandAutoCADLTFamilyMember": ["AutoCAD·LT", "#5cbbe6"],
+             "adsk:ManufacturingMember": ["제조(MFG)", "#045e87"], "adsk:ProductOtherMember": ["기타 제품(미디어·엔터·운영 솔루션)", "#9fd8f2"]},
  "ignore": ["us-gaap:SubscriptionAndCirculationMember", "us-gaap:ProductAndServiceOtherMember"]
 }
