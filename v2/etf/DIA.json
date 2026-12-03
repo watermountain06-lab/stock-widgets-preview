@@ -14,17 +14,17 @@
  "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX",
  "verdict": null,
  "nbar": null,
- "coverage": 0.9259830516032752,
+ "coverage": 0.9252669446323619,
  "range": null,
  "edgeNear": false,
  "bar": {
   "저평가": 0.0,
-  "적정~저평가": 0.022392368121096816,
-  "적정": 0.06364509324695253,
-  "적정~고평가": 0.44017210627422904,
-  "고평가": 0.3997734839609969,
-  "카드 없음": 0.02730565790476911,
-  "판정 보류": 0.04671129049195561,
+  "적정~저평가": 0.02171054362492373,
+  "적정": 0.0639810192921984,
+  "적정~고평가": 0.4386866887355765,
+  "고평가": 0.40088869297966345,
+  "카드 없음": 0.027405521416716525,
+  "판정 보류": 0.047327533950921624,
   "그 밖 제외": 0.0,
   "분류 안 됨": 0
  },
@@ -35,7 +35,7 @@
    "lines": [
     "GS"
    ],
-   "weight": 0.0985483697844688,
+   "weight": 0.09823559665597166,
    "card": "GS",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -47,8 +47,20 @@
    "lines": [
     "CAT"
    ],
-   "weight": 0.06888998767135093,
+   "weight": 0.0679872251386073,
    "card": "CAT",
+   "verdict": "고평가",
+   "n": -3.0,
+   "excluded": []
+  },
+  {
+   "company": "AMGN",
+   "name": "AMGEN INC",
+   "lines": [
+    "AMGN"
+   ],
+   "weight": 0.055952356787516276,
+   "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
    "excluded": []
@@ -59,22 +71,10 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.055515050138950216,
+   "weight": 0.055272678103137116,
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "excluded": []
-  },
-  {
-   "company": "AMGN",
-   "name": "AMGEN INC",
-   "lines": [
-    "AMGN"
-   ],
-   "weight": 0.05448404677778971,
-   "card": "AMGN",
-   "verdict": "고평가",
-   "n": -3.0,
    "excluded": []
   },
   {
@@ -83,7 +83,7 @@
    "lines": [
     "V"
    ],
-   "weight": 0.04961979754027204,
+   "weight": 0.05023533720404562,
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
@@ -95,7 +95,7 @@
    "lines": [
     "TRV"
    ],
-   "weight": 0.04671129049195561,
+   "weight": 0.047327533950921624,
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
@@ -104,12 +104,24 @@
    ]
   },
   {
+   "company": "UNH",
+   "name": "UNITEDHEALTH GROUP INC",
+   "lines": [
+    "UNH"
+   ],
+   "weight": 0.04166850431755618,
+   "card": "UNH",
+   "verdict": "적정",
+   "n": 0.0,
+   "excluded": []
+  },
+  {
    "company": "SHW",
    "name": "SHERWIN WILLIAMS CO/THE",
    "lines": [
     "SHW"
    ],
-   "weight": 0.041546958386332045,
+   "weight": 0.04157339398646622,
    "card": "SHW",
    "verdict": "고평가",
    "n": -3.0,
@@ -121,7 +133,7 @@
    "lines": [
     "HD"
    ],
-   "weight": 0.0414827429162754,
+   "weight": 0.04105956976546672,
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -133,22 +145,10 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.041005188561901613,
+   "weight": 0.040705809028033335,
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
-   "excluded": []
-  },
-  {
-   "company": "UNH",
-   "name": "UNITEDHEALTH GROUP INC",
-   "lines": [
-    "UNH"
-   ],
-   "weight": 0.04093630542548303,
-   "card": "UNH",
-   "verdict": "적정",
-   "n": 0.0,
    "excluded": []
   }
  ],
@@ -170,182 +170,182 @@
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "AMZN",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "AXP",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "BA",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "CRM",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "CSCO",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "CVX",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "DIS",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "GOOGL",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "GS",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "IBM",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "JNJ",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "JPM",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "KO",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "MCD",
    "verdict": "적정~고평가",
-   "n": -1.0,
-   "date": "2026-12-01",
+   "n": -2.0,
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "MMM",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "MRK",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "NKE",
    "verdict": "적정~저평가",
    "n": 1.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "NVDA",
    "verdict": "적정~저평가",
    "n": 2.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "PG",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "SHW",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": [
     "판정 보류"
    ]
@@ -354,26 +354,26 @@
    "card": "UNH",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   },
   {
    "card": "WMT",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "excluded": []
   }
  ],
- "S": "2026-12-01",
- "builtFor": "2026-12-01",
+ "S": "2026-12-02",
+ "builtFor": "2026-12-02",
  "expense": {
   "pct": 0.16,
   "source": "SEC 485BPOS 2026-02-24 제출(accession 0001193125-26-067237) Total Expenses(Trustee 0.05 + DJIA License 0.04 + Marketing 0.06 + Other 0.01)",
@@ -383,10 +383,10 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-02T12:44:32Z",
- "fetchedAt": "2026-12-02T12:44:32Z",
+ "runAt": "2026-12-03T13:22:01Z",
+ "fetchedAt": "2026-12-03T13:22:01Z",
  "inputHash": {
-  "xlsx": "876986ea34d8b1a05c0bdcd0ee6ab42376734bc9b1fc7917a397298aca3770a9",
+  "xlsx": "7a62943ece02c42d1f3eb4928b0e74f7474828a1cd6ef8b84e613ec699041926",
   "alias": "cd884e524b4f6045",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
@@ -397,9 +397,9 @@
   "holds": [
    "code_sig"
   ],
-  "S": "2026-12-01"
+  "S": "2026-12-02"
  },
- "runId": "46884079657.1",
+ "runId": "47114864593.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
