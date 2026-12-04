@@ -1209,3 +1209,26 @@ test('orderExport: 지문은 기초 자료가 같으면 같고(기록 시각·�
   assert.equal(a.etDate, '2026-12-22'); assert.equal(a.method, 'equal'); assert.equal(a.sector, false); assert.equal(a.kind, 'kiwoom-orders');
   assert.deepEqual(a.items, items);
 });
+
+// 무엇을 언제 사나(2026-12-04): 회차별 살 종목 — 보여 주는 용도
+import { buySchedule, buyPlan as buyPlan2 } from '../../preview-only-portfolio-home.js';
+test('buyPlan shares·buySchedule: 1주 단위로 쓰고 남은 돈은 뒤 회차로', () => {
+  // cr: $400 · 4회 · 1주 $60 → 회차 금액 100이지만 60만 쓰고 40이 남아 뒤 회차가 커진다: 1, 1, 2, 2주($360)
+  const one = buyPlan2({ cands: ['A'], picked: ['A'], budget: 400, rounds: 4, roundsLeft: 4, minOrder: 10, minOf: { A: 60 }, unitOf: { A: 60 } });
+  assert.deepEqual(one.shares.equal.A.map((x) => x.n), [1, 1, 2, 2]);
+  assert.deepEqual(one.shares.equal.A.map((x) => x.amt), [100, 113.33, 140, 160]);
+  const bs = buySchedule({ tickers: ['A'], shares: one.shares.equal, unit: () => 60 });
+  assert.deepEqual(bs.rounds.map((r) => r.map((y) => y.n)), [[1], [1], [2], [2]]); assert.equal(bs.plan, 360);
+  assert.equal(buyPlan2({ cands: ['A'], picked: ['A'], budget: 400, rounds: 4, roundsLeft: 4, minOrder: 10, minOf: { A: 60 } }).shares, undefined);   // unitOf가 없으면 예전 결과 모양 그대로
+  // 12/04 화면: 쓸 돈 667.03, NVDA는 이번 회차에 153.40 삼, 네 종목 적립 76.92씩 → NEM만 4회차에 1주, 나머지는 1주 값이 안 됨
+  const T = ['NVDA', 'NEM', 'BKNG', 'TMUS', 'ACN'], U = { NVDA: 153.4, NEM: 112, BKNG: 149, TMUS: 170, ACN: 252 }, E = { NEM: 76.92, BKNG: 76.92, TMUS: 76.92, ACN: 76.92 };
+  const p = buyPlan2({ cands: T, picked: T, budget: 667.03, spent: 153.4, bought: { NVDA: 153.4 }, boughtNow: { NVDA: 153.4 }, rounds: 4, roundsLeft: 4, minOrder: 10, minOf: U, unitOf: U, earmark: E });
+  const s = buySchedule({ tickers: T, shares: p.shares.equal, unit: (t) => U[t] });
+  assert.deepEqual(s.rounds.map((r) => r.map((y) => `${y.t}${y.n}`)), [[], [], [], ['NEM1']]); assert.equal(s.plan, 112);
+  assert.equal(s.rounds[3][0].amt, p.sched.equal.NEM[3]);                              // 모인 돈은 예전 회차 계획과 같은 값
+  // 이번 회차에 이미 산 종목은 [0]이 0주, 건너뛴 종목도 0주. 가격을 모르는 종목은 줄이 없다
+  const q = buyPlan2({ cands: ['A', 'B', 'C'], picked: ['A', 'B', 'C'], budget: 900, spent: 60, bought: { A: 60 }, boughtNow: { A: 60 }, rounds: 4, roundsLeft: 4, minOrder: 10, minOf: { A: 60, B: 200, C: 1e9 }, unitOf: { A: 60, B: 200, C: null } });
+  assert.equal(q.shares.equal.A[0].n, 0); assert.equal(q.shares.equal.B[0].n, 0); assert.equal(q.shares.equal.C, undefined);
+  assert.ok(q.shares.equal.B.slice(1).some((y) => y.n > 0));
+  assert.deepEqual(buySchedule({ tickers: [], unit: () => 1 }), { rounds: [[]], plan: 0 });
+});

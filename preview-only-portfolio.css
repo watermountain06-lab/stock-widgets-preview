@@ -683,3 +683,30 @@ details.pf-kapick .pf-buysechead{margin-bottom:0;align-items:center;padding-bott
 .pf-exrow{display:flex;justify-content:flex-end;margin-top:4px}.pf-exrow .pf-btn{min-height:44px}
 .pf-exmsg{text-align:right}
 .pf-emnote{margin:0}
+/* 무엇을 언제 사나(2026-12-04 시안): 돈 칸 아래 나눔 막대, 회차별 살 종목, 모자란 돈 */
+.pf-receiptcell .pf-s{line-height:1.35}
+.pf-split{padding:12px 16px 14px;border-top:1px solid var(--line)}
+.pf-splitbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line,#e6e4ee)}
+.pf-splitbar i{display:block;height:100%}
+.pf-split-done{background:var(--text,#1c1b22)}.pf-split-plan{background:#6851cd}.pf-split-rest{background:var(--line,#e6e4ee)}
+.pf-splitkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:11px;color:var(--muted)}
+.pf-splitkey span{display:inline-flex;align-items:center;gap:6px}.pf-splitkey i{width:8px;height:8px;border-radius:50%;border:1px solid var(--muted)}
+.pf-striphead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.pf-striplist{gap:10px}.pf-striplist .pf-stripcell{gap:3px}
+.pf-striplist .pf-stripcell strong{font-size:15px;color:var(--text,#1c1b22);overflow-wrap:anywhere}
+.pf-stripamt{font-size:12px}
+.pf-striplist .pf-strip-plan strong,.pf-striplist .pf-strip-plan .pf-stripamt,.pf-striplist .pf-strip-now strong,.pf-striplist .pf-strip-now .pf-stripamt{color:#4f3aa8}
+.pf-striplist .pf-strip-plan .pf-stripbar{background:#6851cd;border:0}
+.pf-striplist .pf-strip-none strong,.pf-striplist .pf-strip-none .pf-stripamt,.pf-striplist .pf-strip-missed strong{color:var(--muted)}
+.pf-striplist .pf-strip-none .pf-stripbar{background:none;border:1px dashed var(--muted);box-sizing:border-box}
+.pf-kashort{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr) auto;align-items:center;gap:14px}
+.pf-kasec>.pf-kashort+.pf-kashort{border-top:1px solid var(--line);padding-top:10px}
+.pf-kashortmid{display:grid;gap:4px;min-width:0}.pf-kashortmid .pf-note{margin:0}
+.pf-kashort .pf-kabar{height:6px}.pf-kashort .pf-kabar i{background:#9a8fd6}
+.pf-kaneed{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f3f0fc;color:#4f3aa8;white-space:nowrap}
+@media(max-width:560px){.pf-striplist{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-kashort{grid-template-columns:minmax(0,1fr) auto}.pf-kashortmid{grid-column:1/-1;grid-row:2}}
+:root[data-theme="dark"] .pf-striplist .pf-strip-plan strong,:root[data-theme="dark"] .pf-striplist .pf-strip-plan .pf-stripamt,:root[data-theme="dark"] .pf-striplist .pf-strip-now strong,:root[data-theme="dark"] .pf-striplist .pf-strip-now .pf-stripamt{color:#b9adf5}
+:root[data-theme="dark"] .pf-kaneed{background:#2a2545;color:#b9adf5}
+:root[data-theme="dark"] .pf-split-plan,:root[data-theme="dark"] .pf-striplist .pf-strip-plan .pf-stripbar{background:#8f7df0}
+:root[data-theme="dark"] .pf-striplist .pf-strip-none .pf-stripbar{background:none}
+:root[data-theme="dark"] .pf-striplist .pf-strip-none strong,:root[data-theme="dark"] .pf-striplist .pf-strip-none .pf-stripamt,:root[data-theme="dark"] .pf-striplist .pf-strip-missed strong{color:var(--text3,#a5a9bd)}
