@@ -2,16 +2,21 @@
  "etf": "DIA",
  "name": "SPDR Dow Jones Industrial Average ETF Trust",
  "status": "held",
- "reason": "code_sig",
- "reasonText": "카드 판정 코드 변경 — 승인 필요",
+ "reason": "file_date",
+ "reasonText": "보유 파일 날짜",
  "reasons": [
+  {
+   "key": "file_date",
+   "text": "보유 파일 날짜",
+   "detail": "보유 파일 기준일 2026-12-03 ≠ 허용 ['2026-12-04'] (P=2026-12-04, 규칙 same)"
+  },
   {
    "key": "code_sig",
    "text": "카드 판정 코드 변경 — 승인 필요",
    "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX"
   }
  ],
- "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX",
+ "detail": "보유 파일 기준일 2026-12-03 ≠ 허용 ['2026-12-04'] (P=2026-12-04, 규칙 same)",
  "verdict": null,
  "nbar": null,
  "coverage": 0.9257004355775764,
@@ -19,10 +24,10 @@
  "edgeNear": false,
  "bar": {
   "저평가": 0.0,
-  "적정~저평가": 0.01749379704316373,
-  "적정": 0.0676096947109674,
-  "적정~고평가": 0.4394792614129116,
-  "고평가": 0.4011176824105337,
+  "적정~저평가": 0.021684550028742478,
+  "적정": 0.06341894172538864,
+  "적정~고평가": 0.4758517704115673,
+  "고평가": 0.36474517341187795,
   "카드 없음": 0.027572750287985837,
   "판정 보류": 0.04672681413443785,
   "그 밖 제외": 0.0,
@@ -170,182 +175,182 @@
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "AMZN",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "AXP",
-   "verdict": "고평가",
-   "n": -3.0,
-   "date": "2026-12-03",
+   "verdict": "적정~고평가",
+   "n": -2.0,
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "BA",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "CRM",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "CSCO",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "CVX",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "DIS",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "GOOGL",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "GS",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "IBM",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "JNJ",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "JPM",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "KO",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "MCD",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "MMM",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "MRK",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "NKE",
-   "verdict": "적정",
-   "n": 0.0,
-   "date": "2026-12-03",
+   "verdict": "적정~저평가",
+   "n": 1.0,
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "NVDA",
    "verdict": "적정~저평가",
    "n": 2.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "PG",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "SHW",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": [
     "판정 보류"
    ]
@@ -354,26 +359,26 @@
    "card": "UNH",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   },
   {
    "card": "WMT",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "excluded": []
   }
  ],
  "S": "2026-12-03",
- "builtFor": "2026-12-03",
+ "builtFor": "2026-12-04",
  "expense": {
   "pct": 0.16,
   "source": "SEC 485BPOS 2026-02-24 제출(accession 0001193125-26-067237) Total Expenses(Trustee 0.05 + DJIA License 0.04 + Marketing 0.06 + Other 0.01)",
@@ -383,8 +388,8 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-04T22:13:44Z",
- "fetchedAt": "2026-12-04T22:13:45Z",
+ "runAt": "2026-12-05T05:15:42Z",
+ "fetchedAt": "2026-12-05T05:15:42Z",
  "inputHash": {
   "xlsx": "fb21dbc73a0f7eae9b1304ef39b5b46e4e2cc5ea212ac825ede65fcec907b4da",
   "alias": "cd884e524b4f6045",
@@ -395,15 +400,16 @@
  "evaluation": {
   "status": "held",
   "holds": [
+   "file_date",
    "code_sig"
   ],
   "S": "2026-12-03"
  },
- "runId": "47436106802.1",
+ "runId": "47482871626.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "ok",
+  "file_date": "bad",
   "tools": "ok",
   "code_sig": "bad",
   "sig_err": "ok",
