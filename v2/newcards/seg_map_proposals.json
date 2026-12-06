@@ -4565,5 +4565,30 @@
     "#0b1f44"
    ]
   }
+ },
+ "ABNB": {
+  "concepts": [
+   "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  ],
+  "axis": "srt:StatementGeographicalAxis",
+  "extra": {},
+  "members": {
+   "srt:NorthAmericaMember": [
+    "북미",
+    "#ff5a5f"
+   ],
+   "us-gaap:EMEAMember": [
+    "유럽·중동·아프리카",
+    "#00a699"
+   ],
+   "srt:LatinAmericaMember": [
+    "중남미",
+    "#fc642d"
+   ],
+   "srt:AsiaPacificMember": [
+    "아시아·태평양",
+    "#484848"
+   ]
+  }
  }
 }

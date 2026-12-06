@@ -24,6 +24,9 @@ import fetch_eps_history as feh  # noqa: E402
 
 UA = "kim research gptjhss@gmail.com"
 SINCE = "2019-01-01"
+# 표지에는 '유통'으로 적지만 재무제표·EPS가 유통 주식으로 세지 않는 클래스 — 합산에서 뺀다(2026-12-06 사용자 승인).
+# ABNB Class H: 920만 주, 재무상태표 "issued and zero shares outstanding", 기본 EPS 주식 수 = A+B.
+EXCLUDE_CLASSES = {"ABNB": {"abnb:CommonClassHMember"}}
 
 
 def get(url, path=None):
@@ -91,6 +94,7 @@ def main(ticker):
         parts = by_day[day]
         if None in parts and len(parts) > 1:      # 합계와 클래스별이 함께 있으면 합계만
             parts = {None: parts[None]}
+        parts = {k: v for k, v in parts.items() if k not in EXCLUDE_CLASSES.get(ticker, ())}
         rows.append({"end": day, "val": sum(parts.values()), "filed": filed, "form": form, "accn": acc,
                      "unit": "shares", "classes": {str(k): v for k, v in parts.items()}})
         print(f"{form} {filed}: {day} {sum(parts.values()) / 1e9:.4f}B {sorted(str(k) for k in parts)}")
