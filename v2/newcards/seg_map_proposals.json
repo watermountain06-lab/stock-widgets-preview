@@ -4535,5 +4535,22 @@
   "ignore_candidates": [
    "us-gaap:ProductAndServiceOtherMember"
   ]
+ },
+ "OKTA": {
+  "concepts": [
+   "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  ],
+  "axis": "srt:ProductOrServiceAxis",
+  "extra": {},
+  "members": {
+   "us-gaap:SubscriptionAndCirculationMember": [
+    "구독",
+    "#1662dd"
+   ],
+   "us-gaap:TechnologyServiceMember": [
+    "전문 서비스·기타",
+    "#f5a623"
+   ]
+  }
  }
 }

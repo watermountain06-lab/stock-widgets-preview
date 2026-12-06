@@ -1039,6 +1039,8 @@ EXTRA_TAGS = {"0001705696": {"PaymentsToAcquirePropertyPlantAndEquipment": ["Pay
     "0001393052": {"PaymentsToAcquirePropertyPlantAndEquipment": ["PaymentsForSoftware"], "DepreciationDepletionAndAmortization": ["OtherDepreciationAndAmortization"]},
     # WDAY: 현금흐름표 "Depreciation and amortization"(FY2026 $347M — 감가상각 + 무형자산 상각)을 OtherDepreciationAndAmortization으로 낸다. 기본으로는 감가상각(Depreciation)만 잡혀 TTM $227M이었다(Codex r1, 2026-10-24)
     "0001327811": {"DepreciationDepletionAndAmortization": ["OtherDepreciationAndAmortization"]},
+    # OKTA: 현금흐름표 "Depreciation and amortization"(9개월 FY27 $52M)을 OtherDepreciationAndAmortization으로 낸다(FY2024부터) — 기본으로는 감가상각·무형 상각 부분 태그가 2023-01에 멈췄다(WDAY 방식, 2026-12-06)
+    "0001660134": {"DepreciationDepletionAndAmortization": ["OtherDepreciationAndAmortization"]},
     # XEL: 총매출은 RegulatedAndUnregulatedOperatingRevenue(Q2 2026 $3,119M) — Revenues 태그는 2019-09에 멈췄다(NEE와 같은 경우, 2026-10-23)
     "0000072903": {"Revenues": ["RegulatedAndUnregulatedOperatingRevenue"]},
     # ED: 설비투자는 "Utility construction expenditures"(PaymentsForConstructionInProcess, Q1 2026 $1,172M) — 기본 태그는 2019년에 멈췄다(2026-10-24)
