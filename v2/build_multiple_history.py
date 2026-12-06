@@ -1397,6 +1397,10 @@ DERIVED_OPINC = {# VICI: 손익계산서에 영업이익 줄이 없다(태그 20
                  # (손익계산서 "Income before income taxes" — Q2 2025 1,120 대조)로만 낸다. 영업이익 = 세전 + "Interest and debt expense".
                  # CPChem·DCP 등 지분법 이익·처분 손익·기타 수익은 영업(XOM 규칙). Q2 2026: 4,971 + 314 = 5,285(10-Q 대조, 2026-10-13).
                  "0001534701": ("IncomeLossIncludingPortionAttributableToNoncontrollingInterest",
+                                [(["InterestAndDebtExpense"], -1)]),
+                 # OXY: COP·XOM과 같은 구조(영업이익 줄 없음) → 같은 규칙. 영업이익 = 계속사업 세전이익 + "Interest and debt expense, net"
+                 # (지분법 이익(WES 등)·기타 수익·처분 손익은 영업). Q3 2026: 2,395 + 78 = 2,473(10-Q 대조, 2026-12-06).
+                 "0000797468": ("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
                                 [(["InterestAndDebtExpense"], -1)])}
 
 
@@ -1581,7 +1585,10 @@ PREFER_TAGS = {"0001020569": ("NetIncomeLossAvailableToCommonStockholdersBasic",
                "0000078003": ("Revenues",),
                # COP: 손익계산서 "Sales and other operating revenues"는 Revenues(Q2 2026 $19,161M)이고 RevenueFromContract…는 그중 고객 계약분
                # ($18,088M, 파생 계약 매출 제외)이다(10-Q 매출 주석, 2026-10-02).
-               "0001163165": ("Revenues",)}
+               "0001163165": ("Revenues",),
+               # OXY: 손익계산서 "Net sales"는 Revenues(Q3 2026 $6,567M — 파생상품 평가손익 등 기타 매출 −$512M 포함)이고 계약 매출($7,079M)과
+               # 분기마다 섞여 잡혔다(2026 2분기만 Revenues). COP와 같이 총매출로(10-Q 매출 주석, 2026-12-06).
+               "0000797468": ("Revenues",)}
 
 
 REV_TOTAL, REV_CONTRACT = "Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"
@@ -2550,6 +2557,10 @@ DEBT_TOTAL_TAG = {"0001289490": ["OtherNotesPayable", "UnsecuredDebt", ("SeniorN
                   # T: 1년 안 만기 차입금을 DebtCurrent($9.3B, 2026-06-30)로만 내 기본 목록에서 빠졌다(엔진 $134.6B 대 재무상태표 $144.0B, 2026-10-02).
                   # 장기는 금융리스 포함 LongTermDebtAndCapitalLeaseObligations(GE와 같은 조합).
                   "0000732717": ["DebtCurrent", "LongTermDebtAndCapitalLeaseObligations"],
+                  # OXY: 1년 안 만기 장기차입금을 LongTermDebtAndCapitalLeaseObligationsCurrent($205M, 2026-09-30)로만 내 기본 목록에서 빠졌다
+                  # (엔진 $11,625M 대 10-Q 차입금 주석 "Total debt and finance leases" $11,830M = 순장부 $10,895M + 금융리스 $935M, Codex r1 2026-12-06).
+                  # 비유동 태그에 장기 금융리스 $754M이 들어 있어 기본 목록은 리스($1,722M = 운용 787 + 금융 935)와 겹쳐 셌다 — 이 조합이면 리스는 운용분만 더해진다.
+                  "0000797468": ["LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtNoncurrent"],
                   # UNP: 1년 안 만기 차입금을 LongTermDebtAndCapitalLeaseObligationsCurrent($1,288M, 2026-06-30)로만 내 기본 목록에서 빠졌다(2026-10-02).
                   "0000100885": ["LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtAndCapitalLeaseObligations"],
                   # COP: 1년 안 만기 차입금 DebtCurrent($462M, 2026-06-30)가 빠지고 금융리스($0.8B)는 장기 태그 안인데 따로 더해졌다(2026-10-02).
@@ -3459,6 +3470,14 @@ HISTORY_START = {"VICI": "2023-05-01",   # VICI: 2022-04 MGP 합병·2023-01 MGM
                  # MMM: Solventum 분사(2024-04-01) 뒤 첫 재무상태표(2024-06-30)가 나온 2분기 10-Q 공시일(2026-10-21, GE 방식). 2024년 1분기는
                  # 원공시가 Solventum을 포함해 나중(10-K 2025-02-05)에 재작성됐고, RESTATED_LATEST로 재작성 값을 쓴다.
                  "MMM": "2024-07-26",
+                 # OXY: OxyChem 매각(2026-01-02, 현금) — 2025년 4분기부터 중단사업. FY2025 10-K가 2023·2024 연간만 재작성하고 그 분기는 원공시라
+                 # 4분기 = 재작성 연간 − 원공시 9개월로 2024년 4분기 매출이 $2.16B(보도자료 재작성 $5.64B)가 됐다(EXC와 같은 문제). 최근 4분기가 모두
+                 # 계속사업인 첫 시점(FY2025 10-K, 2026-02-18)부터 약 0.8년(2026-12-06)
+                 "OXY": "2026-02-18",
+                 # EW: Critical Care 매각(2024-09, 현금) — FY2024 10-K가 2022년 연간을 재작성했지만 그 분기는 원공시라 4분기 = 재작성 연간 − 원공시 9개월로
+                 # 2022년 4분기 매출이 $430M이 됐고(공시일 2023-02-13) 2023-02~2024-02 최근 4분기 합이 약 $1B 작게 잡혔다. 네 분기가 모두 재작성
+                 # 계속사업인 첫 최근 4분기(2024-03-31, build_dcf.HISTORY_WINDOW와 같은 점)의 Q1 2024 10-Q 공시일부터 약 2.6년(2026-12-06)
+                 "EW": "2024-04-29",
                  "J": "2024-11-25",   # J: Amentum 분사(2024-09-27, 리버스 모리스 트러스트) — 계속사업 재작성 값이 처음 나온 FY24 10-K(2024-11-25)부터 약 2.0년(2026-12-06)
                  # DELL: VMware 분사(2021-11-01) 뒤 첫 재무상태표(FY2022 말 2022-01-28)가 나온 10-K 공시일(2026-10-01 사용자 결정).
                  "DELL": "2022-03-24",

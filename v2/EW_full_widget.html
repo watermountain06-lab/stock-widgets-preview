@@ -513,7 +513,7 @@ Chart.overrides.doughnut.animation = false;
   <div class="back-bar-right"><button id="theme-toggle" type="button" role="switch" aria-label="다크 모드" aria-checked="false"><span aria-hidden="true">☀</span><span aria-hidden="true">☾</span><span class="theme-knob"></span></button>
     <a class="back-bar-nav" href="J_full_widget.html">◀ J</a>
     <span class="back-bar-current">EW · 시총 순</span>
-    <span class="back-bar-nav disabled">다음 ▶</span>
+    <a class="back-bar-nav" href="OXY_full_widget.html">다음 OXY ▶</a>
   </div>
 </div>
 
@@ -573,9 +573,9 @@ Chart.overrides.doughnut.animation = false;
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="ewPeerVerdict">참고·비싼 쪽</span></div>
       <div class="logic-score" id="ewPeerScore">14.4<span class="logic-denom">/100</span></div>
     </div>
-    <div class="logic-box logic-neutral" id="ewSelfBox">
-      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="ewSelfVerdict">참고·중간</span></div>
-      <div class="logic-score" id="ewSelfScore">38.8<span class="logic-denom">/100</span></div>
+    <div class="logic-box logic-negative" id="ewSelfBox">
+      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="ewSelfVerdict">참고·비싼 쪽</span></div>
+      <div class="logic-score" id="ewSelfScore">20.2<span class="logic-denom">/100</span></div>
     </div>
   </div>
 
@@ -927,77 +927,77 @@ Chart.overrides.doughnut.animation = false;
     <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>판정 보류</span><span class="vs-asof"><span data-vs="asof">2026.12.04</span> 종가 기준</span></div>
     <div class="vs-table-wrap"><div class="vs-table" id="valComp">
       <div></div><div></div><div class="vc-head">PER</div><div class="vc-head">PBR</div><div class="vc-head">PSR</div><div class="vc-head">PCR</div><div class="vc-head">EV/EBITDA</div><div></div>
-      <div class="vs-name" title="지난 5년 EW 자신의 배수보다 지금이 얼마나 낮은가. 높을수록 싸다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">38.8</div><div class="sc-tile low" data-vc="self" data-m="per">0</div><div class="sc-tile lost" data-vc="self" data-m="pbr">53</div><div class="sc-tile lost" data-vc="self" data-m="psr">47</div><div class="sc-tile" data-vc="self" data-m="pcr">82</div><div class="sc-tile low" data-vc="self" data-m="evebitda">12</div><div class="vs-pill mid" data-vs-pill="self">참고·중간</div>
+      <div class="vs-name" title="EW 자신의 배수 이력(2024-04부터 약 2.6년)보다 지금이 얼마나 낮은가. 높을수록 싸다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">20.2</div><div class="sc-tile low" data-vc="self" data-m="per">0</div><div class="sc-tile low" data-vc="self" data-m="pbr">10</div><div class="sc-tile low" data-vc="self" data-m="psr">9</div><div class="sc-tile" data-vc="self" data-m="pcr">78</div><div class="sc-tile low" data-vc="self" data-m="evebitda">3</div><div class="vs-pill mid" data-vs-pill="self">참고·비싼 쪽</div>
       <div class="vs-name" title="회사가 앞으로 벌어들일 현금만으로 계산한 주당 가치(기본 시나리오).">현금흐름 (내재가치)</div><div class="vs-val" data-vs="dcf">—</div><div class="vs-note">현재가 <span data-vs="price">$107.67</span> 대비 <strong data-vs="upside">—</strong> · 기본 시나리오</div><div class="vs-pill-wrap"><div class="vs-pill mid" data-vs-pill="dcf" title="
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다">보류(미완성)</div></div>
       <div class="vs-name" title="S&amp;P500 헬스케어 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">14.4</div><div class="sc-tile low" data-vc="peer" data-m="per">10</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">35</div><div class="sc-tile low" data-vc="peer" data-m="psr">11</div><div class="sc-tile low" data-vc="peer" data-m="pcr">11</div><div class="sc-tile low" data-vc="peer" data-m="evebitda">6</div><div class="vs-pill mid" data-vs-pill="peer">참고·비싼 쪽</div>
     </div></div>
-    <div class="vs-premise">PER 62.6배(5년 중앙값 39.7배)로 자기 이력 38.8점(참고·중간), 동종업 14.4점(참고·비싼 쪽)이다.</div>
-    <div class="verdict-summary-risk">⚠️ 미완성 카드라 종합 판정을 보류한다(일회성 비용이 GAAP 이익의 7할 규모) — 자기 이력·동종업 점수는 참고용이며 판정 표에는 넣지 않는다. 이 카드는 일회성 항목이 최근 4분기 GAAP 이익의 30% 이상이면 판정을 보류한다. EW의 최근 4분기 회사 귀속 계속사업 GAAP 순이익은 $994.3M이고, 회사가 조정에서 뺀 항목 가운데 인수 무형자산 상각(세후 $9.0M)을 뺀 순 조정액은 세후 $697.1M, GAAP의 약 70%다(주당으로는 GAAP 희석 EPS $1.72 대 회사 조정 EPS $2.94). 분기별로 2025년 4분기 소송 관련 비용 0.32와 영업 외 손상 0.14, 2026년 1분기 투자 손상 0.17(지분 재측정 이익이 일부 상쇄), 2분기 캘리포니아 세법 변경 0.33(2026-06-29 제정 — 연구개발 세액공제 이월분 등 대부분의 사업 세액공제 사용을 영구적으로 제한해 이연법인세 자산에 평가충당금을 쌓았다), 3분기 무형·장기자산 손상 0.33(세전 $220.2M — 대부분은 원래 용도로는 더 효익을 기대하지 않게 된 연구개발(IPR&D) 자산의 전액 손상 $218.4M)이다. 항목 합이 순액보다 큰 것은 재측정·평가이익·보험 회수 등 이익 항목이 일부를 상쇄했기 때문이다. 이 비용들이 GAAP EPS를 눌러 PER 62.6배는 부풀어 있다 — 회사 조정 EPS 기준이면 PER이 그 6할 수준이다. 다만 이익과 무관한 PSR로도 동종업 대비 비싼 쪽이다. 같은 이유로 GAAP 영업이익률도 낮게 나온다 — 최근 4분기 회사 조정 영업이익률은 약 29.0%이고, 3분기 GAAP 17.4%에는 손상 12.8%p가, 2025년 4분기 GAAP 9.6%에는 소송 관련 비용 13.2%p가 들어 있다(조정 각각 30.3%·23.7%). 기본적 분석의 이익 성장 점수도 FY2025 영업이익에 든 소송 관련 비용 $325.4M 등이 낮췄다. 2024년 9월 Critical Care 사업을 BD에 팔았다. 과거 재무는 남은 사업(계속사업) 기준으로 다시 작성됐는데, 분기 영업이익 재작성 값은 2023년 2분기부터라 현금흐름 모델의 이력 창은 네 분기가 모두 계속사업인 2024년 3월 최근 4분기 합부터, 매출·영업이익 성장률은 재작성된 2022년 연간부터 잰다. 현금 매각이라 주가 이력은 조정되지 않았다. 2026년 3분기 매출은 $1.72B(+10.5%, 고정환율 +11.2%)로 TAVR $1.24B(+8.0%), TMTT $210M(+44.3%, 보도자료 제품군 표 — 머리글은 $207M·+44.0%), 외과용 판막 $264M(+2.5%)이다. 회사는 2026년 매출 증가율(고정환율 기준) 약 11.5%, 조정 EPS $2.97~3.05를 전망했다. 2026년 1분기 $500M 가속 자사주 매입을 마쳤다. 일회성 비율은 분기 실적마다 다시 잰다. 2025년 4분기가 빠지는 4분기 실적(2027년 2월) 뒤에는, 4분기에 새 일회성이 없고 4분기 GAAP EPS가 회사 연간 조정 EPS 전망에서 역산한 약 0.61~0.69라고 가정해도 약 33%로 30%를 넘는다. 새 일회성이 없고 이익이 비슷하게 이어지면 이르면 2027년 4월(1분기 실적)에 30% 아래로 내려갈 수 있지만, 남는 일회성이 주당 0.63이라 여유가 작다. 세법 변경 분기가 빠지는 2027년 7월(2분기 실적) 뒤에는 남는 일회성이 0.27로 줄어 여유가 커진다.</div>
+    <div class="vs-premise">PER 62.6배(2.6년 중앙값 34.8배)로 자기 이력 20.2점(참고·비싼 쪽), 동종업 14.4점(참고·비싼 쪽)이다.</div>
+    <div class="verdict-summary-risk">⚠️ 미완성 카드라 종합 판정을 보류한다(일회성 비용이 GAAP 이익의 7할 규모) — 자기 이력·동종업 점수는 참고용이며 판정 표에는 넣지 않는다. 이 카드는 일회성 항목이 최근 4분기 GAAP 이익의 30% 이상이면 판정을 보류한다. EW의 최근 4분기 회사 귀속 계속사업 GAAP 순이익은 $994.3M이고, 회사가 조정에서 뺀 항목 가운데 인수 무형자산 상각(세후 $9.0M)을 뺀 순 조정액은 세후 $697.1M, GAAP의 약 70%다(주당으로는 GAAP 희석 EPS $1.72 대 회사 조정 EPS $2.94). 분기별로 2025년 4분기 소송 관련 비용 0.32와 영업 외 손상 0.14, 2026년 1분기 투자 손상 0.17(지분 재측정 이익이 일부 상쇄), 2분기 캘리포니아 세법 변경 0.33(2026-06-29 제정 — 연구개발 세액공제 이월분 등 대부분의 사업 세액공제 사용을 영구적으로 제한해 이연법인세 자산에 평가충당금을 쌓았다), 3분기 무형·장기자산 손상 0.33(세전 $220.2M — 대부분은 원래 용도로는 더 효익을 기대하지 않게 된 연구개발(IPR&D) 자산의 전액 손상 $218.4M)이다. 항목 합이 순액보다 큰 것은 재측정·평가이익·보험 회수 등 이익 항목이 일부를 상쇄했기 때문이다. 이 비용들이 GAAP EPS를 눌러 PER 62.6배는 부풀어 있다 — 회사 조정 EPS 기준이면 PER이 그 6할 수준이다. 다만 이익과 무관한 PSR로도 동종업 대비 비싼 쪽이다. 같은 이유로 GAAP 영업이익률도 낮게 나온다 — 최근 4분기 회사 조정 영업이익률은 약 29.0%이고, 3분기 GAAP 17.4%에는 손상 12.8%p가, 2025년 4분기 GAAP 9.6%에는 소송 관련 비용 13.2%p가 들어 있다(조정 각각 30.3%·23.7%). 기본적 분석의 이익 성장 점수도 FY2025 영업이익에 든 소송 관련 비용 $325.4M 등이 낮췄다. 2024년 9월 Critical Care 사업을 BD에 팔았다. 과거 재무는 남은 사업(계속사업) 기준으로 다시 작성됐지만 2022년 분기는 원공시(Critical Care 포함)로 남았고(분기 영업이익 재작성은 2023년 2분기부터), 그 해 4분기를 재작성 연간에서 9개월을 빼 만들면 매출이 $430M으로 틀어진다. 그래서 자기 이력과 현금흐름 모델의 이력 창은 네 분기가 모두 계속사업인 2024년 3월 최근 4분기 합부터(자기 이력은 그 Q1 2024 10-Q 공시일부터 약 2.6년), 매출·영업이익 성장률은 재작성된 2022년 연간부터 잰다. 2026년 3분기 매출은 $1.72B(+10.5%, 고정환율 +11.2%)로 TAVR $1.24B(+8.0%), TMTT $210M(+44.3%, 보도자료 제품군 표 — 머리글은 $207M·+44.0%), 외과용 판막 $264M(+2.5%)이다. 회사는 2026년 매출 증가율(고정환율 기준) 약 11.5%, 조정 EPS $2.97~3.05를 전망했다. 2026년 1분기 $500M 가속 자사주 매입을 마쳤다. 일회성 비율은 분기 실적마다 다시 잰다. 2025년 4분기가 빠지는 4분기 실적(2027년 2월) 뒤에는, 4분기에 새 일회성이 없고 4분기 GAAP EPS가 회사 연간 조정 EPS 전망에서 역산한 약 0.61~0.69라고 가정해도 약 33%로 30%를 넘는다. 새 일회성이 없고 이익이 비슷하게 이어지면 이르면 2027년 4월(1분기 실적)에 30% 아래로 내려갈 수 있지만, 남는 일회성이 주당 0.63이라 여유가 작다(뒤의 0.27과 함께 각 분기 순액 기준). 세법 변경 분기가 빠지는 2027년 7월(2분기 실적) 뒤에는 남는 일회성이 0.27로 줄어 여유가 커진다.</div>
   </div>
 
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">배수별 자기 5년 위치</div>
+      <div class="card-title">배수별 자기 이력 위치 (2024-04부터 약 2.6년)</div>
 
       <div class="val-item" data-metric="per" onclick="selectMultiple('per')">
         <div class="val-header">
-          <span class="val-name">PER (TTM) <span class="hist-note" data-hist="note"></span></span>
+          <span class="val-name">PER (TTM) <span class="hist-note" data-hist="note">유효 이력 2.6년(적자·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="val-number" data-hist="cur">62.6x</span>
-            <span class="hist-badge bad" data-hist="badge">5년 중 상위 0%</span>
+            <span class="hist-badge bad" data-hist="badge">2.6년 중 상위 0%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill bad" data-hist="fill" style="width: 99.9%;"></div></div>
-        <div class="hist-labels"><span data-hist="min">최저 27.0x</span><span data-hist="median">중앙 39.7x</span><span data-hist="max">최고 62.6x</span></div>
+        <div class="val-track"><div class="val-fill hist-fill bad" data-hist="fill" style="width: 99.8%;"></div></div>
+        <div class="hist-labels"><span data-hist="min">최저 27.0x</span><span data-hist="median">중앙 34.8x</span><span data-hist="max">최고 62.6x</span></div>
       </div>
 
       <div class="val-item" data-metric="pbr" onclick="selectMultiple('pbr')">
         <div class="val-header">
-          <span class="val-name">PBR <span class="hist-note" data-hist="note"></span></span>
+          <span class="val-name">PBR <span class="hist-note" data-hist="note">유효 이력 2.6년(자본 음수·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="val-number" data-hist="cur">5.7x</span>
-            <span class="hist-badge mid" data-hist="badge">5년 중 하위 47%</span>
+            <span class="hist-badge bad" data-hist="badge">2.6년 중 상위 10%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill mid" data-hist="fill" style="width: 47.2%;"></div></div>
-        <div class="hist-labels"><span data-hist="min">최저 3.9x</span><span data-hist="median">중앙 6.6x</span><span data-hist="max">최고 14.7x</span></div>
+        <div class="val-track"><div class="val-fill hist-fill bad" data-hist="fill" style="width: 90.2%;"></div></div>
+        <div class="hist-labels"><span data-hist="min">최저 3.9x</span><span data-hist="median">중앙 4.7x</span><span data-hist="max">최고 7.9x</span></div>
       </div>
 
       <div class="val-item" data-metric="psr" onclick="selectMultiple('psr')">
         <div class="val-header">
-          <span class="val-name">PSR (TTM) <span class="hist-note" data-hist="note"></span></span>
+          <span class="val-name">PSR (TTM) <span class="hist-note" data-hist="note">유효 이력 2.6년(적자·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="val-number" data-hist="cur">9.3x</span>
-            <span class="hist-badge mid" data-hist="badge">5년 중 상위 47%</span>
+            <span class="hist-badge bad" data-hist="badge">2.6년 중 상위 9%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill mid" data-hist="fill" style="width: 53.1%;"></div></div>
-        <div class="hist-labels"><span data-hist="min">최저 7.0x</span><span data-hist="median">중앙 8.9x</span><span data-hist="max">최고 16.0x</span></div>
+        <div class="val-track"><div class="val-fill hist-fill bad" data-hist="fill" style="width: 90.7%;"></div></div>
+        <div class="hist-labels"><span data-hist="min">최저 7.0x</span><span data-hist="median">중앙 8.0x</span><span data-hist="max">최고 11.0x</span></div>
       </div>
 
       <div class="val-item" data-metric="pcr" onclick="selectMultiple('pcr')">
         <div class="val-header">
-          <span class="val-name">PCR (FCF, TTM) <span class="hist-note" data-hist="note"></span></span>
+          <span class="val-name">PCR (FCF, TTM) <span class="hist-note" data-hist="note">유효 이력 2.6년(적자·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="val-number" data-hist="cur">43.5x</span>
-            <span class="hist-badge good" data-hist="badge">5년 중 하위 18%</span>
+            <span class="hist-badge good" data-hist="badge">2.6년 중 하위 22%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill good" data-hist="fill" style="width: 18.3%;"></div></div>
-        <div class="hist-labels"><span data-hist="min">최저 33.9x</span><span data-hist="median">중앙 55.4x</span><span data-hist="max">최고 208.2x</span></div>
+        <div class="val-track"><div class="val-fill hist-fill good" data-hist="fill" style="width: 21.7%;"></div></div>
+        <div class="hist-labels"><span data-hist="min">최저 33.9x</span><span data-hist="median">중앙 70.8x</span><span data-hist="max">최고 208.2x</span></div>
       </div>
 
       <div class="val-item" data-metric="evebitda" onclick="selectMultiple('evebitda')">
         <div class="val-header">
-          <span class="val-name">EV/EBITDA <span class="hist-note" data-hist="note"></span></span>
+          <span class="val-name">EV/EBITDA <span class="hist-note" data-hist="note">유효 이력 2.6년(적자·결측 구간 제외)</span></span>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="val-number" data-hist="cur">36.0x</span>
-            <span class="hist-badge bad" data-hist="badge">5년 중 상위 12%</span>
+            <span class="hist-badge bad" data-hist="badge">2.6년 중 상위 3%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill bad" data-hist="fill" style="width: 87.6%;"></div></div>
-        <div class="hist-labels"><span data-hist="min">최저 22.3x</span><span data-hist="median">중앙 30.1x</span><span data-hist="max">최고 44.6x</span></div>
+        <div class="val-track"><div class="val-fill hist-fill bad" data-hist="fill" style="width: 96.8%;"></div></div>
+        <div class="hist-labels"><span data-hist="min">최저 22.3x</span><span data-hist="median">중앙 27.7x</span><span data-hist="max">최고 37.6x</span></div>
       </div>
     </div>
 
@@ -1095,7 +1095,7 @@ Chart.overrides.doughnut.animation = false;
     <div class="bb-box">
       <div class="bb-title bb-bear">🐻 Bear 요인</div>
       <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">마진</span><span class="bb-text">최근 4분기 영업이익률 21.6%(2.5년 중앙값 25.3%) — 소송·손상 등 일회성이 들어 있다(회사 조정 기준 약 29.0%).</span></div>
-    </div>
+          </div>
   </div>
 
   <div class="card" style="margin-top:16px;">
@@ -1499,7 +1499,7 @@ const DCF_SKEW_NOTE = "이 칸은 보수적으로 잡혀 있다(할인율 10%, 5
 const EW_SCORES = {
   fundamental: 74.7,   // 재무건전성 + 성장·수익성 (밸류에이션 축 제외)
   peer: 14.4,          // S&P500 헬스케어 대비 배수 순위 (v2/peer_universe/health_care.json)
-  selfHistory: 38.8,   // 자기 5년 배수 분포 백분위 (2021-12-06 ~ 2026-12-04)
+  selfHistory: 20.2,   // 자기 5년 배수 분포 백분위 (2021-12-06 ~ 2026-12-04)
   asOf: "2026-12-04",
   fundamentalAsOf: "2026-09-30",   // Q3 2026 10-Q
 };
@@ -1824,7 +1824,7 @@ const EW_FUNDAMENTAL = {"ticker": "EW", "basis": "quarter", "asOf": "2026-09-30"
 //
 // 갱신: python3 v2/build_peer_score.py EW --self v2/EW_multiples.json --card
 /* VALUATION:BEGIN */
-const EW_VALUATION = {"peer": {"score": 14.4, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 10.2, "rank": 45, "peers": 49}, {"metric": "pbr", "score": 34.6, "rank": 35, "peers": 52}, {"metric": "psr", "score": 10.5, "rank": 52, "peers": 57}, {"metric": "pcr", "score": 10.9, "rank": 50, "peers": 55}, {"metric": "evebitda", "score": 5.6, "rank": 52, "peers": 54}]}, "self": {"score": 38.8, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 0.1, "percentile": 99.9, "current": 62.5988, "min": 26.98, "median": 39.72, "max": 62.6, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 52.8, "percentile": 47.2, "current": 5.7002, "min": 3.94, "median": 6.58, "max": 14.72, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 46.9, "percentile": 53.1, "current": 9.2754, "min": 7.02, "median": 8.9, "max": 16.01, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 81.7, "percentile": 18.3, "current": 43.4732, "min": 33.87, "median": 55.41, "max": 208.22, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 12.4, "percentile": 87.6, "current": 35.9538, "min": 22.31, "median": 30.15, "max": 44.62, "days": 1255, "currentNote": null}]}};
+const EW_VALUATION = {"peer": {"score": 14.4, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 10.2, "rank": 45, "peers": 49}, {"metric": "pbr", "score": 34.6, "rank": 35, "peers": 52}, {"metric": "psr", "score": 10.5, "rank": 52, "peers": 57}, {"metric": "pcr", "score": 10.9, "rank": 50, "peers": 55}, {"metric": "evebitda", "score": 5.6, "rank": 52, "peers": 54}]}, "self": {"score": 20.2, "window": ["2024-04-29", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 0.2, "percentile": 99.8, "current": 62.5988, "min": 26.98, "median": 34.78, "max": 62.6, "days": 654, "currentNote": null}, {"metric": "pbr", "score": 9.8, "percentile": 90.2, "current": 5.7002, "min": 3.94, "median": 4.69, "max": 7.94, "days": 654, "currentNote": null}, {"metric": "psr", "score": 9.3, "percentile": 90.7, "current": 9.2754, "min": 7.02, "median": 8.02, "max": 11.04, "days": 654, "currentNote": null}, {"metric": "pcr", "score": 78.3, "percentile": 21.7, "current": 43.4732, "min": 33.87, "median": 70.8, "max": 208.22, "days": 654, "currentNote": null}, {"metric": "evebitda", "score": 3.2, "percentile": 96.8, "current": 35.9538, "min": 22.31, "median": 27.71, "max": 37.65, "days": 654, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2176,8 +2176,8 @@ const EW_ANALYST = { asOf: '2026-12-06', source: 'StockAnalysis (의견 집계 �
       + `\n배수마다 "나보다 싼 종목이 몇 %인가"를 뒤집어 점수로 썼고 다섯 개를 평균했다.`
       + `\n제약·바이오·의료기기·서비스 회사가 섞여 있다. 차트에는 의료기기 6곳만 보인다.`);
   put('ewSelfBox', 'ewSelfScore', 'ewSelfVerdict', S.selfHistory, WORDS.val,
-      `이 종목 자신의 5년 배수 분포에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
-      + `\nPER 62.6배는 5년 분포의 하위 99.9%다(중앙값 39.7배).`
+      `이 종목 자신의 배수 이력(2024-04부터 약 2.6년)에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
+      + `\nPER 62.6배는 2.6년 분포의 하위 99.8%다(중앙값 34.8배).`
       + ``);
   // 두 밸류에이션 점수가 크게 갈리면 그 사실 자체가 정보다.
   const gap = (S.peer == null || S.selfHistory == null) ? 0 : Math.abs(S.peer - S.selfHistory);

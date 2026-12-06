@@ -4508,5 +4508,32 @@
     "#e89aa8"
    ]
   }
+ },
+ "OXY": {
+  "concepts": [
+   "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  ],
+  "axis": "srt:ProductOrServiceAxis",
+  "extra": {
+   "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+   "us-gaap:StatementBusinessSegmentsAxis": "oxy:OilAndGasSegmentMember"
+  },
+  "members": {
+   "srt:OilReservesMember": [
+    "원유",
+    "#c41230"
+   ],
+   "srt:NaturalGasLiquidsReservesMember": [
+    "NGL(천연가스액)",
+    "#e05a6e"
+   ],
+   "srt:NaturalGasReservesMember": [
+    "천연가스",
+    "#f59e0b"
+   ]
+  },
+  "ignore_candidates": [
+   "us-gaap:ProductAndServiceOtherMember"
+  ]
  }
 }

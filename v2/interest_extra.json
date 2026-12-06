@@ -248,5 +248,14 @@
    "desc": "Q3 2026 순이자비용 — 10-Q 손익계산서 'Interest expense, net $45,970'(천 달러). 2026년 10-Q는 InterestIncomeExpenseNonoperatingNet(음수)로만 내 엔진 이자 태그(InterestExpenseNonoperating)가 Q1 2026에서 끊겼다(Fable r1, 2026-11-03).",
    "source": "https://www.sec.gov/Archives/edgar/data/40987/000004098726000041/gpc-20260930.htm"
   }
+ ],
+ "OXY": [
+  {
+   "end": "2026-09-30",
+   "value": 139000000,
+   "filed": "2026-11-09",
+   "desc": "Q3 2026 이자·차입 비용 — 10-Q 손익계산서 'Interest and debt expense, net $78'(자본화 이자 차감)에 든 사채 조기 상환 이익 $61M(세전, 보도자료 Schedule 2 'Early debt extinguishment' — 10-Q 부문 표상 이 줄에 들어 있다, 9개월 순손실 $129M)을 되돌린 값 78 + 61 = 139. 표준 InterestExpense 태그 없이 InterestAndDebtExpense로만 낸다(TXN과 같음). 일회성 이익으로 줄어든 이자를 분모로 쓰지 않게(Fable r2, 2026-12-06).",
+   "source": "https://www.sec.gov/Archives/edgar/data/797468/000162828026072198/oxy-20260930.htm"
+  }
  ]
 }
