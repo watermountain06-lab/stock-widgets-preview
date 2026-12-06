@@ -4468,5 +4468,24 @@
   "ignore_candidates": [
    "us-gaap:ReportableSegmentAggregationBeforeOtherOperatingSegmentMember"
   ]
+ },
+ "J": {
+  "concepts": [
+   "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax"
+  ],
+  "axis": "us-gaap:StatementBusinessSegmentsAxis",
+  "extra": {
+   "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember"
+  },
+  "members": {
+   "jec:InfrastructureAdvancedFacilitiesMember": [
+    "인프라·첨단 시설(I&AF)",
+    "#0b6e4f"
+   ],
+   "jec:PAConsultingMember": [
+    "PA Consulting",
+    "#3fa37c"
+   ]
+  }
  }
 }
