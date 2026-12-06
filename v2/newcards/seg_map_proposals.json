@@ -4411,5 +4411,32 @@
   "ignore_candidates": [
    "us-gaap:CorporateMember"
   ]
+ },
+ "BDX": {
+  "concepts": [
+   "us-gaap:Revenues"
+  ],
+  "axis": "us-gaap:StatementBusinessSegmentsAxis",
+  "extra": {
+   "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember"
+  },
+  "members": {
+   "bdx:MedicalEssentialsMember": [
+    "Medical Essentials",
+    "#d9620b"
+   ],
+   "bdx:InterventionalMember": [
+    "Interventional",
+    "#f09a55"
+   ],
+   "bdx:ConnectedCareMember": [
+    "Connected Care",
+    "#8a5a3c"
+   ],
+   "bdx:BioPharmaSystemsMember": [
+    "BioPharma Systems",
+    "#c9a27e"
+   ]
+  }
  }
 }

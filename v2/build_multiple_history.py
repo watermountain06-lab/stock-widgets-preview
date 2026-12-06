@@ -304,6 +304,7 @@ def disc_eps_quarter(ticker, q_end, upto):
 # COF 2025: 3.26은 총 EPS, 4분기 중단영업 0.60·계속영업 2.66(8-K 2026-01-22 ex99.2 'Income (loss) from discontinued operations 0.60';
 # 역산은 0.70, Discover 합병 주식 수 급변)
 Q4_OVERRIDE_BASIS = {
+    ("BDX", "2026-09-30"): "continuing", ("BDX", "2025-09-30"): "continuing",   # BDX: 4분기 보도자료 계속사업 EPS 2.52·1.20(Waters 분사) — 총 EPS로 판정돼 중단영업 0.28을 두 번 뺐다(PER 45.3 → 42.8, 2026-12-05)
     ("PPL", "2021-12-31"): "continuing", ("VRSK", "2021-12-31"): "continuing", ("VRSK", "2022-12-31"): "continuing",
     ("VRSK", "2023-12-31"): "continuing", ("EBAY", "2021-12-31"): "continuing", ("DVA", "2022-12-31"): "continuing",
     ("DVA", "2025-12-31"): "continuing", ("VMC", "2022-12-31"): "continuing", ("EXC", "2022-12-31"): "continuing",
@@ -1680,6 +1681,79 @@ def pick_tag(cik, names, taxonomy="us-gaap"):
 LONG_Q4_TICKERS = {"COST", "PEP", "DPZ"}   # PEP: 12·12·12·16주(2026-10-01). DPZ도 12·12·12·16주(53주 해 Q4 17주, 2026-11-03)
 
 
+def _restated_q1_from_h1(raw, rows):
+    """R2(2026-11-29 사용자 결정 "재작성 종목 전체에 적용", 설계·dr 기록 v2/research/restated_q1_design.md): 재작성 종목의 1분기 3개월 값이
+    재작성 전 공시에만 있고, 재작성 기준 1분기는 나중 공시의 반기 누계 안에만 있을 때 1분기 = 반기 − 2분기(같은 공시·같은 태그 짝).
+    BDX: Q1 FY26 10-Q(2026-02-09)가 Waters 분사 전이라 매출 $5,252M — Q2 FY26 10-Q 반기 $9,200M − 2분기 $4,714M = $4,486M.
+    발동 조건: ① 반기 h(160~200일)와 2분기 q2(80~100일, 끝이 같고 시작이 h 뒤 80~100일)가 같은 accn·같은 _tag이고 둘 다 그 기간의 최신 공시 값,
+    ② 그 공시에 같은 기간·같은 _tag의 처음 공시 값과 2% 넘게 다른 비교 열(3개월·반기)이 하나 이상(재작성 증거 — 반올림 잡음 차단),
+    ③ 1분기 행(같은 _tag)의 최신 공시가 그 공시보다 이르다, ④ 오태깅 검사: 반기 = 2분기(1분기 0과 구별 불가)이거나 반기 = 같은 공시·같은 시작일의
+    9개월·연간 값이면 건너뜀(dr r2 — 부호·비율 검사는 분사로 손익 부호가 바뀌는 정상 재작성을 떨어뜨려 뺐다). 고친 값은 rows에 넣어 _bad_q·사다리·4분기 역산이 같은 값을 쓴다.
+    공개일은 기존 1분기 그대로(RESTATED_LATEST 관례 — 나중 값 + 처음 공시일). 범위 밖: 3분기 분사(반기·2분기가 다시 안 실림), 누계만 공시하는 1분기, 16주 1분기."""
+    tg = lambda e: e.get("_tag")
+    first, last_filed = {}, {}
+    for e in raw:
+        k = (e["start"], e["end"], tg(e))
+        if k not in first or e["filed"] < first[k]["filed"]:
+            first[k] = e
+        last_filed[k] = max(last_filed.get(k, ""), e["filed"])
+    by_accn = {}
+    for e in raw:
+        if e.get("accn"):
+            by_accn.setdefault(e["accn"], []).append(e)
+    idx = {(e["start"], e["end"]): i for i, e in enumerate(rows)}
+    out = list(rows)
+    props = {}   # 1분기 (start, end) → [(accn, d)] — 같은 날 공시 둘이 다른 값을 내면 적용하지 않는다(dr r3)
+    d_ = lambda a, b: (date.fromisoformat(b) - date.fromisoformat(a)).days
+    for accn, grp in by_accn.items():
+        fa = max(e["filed"] for e in grp)
+        def _restated(e):
+            f0 = first.get((e["start"], e["end"], tg(e)))
+            return (f0 is not None and f0["filed"] < fa and f0.get("accn") != accn
+                    and abs(e["val"] - f0["val"]) > 0.02 * max(abs(f0["val"]), 1))
+        if not any((80 <= feh.days_between(e) <= 100 or 160 <= feh.days_between(e) <= 200) and _restated(e) for e in grp):
+            continue   # 재작성 증거 없음(조용히 — 재작성 없는 공시가 대부분이라 기록하지 않는다)
+        for h in grp:
+            if not (160 <= feh.days_between(h) <= 200) or last_filed.get((h["start"], h["end"], tg(h))) != fa:
+                continue
+            for q2 in grp:
+                if (q2["end"] != h["end"] or tg(q2) != tg(h) or not (80 <= feh.days_between(q2) <= 100)
+                        or not (80 <= d_(h["start"], q2["start"]) <= 100)):
+                    continue
+                cand = [k for k in idx if k[0] == h["start"] and 0 <= d_(k[1], q2["start"]) <= 6 and 80 <= d_(k[0], k[1]) <= 100]
+                if len(cand) != 1:
+                    _R2_SKIPPED.append((accn, h["start"], h["end"], f"1분기 후보 {len(cand)}개"))
+                    continue
+                q1 = out[idx[cand[0]]]
+                if tg(q1) != tg(h):
+                    _R2_SKIPPED.append((accn, h["start"], q1["end"], "1분기 태그가 다름"))
+                    continue
+                if last_filed.get((q1["start"], q1["end"], tg(q1)), "") >= fa:
+                    continue   # 이 공시(또는 뒤 공시)가 1분기 3개월 값을 직접 실었다 — dedup 값이 이미 최신
+                if last_filed.get((q2["start"], q2["end"], tg(q2))) != fa:
+                    _R2_SKIPPED.append((accn, h["start"], q1["end"], "2분기가 나중 공시에 다시 실림"))
+                    continue
+                d = h["val"] - q2["val"]
+                v = q1["val"]
+                if h["val"] == q2["val"] or any(x["start"] == h["start"] and tg(x) == tg(h) and feh.days_between(x) > 200 and x["val"] == h["val"] for x in grp):
+                    _R2_SKIPPED.append((accn, h["start"], q1["end"], f"오태깅 의심 반기 {h['val']} (기존 1분기 {v})"))
+                    continue
+                props.setdefault(cand[0], []).append((accn, d))
+    for k, ps in props.items():
+        _ds = [d for _, d in ps]
+        if max(_ds) - min(_ds) > 1e-4 * max(abs(x) for x in _ds):   # 0.01% 안은 같은 값(반올림 — Fable r4)
+            _R2_SKIPPED.append((",".join(a for a, _ in ps), k[0], k[1], f"같은 날 공시들의 역산 값이 다름 {sorted({d for _, d in ps})}"))
+            continue
+        q1 = out[idx[k]]
+        d = ps[0][1]
+        if abs(d - q1["val"]) > 1e-9 * max(abs(q1["val"]), 1):
+            out[idx[k]] = {**q1, "val": d, "_r2": ps[0][0]}
+    return out
+
+
+_R2_SKIPPED = []   # 재작성 증거가 있는 공시에서 짝을 찾았지만 적용하지 않은 후보(accn, 시작, 끝, 이유) — 검증 보고용
+
+
 def quarterly_flow(entries, ticker):
     """기간 항목(매출·영업현금흐름·설비투자)을 분기 단위로 환원한다.
 
@@ -1687,7 +1761,10 @@ def quarterly_flow(entries, ticker):
     제출되지 않는 경우가 많아 연간에서 앞 세 분기를 빼서 만든다.
     """
     rows = [e for e in entries if "start" in e and "end" in e and "filed" in e]
+    _raw = rows
     rows = feh.dedup_for(rows, ticker)   # 분사 재작성 종목(GE)은 나중 공시 값
+    if ticker in feh.RESTATED_LATEST:
+        rows = _restated_q1_from_h1(_raw, rows)
     # 약 90일 항목인데 값이 같은 결산일의 연간 값과 똑같고 9개월 누계가 있으면 태깅 오류다 — ORCL FY2021·FY2022 10-K가 연간 매출
     # $40,479M·$42,440M을 3/1~5/31 기간으로도 태깅해 4분기 자리에 연간 값이 들어갔다(2026-10-01). 이런 항목은 버리고
     # 4분기는 아래에서 연간 − 1~3분기로 만든다.
@@ -2301,6 +2378,7 @@ DEBT_TOTAL_TAG = {"0001289490": ["OtherNotesPayable", "UnsecuredDebt", ("SeniorN
                   "0001110803": [("NotesPayableCurrent", "LongTermDebtCurrent"), ("LongTermNotesPayable", "LongTermDebtNoncurrent")],   # ILMN: 1년 안 차입 $0 + 장기 채권 $1,789M(Q3 2026 10-Q) — 기본 태그는 2022-04에 멈춰 차입금이 비었다(옛 이름은 튜플 뒤, 2026-11-13)
                   "0001637459": [("LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtCurrent"), ("LongTermDebtAndCapitalLeaseObligations", "LongTermDebtNoncurrent")],   # KHC: 1년 안 $918M + 장기 $17,085M(금융리스 포함) — 기본은 1년 안 몫이 빠졌다, 단기차입 태그는 2024-09에 멈춤(2026-11-08)
                   "0000040704": ["ShortTermBorrowings", ("LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtCurrent"), ("LongTermDebtAndCapitalLeaseObligations", "LongTermDebtNoncurrent")],   # GIS: 단기 $201.6M + 1년 안 $1,046.8M + 장기 $12,367.2M = $13,615.6M — 기본은 1년 안 몫이 빠졌다(2026-11-08)
+                  "0000010795": ["DebtCurrent", "LongTermDebtNoncurrent"],   # BDX: 1년 안 만기 $2,923M + 장기 $13,422M = $16,345M(FY26 10-K 2026-09-30) — 기본 목록에 DebtCurrent가 없어 1년 안 몫이 빠졌다(2026-12-05)
                   "0000051434": ["DebtCurrent", ("LongTermDebtAndCapitalLeaseObligations", "LongTermDebtNoncurrent")],   # IP: 1년 안 차입 $2,203M + 장기 $7,488M = $9,700M(DebtAndCapitalLeaseObligations와 같음) — 기본은 1년 안 몫이 빠졌다. 장기 태그는 2025-12 뒤 금융리스 포함 이름으로(2026-11-08)
                   "0001100682": ["LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtAndCapitalLeaseObligations"],   # CRL: 1년 안 차입·금융리스 $3.1M(유동 금융리스 $1.0M 포함) + 장기 $2,443M — 기본은 유동 금융리스가 빠졌다(Codex r1, 2026-11-08)
                   "0001000228": ["ShortTermBorrowings", "LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtAndCapitalLeaseObligations"],   # HSIC: 은행 신용한도 $1,000M + 1년 안 만기 $142M + 장기 $2,382M = $3,524M — 기본은 1년 안 만기를 빼 $3,382M(2026-11-07)
@@ -3367,6 +3445,7 @@ LOCAL_HISTORY = {"SKHY": {"loader": "skhy_krx", "ads_per_share": 10}}
 # 재무상태표는 버노바를 포함해 자본 $29.9B(분사 뒤 $18.6B)였고, 1분기 현금흐름(2023 Q1)이 재작성되지 않아 2분기 누계 차감이 섞였다(Fable).
 HISTORY_START = {"VICI": "2023-05-01",   # VICI: 2022-04 MGP 합병·2023-01 MGM Grand·Mandalay 연결로 합병 뒤 주식 수에 합병 전 4분기 실적이 붙은 구간(PSR 최고 20.6배)을 빼고 Q1 2023 10-Q(2023-05-01)부터(Fable r1, 2026-11-22)
                  "EXR": "2024-08-02",   # EXR: 2023-07 Life Storage 합병 — 합병 뒤 주식 수에 합병 전 재무가 붙은 구간(PSR 8.8→13.6배 하루 점프)과 최근 4분기 합에 합병 전 분기가 섞인 구간을 빼고, 네 분기가 모두 합병 뒤인 Q2 2024 10-Q(2024-08-02)부터(Fable r1, 2026-11-22)
+                 "BDX": "2026-05-07",   # BDX: 2026-02-09 Waters 분사(역모리스 신탁) — 첫 분사 뒤 재무상태표 Q2 FY26 10-Q(2026-05-07)부터, GE 방식(사용자 결정 2026-11-29)
                  "GE": "2024-07-23",
                  # LVS: 마카오 봉쇄 해(2020~2022) 매출·EBITDA가 바닥이라 PSR·EV/EBITDA 이력이 수십~수백 배로 튀어 오늘이 싸 보였다.
                  # 재개장 뒤 첫 최근 4분기 합(FY2023 10-K, 2024-02-07)부터 비교한다(2026-11-03).

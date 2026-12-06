@@ -17260,6 +17260,45 @@
         "status": "excluded",
         "reason": "v2 기본적 분석 점수 없음(financial)"
       }
+    },
+    {
+      "ticker": "BDX",
+      "name": "벡톤 디킨슨",
+      "sector": "헬스케어 — 의료기기·의약품 투여 장비",
+      "href": "BDX_full_widget.html",
+      "cardRank": 412,
+      "cardAsOf": "2026-11-27",
+      "listing": {
+        "type": "common"
+      },
+      "price": {
+        "close": null,
+        "status": "unavailable",
+        "statusReason": "새 종목 — 카드 마지막 봉 2026-11-27 ≠ 홈 가격 세션 2026-12-04, 다음 매일 실행이 채운다"
+      },
+      "shares": {
+        "usEquivalent": 271102845,
+        "method": "sec-dei",
+        "basis": "single",
+        "asOf": "2026-10-31",
+        "filedAt": "2026-11-24",
+        "filing": "10-K 0000010795-26-000039 dei (v2 카드 엔진 facts)",
+        "status": "ok"
+      },
+      "tier": {
+        "value": null,
+        "raw": "판정 보류",
+        "status": "missing",
+        "note": "v2 카드 판정 보류"
+      },
+      "score": {
+        "status": "available",
+        "total": 45.1,
+        "grade": "보통",
+        "financialsAsOf": "2026-09-30",
+        "valuationAsOf": "2026-11-27",
+        "qualityFlags": []
+      }
     }
   ]
 }

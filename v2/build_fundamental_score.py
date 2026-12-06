@@ -257,6 +257,10 @@ INVENTORY_ALT = {"0000100885": "MaterialsSuppliesAndOther",
                  "0001326160": "PublicUtilitiesInventory",   # DUK 유틸리티 재고(연료·자재, $4,572M) — InventoryNet은 2012에 멈춤(Fable r1 2026-10-24)
                  "0000027904": "AirlineRelatedInventoryNet",   # DAL 항공 관련 재고(연료·부품, $2,637M) — 당좌비율 40.2% → 32.3%(Fable r1 2026-10-23)
                  "0000277948": "MaterialsSuppliesAndOther"}   # CSX "Materials and Supplies"($406M, 2026-06-30) — 당좌비율 82.0% → 72.3%(Codex 2026-10-18)
+# 분사 재작성 회사의 성장률 시작 연간(2026-12-05 사용자 결정 "회사별 연간 시작일 장치"): 그 날짜 전 연간 행은 매출·영업이익 CAGR에서 뺀다 —
+# 분사 전 원공시(전체 회사)와 재작성 계속사업을 비교하지 않게. 다른 지표(부채비율 등)는 그대로. 비어 있으면 아무 카드도 바뀌지 않는다.
+# BDX: 2026-02 Waters 분사 — FY26 10-K가 FY24·FY25만 재작성(FY23 이전은 생명과학 포함 원공시, FY23 $19.37B 대 FY26 계속사업 $19.46B로 0.1%).
+GROWTH_FROM = {"0000010795": "2024-09-30"}
 ROUNDED_COMMON_NI = {"0000001800"}   # ABT — 위 순이익률 주석 참고
 # D61(2026-10-26): 순이자 태그 — 비용이 음수로 실린다(EMR·FCX·GWW·HWM·LOW·MCO·TRGP·WM, fetch_financials CONCEPTS_BY_CIK 회사별 지정).
 # 손입력 순이자(PM·MO·IEX·DAL·DG·CDW·ZBRA·TMUS)는 interest_extra.json 항목의 "net": true로 가린다.
@@ -434,14 +438,15 @@ def score_items(fin, config, basis):
 
     # 성장 — 연간 CAGR. 영업이익 태깅이 매출보다 먼저 끝났으면 쓰지 않는다(v1)
     rev_a = _rows(fin, "revenue")
+    _gf = GROWTH_FROM.get(str(fin.get("cik", "")).zfill(10), "")   # 성장률 계산에만 — rev_a·op_annual 자체는 그대로
     look = config["growth_profit"]["cagr_lookback_years_target"]
-    r = growth_metric(rev_a, look, g["revenueCagr"])
+    r = growth_metric([e for e in rev_a if e["end"] >= _gf], look, g["revenueCagr"])
     if r:
         items["revenueCagr"] = r
     rev_end = max((e["end"] for e in rev_a), default=None)
     op_a_end = max((e["end"] for e in op_annual), default=None)
     if op_a_end is not None and op_a_end == rev_end:
-        r = growth_metric(op_annual, look, g["opIncomeCagr"])
+        r = growth_metric([e for e in op_annual if e["end"] >= _gf], look, g["opIncomeCagr"])
         if r:
             items["opIncomeCagr"] = r
         if op_est_annual:
