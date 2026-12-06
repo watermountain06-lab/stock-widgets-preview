@@ -971,7 +971,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/27 종가(AJG 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1078,7 +1078,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 56.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 39.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 4.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$303.79</span> <span class="op-sub op-up" data-an="upside">+4.5%</span></span>
       </div>
       <div class="op-cell">
@@ -1283,62 +1283,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 11/27 종가(AJG 막대는 12/4)',
+    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/4 종가',
     unit: 'PER', max: 55, ajgValue: null,
     peers: [
-      { name:'MRSH', value:26.1, status:'reference' },
-      { name:'AON', value:25.2, status:'reference' },
-      { name:'BRO', value:24.8, status:'reference' },
+      { name:'MRSH', value:25.8, status:'reference' },
+      { name:'AON', value:24.5, status:'reference' },
+      { name:'BRO', value:24.0, status:'reference' },
       { name:'WTW', value:22.0, status:'reference' },
-      { name:'SPGI', value:27.1, status:'reference' },
-      { name:'MCO', value:29.7, status:'reference' }
+      { name:'SPGI', value:27.6, status:'reference' },
+      { name:'MCO', value:31.2, status:'reference' }
     ]
   },
   pbr: {
-    title: '보험 중개·금융 데이터 PBR 비교 · 11/27 종가(AJG 막대는 12/4)',
+    title: '보험 중개·금융 데이터 PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 30, ajgValue: null,
     peers: [
-      { name:'MRSH', value:7.1, status:'reference' },
-      { name:'AON', value:7.3, status:'reference' },
-      { name:'BRO', value:2.1, status:'reference' },
-      { name:'WTW', value:4.3, status:'reference' },
-      { name:'SPGI', value:6.8, status:'reference' },
-      { name:'MCO', value:25.7, status:'reference' }
+      { name:'MRSH', value:7.0, status:'reference' },
+      { name:'AON', value:7.0, status:'reference' },
+      { name:'BRO', value:2.0, status:'reference' },
+      { name:'WTW', value:4.2, status:'reference' },
+      { name:'SPGI', value:6.9, status:'reference' },
+      { name:'MCO', value:25.9, status:'reference' }
     ]
   },
   psr: {
-    title: '보험 중개·금융 데이터 PSR 비교 · 11/27 종가(AJG 막대는 12/4)',
+    title: '보험 중개·금융 데이터 PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 15, ajgValue: null,
     peers: [
       { name:'MRSH', value:3.6, status:'reference' },
-      { name:'AON', value:4.2, status:'reference' },
-      { name:'BRO', value:3.8, status:'reference' },
+      { name:'AON', value:4.0, status:'reference' },
+      { name:'BRO', value:3.6, status:'reference' },
       { name:'WTW', value:3.2, status:'reference' },
-      { name:'SPGI', value:8.4, status:'reference' },
-      { name:'MCO', value:10.3, status:'reference' }
+      { name:'SPGI', value:8.6, status:'reference' },
+      { name:'MCO', value:10.4, status:'reference' }
     ]
   },
   pcr: {
-    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 11/27 종가(AJG 막대는 12/4)',
+    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 12/4 종가',
     unit: 'PCR(FCF)', max: 35, ajgValue: null,
     peers: [
-      { name:'MRSH', value:25.0, status:'reference' },
-      { name:'AON', value:22.6, status:'reference' },
-      { name:'BRO', value:17.5, status:'reference' },
-      { name:'WTW', value:19.0, status:'reference' },
-      { name:'SPGI', value:25.4, status:'reference' },
-      { name:'MCO', value:28.3, status:'reference' }
+      { name:'MRSH', value:24.6, status:'reference' },
+      { name:'AON', value:21.7, status:'reference' },
+      { name:'BRO', value:16.8, status:'reference' },
+      { name:'WTW', value:18.8, status:'reference' },
+      { name:'SPGI', value:25.8, status:'reference' },
+      { name:'MCO', value:28.5, status:'reference' }
     ]
   },
   evebitda: {
-    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 11/27 종가(AJG 막대는 12/4)',
-    unit: 'EV/EBITDA', max: 25, ajgValue: null,
+    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 12/4 종가',
+    unit: 'EV/EBITDA', max: 30, ajgValue: null,
     peers: [
-      { name:'MRSH', value:17.5, status:'reference' },
-      { name:'AON', value:15.7, status:'reference' },
-      { name:'BRO', value:14.0, status:'reference' },
-      { name:'WTW', value:14.1, status:'reference' },
-      { name:'MCO', value:21.6, status:'reference' }
+      { name:'MRSH', value:17.3, status:'reference' },
+      { name:'AON', value:15.1, status:'reference' },
+      { name:'BRO', value:13.6, status:'reference' },
+      { name:'WTW', value:13.9, status:'reference' },
+      { name:'MCO', value:21.8, status:'reference' }
     ]
   }
 };
@@ -2079,7 +2079,7 @@ const AJG_ACTIVITY = {"ticker": "AJG", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ajg/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AJG_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 23, nTargets: 19, mean: 303.79, median: 297,
+const AJG_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 23, nTargets: 19, mean: 303.79, median: 297,
   low: 275, high: 388, strongBuy: 9, buy: 4, hold: 9, sell: 1, strongSell: 0 };
 (function(){
   const A = AJG_ANALYST, last = (typeof AJG_DAILY !== 'undefined' && AJG_DAILY.length) ? AJG_DAILY[AJG_DAILY.length - 1] : null;

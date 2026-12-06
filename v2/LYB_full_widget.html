@@ -972,7 +972,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">화학 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (DOW 값 없음) · 11/27 종가(LYB 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">화학 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (DOW 값 없음) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1085,8 +1085,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 30%; background: var(--green);"></div><div data-an-bar="hold" style="width: 55%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 15%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
-        <span class="op-val"><span data-an="mean">$73</span> <span class="op-sub op-up" data-an="upside">+31.8%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
+        <span class="op-val"><span data-an="mean">$72.76</span> <span class="op-sub op-up" data-an="upside">+31.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1290,61 +1290,61 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '화학 6곳 PER 비교 (점수는 S&P500 소재 기준) (DOW 값 없음) · 11/27 종가(LYB 막대는 12/4)',
+    title: '화학 6곳 PER 비교 (점수는 S&P500 소재 기준) (DOW 값 없음) · 12/4 종가',
     unit: 'PER', max: 155, lybValue: null,
     peers: [
-      { name:'DD', value:29.0, status:'reference' },
-      { name:'LIN', value:35.3, status:'reference' },
-      { name:'APD', value:133.5, status:'reference' },
-      { name:'PPG', value:17.5, status:'reference' },
-      { name:'ECL', value:42.4, status:'reference' }
+      { name:'DD', value:29.6, status:'reference' },
+      { name:'LIN', value:35.1, status:'reference' },
+      { name:'APD', value:133.3, status:'reference' },
+      { name:'PPG', value:17.6, status:'reference' },
+      { name:'ECL', value:42.6, status:'reference' }
     ]
   },
   pbr: {
-    title: '화학 PBR 비교 · 11/27 종가(LYB 막대는 12/4)',
+    title: '화학 PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 10, lybValue: null,
     peers: [
-      { name:'DOW', value:1.4, status:'reference' },
-      { name:'DD', value:1.5, status:'reference' },
+      { name:'DOW', value:1.3, status:'reference' },
+      { name:'DD', value:1.6, status:'reference' },
       { name:'LIN', value:6.2, status:'reference' },
       { name:'APD', value:5.0, status:'reference' },
-      { name:'PPG', value:3.2, status:'reference' },
+      { name:'PPG', value:3.3, status:'reference' },
       { name:'ECL', value:8.4, status:'reference' }
     ]
   },
   psr: {
-    title: '화학 PSR 비교 · 11/27 종가(LYB 막대는 12/4)',
+    title: '화학 PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 10, lybValue: null,
     peers: [
       { name:'DOW', value:0.5, status:'reference' },
       { name:'DD', value:3.0, status:'reference' },
-      { name:'LIN', value:6.8, status:'reference' },
+      { name:'LIN', value:6.7, status:'reference' },
       { name:'APD', value:5.5, status:'reference' },
-      { name:'PPG', value:1.6, status:'reference' },
-      { name:'ECL', value:5.0, status:'reference' }
+      { name:'PPG', value:1.7, status:'reference' },
+      { name:'ECL', value:5.1, status:'reference' }
     ]
   },
   pcr: {
-    title: '화학 PCR(FCF) 비교 · 11/27 종가(LYB 막대는 12/4)',
+    title: '화학 PCR(FCF) 비교 · 12/4 종가',
     unit: 'PCR(FCF)', max: 175, lybValue: null,
     peers: [
-      { name:'DOW', value:10.1, status:'reference' },
-      { name:'DD', value:85.8, status:'reference' },
-      { name:'LIN', value:48.1, status:'reference' },
-      { name:'APD', value:149.0, status:'reference' },
-      { name:'PPG', value:21.5, status:'reference' },
-      { name:'ECL', value:48.7, status:'reference' }
+      { name:'DOW', value:9.8, status:'reference' },
+      { name:'DD', value:87.7, status:'reference' },
+      { name:'LIN', value:47.8, status:'reference' },
+      { name:'APD', value:148.8, status:'reference' },
+      { name:'PPG', value:21.6, status:'reference' },
+      { name:'ECL', value:49.0, status:'reference' }
     ]
   },
   evebitda: {
-    title: '화학 EV/EBITDA 비교 (DD 값 없음) · 11/27 종가(LYB 막대는 12/4)',
+    title: '화학 EV/EBITDA 비교 (DD 값 없음) · 12/4 종가',
     unit: 'EV/EBITDA', max: 70, lybValue: null,
     peers: [
-      { name:'DOW', value:12.2, status:'reference' },
-      { name:'LIN', value:20.7, status:'reference' },
-      { name:'APD', value:58.5, status:'reference' },
+      { name:'DOW', value:12.0, status:'reference' },
+      { name:'LIN', value:20.6, status:'reference' },
+      { name:'APD', value:58.4, status:'reference' },
       { name:'PPG', value:12.0, status:'reference' },
-      { name:'ECL', value:25.1, status:'reference' }
+      { name:'ECL', value:25.2, status:'reference' }
     ]
   }
 };
@@ -1800,7 +1800,7 @@ const LYB_FUNDAMENTAL = {"ticker": "LYB", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py LYB --self v2/LYB_multiples.json --card
 /* VALUATION:BEGIN */
-const LYB_VALUATION = {"peer": {"score": 90.4, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 90.0, "rank": 3, "peers": 20}, {"metric": "pbr", "score": 75.0, "rank": 7, "peers": 24}, {"metric": "psr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "pcr", "score": 95.7, "rank": 2, "peers": 23}, {"metric": "evebitda", "score": 95.5, "rank": 2, "peers": 22}]}, "self": {"score": 70.0, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 43.1, "percentile": 56.9, "current": 13.4417, "min": 4.39, "median": 12.88, "max": 139.93, "days": 1005, "currentNote": null}, {"metric": "pbr", "score": 85.2, "percentile": 14.8, "current": 1.5911, "min": 1.21, "median": 2.27, "max": 3.07, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 72.7, "percentile": 27.3, "current": 0.56, "min": 0.41, "median": 0.63, "max": 0.88, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 77.1, "percentile": 22.9, "current": 7.4156, "min": 3.83, "median": 9.98, "max": 69.12, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 72.1, "percentile": 27.9, "current": 6.4243, "min": 4.09, "median": 8.54, "max": 72.52, "days": 1255, "currentNote": null}]}};
+const LYB_VALUATION = {"peer": {"score": 90.4, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 90.0, "rank": 3, "peers": 20}, {"metric": "pbr", "score": 75.0, "rank": 7, "peers": 24}, {"metric": "psr", "score": 95.8, "rank": 2, "peers": 24}, {"metric": "pcr", "score": 95.7, "rank": 2, "peers": 23}, {"metric": "evebitda", "score": 95.5, "rank": 2, "peers": 22}]}, "self": {"score": 70.0, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 43.1, "percentile": 56.9, "current": 13.4417, "min": 4.39, "median": 12.88, "max": 139.93, "days": 1005, "currentNote": null}, {"metric": "pbr", "score": 85.2, "percentile": 14.8, "current": 1.5911, "min": 1.21, "median": 2.27, "max": 3.07, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 72.7, "percentile": 27.3, "current": 0.56, "min": 0.41, "median": 0.63, "max": 0.88, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 77.1, "percentile": 22.9, "current": 7.4156, "min": 3.83, "median": 9.98, "max": 69.12, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 72.1, "percentile": 27.9, "current": 6.4243, "min": 4.09, "median": 8.54, "max": 72.52, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2088,8 +2088,8 @@ const LYB_ACTIVITY = {"ticker": "LYB", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/lyb/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const LYB_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 20, nTargets: 17, mean: 73, median: 72,
-  low: 66, high: 83, strongBuy: 2, buy: 4, hold: 11, sell: 1, strongSell: 2 };
+const LYB_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 20, nTargets: 17, mean: 72.76, median: 72,
+  low: 62, high: 83, strongBuy: 2, buy: 4, hold: 11, sell: 1, strongSell: 2 };
 (function(){
   const A = LYB_ANALYST, last = (typeof LYB_DAILY !== 'undefined' && LYB_DAILY.length) ? LYB_DAILY[LYB_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

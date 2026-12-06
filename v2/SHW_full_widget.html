@@ -1005,7 +1005,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">화학·소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 11/27 종가(SHW 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">화학·소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1118,7 +1118,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 51.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 48.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$375.80</span> <span class="op-sub op-up" data-an="upside">+3.7%</span></span>
       </div>
       <div class="op-cell">
@@ -1323,62 +1323,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '화학·소재 6곳 PER 비교 (점수는 S&P500 소재 기준) · 11/27 종가(SHW 막대는 12/4)',
+    title: '화학·소재 6곳 PER 비교 (점수는 S&P500 소재 기준) · 12/4 종가',
     unit: 'PER', max: 155, shwValue: null,
     peers: [
-      { name:'LIN', value:35.3, status:'reference' },
-      { name:'APD', value:133.5, status:'reference' },
-      { name:'ECL', value:42.4, status:'reference' },
-      { name:'PPG', value:17.5, status:'reference' },
-      { name:'DD', value:29.0, status:'reference' },
-      { name:'NUE', value:16.3, status:'reference' }
+      { name:'LIN', value:35.1, status:'reference' },
+      { name:'APD', value:133.3, status:'reference' },
+      { name:'ECL', value:42.6, status:'reference' },
+      { name:'PPG', value:17.6, status:'reference' },
+      { name:'DD', value:29.6, status:'reference' },
+      { name:'NUE', value:17.4, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/27 종가(SHW 막대는 12/4)',
+    title: 'PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 30, shwValue: null,
     peers: [
       { name:'LIN', value:6.2, status:'reference' },
       { name:'APD', value:5.0, status:'reference' },
       { name:'ECL', value:8.4, status:'reference' },
-      { name:'PPG', value:3.2, status:'reference' },
-      { name:'DD', value:1.5, status:'reference' },
-      { name:'NUE', value:2.5, status:'reference' }
+      { name:'PPG', value:3.3, status:'reference' },
+      { name:'DD', value:1.6, status:'reference' },
+      { name:'NUE', value:2.7, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(SHW 막대는 12/4)',
+    title: 'PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 10, shwValue: null,
     peers: [
-      { name:'LIN', value:6.8, status:'reference' },
+      { name:'LIN', value:6.7, status:'reference' },
       { name:'APD', value:5.5, status:'reference' },
-      { name:'ECL', value:5.0, status:'reference' },
-      { name:'PPG', value:1.6, status:'reference' },
+      { name:'ECL', value:5.1, status:'reference' },
+      { name:'PPG', value:1.7, status:'reference' },
       { name:'DD', value:3.0, status:'reference' },
-      { name:'NUE', value:1.5, status:'reference' }
+      { name:'NUE', value:1.6, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 11/27 종가(SHW 막대는 12/4)',
+    title: 'PCR(FCF) 비교 · 12/4 종가',
     unit: 'PCR(FCF)', max: 175, shwValue: null,
     peers: [
-      { name:'LIN', value:48.1, status:'reference' },
-      { name:'APD', value:149.0, status:'reference' },
-      { name:'ECL', value:48.7, status:'reference' },
-      { name:'PPG', value:21.5, status:'reference' },
-      { name:'DD', value:85.8, status:'reference' },
-      { name:'NUE', value:21.7, status:'reference' }
+      { name:'LIN', value:47.8, status:'reference' },
+      { name:'APD', value:148.8, status:'reference' },
+      { name:'ECL', value:49.0, status:'reference' },
+      { name:'PPG', value:21.6, status:'reference' },
+      { name:'DD', value:87.7, status:'reference' },
+      { name:'NUE', value:23.2, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (DD 값 없음) · 11/27 종가(SHW 막대는 12/4)',
+    title: 'EV/EBITDA 비교 (DD 값 없음) · 12/4 종가',
     unit: 'EV/EBITDA', max: 70, shwValue: null,
     peers: [
-      { name:'LIN', value:20.7, status:'reference' },
-      { name:'APD', value:58.5, status:'reference' },
-      { name:'ECL', value:25.1, status:'reference' },
+      { name:'LIN', value:20.6, status:'reference' },
+      { name:'APD', value:58.4, status:'reference' },
+      { name:'ECL', value:25.2, status:'reference' },
       { name:'PPG', value:12.0, status:'reference' },
-      { name:'NUE', value:9.4, status:'reference' }
+      { name:'NUE', value:9.9, status:'reference' }
     ]
   }
 };
@@ -1839,7 +1839,7 @@ const SHW_FUNDAMENTAL = {"ticker": "SHW", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py SHW --self v2/SHW_multiples.json --card
 /* VALUATION:BEGIN */
-const SHW_VALUATION = {"peer": {"score": 26.1, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 35.0, "rank": 14, "peers": 20}, {"metric": "pbr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "psr", "score": 25.0, "rank": 19, "peers": 24}, {"metric": "pcr", "score": 52.2, "rank": 12, "peers": 23}, {"metric": "evebitda", "score": 18.2, "rank": 19, "peers": 22}]}, "self": {"score": 54.9, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 45.7, "percentile": 54.3, "current": 33.318, "min": 25.16, "median": 32.99, "max": 48.22, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 38.6, "percentile": 61.4, "current": 22.0233, "min": 15.91, "median": 21.33, "max": 34.32, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 41.3, "percentile": 58.7, "current": 3.5156, "min": 2.44, "median": 3.42, "max": 4.69, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 86.8, "percentile": 13.2, "current": 28.4554, "min": 23.8, "median": 38.17, "max": 71.49, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 62.1, "percentile": 37.9, "current": 20.8063, "min": 16.81, "median": 21.3, "max": 25.3, "days": 1095, "currentNote": null}]}};
+const SHW_VALUATION = {"peer": {"score": 26.1, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 35.0, "rank": 14, "peers": 20}, {"metric": "pbr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "psr", "score": 25.0, "rank": 19, "peers": 24}, {"metric": "pcr", "score": 52.2, "rank": 12, "peers": 23}, {"metric": "evebitda", "score": 18.2, "rank": 19, "peers": 22}]}, "self": {"score": 54.9, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 45.7, "percentile": 54.3, "current": 33.318, "min": 25.16, "median": 32.99, "max": 48.22, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 38.6, "percentile": 61.4, "current": 22.0233, "min": 15.91, "median": 21.33, "max": 34.32, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 41.3, "percentile": 58.7, "current": 3.5156, "min": 2.44, "median": 3.42, "max": 4.69, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 86.8, "percentile": 13.2, "current": 28.4554, "min": 23.8, "median": 38.17, "max": 71.49, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 62.1, "percentile": 37.9, "current": 20.8063, "min": 16.81, "median": 21.3, "max": 25.3, "days": 1095, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2128,7 +2128,7 @@ const SHW_ACTIVITY = {"ticker": "SHW", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/shw/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const SHW_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 20, mean: 375.8, median: 375,
+const SHW_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 20, mean: 375.8, median: 375,
   low: 329, high: 420, strongBuy: 12, buy: 3, hold: 14, sell: 0, strongSell: 0 };
 (function(){
   const A = SHW_ANALYST, last = (typeof SHW_DAILY !== 'undefined' && SHW_DAILY.length) ? SHW_DAILY[SHW_DAILY.length - 1] : null;

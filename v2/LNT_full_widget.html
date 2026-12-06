@@ -1007,7 +1007,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 11/27 종가(LNT 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1102,7 +1102,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 57.1%; background: var(--green);"></div><div data-an-bar="hold" style="width: 42.9%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$76.55</span> <span class="op-sub op-up" data-an="upside">+4.0%</span></span>
       </div>
       <div class="op-cell">
@@ -1307,56 +1307,56 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 11/27 종가(LNT 막대는 12/4)',
+    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 12/4 종가',
     unit: 'PER', max: 30, lntValue: null,
     peers: [
-      { name:'NEE', value:19.1, status:'reference' },
-      { name:'SO', value:24.3, status:'reference' },
+      { name:'NEE', value:19.6, status:'reference' },
+      { name:'SO', value:24.5, status:'reference' },
       { name:'DUK', value:20.3, status:'reference' },
-      { name:'AEP', value:20.9, status:'reference' },
-      { name:'XEL', value:19.0, status:'reference' },
-      { name:'AEE', value:20.2, status:'reference' }
+      { name:'AEP', value:21.2, status:'reference' },
+      { name:'XEL', value:19.1, status:'reference' },
+      { name:'AEE', value:20.0, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/27 종가(LNT 막대는 12/4)',
+    title: 'PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 5, lntValue: null,
     peers: [
-      { name:'NEE', value:3.1, status:'reference' },
+      { name:'NEE', value:3.2, status:'reference' },
       { name:'SO', value:2.9, status:'reference' },
       { name:'DUK', value:1.9, status:'reference' },
       { name:'AEP', value:2.1, status:'reference' },
-      { name:'XEL', value:2.0, status:'reference' },
+      { name:'XEL', value:2.1, status:'reference' },
       { name:'AEE', value:2.3, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(LNT 막대는 12/4)',
+    title: 'PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 10, lntValue: null,
     peers: [
-      { name:'NEE', value:6.2, status:'reference' },
-      { name:'SO', value:3.5, status:'reference' },
+      { name:'NEE', value:6.3, status:'reference' },
+      { name:'SO', value:3.6, status:'reference' },
       { name:'DUK', value:3.1, status:'reference' },
-      { name:'AEP', value:2.9, status:'reference' },
+      { name:'AEP', value:3.0, status:'reference' },
       { name:'XEL', value:3.5, status:'reference' },
       { name:'AEE', value:3.6, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (NEE 값 없음·SO 값 없음·DUK 값 없음·AEP 값 없음·XEL 값 없음·AEE 값 없음) · 11/27 종가(LNT 막대는 12/4)',
+    title: 'PCR(FCF) 비교 (NEE 값 없음·SO 값 없음·DUK 값 없음·AEP 값 없음·XEL 값 없음·AEE 값 없음) · 12/4 종가',
     unit: 'PCR(FCF)', max: 5, lntValue: null,
     peers: [
 
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(LNT 막대는 12/4)',
+    title: 'EV/EBITDA 비교 · 12/4 종가',
     unit: 'EV/EBITDA', max: 25, lntValue: null,
     peers: [
-      { name:'NEE', value:19.2, status:'reference' },
+      { name:'NEE', value:19.5, status:'reference' },
       { name:'SO', value:13.7, status:'reference' },
       { name:'DUK', value:11.5, status:'reference' },
-      { name:'AEP', value:13.6, status:'reference' },
+      { name:'AEP', value:13.7, status:'reference' },
       { name:'XEL', value:14.5, status:'reference' },
       { name:'AEE', value:14.0, status:'reference' }
     ]
@@ -1821,7 +1821,7 @@ const LNT_FUNDAMENTAL = {"ticker": "LNT", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py LNT --self v2/LNT_multiples.json --card
 /* VALUATION:BEGIN */
-const LNT_VALUATION = {"peer": {"score": 23.4, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 46.7, "rank": 17, "peers": 30}, {"metric": "pbr", "score": 26.7, "rank": 23, "peers": 30}, {"metric": "psr", "score": 10.0, "rank": 28, "peers": 30}, {"metric": "evebitda", "score": 10.0, "rank": 28, "peers": 30}]}, "self": {"score": 23.4, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 62.0, "percentile": 38.0, "current": 20.4986, "min": 17.05, "median": 21.1, "max": 25.42, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 21.0, "percentile": 79.0, "current": 2.4445, "min": 1.79, "median": 2.26, "max": 2.72, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 9.1, "percentile": 90.9, "current": 4.2377, "min": 2.79, "median": 3.86, "max": 4.56, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 1.6, "percentile": 98.4, "current": 16.6352, "min": 13.08, "median": 15.25, "max": 17.0, "days": 1255, "currentNote": null}]}};
+const LNT_VALUATION = {"peer": {"score": 23.4, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 46.7, "rank": 17, "peers": 30}, {"metric": "pbr", "score": 26.7, "rank": 23, "peers": 30}, {"metric": "psr", "score": 10.0, "rank": 28, "peers": 30}, {"metric": "evebitda", "score": 10.0, "rank": 28, "peers": 30}]}, "self": {"score": 23.4, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 62.0, "percentile": 38.0, "current": 20.4986, "min": 17.05, "median": 21.1, "max": 25.42, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 21.0, "percentile": 79.0, "current": 2.4445, "min": 1.79, "median": 2.26, "max": 2.72, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 9.1, "percentile": 90.9, "current": 4.2377, "min": 2.79, "median": 3.86, "max": 4.56, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 1.6, "percentile": 98.4, "current": 16.6352, "min": 13.08, "median": 15.25, "max": 17.0, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2120,7 +2120,7 @@ const LNT_ACTIVITY = {"ticker": "LNT", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/lnt/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const LNT_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 14, nTargets: 10, mean: 76.55, median: 77,
+const LNT_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 14, nTargets: 10, mean: 76.55, median: 77,
   low: 68, high: 83, strongBuy: 6, buy: 2, hold: 6, sell: 0, strongSell: 0 };
 (function(){
   const A = LNT_ANALYST, last = (typeof LNT_DAILY !== 'undefined' && LNT_DAILY.length) ? LNT_DAILY[LNT_DAILY.length - 1] : null;

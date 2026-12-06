@@ -6,8 +6,8 @@ REV_TAG = ('NoninterestIncome', 'InterestIncomeExpenseNet')   # GAAP 총수익 =
 PB = ['PNC', 'USB', 'FITB', 'MTB', 'RF', 'HBAN']   # 비교 차트에 그릴 은행 6곳(값이 없으면 빠진다)
 COLOR = '#5b2c83'
 BV_NOTE = "회사 BVPS($46.78, 2026-09-30)는 우리 값과 같다. 회사 TBVPS($31.90)는 영업권·무형자산 $18,223M을 빼고 관련 이연법인세 $397M을 더한다 — 우리 값은 이연법인세를 더하지 않고(영업권·무형자산은 $18,192M으로 $31M 적게 뺀다) 약 1% 작다"   # Q3 2026 금융 부록(ex99.2) TCE 계산표 대조 2026-11-28
-ANALYST = {'rating': 'Hold', 'n': 22, 'nt': 17, 'mean': 53.44, 'median': 54, 'low': 45, 'high': 61, 'sb': 6, 'b': 2, 'h': 11, 's': 2, 'ss': 1}
-ANALYST_ASOF = '2026-11-28'
+ANALYST = {'rating': 'Hold', 'n': 22, 'nt': 17, 'mean': 53.32, 'median': 54, 'low': 43, 'high': 61, 'sb': 6, 'b': 2, 'h': 10, 's': 2, 'ss': 2}
+ANALYST_ASOF = '2026-12-05'
 # 손 뉴스(bank_fill이 자동 실적 항목과 합친다 — 같은 발표의 자동 항목은 빠진다, 2026-11-28)
 NEWS = [
     ('red', '2026년 10월 16일 — Q3 2026 실적', '2026-10-16',

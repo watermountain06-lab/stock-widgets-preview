@@ -61,7 +61,7 @@ NEWS = [
      '매출 $1.58B(+17%) · GAAP 희석 EPS $1.19(사업 매각 이익 $115M 포함) · 조정 EPS $1.16 — 다음 날 주가 +18.3%', 'q1p', 'Coherent 보도자료 (SEC 8-K)'),
 ]
 ANALYST = {'rating': 'Buy', 'n': 27, 'nt': 20, 'mean': 369.65, 'median': 385, 'low': 228, 'high': 500, 'sb': 18, 'b': 4, 'h': 5, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-11-29'
+ANALYST_ASOF = '2026-12-05'
 
 AUTO = True
 SEG_MAP = {

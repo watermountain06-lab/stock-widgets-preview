@@ -972,7 +972,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">자산운용사 PER 비교 (점수는 S&amp;P500 자산운용·수탁은행 기준) (APO 값 없음) · 11/27 종가(BLK 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">자산운용사 PER 비교 (점수는 S&amp;P500 자산운용·수탁은행 기준) (APO 값 없음) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1091,7 +1091,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 94.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 5.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$1357.71</span> <span class="op-sub op-up" data-an="upside">+18.6%</span></span>
       </div>
       <div class="op-cell">
@@ -1296,51 +1296,51 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '자산운용사 PER 비교 (점수는 S&P500 자산운용·수탁은행 기준) (APO 값 없음) · 11/27 종가(BLK 막대는 12/4)',
+    title: '자산운용사 PER 비교 (점수는 S&P500 자산운용·수탁은행 기준) (APO 값 없음) · 12/4 종가',
     unit: 'PER', max: 35, blkValue: null,
     peers: [
-      { name:'BX', value:27.2, status:'reference' },
-      { name:'KKR', value:27.9, status:'reference' },
-      { name:'TROW', value:10.8, status:'reference' },
-      { name:'BNY', value:16.6, status:'reference' },
-      { name:'STT', value:13.5, status:'reference' }
+      { name:'BX', value:27.1, status:'reference' },
+      { name:'KKR', value:27.6, status:'reference' },
+      { name:'TROW', value:10.6, status:'reference' },
+      { name:'BNY', value:16.2, status:'reference' },
+      { name:'STT', value:13.3, status:'reference' }
     ]
   },
   pbr: {
-    title: '자산운용사 PBR 비교 · 11/27 종가(BLK 막대는 12/4)',
+    title: '자산운용사 PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 15, blkValue: null,
     peers: [
       { name:'BX', value:11.1, status:'reference' },
       { name:'KKR', value:2.8, status:'reference' },
       { name:'APO', value:4.5, status:'reference' },
       { name:'TROW', value:2.0, status:'reference' },
-      { name:'BNY', value:5.1, status:'reference' },
+      { name:'BNY', value:5.0, status:'reference' },
       { name:'STT', value:1.6, status:'reference' }
     ]
   },
   psr: {
-    title: '자산운용사 PSR 비교 · 11/27 종가(BLK 막대는 12/4)',
+    title: '자산운용사 PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 15, blkValue: null,
     peers: [
       { name:'BX', value:9.4, status:'reference' },
       { name:'KKR', value:4.2, status:'reference' },
-      { name:'APO', value:2.4, status:'reference' },
-      { name:'TROW', value:3.0, status:'reference' },
-      { name:'BNY', value:6.7, status:'reference' },
+      { name:'APO', value:2.3, status:'reference' },
+      { name:'TROW', value:2.9, status:'reference' },
+      { name:'BNY', value:6.5, status:'reference' },
       { name:'STT', value:2.9, status:'reference' }
     ]
   },
   pcr: {
-    title: '자산운용사 PCR(FCF) 비교 (KKR 값 없음·APO 값 없음·STT 적자) · 11/27 종가(BLK 막대는 12/4)',
+    title: '자산운용사 PCR(FCF) 비교 (KKR 값 없음·APO 값 없음·STT 적자) · 12/4 종가',
     unit: 'PCR(FCF)', max: 45, blkValue: null,
     peers: [
       { name:'BX', value:26.0, status:'reference' },
-      { name:'TROW', value:14.2, status:'reference' },
-      { name:'BNY', value:14.1, status:'reference' }
+      { name:'TROW', value:13.9, status:'reference' },
+      { name:'BNY', value:13.8, status:'reference' }
     ]
   },
   evebitda: {
-    title: '자산운용사 EV/EBITDA 비교 (KKR 값 없음·APO 값 없음·TROW 값 없음·BNY 값 없음·STT 값 없음) · 11/27 종가(BLK 막대는 12/4)',
+    title: '자산운용사 EV/EBITDA 비교 (KKR 값 없음·APO 값 없음·TROW 값 없음·BNY 값 없음·STT 값 없음) · 12/4 종가',
     unit: 'EV/EBITDA', max: 25, blkValue: null,
     peers: [
       { name:'BX', value:19.6, status:'reference' }
@@ -1796,7 +1796,7 @@ const BLK_FUNDAMENTAL = {"ticker": "BLK", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py BLK --self v2/BLK_multiples.json --card
 /* VALUATION:BEGIN */
-const BLK_VALUATION = {"peer": {"score": 36.4, "sector": "Financials (S&P500 12종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 45.5, "rank": 7, "peers": 11}, {"metric": "psr", "score": 27.3, "rank": 9, "peers": 11}]}, "self": {"score": 38.7, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 24.1, "percentile": 75.9, "current": 26.093, "min": 14.0, "median": 22.21, "max": 30.98, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 39.5, "percentile": 60.5, "current": 3.0445, "min": 2.16, "median": 2.98, "max": 4.05, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 52.8, "percentile": 47.2, "current": 6.5057, "min": 4.13, "median": 6.6, "max": 9.1, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 32.8, "percentile": 67.2, "current": 38.8138, "min": 17.84, "median": 30.94, "max": 54.72, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 44.1, "percentile": 55.9, "current": 18.6615, "min": 10.49, "median": 18.4, "max": 25.05, "days": 1255, "currentNote": null}]}};
+const BLK_VALUATION = {"peer": {"score": 36.4, "sector": "Financials (S&P500 12종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 45.5, "rank": 7, "peers": 11}, {"metric": "psr", "score": 27.3, "rank": 9, "peers": 11}]}, "self": {"score": 38.7, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 24.1, "percentile": 75.9, "current": 26.093, "min": 14.0, "median": 22.21, "max": 30.98, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 39.5, "percentile": 60.5, "current": 3.0445, "min": 2.16, "median": 2.98, "max": 4.05, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 52.8, "percentile": 47.2, "current": 6.5057, "min": 4.13, "median": 6.6, "max": 9.1, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 32.8, "percentile": 67.2, "current": 38.8138, "min": 17.84, "median": 30.94, "max": 54.72, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 44.1, "percentile": 55.9, "current": 18.6615, "min": 10.49, "median": 18.4, "max": 25.05, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2084,7 +2084,7 @@ const BLK_ACTIVITY = {"ticker": "BLK", "status": "N/A", "reason": "매출원가�
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/blk/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const BLK_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 19, nTargets: 17, mean: 1357.71, median: 1350,
+const BLK_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 19, nTargets: 17, mean: 1357.71, median: 1350,
   low: 1250, high: 1531, strongBuy: 13, buy: 5, hold: 1, sell: 0, strongSell: 0 };
 (function(){
   const A = BLK_ANALYST, last = (typeof BLK_DAILY !== 'undefined' && BLK_DAILY.length) ? BLK_DAILY[BLK_DAILY.length - 1] : null;

@@ -975,7 +975,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">산업용 가스·화학·건자재·금속 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 11/27 종가(LIN 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">산업용 가스·화학·건자재·금속 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (APD 적자) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1082,7 +1082,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 79.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 17.2%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.4%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$559.95</span> <span class="op-sub op-up" data-an="upside">+5.9%</span></span>
       </div>
       <div class="op-cell">
@@ -1287,62 +1287,61 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '산업용 가스·화학·건자재·금속 6곳 PER 비교 (점수는 S&P500 소재 기준) · 11/27 종가(LIN 막대는 12/4)',
-    unit: 'PER', max: 155, linValue: null,
+    title: '산업용 가스·화학·건자재·금속 6곳 PER 비교 (점수는 S&P500 소재 기준) (APD 적자) · 12/4 종가',
+    unit: 'PER', max: 50, linValue: null,
     peers: [
-      { name:'APD', value:133.5, status:'reference' },
-      { name:'ECL', value:42.4, status:'reference' },
+      { name:'ECL', value:42.1, status:'reference' },
       { name:'SHW', value:33.4, status:'reference' },
-      { name:'PPG', value:17.5, status:'reference' },
-      { name:'FCX', value:21.3, status:'reference' },
-      { name:'VMC', value:34.9, status:'reference' }
+      { name:'PPG', value:18.0, status:'reference' },
+      { name:'FCX', value:23.7, status:'reference' },
+      { name:'VMC', value:34.5, status:'reference' }
     ]
   },
   pbr: {
-    title: '소재 6곳 PBR 비교 · 11/27 종가(LIN 막대는 12/4)',
+    title: '소재 6곳 PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 30, linValue: null,
     peers: [
       { name:'APD', value:5.0, status:'reference' },
       { name:'ECL', value:8.4, status:'reference' },
-      { name:'SHW', value:22.1, status:'reference' },
-      { name:'PPG', value:3.2, status:'reference' },
-      { name:'FCX', value:3.5, status:'reference' },
+      { name:'SHW', value:22.0, status:'reference' },
+      { name:'PPG', value:3.3, status:'reference' },
+      { name:'FCX', value:3.7, status:'reference' },
       { name:'VMC', value:4.5, status:'reference' }
     ]
   },
   psr: {
-    title: '소재 6곳 PSR 비교 · 11/27 종가(LIN 막대는 12/4)',
+    title: '소재 6곳 PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 10, linValue: null,
     peers: [
       { name:'APD', value:5.5, status:'reference' },
-      { name:'ECL', value:5.0, status:'reference' },
+      { name:'ECL', value:5.1, status:'reference' },
       { name:'SHW', value:3.5, status:'reference' },
-      { name:'PPG', value:1.6, status:'reference' },
-      { name:'FCX', value:2.8, status:'reference' },
+      { name:'PPG', value:1.7, status:'reference' },
+      { name:'FCX', value:2.9, status:'reference' },
       { name:'VMC', value:4.7, status:'reference' }
     ]
   },
   pcr: {
-    title: '소재 6곳 PCR(FCF) 비교 · 11/27 종가(LIN 막대는 12/4)',
+    title: '소재 6곳 PCR(FCF) 비교 · 12/4 종가',
     unit: 'PCR(FCF)', max: 175, linValue: null,
     peers: [
-      { name:'APD', value:149.0, status:'reference' },
-      { name:'ECL', value:48.7, status:'reference' },
+      { name:'APD', value:148.8, status:'reference' },
+      { name:'ECL', value:49.0, status:'reference' },
       { name:'SHW', value:28.5, status:'reference' },
-      { name:'PPG', value:21.5, status:'reference' },
-      { name:'FCX', value:36.9, status:'reference' },
-      { name:'VMC', value:48.5, status:'reference' }
+      { name:'PPG', value:21.6, status:'reference' },
+      { name:'FCX', value:39.3, status:'reference' },
+      { name:'VMC', value:48.0, status:'reference' }
     ]
   },
   evebitda: {
-    title: '소재 6곳 EV/EBITDA 비교 (APD 67.6배는 축 밖이라 표시 안 함) · 11/27 종가(LIN 막대는 12/4)',
+    title: '소재 6곳 EV/EBITDA 비교 (APD 67.6배는 축 밖이라 표시 안 함) · 12/4 종가',
     unit: 'EV/EBITDA', max: 30, linValue: null,
     peers: [
-      { name:'ECL', value:25.1, status:'reference' },
+      { name:'ECL', value:25.2, status:'reference' },
       { name:'SHW', value:20.8, status:'reference' },
       { name:'PPG', value:12.0, status:'reference' },
-      { name:'FCX', value:9.7, status:'reference' },
-      { name:'VMC', value:18.2, status:'reference' }
+      { name:'FCX', value:10.2, status:'reference' },
+      { name:'VMC', value:18.0, status:'reference' }
     ]
   }
 };
@@ -1803,7 +1802,7 @@ const LIN_FUNDAMENTAL = {"ticker": "LIN", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py LIN --self v2/LIN_multiples.json --card
 /* VALUATION:BEGIN */
-const LIN_VALUATION = {"peer": {"score": 14.5, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 20.0, "rank": 17, "peers": 20}, {"metric": "pbr", "score": 8.3, "rank": 23, "peers": 24}, {"metric": "psr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "pcr", "score": 21.7, "rank": 19, "peers": 23}, {"metric": "evebitda", "score": 22.7, "rank": 18, "peers": 22}]}, "self": {"score": 12.9, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 42.0, "percentile": 58.0, "current": 35.0975, "min": 26.06, "median": 34.37, "max": 51.1, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 2.6, "percentile": 97.4, "current": 6.1595, "min": 3.12, "median": 5.29, "max": 6.56, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 17.5, "percentile": 82.5, "current": 6.7007, "min": 4.04, "median": 6.16, "max": 7.3, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.9, "percentile": 99.1, "current": 47.7989, "min": 19.18, "median": 39.19, "max": 49.62, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 1.4, "percentile": 98.6, "current": 20.5648, "min": 15.13, "median": 18.89, "max": 21.32, "days": 1255, "currentNote": null}]}};
+const LIN_VALUATION = {"peer": {"score": 14.5, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 20.0, "rank": 17, "peers": 20}, {"metric": "pbr", "score": 8.3, "rank": 23, "peers": 24}, {"metric": "psr", "score": 0.0, "rank": 25, "peers": 24}, {"metric": "pcr", "score": 21.7, "rank": 19, "peers": 23}, {"metric": "evebitda", "score": 22.7, "rank": 18, "peers": 22}]}, "self": {"score": 12.9, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 42.0, "percentile": 58.0, "current": 35.0975, "min": 26.06, "median": 34.37, "max": 51.1, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 2.6, "percentile": 97.4, "current": 6.1595, "min": 3.12, "median": 5.29, "max": 6.56, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 17.5, "percentile": 82.5, "current": 6.7007, "min": 4.04, "median": 6.16, "max": 7.3, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.9, "percentile": 99.1, "current": 47.7989, "min": 19.18, "median": 39.19, "max": 49.62, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 1.4, "percentile": 98.6, "current": 20.5648, "min": 15.13, "median": 18.89, "max": 21.32, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2092,7 +2091,7 @@ const LIN_ACTIVITY = {"ticker": "LIN", "status": "N/A", "reason": "매출원가 
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/lin/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const LIN_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 21, mean: 559.95, median: 568,
+const LIN_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 29, nTargets: 21, mean: 559.95, median: 568,
   low: 475, high: 601, strongBuy: 18, buy: 5, hold: 5, sell: 0, strongSell: 1 };
 (function(){
   const A = LIN_ANALYST, last = (typeof LIN_DAILY !== 'undefined' && LIN_DAILY.length) ? LIN_DAILY[LIN_DAILY.length - 1] : null;

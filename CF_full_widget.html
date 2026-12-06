@@ -973,7 +973,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">화학·비료 등 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (MOS 값 없음·DOW 값 없음) · 11/27 종가(CF 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">화학·비료 등 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (MOS 값 없음·DOW 값 없음·APD 적자) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1073,7 +1073,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 27.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 59.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 13.6%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$128.80</span> <span class="op-sub op-up" data-an="upside">+7.1%</span></span>
       </div>
       <div class="op-cell">
@@ -1278,60 +1278,59 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '화학·비료 등 6곳 PER 비교 (점수는 S&P500 소재 기준) (MOS 값 없음·DOW 값 없음) · 11/27 종가(CF 막대는 12/4)',
-    unit: 'PER', max: 155, cfValue: null,
+    title: '화학·비료 등 6곳 PER 비교 (점수는 S&P500 소재 기준) (MOS 값 없음·DOW 값 없음·APD 적자) · 12/4 종가',
+    unit: 'PER', max: 40, cfValue: null,
     peers: [
-      { name:'NUE', value:16.3, status:'reference' },
-      { name:'LYB', value:14.0, status:'reference' },
-      { name:'APD', value:133.5, status:'reference' },
-      { name:'LIN', value:35.3, status:'reference' }
+      { name:'NUE', value:21.9, status:'reference' },
+      { name:'LYB', value:13.4, status:'reference' },
+      { name:'LIN', value:34.1, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/27 종가(CF 막대는 12/4)',
+    title: 'PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 10, cfValue: null,
     peers: [
       { name:'MOS', value:0.6, status:'reference' },
-      { name:'NUE', value:2.5, status:'reference' },
-      { name:'DOW', value:1.4, status:'reference' },
-      { name:'LYB', value:1.7, status:'reference' },
+      { name:'NUE', value:2.7, status:'reference' },
+      { name:'DOW', value:1.3, status:'reference' },
+      { name:'LYB', value:1.6, status:'reference' },
       { name:'APD', value:5.0, status:'reference' },
       { name:'LIN', value:6.2, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(CF 막대는 12/4)',
+    title: 'PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 10, cfValue: null,
     peers: [
       { name:'MOS', value:0.6, status:'reference' },
-      { name:'NUE', value:1.5, status:'reference' },
+      { name:'NUE', value:1.6, status:'reference' },
       { name:'DOW', value:0.5, status:'reference' },
       { name:'LYB', value:0.6, status:'reference' },
       { name:'APD', value:5.5, status:'reference' },
-      { name:'LIN', value:6.8, status:'reference' }
+      { name:'LIN', value:6.7, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (MOS 값 없음) · 11/27 종가(CF 막대는 12/4)',
+    title: 'PCR(FCF) 비교 (MOS 값 없음) · 12/4 종가',
     unit: 'PCR(FCF)', max: 175, cfValue: null,
     peers: [
-      { name:'NUE', value:21.7, status:'reference' },
-      { name:'DOW', value:10.1, status:'reference' },
-      { name:'LYB', value:7.7, status:'reference' },
-      { name:'APD', value:149.0, status:'reference' },
-      { name:'LIN', value:48.1, status:'reference' }
+      { name:'NUE', value:23.2, status:'reference' },
+      { name:'DOW', value:9.8, status:'reference' },
+      { name:'LYB', value:7.4, status:'reference' },
+      { name:'APD', value:148.8, status:'reference' },
+      { name:'LIN', value:47.8, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(CF 막대는 12/4)',
+    title: 'EV/EBITDA 비교 · 12/4 종가',
     unit: 'EV/EBITDA', max: 70, cfValue: null,
     peers: [
-      { name:'MOS', value:22.2, status:'reference' },
-      { name:'NUE', value:9.4, status:'reference' },
-      { name:'DOW', value:12.2, status:'reference' },
-      { name:'LYB', value:6.6, status:'reference' },
-      { name:'APD', value:58.5, status:'reference' },
-      { name:'LIN', value:20.7, status:'reference' }
+      { name:'MOS', value:22.4, status:'reference' },
+      { name:'NUE', value:9.9, status:'reference' },
+      { name:'DOW', value:12.0, status:'reference' },
+      { name:'LYB', value:6.4, status:'reference' },
+      { name:'APD', value:58.4, status:'reference' },
+      { name:'LIN', value:20.6, status:'reference' }
     ]
   }
 };
@@ -1787,7 +1786,7 @@ const CF_FUNDAMENTAL = {"ticker": "CF", "basis": "quarter", "asOf": "2026-09-30"
 //
 // 갱신: python3 v2/build_peer_score.py CF --self v2/CF_multiples.json --card
 /* VALUATION:BEGIN */
-const CF_VALUATION = {"peer": {"score": 76.6, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 100.0, "rank": 1, "peers": 20}, {"metric": "pbr", "score": 45.8, "rank": 14, "peers": 24}, {"metric": "psr", "score": 45.8, "rank": 14, "peers": 24}, {"metric": "pcr", "score": 91.3, "rank": 3, "peers": 23}, {"metric": "evebitda", "score": 100.0, "rank": 1, "peers": 22}]}, "self": {"score": 52.2, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 69.4, "percentile": 30.6, "current": 8.4905, "min": 4.03, "median": 10.8, "max": 55.61, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 43.1, "percentile": 56.9, "current": 3.0709, "min": 2.15, "median": 2.96, "max": 7.11, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 50.1, "percentile": 49.9, "current": 2.2166, "min": 1.14, "median": 2.22, "max": 3.49, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 30.6, "percentile": 69.4, "current": 8.4573, "min": 3.74, "median": 7.65, "max": 13.74, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 67.9, "percentile": 32.1, "current": 5.0312, "min": 2.68, "median": 6.05, "max": 13.35, "days": 1255, "currentNote": null}]}};
+const CF_VALUATION = {"peer": {"score": 76.6, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 100.0, "rank": 1, "peers": 20}, {"metric": "pbr", "score": 45.8, "rank": 14, "peers": 24}, {"metric": "psr", "score": 45.8, "rank": 14, "peers": 24}, {"metric": "pcr", "score": 91.3, "rank": 3, "peers": 23}, {"metric": "evebitda", "score": 100.0, "rank": 1, "peers": 22}]}, "self": {"score": 52.2, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 69.4, "percentile": 30.6, "current": 8.4905, "min": 4.03, "median": 10.8, "max": 55.61, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 43.1, "percentile": 56.9, "current": 3.0709, "min": 2.15, "median": 2.96, "max": 7.11, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 50.1, "percentile": 49.9, "current": 2.2166, "min": 1.14, "median": 2.22, "max": 3.49, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 30.6, "percentile": 69.4, "current": 8.4573, "min": 3.74, "median": 7.65, "max": 13.74, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 67.9, "percentile": 32.1, "current": 5.0312, "min": 2.68, "median": 6.05, "max": 13.35, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2076,7 +2075,7 @@ const CF_ACTIVITY = {"ticker": "CF", "status": "N/A", "reason": "5년 비교 이
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/cf/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CF_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 22, nTargets: 15, mean: 128.8, median: 130,
+const CF_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 22, nTargets: 15, mean: 128.8, median: 130,
   low: 110, high: 162, strongBuy: 3, buy: 3, hold: 13, sell: 1, strongSell: 2 };
 (function(){
   const A = CF_ANALYST, last = (typeof CF_DAILY !== 'undefined' && CF_DAILY.length) ? CF_DAILY[CF_DAILY.length - 1] : null;

@@ -969,7 +969,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 11/27 종가(EIX 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1070,7 +1070,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 18.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 56.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 25%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$63.50</span> <span class="op-sub op-down" data-an="upside">−1.4%</span></span>
       </div>
       <div class="op-cell">
@@ -1275,58 +1275,58 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 11/27 종가(EIX 막대는 12/4)',
-    unit: 'PER', max: 25, eixValue: null,
+    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 12/4 종가',
+    unit: 'PER', max: 30, eixValue: null,
     peers: [
-      { name:'PCG', value:10.7, status:'reference' },
-      { name:'SRE', value:16.9, status:'reference' },
-      { name:'XEL', value:19.0, status:'reference' },
-      { name:'AEP', value:20.9, status:'reference' },
+      { name:'PCG', value:10.8, status:'reference' },
+      { name:'SRE', value:17.5, status:'reference' },
+      { name:'XEL', value:22.4, status:'reference' },
+      { name:'AEP', value:22.5, status:'reference' },
       { name:'DUK', value:20.3, status:'reference' },
-      { name:'PNW', value:19.3, status:'reference' }
+      { name:'PNW', value:20.2, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/27 종가(EIX 막대는 12/4)',
+    title: 'PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 5, eixValue: null,
     peers: [
       { name:'PCG', value:1.0, status:'reference' },
       { name:'SRE', value:1.6, status:'reference' },
-      { name:'XEL', value:2.0, status:'reference' },
+      { name:'XEL', value:2.1, status:'reference' },
       { name:'AEP', value:2.1, status:'reference' },
       { name:'DUK', value:1.9, status:'reference' },
       { name:'PNW', value:1.7, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(EIX 막대는 12/4)',
+    title: 'PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 5, eixValue: null,
     peers: [
       { name:'PCG', value:1.2, status:'reference' },
-      { name:'SRE', value:3.8, status:'reference' },
+      { name:'SRE', value:3.9, status:'reference' },
       { name:'XEL', value:3.5, status:'reference' },
-      { name:'AEP', value:2.9, status:'reference' },
+      { name:'AEP', value:3.0, status:'reference' },
       { name:'DUK', value:3.1, status:'reference' },
       { name:'PNW', value:2.2, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (PCG 값 없음·SRE 값 없음·XEL 값 없음·AEP 값 없음·DUK 값 없음·PNW 값 없음) · 11/27 종가(EIX 막대는 12/4)',
+    title: 'PCR(FCF) 비교 (PCG 값 없음·SRE 값 없음·XEL 값 없음·AEP 값 없음·DUK 값 없음·PNW 값 없음) · 12/4 종가',
     unit: 'PCR(FCF)', max: 5, eixValue: null,
     peers: [
 
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(EIX 막대는 12/4)',
+    title: 'EV/EBITDA 비교 · 12/4 종가',
     unit: 'EV/EBITDA', max: 25, eixValue: null,
     peers: [
       { name:'PCG', value:9.8, status:'reference' },
-      { name:'SRE', value:19.1, status:'reference' },
+      { name:'SRE', value:19.4, status:'reference' },
       { name:'XEL', value:14.5, status:'reference' },
-      { name:'AEP', value:13.6, status:'reference' },
+      { name:'AEP', value:13.7, status:'reference' },
       { name:'DUK', value:11.5, status:'reference' },
-      { name:'PNW', value:10.9, status:'reference' }
+      { name:'PNW', value:11.0, status:'reference' }
     ]
   }
 };
@@ -1782,7 +1782,7 @@ const EIX_FUNDAMENTAL = {"ticker": "EIX", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py EIX --self v2/EIX_multiples.json --card
 /* VALUATION:BEGIN */
-const EIX_VALUATION = {"peer": {"score": 95.8, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 96.7, "rank": 2, "peers": 30}, {"metric": "pbr", "score": 96.7, "rank": 2, "peers": 30}, {"metric": "psr", "score": 90.0, "rank": 4, "peers": 30}, {"metric": "evebitda", "score": 100.0, "rank": 1, "peers": 30}]}, "self": {"score": 85.5, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 90.8, "percentile": 9.2, "current": 6.8479, "min": 5.31, "median": 24.24, "max": 54.18, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 89.8, "percentile": 10.2, "current": 1.391, "min": 1.14, "median": 1.8, "max": 2.46, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 72.2, "percentile": 27.8, "current": 1.3346, "min": 1.02, "median": 1.51, "max": 2.01, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 89.2, "percentile": 10.8, "current": 7.3532, "min": 6.57, "median": 13.63, "max": 16.5, "days": 1149, "currentNote": null}]}};
+const EIX_VALUATION = {"peer": {"score": 95.8, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 96.7, "rank": 2, "peers": 30}, {"metric": "pbr", "score": 96.7, "rank": 2, "peers": 30}, {"metric": "psr", "score": 90.0, "rank": 4, "peers": 30}, {"metric": "evebitda", "score": 100.0, "rank": 1, "peers": 30}]}, "self": {"score": 85.5, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 90.8, "percentile": 9.2, "current": 6.8479, "min": 5.31, "median": 24.24, "max": 54.18, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 89.8, "percentile": 10.2, "current": 1.391, "min": 1.14, "median": 1.8, "max": 2.46, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 72.2, "percentile": 27.8, "current": 1.3346, "min": 1.02, "median": 1.51, "max": 2.01, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 89.2, "percentile": 10.8, "current": 7.3532, "min": 6.57, "median": 13.63, "max": 16.5, "days": 1149, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2080,7 +2080,7 @@ const EIX_ACTIVITY = {"ticker": "EIX", "status": "N/A", "reason": "유틸리티�
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/eix/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const EIX_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 16, nTargets: 14, mean: 63.5, median: 63,
+const EIX_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 16, nTargets: 14, mean: 63.5, median: 63,
   low: 42, high: 86, strongBuy: 2, buy: 1, hold: 9, sell: 0, strongSell: 4 };
 (function(){
   const A = EIX_ANALYST, last = (typeof EIX_DAILY !== 'undefined' && EIX_DAILY.length) ? EIX_DAILY[EIX_DAILY.length - 1] : null;

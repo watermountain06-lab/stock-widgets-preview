@@ -1003,7 +1003,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">화학 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 11/27 종가(DOW 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">화학 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (APD 적자) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1102,7 +1102,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 25%; background: var(--green);"></div><div data-an-bar="hold" style="width: 70%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 5%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$34.82</span> <span class="op-sub op-up" data-an="upside">+18.3%</span></span>
       </div>
       <div class="op-cell">
@@ -1307,62 +1307,61 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '화학 6곳 PER 비교 (점수는 S&P500 소재 기준) · 11/27 종가(DOW 막대는 12/4)',
-    unit: 'PER', max: 155, dowValue: null,
+    title: '화학 6곳 PER 비교 (점수는 S&P500 소재 기준) (APD 적자) · 12/4 종가',
+    unit: 'PER', max: 50, dowValue: null,
     peers: [
-      { name:'LYB', value:14.0, status:'reference' },
-      { name:'DD', value:29.0, status:'reference' },
-      { name:'LIN', value:35.3, status:'reference' },
-      { name:'APD', value:133.5, status:'reference' },
-      { name:'PPG', value:17.5, status:'reference' },
-      { name:'ECL', value:42.4, status:'reference' }
+      { name:'LYB', value:13.4, status:'reference' },
+      { name:'DD', value:29.6, status:'reference' },
+      { name:'LIN', value:34.1, status:'reference' },
+      { name:'PPG', value:18.0, status:'reference' },
+      { name:'ECL', value:42.1, status:'reference' }
     ]
   },
   pbr: {
-    title: '화학 PBR 비교 · 11/27 종가(DOW 막대는 12/4)',
+    title: '화학 PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 10, dowValue: null,
     peers: [
-      { name:'LYB', value:1.7, status:'reference' },
-      { name:'DD', value:1.5, status:'reference' },
+      { name:'LYB', value:1.6, status:'reference' },
+      { name:'DD', value:1.6, status:'reference' },
       { name:'LIN', value:6.2, status:'reference' },
       { name:'APD', value:5.0, status:'reference' },
-      { name:'PPG', value:3.2, status:'reference' },
+      { name:'PPG', value:3.3, status:'reference' },
       { name:'ECL', value:8.4, status:'reference' }
     ]
   },
   psr: {
-    title: '화학 PSR 비교 · 11/27 종가(DOW 막대는 12/4)',
+    title: '화학 PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 10, dowValue: null,
     peers: [
       { name:'LYB', value:0.6, status:'reference' },
       { name:'DD', value:3.0, status:'reference' },
-      { name:'LIN', value:6.8, status:'reference' },
+      { name:'LIN', value:6.7, status:'reference' },
       { name:'APD', value:5.5, status:'reference' },
-      { name:'PPG', value:1.6, status:'reference' },
-      { name:'ECL', value:5.0, status:'reference' }
+      { name:'PPG', value:1.7, status:'reference' },
+      { name:'ECL', value:5.1, status:'reference' }
     ]
   },
   pcr: {
-    title: '화학 PCR(FCF) 비교 · 11/27 종가(DOW 막대는 12/4)',
+    title: '화학 PCR(FCF) 비교 · 12/4 종가',
     unit: 'PCR(FCF)', max: 175, dowValue: null,
     peers: [
-      { name:'LYB', value:7.7, status:'reference' },
-      { name:'DD', value:85.8, status:'reference' },
-      { name:'LIN', value:48.1, status:'reference' },
-      { name:'APD', value:149.0, status:'reference' },
-      { name:'PPG', value:21.5, status:'reference' },
-      { name:'ECL', value:48.7, status:'reference' }
+      { name:'LYB', value:7.4, status:'reference' },
+      { name:'DD', value:87.7, status:'reference' },
+      { name:'LIN', value:47.8, status:'reference' },
+      { name:'APD', value:148.8, status:'reference' },
+      { name:'PPG', value:21.6, status:'reference' },
+      { name:'ECL', value:49.0, status:'reference' }
     ]
   },
   evebitda: {
-    title: '화학 EV/EBITDA 비교 (DD 값 없음) · 11/27 종가(DOW 막대는 12/4)',
+    title: '화학 EV/EBITDA 비교 (DD 값 없음) · 12/4 종가',
     unit: 'EV/EBITDA', max: 70, dowValue: null,
     peers: [
-      { name:'LYB', value:6.6, status:'reference' },
-      { name:'LIN', value:20.7, status:'reference' },
-      { name:'APD', value:58.5, status:'reference' },
+      { name:'LYB', value:6.4, status:'reference' },
+      { name:'LIN', value:20.6, status:'reference' },
+      { name:'APD', value:58.4, status:'reference' },
       { name:'PPG', value:12.0, status:'reference' },
-      { name:'ECL', value:25.1, status:'reference' }
+      { name:'ECL', value:25.2, status:'reference' }
     ]
   }
 };
@@ -1818,7 +1817,7 @@ const DOW_FUNDAMENTAL = {"ticker": "DOW", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py DOW --self v2/DOW_multiples.json --card
 /* VALUATION:BEGIN */
-const DOW_VALUATION = {"peer": {"score": 82.2, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 87.5, "rank": 4, "peers": 24}, {"metric": "psr", "score": 100.0, "rank": 1, "peers": 24}, {"metric": "pcr", "score": 87.0, "rank": 4, "peers": 23}, {"metric": "evebitda", "score": 54.5, "rank": 11, "peers": 22}]}, "self": {"score": 59.4, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 4.86, "median": 21.76, "max": 77.45, "days": 911, "currentNote": "per_na"}, {"metric": "pbr", "score": 81.0, "percentile": 19.0, "current": 1.3193, "min": 0.85, "median": 1.83, "max": 2.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 82.8, "percentile": 17.2, "current": 0.5001, "min": 0.35, "median": 0.68, "max": 0.96, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 49.5, "percentile": 50.5, "current": 9.7937, "min": 4.39, "median": 9.76, "max": 44.46, "days": 887, "currentNote": null}, {"metric": "evebitda", "score": 24.1, "percentile": 75.9, "current": 11.9706, "min": 3.59, "median": 9.58, "max": 44.32, "days": 1255, "currentNote": null}]}, "perNA": {"netMargin": -0.014, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const DOW_VALUATION = {"peer": {"score": 82.2, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 87.5, "rank": 4, "peers": 24}, {"metric": "psr", "score": 100.0, "rank": 1, "peers": 24}, {"metric": "pcr", "score": 87.0, "rank": 4, "peers": 23}, {"metric": "evebitda", "score": 54.5, "rank": 11, "peers": 22}]}, "self": {"score": 59.4, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 4.86, "median": 21.76, "max": 77.45, "days": 911, "currentNote": "per_na"}, {"metric": "pbr", "score": 81.0, "percentile": 19.0, "current": 1.3193, "min": 0.85, "median": 1.83, "max": 2.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 82.8, "percentile": 17.2, "current": 0.5001, "min": 0.35, "median": 0.68, "max": 0.96, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 49.5, "percentile": 50.5, "current": 9.7937, "min": 4.39, "median": 9.76, "max": 44.46, "days": 887, "currentNote": null}, {"metric": "evebitda", "score": 24.1, "percentile": 75.9, "current": 11.9706, "min": 3.59, "median": 9.58, "max": 44.32, "days": 1255, "currentNote": null}]}, "perNA": {"netMargin": -0.014, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2106,7 +2105,7 @@ const DOW_ACTIVITY = {"ticker": "DOW", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/dow/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const DOW_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 20, nTargets: 17, mean: 34.82, median: 33,
+const DOW_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 20, nTargets: 17, mean: 34.82, median: 33,
   low: 30, high: 40, strongBuy: 4, buy: 1, hold: 14, sell: 1, strongSell: 0 };
 (function(){
   const A = DOW_ANALYST, last = (typeof DOW_DAILY !== 'undefined' && DOW_DAILY.length) ? DOW_DAILY[DOW_DAILY.length - 1] : null;

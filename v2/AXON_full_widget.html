@@ -971,7 +971,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">방산·항공 부품 4곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 11/27 종가(AXON 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">방산·항공 부품 4곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1076,7 +1076,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 85.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 14.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$589.95</span> <span class="op-sub op-up" data-an="upside">+60.7%</span></span>
       </div>
       <div class="op-cell">
@@ -1281,52 +1281,52 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '방산·항공 부품 4곳 PER 비교 (점수는 S&P500 산업재 기준) · 11/27 종가(AXON 막대는 12/4)',
+    title: '방산·항공 부품 4곳 PER 비교 (점수는 S&P500 산업재 기준) · 12/4 종가',
     unit: 'PER', max: 140, axonValue: null,
     peers: [
-      { name:'LHX', value:24.8, status:'reference' },
-      { name:'TDG', value:33.1, status:'reference' },
-      { name:'HWM', value:42.5, status:'reference' },
-      { name:'GD', value:21.4, status:'reference' }
+      { name:'LHX', value:25.2, status:'reference' },
+      { name:'TDG', value:36.9, status:'reference' },
+      { name:'HWM', value:49.3, status:'reference' },
+      { name:'GD', value:23.0, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (TDG 값 없음) · 11/27 종가(AXON 막대는 12/4)',
+    title: 'PBR 비교 (TDG 값 없음) · 12/4 종가',
     unit: 'PBR', max: 20, axonValue: null,
     peers: [
       { name:'LHX', value:2.5, status:'reference' },
-      { name:'HWM', value:15.0, status:'reference' },
-      { name:'GD', value:3.6, status:'reference' }
+      { name:'HWM', value:15.8, status:'reference' },
+      { name:'GD', value:3.7, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(AXON 막대는 12/4)',
+    title: 'PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 15, axonValue: null,
     peers: [
-      { name:'LHX', value:2.1, status:'reference' },
-      { name:'TDG', value:6.1, status:'reference' },
-      { name:'HWM', value:8.9, status:'reference' },
-      { name:'GD', value:1.7, status:'reference' }
+      { name:'LHX', value:2.2, status:'reference' },
+      { name:'TDG', value:6.3, status:'reference' },
+      { name:'HWM', value:9.3, status:'reference' },
+      { name:'GD', value:1.8, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 11/27 종가(AXON 막대는 12/4)',
+    title: 'PCR(FCF) 비교 · 12/4 종가',
     unit: 'PCR(FCF)', max: 425, axonValue: null,
     peers: [
-      { name:'LHX', value:13.6, status:'reference' },
-      { name:'TDG', value:33.5, status:'reference' },
-      { name:'HWM', value:44.8, status:'reference' },
-      { name:'GD', value:17.0, status:'reference' }
+      { name:'LHX', value:13.8, status:'reference' },
+      { name:'TDG', value:34.7, status:'reference' },
+      { name:'HWM', value:47.1, status:'reference' },
+      { name:'GD', value:17.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(AXON 막대는 12/4)',
+    title: 'EV/EBITDA 비교 · 12/4 종가',
     unit: 'EV/EBITDA', max: 190, axonValue: null,
     peers: [
-      { name:'LHX', value:15.3, status:'reference' },
-      { name:'TDG', value:18.4, status:'reference' },
-      { name:'HWM', value:29.6, status:'reference' },
-      { name:'GD', value:15.0, status:'reference' }
+      { name:'LHX', value:15.5, status:'reference' },
+      { name:'TDG', value:18.8, status:'reference' },
+      { name:'HWM', value:31.1, status:'reference' },
+      { name:'GD', value:15.6, status:'reference' }
     ]
   }
 };
@@ -1782,7 +1782,7 @@ const AXON_FUNDAMENTAL = {"ticker": "AXON", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py AXON --self v2/AXON_multiples.json --card
 /* VALUATION:BEGIN */
-const AXON_VALUATION = {"peer": {"score": 7.8, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 0.0, "rank": 76, "peers": 75}, {"metric": "pbr", "score": 35.1, "rank": 49, "peers": 74}, {"metric": "psr", "score": 1.3, "rank": 78, "peers": 78}, {"metric": "pcr", "score": 1.3, "rank": 76, "peers": 76}, {"metric": "evebitda", "score": 1.3, "rank": 76, "peers": 76}]}, "self": {"score": 63.4, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 66.1, "percentile": 33.9, "current": 117.6731, "min": 54.51, "median": 138.07, "max": 380.98, "days": 1148, "currentNote": null}, {"metric": "pbr", "score": 88.1, "percentile": 11.9, "current": 7.9452, "min": 5.33, "median": 11.92, "max": 25.78, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 91.4, "percentile": 8.6, "current": 8.7495, "min": 6.48, "median": 13.04, "max": 28.94, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 10.1, "percentile": 89.9, "current": 369.5027, "min": 81.28, "median": 166.94, "max": 2646.35, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 61.2, "percentile": 38.8, "current": 162.9684, "min": 92.28, "median": 224.74, "max": 2213.03, "days": 1086, "currentNote": null}]}};
+const AXON_VALUATION = {"peer": {"score": 7.8, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 0.0, "rank": 76, "peers": 75}, {"metric": "pbr", "score": 35.1, "rank": 49, "peers": 74}, {"metric": "psr", "score": 1.3, "rank": 78, "peers": 78}, {"metric": "pcr", "score": 1.3, "rank": 76, "peers": 76}, {"metric": "evebitda", "score": 1.3, "rank": 76, "peers": 76}]}, "self": {"score": 63.4, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 66.1, "percentile": 33.9, "current": 117.6731, "min": 54.51, "median": 138.07, "max": 380.98, "days": 1148, "currentNote": null}, {"metric": "pbr", "score": 88.1, "percentile": 11.9, "current": 7.9452, "min": 5.33, "median": 11.92, "max": 25.78, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 91.4, "percentile": 8.6, "current": 8.7495, "min": 6.48, "median": 13.04, "max": 28.94, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 10.1, "percentile": 89.9, "current": 369.5027, "min": 81.28, "median": 166.94, "max": 2646.35, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 61.2, "percentile": 38.8, "current": 162.9684, "min": 92.28, "median": 224.74, "max": 2213.03, "days": 1086, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2070,7 +2070,7 @@ const AXON_ACTIVITY = {"ticker": "AXON", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/axon/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AXON_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 19, mean: 589.95, median: 600,
+const AXON_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 19, mean: 589.95, median: 600,
   low: 380, high: 750, strongBuy: 9, buy: 9, hold: 3, sell: 0, strongSell: 0 };
 (function(){
   const A = AXON_ANALYST, last = (typeof AXON_DAILY !== 'undefined' && AXON_DAILY.length) ? AXON_DAILY[AXON_DAILY.length - 1] : null;

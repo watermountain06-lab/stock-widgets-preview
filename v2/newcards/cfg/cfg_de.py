@@ -7,7 +7,7 @@ CUR, YO, QO = '2026-08-02', '2025-07-27', '2026-05-03'
 QLABEL, YL, QQL = 'Q3 FY26', 'Q3 FY25', 'Q2 FY26'
 L8 = ['Q4 FY24', 'Q1 FY25', 'Q2 FY25', 'Q3 FY25', 'Q4 FY25', 'Q1 FY26', 'Q2 FY26', 'Q3 FY26']
 RELEASE = {'rev': 12608, 'op': 1882, 'ni': 1379}   # 10-Q 손익계산서(영업이익 = 연결 세전이익)
-VOTES, VERDICT = (-1, -1, -2), '고평가'
+VOTES, VERDICT = (-1, 0, -2), '고평가'
 CO = 'Deere'
 S_ = 'https://www.sec.gov/Archives/edgar/data/315189/'
 SEC = S_
@@ -94,8 +94,8 @@ BULL = [('회복', '회사가 2026년을 농기계 사이클 바닥으로 본다
 BEAR = [('밸류', 'PER {SM[\'PER\'][\'current\']:.0f}배(5년 중앙값 {SM[\'PER\'][\'median\']:.0f}배), PSR·EV/EBITDA 5년 최고 근처.'),
         ('업황', '대형 농기계 매출 −6%, 미국·캐나다 대형 농기계 산업 −15~20% 전망.'),
         ('이익', 'FY2025 EPS $18.50로 FY2024 $25.62에서 28% 줄었다.')]
-ANALYST = {'rating': 'Buy', 'n': 25, 'nt': 19, 'mean': 705.26, 'median': 730, 'low': 580, 'high': 813, 'sb': 11, 'b': 5, 'h': 9, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-11-29'
+ANALYST = {'rating': 'Buy', 'n': 25, 'nt': 20, 'mean': 708.8, 'median': 730, 'low': 600, 'high': 853, 'sb': 11, 'b': 5, 'h': 8, 's': 1, 'ss': 0}
+ANALYST_ASOF = '2026-12-05'
 
 
 # ── 자동 카드(설계 D, 2026-10-11) — 분기마다 고치던 칸을 auto_card.py가 채운다. 부문 지도는 seg_map_propose2·3 제안(손 표와 숫자 일치 — 여러 축·나머지 줄) ──

@@ -1004,7 +1004,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 11/27 종가(AES 막대는 12/1)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 12/4 종가(AES 막대는 12/1)</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1100,12 +1100,12 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">9명 · 목표가 7</span>명</span>
-        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">0</span> · 유지 <span data-an="hold">9</span> · 매도 <span data-an="sell">0</span></span></span>
+        <span class="op-label">애널리스트 <span data-an="n">3명 · 목표가 7</span>명</span>
+        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">0</span> · 유지 <span data-an="hold">3</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 0%; background: var(--green);"></div><div data-an-bar="hold" style="width: 100%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$16.57</span> <span class="op-sub op-up" data-an="upside">+10.2%</span></span>
       </div>
       <div class="op-cell">
@@ -1310,23 +1310,23 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 11/27 종가(AES 막대는 12/1)',
+    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 12/4 종가(AES 막대는 12/1)',
     unit: 'PER', max: 30, aesValue: null,
     peers: [
-      { name:'NEE', value:19.1, status:'reference' },
-      { name:'CEG', value:23.2, status:'reference' },
+      { name:'NEE', value:19.6, status:'reference' },
+      { name:'CEG', value:24.2, status:'reference' },
       { name:'DUK', value:20.3, status:'reference' },
-      { name:'SO', value:24.3, status:'reference' },
-      { name:'AEP', value:20.9, status:'reference' },
-      { name:'EXC', value:17.1, status:'reference' }
+      { name:'SO', value:24.5, status:'reference' },
+      { name:'AEP', value:22.5, status:'reference' },
+      { name:'EXC', value:16.8, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/27 종가(AES 막대는 12/1)',
+    title: 'PBR 비교 · 12/4 종가(AES 막대는 12/1)',
     unit: 'PBR', max: 5, aesValue: null,
     peers: [
-      { name:'NEE', value:3.1, status:'reference' },
-      { name:'CEG', value:2.6, status:'reference' },
+      { name:'NEE', value:3.2, status:'reference' },
+      { name:'CEG', value:2.8, status:'reference' },
       { name:'DUK', value:1.9, status:'reference' },
       { name:'SO', value:2.9, status:'reference' },
       { name:'AEP', value:2.1, status:'reference' },
@@ -1334,34 +1334,34 @@ const MULTIPLE_DATA = {
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(AES 막대는 12/1)',
+    title: 'PSR 비교 · 12/4 종가(AES 막대는 12/1)',
     unit: 'PSR(TTM)', max: 10, aesValue: null,
     peers: [
-      { name:'NEE', value:6.2, status:'reference' },
-      { name:'CEG', value:2.7, status:'reference' },
+      { name:'NEE', value:6.3, status:'reference' },
+      { name:'CEG', value:2.8, status:'reference' },
       { name:'DUK', value:3.1, status:'reference' },
-      { name:'SO', value:3.5, status:'reference' },
-      { name:'AEP', value:2.9, status:'reference' },
+      { name:'SO', value:3.6, status:'reference' },
+      { name:'AEP', value:3.0, status:'reference' },
       { name:'EXC', value:1.9, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (NEE 값 없음·DUK 값 없음·SO 값 없음·AEP 값 없음·EXC 값 없음) · 11/27 종가(AES 막대는 12/1)',
-    unit: 'PCR(FCF)', max: 315, aesValue: null,
+    title: 'PCR(FCF) 비교 (NEE 값 없음·DUK 값 없음·SO 값 없음·AEP 값 없음·EXC 값 없음) · 12/4 종가(AES 막대는 12/1)',
+    unit: 'PCR(FCF)', max: 330, aesValue: null,
     peers: [
-      { name:'CEG', value:273.0, status:'reference' }
+      { name:'CEG', value:284.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(AES 막대는 12/1)',
+    title: 'EV/EBITDA 비교 · 12/4 종가(AES 막대는 12/1)',
     unit: 'EV/EBITDA', max: 25, aesValue: null,
     peers: [
-      { name:'NEE', value:19.2, status:'reference' },
-      { name:'CEG', value:15.7, status:'reference' },
+      { name:'NEE', value:19.5, status:'reference' },
+      { name:'CEG', value:16.2, status:'reference' },
       { name:'DUK', value:11.5, status:'reference' },
       { name:'SO', value:13.7, status:'reference' },
-      { name:'AEP', value:13.6, status:'reference' },
-      { name:'EXC', value:10.9, status:'reference' }
+      { name:'AEP', value:13.7, status:'reference' },
+      { name:'EXC', value:10.8, status:'reference' }
     ]
   }
 };
@@ -1817,7 +1817,7 @@ const AES_FUNDAMENTAL = {"ticker": "AES", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py AES --self v2/AES_multiples.json --card
 /* VALUATION:BEGIN */
-const AES_VALUATION = {"peer": {"score": 85.8, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 100.0, "rank": 1, "peers": 30}, {"metric": "pbr", "score": 73.3, "rank": 9, "peers": 30}, {"metric": "psr", "score": 96.7, "rank": 2, "peers": 30}, {"metric": "evebitda", "score": 73.3, "rank": 9, "peers": 30}]}, "self": {"score": 85.5, "window": ["2021-12-01", "2026-12-01"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 80.3, "percentile": 19.7, "current": 6.0402, "min": 4.14, "median": 9.07, "max": 53.82, "days": 755, "currentNote": null}, {"metric": "pbr", "score": 98.5, "percentile": 1.5, "current": 1.8789, "min": 1.86, "median": 4.89, "max": 10.68, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 80.3, "percentile": 19.7, "current": 0.7906, "min": 0.57, "median": 0.93, "max": 1.59, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 82.8, "percentile": 17.2, "current": 11.5987, "min": 9.23, "median": 12.4, "max": 15.09, "days": 1255, "currentNote": null}]}};
+const AES_VALUATION = {"peer": {"score": 85.8, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 100.0, "rank": 1, "peers": 30}, {"metric": "pbr", "score": 73.3, "rank": 9, "peers": 30}, {"metric": "psr", "score": 96.7, "rank": 2, "peers": 30}, {"metric": "evebitda", "score": 73.3, "rank": 9, "peers": 30}]}, "self": {"score": 85.5, "window": ["2021-12-01", "2026-12-01"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 80.3, "percentile": 19.7, "current": 6.0402, "min": 4.14, "median": 9.07, "max": 53.82, "days": 755, "currentNote": null}, {"metric": "pbr", "score": 98.5, "percentile": 1.5, "current": 1.8789, "min": 1.86, "median": 4.89, "max": 10.68, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 80.3, "percentile": 19.7, "current": 0.7906, "min": 0.57, "median": 0.93, "max": 1.59, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 82.8, "percentile": 17.2, "current": 11.5987, "min": 9.23, "median": 12.4, "max": 15.09, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2115,8 +2115,8 @@ const AES_ACTIVITY = {"ticker": "AES", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/aes/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AES_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 9, nTargets: 7, mean: 16.57, median: 16,
-  low: 15, high: 23, strongBuy: 0, buy: 0, hold: 9, sell: 0, strongSell: 0 };
+const AES_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 3, nTargets: 7, mean: 16.57, median: 16,
+  low: 15, high: 23, strongBuy: 0, buy: 0, hold: 3, sell: 0, strongSell: 0 };
 (function(){
   const A = AES_ANALYST, last = (typeof AES_DAILY !== 'undefined' && AES_DAILY.length) ? AES_DAILY[AES_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

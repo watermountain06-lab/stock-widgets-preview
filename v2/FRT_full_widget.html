@@ -969,7 +969,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 11/27 종가(FRT 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1075,8 +1075,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 68.4%; background: var(--green);"></div><div data-an-bar="hold" style="width: 31.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
-        <span class="op-val"><span data-an="mean">$126.12</span> <span class="op-sub op-up" data-an="upside">+11.4%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
+        <span class="op-val"><span data-an="mean">$126.76</span> <span class="op-sub op-up" data-an="upside">+12.0%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1280,60 +1280,60 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 11/27 종가(FRT 막대는 12/4)',
-    unit: 'PER', max: 125, frtValue: null,
+    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 12/4 종가',
+    unit: 'PER', max: 130, frtValue: null,
     peers: [
-      { name:'KIM', value:24.3, status:'reference' },
-      { name:'REG', value:27.2, status:'reference' },
-      { name:'O', value:41.7, status:'reference' },
-      { name:'PLD', value:28.2, status:'reference' },
-      { name:'WELL', value:108.6, status:'reference' },
+      { name:'KIM', value:23.7, status:'reference' },
+      { name:'REG', value:27.3, status:'reference' },
+      { name:'O', value:41.5, status:'reference' },
+      { name:'PLD', value:28.5, status:'reference' },
+      { name:'WELL', value:110.5, status:'reference' },
       { name:'PSA', value:35.5, status:'reference' }
     ]
   },
   pbr: {
-    title: '리츠 PBR 비교 · 11/27 종가(FRT 막대는 12/4)',
+    title: '리츠 PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 10, frtValue: null,
     peers: [
-      { name:'KIM', value:1.8, status:'reference' },
+      { name:'KIM', value:1.7, status:'reference' },
       { name:'REG', value:2.1, status:'reference' },
-      { name:'O', value:1.5, status:'reference' },
+      { name:'O', value:1.4, status:'reference' },
       { name:'PLD', value:2.2, status:'reference' },
       { name:'WELL', value:3.8, status:'reference' },
       { name:'PSA', value:6.5, status:'reference' }
     ]
   },
   psr: {
-    title: '리츠 PSR 비교 · 11/27 종가(FRT 막대는 12/4)',
+    title: '리츠 PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 20, frtValue: null,
     peers: [
-      { name:'KIM', value:7.9, status:'reference' },
-      { name:'REG', value:8.4, status:'reference' },
-      { name:'O', value:9.3, status:'reference' },
-      { name:'PLD', value:12.9, status:'reference' },
-      { name:'WELL', value:13.3, status:'reference' },
+      { name:'KIM', value:7.7, status:'reference' },
+      { name:'REG', value:8.5, status:'reference' },
+      { name:'O', value:9.2, status:'reference' },
+      { name:'PLD', value:13.0, status:'reference' },
+      { name:'WELL', value:13.5, status:'reference' },
       { name:'PSA', value:12.6, status:'reference' }
     ]
   },
   pcr: {
-    title: '리츠 PCR(FCF) 비교 (PLD 값 없음·PSA 값 없음) · 11/27 종가(FRT 막대는 12/4)',
+    title: '리츠 PCR(FCF) 비교 (PLD 값 없음·PSA 값 없음) · 12/4 종가',
     unit: 'PCR(FCF)', max: 105, frtValue: null,
     peers: [
-      { name:'KIM', value:20.4, status:'reference' },
-      { name:'REG', value:33.6, status:'reference' },
-      { name:'O', value:14.5, status:'reference' },
-      { name:'WELL', value:88.1, status:'reference' }
+      { name:'KIM', value:19.9, status:'reference' },
+      { name:'REG', value:33.8, status:'reference' },
+      { name:'O', value:14.4, status:'reference' },
+      { name:'WELL', value:89.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: '리츠 EV/EBITDA 비교 (PSA 값 없음) · 11/27 종가(FRT 막대는 12/4)',
+    title: '리츠 EV/EBITDA 비교 (PSA 값 없음) · 12/4 종가',
     unit: 'EV/EBITDA', max: 75, frtValue: null,
     peers: [
-      { name:'KIM', value:18.9, status:'reference' },
-      { name:'REG', value:18.2, status:'reference' },
+      { name:'KIM', value:18.6, status:'reference' },
+      { name:'REG', value:18.3, status:'reference' },
       { name:'O', value:18.1, status:'reference' },
-      { name:'PLD', value:20.3, status:'reference' },
-      { name:'WELL', value:63.2, status:'reference' }
+      { name:'PLD', value:20.5, status:'reference' },
+      { name:'WELL', value:64.2, status:'reference' }
     ]
   }
 };
@@ -1789,7 +1789,7 @@ const FRT_FUNDAMENTAL = {"ticker": "FRT", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py FRT --self v2/FRT_multiples.json --card
 /* VALUATION:BEGIN */
-const FRT_VALUATION = {"peer": {"score": 58.2, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 74.1, "rank": 8, "peers": 27}, {"metric": "pbr", "score": 32.0, "rank": 18, "peers": 25}, {"metric": "psr", "score": 46.4, "rank": 16, "peers": 28}, {"metric": "pcr", "score": 66.7, "rank": 8, "peers": 21}, {"metric": "evebitda", "score": 72.0, "rank": 8, "peers": 25}]}, "self": {"score": 62.9, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 74.9, "percentile": 25.1, "current": 22.636, "min": 18.32, "median": 26.89, "max": 46.0, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 35.4, "percentile": 64.6, "current": 3.1393, "min": 2.37, "median": 3.03, "max": 4.69, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 65.2, "percentile": 34.8, "current": 7.2019, "min": 5.95, "median": 7.43, "max": 11.83, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 62.7, "percentile": 37.3, "current": 18.3184, "min": 15.32, "median": 18.87, "max": 27.29, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 76.3, "percentile": 23.7, "current": 17.4175, "min": 15.66, "median": 18.39, "max": 27.19, "days": 1255, "currentNote": null}]}};
+const FRT_VALUATION = {"peer": {"score": 58.2, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 74.1, "rank": 8, "peers": 27}, {"metric": "pbr", "score": 32.0, "rank": 18, "peers": 25}, {"metric": "psr", "score": 46.4, "rank": 16, "peers": 28}, {"metric": "pcr", "score": 66.7, "rank": 8, "peers": 21}, {"metric": "evebitda", "score": 72.0, "rank": 8, "peers": 25}]}, "self": {"score": 62.9, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 74.9, "percentile": 25.1, "current": 22.636, "min": 18.32, "median": 26.89, "max": 46.0, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 35.4, "percentile": 64.6, "current": 3.1393, "min": 2.37, "median": 3.03, "max": 4.69, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 65.2, "percentile": 34.8, "current": 7.2019, "min": 5.95, "median": 7.43, "max": 11.83, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 62.7, "percentile": 37.3, "current": 18.3184, "min": 15.32, "median": 18.87, "max": 27.29, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 76.3, "percentile": 23.7, "current": 17.4175, "min": 15.66, "median": 18.39, "max": 27.19, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2077,7 +2077,7 @@ const FRT_ACTIVITY = {"ticker": "FRT", "status": "N/A", "reason": "리츠라 재
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/frt/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const FRT_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 19, nTargets: 17, mean: 126.12, median: 125,
+const FRT_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 19, nTargets: 17, mean: 126.76, median: 126,
   low: 116, high: 143, strongBuy: 8, buy: 5, hold: 6, sell: 0, strongSell: 0 };
 (function(){
   const A = FRT_ANALYST, last = (typeof FRT_DAILY !== 'undefined' && FRT_DAILY.length) ? FRT_DAILY[FRT_DAILY.length - 1] : null;

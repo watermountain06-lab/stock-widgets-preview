@@ -975,7 +975,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">아파트 리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) (EQR 값 없음·AVB 값 없음) · 11/27 종가(ESS 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">아파트 리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) (EQR 값 없음·AVB 값 없음) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1075,8 +1075,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 38.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 53.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 7.7%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
-        <span class="op-val"><span data-an="mean">$297.18</span> <span class="op-sub op-up" data-an="upside">+7.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
+        <span class="op-val"><span data-an="mean">$297.03</span> <span class="op-sub op-up" data-an="upside">+7.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1280,52 +1280,52 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '아파트 리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) (EQR 값 없음·AVB 값 없음) · 11/27 종가(ESS 막대는 12/4)',
+    title: '아파트 리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) (EQR 값 없음·AVB 값 없음) · 12/4 종가',
     unit: 'PER', max: 60, essValue: null,
     peers: [
-      { name:'MAA', value:35.6, status:'reference' },
-      { name:'CPT', value:9.2, status:'reference' },
-      { name:'UDR', value:17.3, status:'reference' },
-      { name:'INVH', value:24.4, status:'reference' }
+      { name:'MAA', value:34.6, status:'reference' },
+      { name:'CPT', value:9.3, status:'reference' },
+      { name:'UDR', value:17.6, status:'reference' },
+      { name:'INVH', value:24.3, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (EQR 값 없음·AVB 값 없음) · 11/27 종가(ESS 막대는 12/4)',
+    title: 'PBR 비교 (EQR 값 없음·AVB 값 없음) · 12/4 종가',
     unit: 'PBR', max: 5, essValue: null,
     peers: [
       { name:'MAA', value:2.6, status:'reference' },
       { name:'CPT', value:2.2, status:'reference' },
-      { name:'UDR', value:3.7, status:'reference' },
+      { name:'UDR', value:3.8, status:'reference' },
       { name:'INVH', value:1.8, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 (EQR 값 없음·AVB 값 없음) · 11/27 종가(ESS 막대는 12/4)',
+    title: 'PSR 비교 (EQR 값 없음·AVB 값 없음) · 12/4 종가',
     unit: 'PSR(TTM)', max: 15, essValue: null,
     peers: [
-      { name:'MAA', value:6.1, status:'reference' },
+      { name:'MAA', value:6.2, status:'reference' },
       { name:'CPT', value:6.4, status:'reference' },
-      { name:'UDR', value:6.8, status:'reference' },
+      { name:'UDR', value:6.9, status:'reference' },
       { name:'INVH', value:5.5, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (EQR 값 없음·AVB 값 없음) · 11/27 종가(ESS 막대는 12/4)',
+    title: 'PCR(FCF) 비교 (EQR 값 없음·AVB 값 없음) · 12/4 종가',
     unit: 'PCR(FCF)', max: 55, essValue: null,
     peers: [
-      { name:'MAA', value:21.9, status:'reference' },
-      { name:'CPT', value:44.9, status:'reference' },
-      { name:'UDR', value:19.0, status:'reference' },
-      { name:'INVH', value:16.9, status:'reference' }
+      { name:'MAA', value:22.1, status:'reference' },
+      { name:'CPT', value:45.1, status:'reference' },
+      { name:'UDR', value:19.3, status:'reference' },
+      { name:'INVH', value:16.8, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (EQR 값 없음·AVB 값 없음) · 11/27 종가(ESS 막대는 12/4)',
+    title: 'EV/EBITDA 비교 (EQR 값 없음·AVB 값 없음) · 12/4 종가',
     unit: 'EV/EBITDA', max: 25, essValue: null,
     peers: [
-      { name:'MAA', value:15.8, status:'reference' },
+      { name:'MAA', value:15.9, status:'reference' },
       { name:'CPT', value:19.1, status:'reference' },
-      { name:'UDR', value:18.7, status:'reference' },
+      { name:'UDR', value:18.9, status:'reference' },
       { name:'INVH', value:16.7, status:'reference' }
     ]
   }
@@ -1789,7 +1789,7 @@ const ESS_FUNDAMENTAL = {"ticker": "ESS", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py ESS --self v2/ESS_multiples.json --card
 /* VALUATION:BEGIN */
-const ESS_VALUATION = {"peer": {"score": 31.1, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 22.2, "rank": 22, "peers": 27}, {"metric": "pbr", "score": 28.0, "rank": 19, "peers": 25}, {"metric": "psr", "score": 25.0, "rank": 22, "peers": 28}, {"metric": "pcr", "score": 52.4, "rank": 11, "peers": 21}, {"metric": "evebitda", "score": 28.0, "rank": 19, "peers": 25}]}, "self": {"score": 43.3, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 1.1, "percentile": 98.9, "current": 51.2894, "min": 18.65, "median": 33.21, "max": 57.14, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 24.3, "percentile": 75.7, "current": 3.3568, "min": 2.21, "median": 3.02, "max": 3.91, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 64.5, "percentile": 35.5, "current": 9.1393, "min": 7.88, "median": 9.46, "max": 16.28, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 76.0, "percentile": 24.0, "current": 19.5892, "min": 17.17, "median": 20.89, "max": 33.34, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 50.7, "percentile": 49.3, "current": 20.6909, "min": 17.8, "median": 20.73, "max": 33.11, "days": 1255, "currentNote": null}]}};
+const ESS_VALUATION = {"peer": {"score": 31.1, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 22.2, "rank": 22, "peers": 27}, {"metric": "pbr", "score": 28.0, "rank": 19, "peers": 25}, {"metric": "psr", "score": 25.0, "rank": 22, "peers": 28}, {"metric": "pcr", "score": 52.4, "rank": 11, "peers": 21}, {"metric": "evebitda", "score": 28.0, "rank": 19, "peers": 25}]}, "self": {"score": 43.3, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 1.1, "percentile": 98.9, "current": 51.2894, "min": 18.65, "median": 33.21, "max": 57.14, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 24.3, "percentile": 75.7, "current": 3.3568, "min": 2.21, "median": 3.02, "max": 3.91, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 64.5, "percentile": 35.5, "current": 9.1393, "min": 7.88, "median": 9.46, "max": 16.28, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 76.0, "percentile": 24.0, "current": 19.5892, "min": 17.17, "median": 20.89, "max": 33.34, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 50.7, "percentile": 49.3, "current": 20.6909, "min": 17.8, "median": 20.73, "max": 33.11, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2078,7 +2078,7 @@ const ESS_ACTIVITY = {"ticker": "ESS", "status": "N/A", "reason": "리츠라 재
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ess/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ESS_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 26, nTargets: 20, mean: 297.18, median: 295,
+const ESS_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 26, nTargets: 20, mean: 297.03, median: 293,
   low: 279, high: 330, strongBuy: 4, buy: 6, hold: 14, sell: 1, strongSell: 1 };
 (function(){
   const A = ESS_ANALYST, last = (typeof ESS_DAILY !== 'undefined' && ESS_DAILY.length) ? ESS_DAILY[ESS_DAILY.length - 1] : null;

@@ -973,7 +973,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">포장재 3곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 11/27 종가(AMCR 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">포장재 3곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1085,7 +1085,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 46.2%; background: var(--green);"></div><div data-an-bar="hold" style="width: 53.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$49.99</span> <span class="op-sub op-up" data-an="upside">+10.2%</span></span>
       </div>
       <div class="op-cell">
@@ -1290,48 +1290,48 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '포장재 3곳 PER 비교 (점수는 S&P500 소재 기준) · 11/27 종가(AMCR 막대는 12/4)',
+    title: '포장재 3곳 PER 비교 (점수는 S&P500 소재 기준) · 12/4 종가',
     unit: 'PER', max: 40, amcrValue: null,
     peers: [
-      { name:'BALL', value:33.9, status:'reference' },
-      { name:'PKG', value:30.9, status:'reference' },
-      { name:'AVY', value:20.8, status:'reference' }
+      { name:'BALL', value:19.1, status:'reference' },
+      { name:'PKG', value:32.1, status:'reference' },
+      { name:'AVY', value:20.4, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/27 종가(AMCR 막대는 12/4)',
+    title: 'PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 10, amcrValue: null,
     peers: [
       { name:'BALL', value:3.0, status:'reference' },
-      { name:'PKG', value:4.7, status:'reference' },
-      { name:'AVY', value:6.1, status:'reference' }
+      { name:'PKG', value:4.6, status:'reference' },
+      { name:'AVY', value:5.9, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(AMCR 막대는 12/4)',
+    title: 'PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 5, amcrValue: null,
     peers: [
       { name:'BALL', value:1.1, status:'reference' },
-      { name:'PKG', value:2.3, status:'reference' },
-      { name:'AVY', value:1.6, status:'reference' }
+      { name:'PKG', value:2.2, status:'reference' },
+      { name:'AVY', value:1.5, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 11/27 종가(AMCR 막대는 12/4)',
+    title: 'PCR(FCF) 비교 · 12/4 종가',
     unit: 'PCR(FCF)', max: 40, amcrValue: null,
     peers: [
-      { name:'BALL', value:29.0, status:'reference' },
-      { name:'PKG', value:32.6, status:'reference' },
-      { name:'AVY', value:14.0, status:'reference' }
+      { name:'BALL', value:28.9, status:'reference' },
+      { name:'PKG', value:32.1, status:'reference' },
+      { name:'AVY', value:13.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(AMCR 막대는 12/4)',
+    title: 'EV/EBITDA 비교 · 12/4 종가',
     unit: 'EV/EBITDA', max: 20, amcrValue: null,
     peers: [
       { name:'BALL', value:15.3, status:'reference' },
-      { name:'PKG', value:13.5, status:'reference' },
-      { name:'AVY', value:12.7, status:'reference' }
+      { name:'PKG', value:13.3, status:'reference' },
+      { name:'AVY', value:12.3, status:'reference' }
     ]
   }
 };
@@ -1792,7 +1792,7 @@ const AMCR_FUNDAMENTAL = {"ticker": "AMCR", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py AMCR --self v2/AMCR_multiples.json --card
 /* VALUATION:BEGIN */
-const AMCR_VALUATION = {"peer": {"score": 67.1, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 65.0, "rank": 8, "peers": 20}, {"metric": "pbr", "score": 66.7, "rank": 9, "peers": 24}, {"metric": "psr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "pcr", "score": 56.5, "rank": 11, "peers": 23}, {"metric": "evebitda", "score": 68.2, "rank": 8, "peers": 22}]}, "self": {"score": 62.7, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 54.0, "percentile": 46.0, "current": 19.4764, "min": 12.0, "median": 19.95, "max": 33.17, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 78.7, "percentile": 21.3, "current": 1.7884, "min": 1.46, "median": 3.55, "max": 4.77, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 92.3, "percentile": 7.7, "current": 0.8782, "min": 0.76, "median": 1.09, "max": 1.47, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 3.3, "percentile": 96.7, "current": 27.1778, "min": 14.18, "median": 19.6, "max": 41.75, "days": 1182, "currentNote": null}, {"metric": "evebitda", "score": 85.3, "percentile": 14.7, "current": 10.4737, "min": 8.9, "median": 12.15, "max": 16.52, "days": 1255, "currentNote": null}]}};
+const AMCR_VALUATION = {"peer": {"score": 67.1, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 65.0, "rank": 8, "peers": 20}, {"metric": "pbr", "score": 66.7, "rank": 9, "peers": 24}, {"metric": "psr", "score": 79.2, "rank": 6, "peers": 24}, {"metric": "pcr", "score": 56.5, "rank": 11, "peers": 23}, {"metric": "evebitda", "score": 68.2, "rank": 8, "peers": 22}]}, "self": {"score": 62.7, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 54.0, "percentile": 46.0, "current": 19.4764, "min": 12.0, "median": 19.95, "max": 33.17, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 78.7, "percentile": 21.3, "current": 1.7884, "min": 1.46, "median": 3.55, "max": 4.77, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 92.3, "percentile": 7.7, "current": 0.8782, "min": 0.76, "median": 1.09, "max": 1.47, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 3.3, "percentile": 96.7, "current": 27.1778, "min": 14.18, "median": 19.6, "max": 41.75, "days": 1182, "currentNote": null}, {"metric": "evebitda", "score": 85.3, "percentile": 14.7, "current": 10.4737, "min": 8.9, "median": 12.15, "max": 16.52, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2081,7 +2081,7 @@ const AMCR_ACTIVITY = {"ticker": "AMCR", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/amcr/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AMCR_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 13, nTargets: 10, mean: 49.99, median: 49,
+const AMCR_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 13, nTargets: 10, mean: 49.99, median: 49,
   low: 44, high: 68, strongBuy: 5, buy: 1, hold: 7, sell: 0, strongSell: 0 };
 (function(){
   const A = AMCR_ANALYST, last = (typeof AMCR_DAILY !== 'undefined' && AMCR_DAILY.length) ? AMCR_DAILY[AMCR_DAILY.length - 1] : null;

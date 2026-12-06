@@ -55,7 +55,7 @@ NEWS = [
      '매출 $4.1B(−0.6%) · 계속사업 희석 EPS $1.14(조정 $1.43; 중단사업 포함 $1.50·조정 $1.86) — 당일 주가 −0.5%', 'q4', 'Kimberly-Clark 실적 보도자료 (SEC 8-K)'),
 ]
 ANALYST = {'rating': 'Hold', 'n': 18, 'nt': 15, 'mean': 115.87, 'median': 113, 'low': 90, 'high': 162, 'sb': 4, 'b': 3, 'h': 10, 's': 0, 'ss': 1}
-ANALYST_ASOF = '2026-11-29'
+ANALYST_ASOF = '2026-12-05'
 
 
 # 미완성 카드 표시(2026-11-03 사용자 결정, FISV·MLM·NSC·PTC·CHRW·SYY 방식).

@@ -975,7 +975,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 11/27 종가(SO 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1076,8 +1076,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 34.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 52.2%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 13%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
-        <span class="op-val"><span data-an="mean">$99.53</span> <span class="op-sub op-up" data-an="upside">+3.9%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
+        <span class="op-val"><span data-an="mean">$99.58</span> <span class="op-sub op-up" data-an="upside">+3.9%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1281,59 +1281,59 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 11/27 종가(SO 막대는 12/4)',
+    title: '유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 12/4 종가',
     unit: 'PER', max: 30, soValue: null,
     peers: [
-      { name:'NEE', value:19.1, status:'reference' },
+      { name:'NEE', value:19.6, status:'reference' },
       { name:'DUK', value:20.3, status:'reference' },
-      { name:'AEP', value:20.9, status:'reference' },
-      { name:'XEL', value:19.0, status:'reference' },
-      { name:'PEG', value:18.7, status:'reference' },
-      { name:'CEG', value:23.2, status:'reference' }
+      { name:'AEP', value:21.2, status:'reference' },
+      { name:'XEL', value:19.1, status:'reference' },
+      { name:'PEG', value:19.0, status:'reference' },
+      { name:'CEG', value:24.2, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/27 종가(SO 막대는 12/4)',
+    title: 'PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 5, soValue: null,
     peers: [
-      { name:'NEE', value:3.1, status:'reference' },
+      { name:'NEE', value:3.2, status:'reference' },
       { name:'DUK', value:1.9, status:'reference' },
       { name:'AEP', value:2.1, status:'reference' },
-      { name:'XEL', value:2.0, status:'reference' },
+      { name:'XEL', value:2.1, status:'reference' },
       { name:'PEG', value:2.2, status:'reference' },
-      { name:'CEG', value:2.6, status:'reference' }
+      { name:'CEG', value:2.8, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(SO 막대는 12/4)',
+    title: 'PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 10, soValue: null,
     peers: [
-      { name:'NEE', value:6.2, status:'reference' },
+      { name:'NEE', value:6.3, status:'reference' },
       { name:'DUK', value:3.1, status:'reference' },
-      { name:'AEP', value:2.9, status:'reference' },
+      { name:'AEP', value:3.0, status:'reference' },
       { name:'XEL', value:3.5, status:'reference' },
       { name:'PEG', value:3.0, status:'reference' },
-      { name:'CEG', value:2.7, status:'reference' }
+      { name:'CEG', value:2.8, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (NEE 값 없음·DUK 값 없음·AEP 값 없음·XEL 값 없음) · 11/27 종가(SO 막대는 12/4)',
-    unit: 'PCR(FCF)', max: 315, soValue: null,
+    title: 'PCR(FCF) 비교 (NEE 값 없음·DUK 값 없음·AEP 값 없음·XEL 값 없음) · 12/4 종가',
+    unit: 'PCR(FCF)', max: 330, soValue: null,
     peers: [
-      { name:'PEG', value:135.9, status:'reference' },
-      { name:'CEG', value:273.0, status:'reference' }
+      { name:'PEG', value:137.7, status:'reference' },
+      { name:'CEG', value:284.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(SO 막대는 12/4)',
+    title: 'EV/EBITDA 비교 · 12/4 종가',
     unit: 'EV/EBITDA', max: 25, soValue: null,
     peers: [
-      { name:'NEE', value:19.2, status:'reference' },
+      { name:'NEE', value:19.5, status:'reference' },
       { name:'DUK', value:11.5, status:'reference' },
-      { name:'AEP', value:13.6, status:'reference' },
+      { name:'AEP', value:13.7, status:'reference' },
       { name:'XEL', value:14.5, status:'reference' },
-      { name:'PEG', value:14.8, status:'reference' },
-      { name:'CEG', value:15.7, status:'reference' }
+      { name:'PEG', value:14.9, status:'reference' },
+      { name:'CEG', value:16.2, status:'reference' }
     ]
   }
 };
@@ -1796,7 +1796,7 @@ const SO_FUNDAMENTAL = {"ticker": "SO", "basis": "quarter", "asOf": "2026-03-31"
 //
 // 갱신: python3 v2/build_peer_score.py SO --self v2/SO_multiples.json --card
 /* VALUATION:BEGIN */
-const SO_VALUATION = {"peer": {"score": 22.5, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 6.7, "rank": 29, "peers": 30}, {"metric": "pbr", "score": 10.0, "rank": 28, "peers": 30}, {"metric": "psr", "score": 26.7, "rank": 23, "peers": 30}, {"metric": "evebitda", "score": 46.7, "rank": 17, "peers": 30}]}, "self": {"score": 24.9, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 24.5, "percentile": 75.5, "current": 24.5064, "min": 18.3, "median": 22.94, "max": 35.38, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 24.6, "percentile": 75.4, "current": 2.9146, "min": 2.22, "median": 2.74, "max": 3.24, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 22.3, "percentile": 77.7, "current": 3.5798, "min": 2.32, "median": 3.32, "max": 3.94, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 114.37, "median": 136.72, "max": 1003.28, "days": 185, "currentNote": "negative"}, {"metric": "evebitda", "score": 53.1, "percentile": 46.9, "current": 13.7205, "min": 12.54, "median": 13.78, "max": 18.5, "days": 1255, "currentNote": null}]}};
+const SO_VALUATION = {"peer": {"score": 22.5, "sector": "Utilities (S&P500 31종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 6.7, "rank": 29, "peers": 30}, {"metric": "pbr", "score": 10.0, "rank": 28, "peers": 30}, {"metric": "psr", "score": 26.7, "rank": 23, "peers": 30}, {"metric": "evebitda", "score": 46.7, "rank": 17, "peers": 30}]}, "self": {"score": 24.9, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 24.5, "percentile": 75.5, "current": 24.5064, "min": 18.3, "median": 22.94, "max": 35.38, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 24.6, "percentile": 75.4, "current": 2.9146, "min": 2.22, "median": 2.74, "max": 3.24, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 22.3, "percentile": 77.7, "current": 3.5798, "min": 2.32, "median": 3.32, "max": 3.94, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 114.37, "median": 136.72, "max": 1003.28, "days": 185, "currentNote": "negative"}, {"metric": "evebitda", "score": 53.1, "percentile": 46.9, "current": 13.7205, "min": 12.54, "median": 13.78, "max": 18.5, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2085,7 +2085,7 @@ const SO_ACTIVITY = {"ticker": "SO", "status": "N/A", "reason": "유틸리티라
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/so/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const SO_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 23, nTargets: 18, mean: 99.53, median: 99,
+const SO_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 23, nTargets: 18, mean: 99.58, median: 99,
   low: 90, high: 112, strongBuy: 7, buy: 1, hold: 12, sell: 1, strongSell: 2 };
 (function(){
   const A = SO_ANALYST, last = (typeof SO_DAILY !== 'undefined' && SO_DAILY.length) ? SO_DAILY[SO_DAILY.length - 1] : null;

@@ -69,8 +69,8 @@ NEWS = [
      '희석 EPS $1.86(1년 전 $1.46) — 다음 날 주가 +3.4%', 'q3old', 'Simon 실적 보도자료 (SEC 8-K)'),
 ]
 PR['q3old'] = S_ + '000110465925105545/tm2528944d2_ex99-1.htm'
-ANALYST = {'rating': 'Buy', 'n': 21, 'nt': 19, 'mean': 230.61, 'median': 223, 'low': 202, 'high': 275, 'sb': 5, 'b': 1, 'h': 15, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-11-29'
+ANALYST = {'rating': 'Buy', 'n': 21, 'nt': 19, 'mean': 234.66, 'median': 236, 'low': 202, 'high': 275, 'sb': 5, 'b': 1, 'h': 15, 's': 0, 'ss': 0}
+ANALYST_ASOF = '2026-12-05'
 
 INCOMPLETE_SHORT = 'Taubman 재평가 이익이 큼'
 INCOMPLETE_WHY = '최근 4분기 EPS($13.86)에 2025년 4분기 Taubman 잔여 지분 인수로 생긴 비현금 재평가 이익($2.86B)이 들어 있어, 외부 파트너 몫을 빼도 보통주 순이익의 절반이 넘는다(현재 지분율로 어림하면 약 54%) — 배수 판정이 왜곡돼 보류한다. 이 분기가 빠지는 2026년 4분기 실적 뒤 다시 본다'

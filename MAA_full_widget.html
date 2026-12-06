@@ -975,7 +975,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">아파트 리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) (EQR 값 없음·AVB 값 없음) · 11/27 종가(MAA 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">아파트 리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) (EQR 값 없음·AVB 값 없음) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1071,13 +1071,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">26명 · 목표가 22</span>명</span>
-        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">7</span> · 유지 <span data-an="hold">16</span> · 매도 <span data-an="sell">3</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 26.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 61.5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 11.5%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">26명 · 목표가 21</span>명</span>
+        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">6</span> · 유지 <span data-an="hold">18</span> · 매도 <span data-an="sell">2</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 23.1%; background: var(--green);"></div><div data-an-bar="hold" style="width: 69.2%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 7.7%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
-        <span class="op-val"><span data-an="mean">$134.82</span> <span class="op-sub op-up" data-an="upside">+13.9%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
+        <span class="op-val"><span data-an="mean">$133.38</span> <span class="op-sub op-up" data-an="upside">+12.7%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1281,52 +1281,52 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '아파트 리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) (EQR 값 없음·AVB 값 없음) · 11/27 종가(MAA 막대는 12/4)',
-    unit: 'PER', max: 60, maaValue: null,
+    title: '아파트 리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) (EQR 값 없음·AVB 값 없음) · 12/4 종가',
+    unit: 'PER', max: 50, maaValue: null,
     peers: [
-      { name:'CPT', value:9.2, status:'reference' },
-      { name:'ESS', value:52.1, status:'reference' },
-      { name:'UDR', value:17.3, status:'reference' },
-      { name:'INVH', value:24.4, status:'reference' }
+      { name:'CPT', value:9.3, status:'reference' },
+      { name:'ESS', value:43.1, status:'reference' },
+      { name:'UDR', value:17.6, status:'reference' },
+      { name:'INVH', value:24.3, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (EQR 값 없음·AVB 값 없음) · 11/27 종가(MAA 막대는 12/4)',
+    title: 'PBR 비교 (EQR 값 없음·AVB 값 없음) · 12/4 종가',
     unit: 'PBR', max: 5, maaValue: null,
     peers: [
       { name:'CPT', value:2.2, status:'reference' },
       { name:'ESS', value:3.4, status:'reference' },
-      { name:'UDR', value:3.7, status:'reference' },
+      { name:'UDR', value:3.8, status:'reference' },
       { name:'INVH', value:1.8, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 (EQR 값 없음·AVB 값 없음) · 11/27 종가(MAA 막대는 12/4)',
+    title: 'PSR 비교 (EQR 값 없음·AVB 값 없음) · 12/4 종가',
     unit: 'PSR(TTM)', max: 15, maaValue: null,
     peers: [
       { name:'CPT', value:6.4, status:'reference' },
-      { name:'ESS', value:9.3, status:'reference' },
-      { name:'UDR', value:6.8, status:'reference' },
+      { name:'ESS', value:9.1, status:'reference' },
+      { name:'UDR', value:6.9, status:'reference' },
       { name:'INVH', value:5.5, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (EQR 값 없음·AVB 값 없음) · 11/27 종가(MAA 막대는 12/4)',
+    title: 'PCR(FCF) 비교 (EQR 값 없음·AVB 값 없음) · 12/4 종가',
     unit: 'PCR(FCF)', max: 55, maaValue: null,
     peers: [
-      { name:'CPT', value:44.9, status:'reference' },
-      { name:'ESS', value:19.9, status:'reference' },
-      { name:'UDR', value:19.0, status:'reference' },
-      { name:'INVH', value:16.9, status:'reference' }
+      { name:'CPT', value:45.1, status:'reference' },
+      { name:'ESS', value:19.6, status:'reference' },
+      { name:'UDR', value:19.3, status:'reference' },
+      { name:'INVH', value:16.8, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (EQR 값 없음·AVB 값 없음) · 11/27 종가(MAA 막대는 12/4)',
+    title: 'EV/EBITDA 비교 (EQR 값 없음·AVB 값 없음) · 12/4 종가',
     unit: 'EV/EBITDA', max: 25, maaValue: null,
     peers: [
       { name:'CPT', value:19.1, status:'reference' },
-      { name:'ESS', value:20.9, status:'reference' },
-      { name:'UDR', value:18.7, status:'reference' },
+      { name:'ESS', value:20.7, status:'reference' },
+      { name:'UDR', value:18.9, status:'reference' },
       { name:'INVH', value:16.7, status:'reference' }
     ]
   }
@@ -1790,7 +1790,7 @@ const MAA_FUNDAMENTAL = {"ticker": "MAA", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py MAA --self v2/MAA_multiples.json --card
 /* VALUATION:BEGIN */
-const MAA_VALUATION = {"peer": {"score": 55.1, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 33.3, "rank": 19, "peers": 27}, {"metric": "pbr", "score": 48.0, "rank": 14, "peers": 25}, {"metric": "psr", "score": 67.9, "rank": 10, "peers": 28}, {"metric": "pcr", "score": 38.1, "rank": 14, "peers": 21}, {"metric": "evebitda", "score": 88.0, "rank": 4, "peers": 25}]}, "self": {"score": 67.4, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 23.0, "percentile": 77.0, "current": 35.8727, "min": 23.46, "median": 31.55, "max": 61.51, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 80.4, "percentile": 19.6, "current": 2.5985, "min": 2.24, "median": 2.87, "max": 4.48, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 96.9, "percentile": 3.1, "current": 6.1726, "min": 5.89, "median": 8.04, "max": 15.2, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 49.5, "percentile": 50.5, "current": 22.0576, "min": 17.46, "median": 22.03, "max": 27.48, "days": 1030, "currentNote": null}, {"metric": "evebitda", "score": 87.3, "percentile": 12.7, "current": 15.9291, "min": 14.52, "median": 18.06, "max": 32.12, "days": 1255, "currentNote": null}]}};
+const MAA_VALUATION = {"peer": {"score": 55.1, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 33.3, "rank": 19, "peers": 27}, {"metric": "pbr", "score": 48.0, "rank": 14, "peers": 25}, {"metric": "psr", "score": 67.9, "rank": 10, "peers": 28}, {"metric": "pcr", "score": 38.1, "rank": 14, "peers": 21}, {"metric": "evebitda", "score": 88.0, "rank": 4, "peers": 25}]}, "self": {"score": 67.4, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 23.0, "percentile": 77.0, "current": 35.8727, "min": 23.46, "median": 31.55, "max": 61.51, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 80.4, "percentile": 19.6, "current": 2.5985, "min": 2.24, "median": 2.87, "max": 4.48, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 96.9, "percentile": 3.1, "current": 6.1726, "min": 5.89, "median": 8.04, "max": 15.2, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 49.5, "percentile": 50.5, "current": 22.0576, "min": 17.46, "median": 22.03, "max": 27.48, "days": 1030, "currentNote": null}, {"metric": "evebitda", "score": 87.3, "percentile": 12.7, "current": 15.9291, "min": 14.52, "median": 18.06, "max": 32.12, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2079,8 +2079,8 @@ const MAA_ACTIVITY = {"ticker": "MAA", "status": "N/A", "reason": "리츠라 재
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/maa/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const MAA_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 26, nTargets: 22, mean: 134.82, median: 134,
-  low: 121, high: 155, strongBuy: 6, buy: 1, hold: 16, sell: 2, strongSell: 1 };
+const MAA_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 26, nTargets: 21, mean: 133.38, median: 131,
+  low: 121, high: 155, strongBuy: 5, buy: 1, hold: 18, sell: 1, strongSell: 1 };
 (function(){
   const A = MAA_ANALYST, last = (typeof MAA_DAILY !== 'undefined' && MAA_DAILY.length) ? MAA_DAILY[MAA_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

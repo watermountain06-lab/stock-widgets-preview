@@ -1001,7 +1001,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">생명과학 도구 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) (WAT 값 없음) · 11/27 종가(TECH 막대는 12/1)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">생명과학 도구 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) (WAT 값 없음) · 12/4 종가(TECH 막대는 12/1)</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1097,12 +1097,12 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">13명 · 목표가 11</span>명</span>
-        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">0</span> · 유지 <span data-an="hold">12</span> · 매도 <span data-an="sell">1</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 0%; background: var(--green);"></div><div data-an-bar="hold" style="width: 92.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 7.7%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">7명 · 목표가 11</span>명</span>
+        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">0</span> · 유지 <span data-an="hold">6</span> · 매도 <span data-an="sell">1</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 0%; background: var(--green);"></div><div data-an-bar="hold" style="width: 85.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 14.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$69.18</span> <span class="op-sub op-down" data-an="upside">−5.2%</span></span>
       </div>
       <div class="op-cell">
@@ -1307,62 +1307,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '생명과학 도구 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) (WAT 값 없음) · 11/27 종가(TECH 막대는 12/1)',
+    title: '생명과학 도구 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) (WAT 값 없음) · 12/4 종가(TECH 막대는 12/1)',
     unit: 'PER', max: 80, techValue: null,
     peers: [
-      { name:'TMO', value:36.0, status:'reference' },
-      { name:'DHR', value:37.8, status:'reference' },
-      { name:'A', value:35.4, status:'reference' },
-      { name:'MTD', value:36.4, status:'reference' },
-      { name:'IQV', value:30.3, status:'reference' }
+      { name:'TMO', value:37.2, status:'reference' },
+      { name:'DHR', value:38.5, status:'reference' },
+      { name:'A', value:36.3, status:'reference' },
+      { name:'MTD', value:37.1, status:'reference' },
+      { name:'IQV', value:32.2, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/27 종가(TECH 막대는 12/1)',
-    unit: 'PBR', max: 495, techValue: null,
+    title: 'PBR 비교 · 12/4 종가(TECH 막대는 12/1)',
+    unit: 'PBR', max: 505, techValue: null,
     peers: [
-      { name:'TMO', value:4.6, status:'reference' },
+      { name:'TMO', value:4.8, status:'reference' },
       { name:'DHR', value:3.0, status:'reference' },
-      { name:'A', value:6.9, status:'reference' },
-      { name:'WAT', value:3.0, status:'reference' },
-      { name:'MTD', value:430.4, status:'reference' },
-      { name:'IQV', value:6.2, status:'reference' }
+      { name:'A', value:7.1, status:'reference' },
+      { name:'WAT', value:3.1, status:'reference' },
+      { name:'MTD', value:438.3, status:'reference' },
+      { name:'IQV', value:6.6, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(TECH 막대는 12/1)',
+    title: 'PSR 비교 · 12/4 종가(TECH 막대는 12/1)',
     unit: 'PSR(TTM)', max: 15, techValue: null,
     peers: [
-      { name:'TMO', value:5.3, status:'reference' },
-      { name:'DHR', value:6.3, status:'reference' },
-      { name:'A', value:6.9, status:'reference' },
-      { name:'WAT', value:8.1, status:'reference' },
-      { name:'MTD', value:8.0, status:'reference' },
-      { name:'IQV', value:2.4, status:'reference' }
+      { name:'TMO', value:5.5, status:'reference' },
+      { name:'DHR', value:6.4, status:'reference' },
+      { name:'A', value:7.0, status:'reference' },
+      { name:'WAT', value:8.5, status:'reference' },
+      { name:'MTD', value:8.1, status:'reference' },
+      { name:'IQV', value:2.5, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 11/27 종가(TECH 막대는 12/1)',
-    unit: 'PCR(FCF)', max: 180, techValue: null,
+    title: 'PCR(FCF) 비교 · 12/4 종가(TECH 막대는 12/1)',
+    unit: 'PCR(FCF)', max: 190, techValue: null,
     peers: [
-      { name:'TMO', value:33.3, status:'reference' },
-      { name:'DHR', value:28.1, status:'reference' },
-      { name:'A', value:40.1, status:'reference' },
-      { name:'WAT', value:155.8, status:'reference' },
-      { name:'MTD', value:38.4, status:'reference' },
-      { name:'IQV', value:19.8, status:'reference' }
+      { name:'TMO', value:34.4, status:'reference' },
+      { name:'DHR', value:28.6, status:'reference' },
+      { name:'A', value:41.0, status:'reference' },
+      { name:'WAT', value:164.4, status:'reference' },
+      { name:'MTD', value:39.1, status:'reference' },
+      { name:'IQV', value:21.0, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(TECH 막대는 12/1)',
+    title: 'EV/EBITDA 비교 · 12/4 종가(TECH 막대는 12/1)',
     unit: 'EV/EBITDA', max: 55, techValue: null,
     peers: [
-      { name:'TMO', value:24.9, status:'reference' },
-      { name:'DHR', value:23.2, status:'reference' },
-      { name:'A', value:27.7, status:'reference' },
-      { name:'WAT', value:43.7, status:'reference' },
-      { name:'MTD', value:26.7, status:'reference' },
-      { name:'IQV', value:16.0, status:'reference' }
+      { name:'TMO', value:25.6, status:'reference' },
+      { name:'DHR', value:23.5, status:'reference' },
+      { name:'A', value:28.4, status:'reference' },
+      { name:'WAT', value:45.9, status:'reference' },
+      { name:'MTD', value:27.1, status:'reference' },
+      { name:'IQV', value:16.7, status:'reference' }
     ]
   }
 };
@@ -1818,7 +1818,7 @@ const TECH_FUNDAMENTAL = {"ticker": "TECH", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py TECH --self v2/TECH_multiples.json --card
 /* VALUATION:BEGIN */
-const TECH_VALUATION = {"peer": {"score": 18.4, "sector": "Health Care (S&P500 59종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 8.0, "rank": 47, "peers": 50}, {"metric": "pbr", "score": 41.5, "rank": 32, "peers": 53}, {"metric": "psr", "score": 10.3, "rank": 53, "peers": 58}, {"metric": "pcr", "score": 19.6, "rank": 46, "peers": 56}, {"metric": "evebitda", "score": 12.7, "rank": 49, "peers": 55}]}, "self": {"score": 61.5, "window": ["2021-12-01", "2026-12-01"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 40.0, "percentile": 60.0, "current": 66.9633, "min": 29.97, "median": 63.17, "max": 145.67, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 68.0, "percentile": 32.0, "current": 5.2944, "min": 3.25, "median": 5.63, "max": 12.4, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 62.8, "percentile": 37.2, "current": 9.3357, "min": 5.6, "median": 9.92, "max": 20.65, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 85.7, "percentile": 14.3, "current": 37.2036, "min": 25.15, "median": 46.04, "max": 68.88, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 51.2, "percentile": 48.8, "current": 33.521, "min": 20.99, "median": 33.69, "max": 59.61, "days": 1255, "currentNote": null}]}};
+const TECH_VALUATION = {"peer": {"score": 18.4, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 8.0, "rank": 47, "peers": 50}, {"metric": "pbr", "score": 41.5, "rank": 32, "peers": 53}, {"metric": "psr", "score": 10.3, "rank": 53, "peers": 58}, {"metric": "pcr", "score": 19.6, "rank": 46, "peers": 56}, {"metric": "evebitda", "score": 12.7, "rank": 49, "peers": 55}]}, "self": {"score": 61.5, "window": ["2021-12-01", "2026-12-01"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 40.0, "percentile": 60.0, "current": 66.9633, "min": 29.97, "median": 63.17, "max": 145.67, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 68.0, "percentile": 32.0, "current": 5.2944, "min": 3.25, "median": 5.63, "max": 12.4, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 62.8, "percentile": 37.2, "current": 9.3357, "min": 5.6, "median": 9.92, "max": 20.65, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 85.7, "percentile": 14.3, "current": 37.2036, "min": 25.15, "median": 46.04, "max": 68.88, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 51.2, "percentile": 48.8, "current": 33.521, "min": 20.99, "median": 33.69, "max": 59.61, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2106,8 +2106,8 @@ const TECH_ACTIVITY = {"ticker": "TECH", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/tech/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const TECH_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 13, nTargets: 11, mean: 69.18, median: 73,
-  low: 50, high: 73, strongBuy: 0, buy: 0, hold: 12, sell: 0, strongSell: 1 };
+const TECH_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 7, nTargets: 11, mean: 69.18, median: 73,
+  low: 50, high: 73, strongBuy: 0, buy: 0, hold: 6, sell: 0, strongSell: 1 };
 (function(){
   const A = TECH_ANALYST, last = (typeof TECH_DAILY !== 'undefined' && TECH_DAILY.length) ? TECH_DAILY[TECH_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

@@ -7,8 +7,8 @@ REV_TAG = ('NoninterestIncome', 'InterestIncomeExpenseNet')   # GAAP 총수익 =
 PB = ['PNC', 'USB', 'FITB', 'KEY', 'RF', 'CFG']   # 비교 차트에 그릴 은행 6곳(값이 없으면 빠진다)
 COLOR = '#3f8f2f'
 BV_NOTE = "회사 TBVPS($9.47, 2026-09-30)는 영업권·무형자산 $10,393M을 빼고 무형자산 이연법인세 $182M을 더한다 — 우리 값은 이연법인세를 더하지 않아 약 1% 작다(2026-09 기준 — 2022~2025년 10-Q 분기는 무형자산에 MSR이 섞여 더 작다, 뉴스 2026-02-01 참고). 주식 수는 기말 유통주식 2,015백만 주(회사 발표와 같음)"   # Q3 2026 보충표(ex99.2) 유형자본 계산표 대조 2026-11-28
-ANALYST = {'rating': 'Buy', 'n': 21, 'nt': 18, 'mean': 18.81, 'median': 19, 'low': 18, 'high': 21, 'sb': 11, 'b': 3, 'h': 7, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-11-28'
+ANALYST = {'rating': 'Buy', 'n': 21, 'nt': 18, 'mean': 18.64, 'median': 18.5, 'low': 16, 'high': 21, 'sb': 11, 'b': 3, 'h': 7, 's': 0, 'ss': 0}
+ANALYST_ASOF = '2026-12-05'
 # 손 뉴스(bank_fill이 자동 실적 항목과 합친다 — 같은 발표의 자동 항목은 빠진다, 2026-11-28)
 NEWS = [
     ('neutral', '2026년 2월 1일 — Cadence Bank 인수 완료 · ROE·판정 해석 주의', '2026-02-02',

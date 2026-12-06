@@ -1105,8 +1105,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 66.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 33.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-28</span></span>
-        <span class="op-val"><span data-an="mean">$18.81</span> <span class="op-sub op-up" data-an="upside">+31.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
+        <span class="op-val"><span data-an="mean">$18.64</span> <span class="op-sub op-up" data-an="upside">+30.3%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -2170,8 +2170,8 @@ const HBAN_ACTIVITY = {"ticker": "HBAN", "status": "na", "reason": "은행이라
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/hban/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const HBAN_ANALYST = { asOf: '2026-11-28', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 18, mean: 18.81, median: 19,
-  low: 18, high: 21, strongBuy: 11, buy: 3, hold: 7, sell: 0, strongSell: 0 };
+const HBAN_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 18, mean: 18.64, median: 18.5,
+  low: 16, high: 21, strongBuy: 11, buy: 3, hold: 7, sell: 0, strongSell: 0 };
 (function(){
   const A = HBAN_ANALYST, last = (typeof HBAN_DAILY !== 'undefined' && HBAN_DAILY.length) ? HBAN_DAILY[HBAN_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

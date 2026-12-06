@@ -972,7 +972,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">결제 처리 6곳 PER 비교 (점수는 S&amp;P500 결제·거래소·금융 데이터 기준) · 11/27 종가(CPAY 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">결제 처리 6곳 PER 비교 (점수는 S&amp;P500 결제·거래소·금융 데이터 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1067,7 +1067,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 81.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 18.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$492.25</span> <span class="op-sub op-up" data-an="upside">+5.7%</span></span>
       </div>
       <div class="op-cell">
@@ -1272,34 +1272,34 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '결제 처리 6곳 PER 비교 (점수는 S&P500 결제·거래소·금융 데이터 기준) · 11/27 종가(CPAY 막대는 12/4)',
-    unit: 'PER', max: 155, cpayValue: null,
+    title: '결제 처리 6곳 PER 비교 (점수는 S&P500 결제·거래소·금융 데이터 기준) · 12/4 종가',
+    unit: 'PER', max: 150, cpayValue: null,
     peers: [
-      { name:'FISV', value:13.1, status:'reference' },
-      { name:'FIS', value:4.2, status:'reference' },
-      { name:'GPN', value:132.9, status:'reference' },
-      { name:'PYPL', value:11.3, status:'reference' },
-      { name:'V', value:34.9, status:'reference' },
+      { name:'FISV', value:11.5, status:'reference' },
+      { name:'FIS', value:3.9, status:'reference' },
+      { name:'GPN', value:129.6, status:'reference' },
+      { name:'PYPL', value:11.0, status:'reference' },
+      { name:'V', value:35.0, status:'reference' },
       { name:'MA', value:34.9, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 11/27 종가(CPAY 막대는 12/4)',
+    title: 'PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 100, cpayValue: null,
     peers: [
-      { name:'FISV', value:1.6, status:'reference' },
-      { name:'FIS', value:0.9, status:'reference' },
+      { name:'FISV', value:1.4, status:'reference' },
+      { name:'FIS', value:0.8, status:'reference' },
       { name:'GPN', value:1.1, status:'reference' },
       { name:'PYPL', value:2.5, status:'reference' },
-      { name:'V', value:22.2, status:'reference' },
-      { name:'MA', value:86.5, status:'reference' }
+      { name:'V', value:22.3, status:'reference' },
+      { name:'MA', value:86.7, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(CPAY 막대는 12/4)',
+    title: 'PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 25, cpayValue: null,
     peers: [
-      { name:'FISV', value:1.6, status:'reference' },
+      { name:'FISV', value:1.4, status:'reference' },
       { name:'FIS', value:1.1, status:'reference' },
       { name:'GPN', value:2.2, status:'reference' },
       { name:'PYPL', value:1.4, status:'reference' },
@@ -1308,25 +1308,25 @@ const MULTIPLE_DATA = {
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (GPN 적자) · 11/27 종가(CPAY 막대는 12/4)',
+    title: 'PCR(FCF) 비교 (GPN 적자) · 12/4 종가',
     unit: 'PCR(FCF)', max: 45, cpayValue: null,
     peers: [
-      { name:'FISV', value:10.4, status:'reference' },
-      { name:'FIS', value:5.2, status:'reference' },
-      { name:'PYPL', value:7.8, status:'reference' },
-      { name:'V', value:36.4, status:'reference' },
-      { name:'MA', value:36.3, status:'reference' }
+      { name:'FISV', value:9.1, status:'reference' },
+      { name:'FIS', value:4.9, status:'reference' },
+      { name:'PYPL', value:7.6, status:'reference' },
+      { name:'V', value:36.5, status:'reference' },
+      { name:'MA', value:36.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(CPAY 막대는 12/4)',
-    unit: 'EV/EBITDA', max: 1035, cpayValue: null,
+    title: 'EV/EBITDA 비교 · 12/4 종가',
+    unit: 'EV/EBITDA', max: 965, cpayValue: null,
     peers: [
-      { name:'FISV', value:897.8, status:'reference' },
-      { name:'FIS', value:7.6, status:'reference' },
-      { name:'GPN', value:11.7, status:'reference' },
-      { name:'PYPL', value:7.7, status:'reference' },
-      { name:'V', value:27.4, status:'reference' },
+      { name:'FISV', value:837.5, status:'reference' },
+      { name:'FIS', value:7.4, status:'reference' },
+      { name:'GPN', value:11.5, status:'reference' },
+      { name:'PYPL', value:7.5, status:'reference' },
+      { name:'V', value:27.5, status:'reference' },
       { name:'MA', value:26.6, status:'reference' }
     ]
   }
@@ -1780,7 +1780,7 @@ const CPAY_FUNDAMENTAL = {"ticker": "CPAY", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py CPAY --self v2/CPAY_multiples.json --card
 /* VALUATION:BEGIN */
-const CPAY_VALUATION = {"peer": {"score": 54.3, "sector": "Financials (S&P500 18종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 62.5, "rank": 7, "peers": 16}, {"metric": "pbr", "score": 18.8, "rank": 14, "peers": 16}, {"metric": "psr", "score": 52.9, "rank": 9, "peers": 17}, {"metric": "pcr", "score": 56.2, "rank": 8, "peers": 16}, {"metric": "evebitda", "score": 81.2, "rank": 4, "peers": 16}]}, "self": {"score": 11.3, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 5.5, "percentile": 94.5, "current": 25.6263, "min": 14.09, "median": 21.6, "max": 27.79, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 0.1, "percentile": 99.9, "current": 9.035, "min": 4.58, "median": 6.32, "max": 9.03, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 28.6, "percentile": 71.4, "current": 5.6955, "min": 3.83, "median": 5.34, "max": 7.72, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 9.7, "percentile": 90.3, "current": 22.3427, "min": 8.93, "median": 16.71, "max": 28.16, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 12.7, "percentile": 87.3, "current": 13.884, "min": 7.77, "median": 12.74, "max": 15.78, "days": 1255, "currentNote": null}]}};
+const CPAY_VALUATION = {"peer": {"score": 54.3, "sector": "Financials (S&P500 18종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 62.5, "rank": 7, "peers": 16}, {"metric": "pbr", "score": 18.8, "rank": 14, "peers": 16}, {"metric": "psr", "score": 52.9, "rank": 9, "peers": 17}, {"metric": "pcr", "score": 56.2, "rank": 8, "peers": 16}, {"metric": "evebitda", "score": 81.2, "rank": 4, "peers": 16}]}, "self": {"score": 11.3, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 5.5, "percentile": 94.5, "current": 25.6263, "min": 14.09, "median": 21.6, "max": 27.79, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 0.1, "percentile": 99.9, "current": 9.035, "min": 4.58, "median": 6.32, "max": 9.03, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 28.6, "percentile": 71.4, "current": 5.6955, "min": 3.83, "median": 5.34, "max": 7.72, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 9.7, "percentile": 90.3, "current": 22.3427, "min": 8.93, "median": 16.71, "max": 28.16, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 12.7, "percentile": 87.3, "current": 13.884, "min": 7.77, "median": 12.74, "max": 15.78, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2068,7 +2068,7 @@ const CPAY_ACTIVITY = {"ticker": "CPAY", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/cpay/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CPAY_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 16, nTargets: 12, mean: 492.25, median: 500,
+const CPAY_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 16, nTargets: 12, mean: 492.25, median: 500,
   low: 406, high: 550, strongBuy: 8, buy: 5, hold: 3, sell: 0, strongSell: 0 };
 (function(){
   const A = CPAY_ANALYST, last = (typeof CPAY_DAILY !== 'undefined' && CPAY_DAILY.length) ? CPAY_DAILY[CPAY_DAILY.length - 1] : null;

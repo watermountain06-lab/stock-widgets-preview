@@ -7,6 +7,6 @@ PB = ['PNC', 'USB', 'MTB', 'RF', 'KEY', 'HBAN']   # 비교 차트에 그릴 은�
 COLOR = '#008555'
 BV_NOTE = "회사 TBVPS($35.78, 2026-09-30)는 영업권·무형자산 관련 이연법인세 $438M을 더해 우리 값보다 약 3% 크다. 회사 BVPS $54.49는 우리 값과 같다"   # Q3 2026 보도자료 TBVPS 계산표 대조 2026-11-28
 ANALYST = {'rating': 'Strong Buy', 'n': 20, 'nt': 18, 'mean': 77.58, 'median': 77, 'low': 65, 'high': 90, 'sb': 13, 'b': 5, 'h': 2, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-11-29'
+ANALYST_ASOF = '2026-12-05'
 NEWS = []   # 손 뉴스 없음 — 실적 보도자료 8-K는 news_auto.py가 넣는다
 NEWS_DAYS = 400

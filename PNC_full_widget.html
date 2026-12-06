@@ -1099,8 +1099,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 69.6%; background: var(--green);"></div><div data-an-bar="hold" style="width: 30.4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
-        <span class="op-val"><span data-an="mean">$267.40</span> <span class="op-sub op-up" data-an="upside">+25.6%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
+        <span class="op-val"><span data-an="mean">$265.35</span> <span class="op-sub op-up" data-an="upside">+24.7%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -2164,8 +2164,8 @@ const PNC_ACTIVITY = {"ticker": "PNC", "status": "na", "reason": "은행이라 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/pnc/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const PNC_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 23, nTargets: 20, mean: 267.4, median: 270,
-  low: 238, high: 305, strongBuy: 11, buy: 5, hold: 7, sell: 0, strongSell: 0 };
+const PNC_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 23, nTargets: 20, mean: 265.35, median: 269,
+  low: 238, high: 285, strongBuy: 11, buy: 5, hold: 7, sell: 0, strongSell: 0 };
 (function(){
   const A = PNC_ANALYST, last = (typeof PNC_DAILY !== 'undefined' && PNC_DAILY.length) ? PNC_DAILY[PNC_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

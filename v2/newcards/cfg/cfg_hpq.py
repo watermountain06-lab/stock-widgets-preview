@@ -62,8 +62,8 @@ NEWS = [
     ('neutral', '2025년 11월 25일 장 마감 뒤 — 2025 회계연도 실적', '2025-11-26',
      '4분기 GAAP 희석 EPS $0.84 · 조정 EPS $0.93 · 분기 배당 $0.30으로 인상 · 2028 회계연도까지 연 약 $1B 비용 절감 계획(구조조정 비용 약 $650M) — 다음 거래일 주가 −1.4%', 'q4', 'HP 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Hold', 'n': 18, 'nt': 15, 'mean': 27.29, 'median': 29, 'low': 20, 'high': 34, 'sb': 1, 'b': 0, 'h': 11, 's': 2, 'ss': 4}
-ANALYST_ASOF = '2026-11-29'
+ANALYST = {'rating': 'Sell', 'n': 18, 'nt': 15, 'mean': 27.56, 'median': 29, 'low': 20, 'high': 38, 'sb': 1, 'b': 0, 'h': 10, 's': 3, 'ss': 4}
+ANALYST_ASOF = '2026-12-05'
 
 AUTO = True
 SEG_MAP = {

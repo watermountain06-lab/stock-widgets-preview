@@ -972,7 +972,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">정부 IT·방산 6곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 11/27 종가(LDOS 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">정부 IT·방산 6곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1080,7 +1080,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 35.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 64.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
         <span class="op-val"><span data-an="mean">$147.83</span> <span class="op-sub op-up" data-an="upside">+5.1%</span></span>
       </div>
       <div class="op-cell">
@@ -1285,62 +1285,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '정부 IT·방산 6곳 PER 비교 (점수는 S&P500 산업재 기준) · 11/27 종가(LDOS 막대는 12/4)',
+    title: '정부 IT·방산 6곳 PER 비교 (점수는 S&P500 산업재 기준) · 12/4 종가',
     unit: 'PER', max: 55, ldosValue: null,
     peers: [
-      { name:'GD', value:21.4, status:'reference' },
-      { name:'NOC', value:17.7, status:'reference' },
-      { name:'LHX', value:24.8, status:'reference' },
-      { name:'J', value:43.5, status:'reference' },
-      { name:'HII', value:16.4, status:'reference' },
-      { name:'TDG', value:33.1, status:'reference' }
+      { name:'GD', value:23.0, status:'reference' },
+      { name:'NOC', value:18.7, status:'reference' },
+      { name:'LHX', value:25.2, status:'reference' },
+      { name:'J', value:46.1, status:'reference' },
+      { name:'HII', value:18.8, status:'reference' },
+      { name:'TDG', value:36.9, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (TDG 값 없음) · 11/27 종가(LDOS 막대는 12/4)',
+    title: 'PBR 비교 (TDG 값 없음) · 12/4 종가',
     unit: 'PBR', max: 10, ldosValue: null,
     peers: [
-      { name:'GD', value:3.6, status:'reference' },
-      { name:'NOC', value:4.3, status:'reference' },
+      { name:'GD', value:3.7, status:'reference' },
+      { name:'NOC', value:4.5, status:'reference' },
       { name:'LHX', value:2.5, status:'reference' },
-      { name:'J', value:5.1, status:'reference' },
-      { name:'HII', value:2.2, status:'reference' }
+      { name:'J', value:5.4, status:'reference' },
+      { name:'HII', value:2.3, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 11/27 종가(LDOS 막대는 12/4)',
+    title: 'PSR 비교 · 12/4 종가',
     unit: 'PSR(TTM)', max: 10, ldosValue: null,
     peers: [
-      { name:'GD', value:1.7, status:'reference' },
-      { name:'NOC', value:1.8, status:'reference' },
-      { name:'LHX', value:2.1, status:'reference' },
+      { name:'GD', value:1.8, status:'reference' },
+      { name:'NOC', value:1.9, status:'reference' },
+      { name:'LHX', value:2.2, status:'reference' },
       { name:'J', value:1.1, status:'reference' },
       { name:'HII', value:0.9, status:'reference' },
-      { name:'TDG', value:6.1, status:'reference' }
+      { name:'TDG', value:6.3, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 11/27 종가(LDOS 막대는 12/4)',
+    title: 'PCR(FCF) 비교 · 12/4 종가',
     unit: 'PCR(FCF)', max: 45, ldosValue: null,
     peers: [
-      { name:'GD', value:17.0, status:'reference' },
-      { name:'NOC', value:20.8, status:'reference' },
-      { name:'LHX', value:13.6, status:'reference' },
-      { name:'J', value:32.2, status:'reference' },
-      { name:'HII', value:36.7, status:'reference' },
-      { name:'TDG', value:33.5, status:'reference' }
+      { name:'GD', value:17.6, status:'reference' },
+      { name:'NOC', value:21.8, status:'reference' },
+      { name:'LHX', value:13.8, status:'reference' },
+      { name:'J', value:34.2, status:'reference' },
+      { name:'HII', value:38.0, status:'reference' },
+      { name:'TDG', value:34.7, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 11/27 종가(LDOS 막대는 12/4)',
+    title: 'EV/EBITDA 비교 · 12/4 종가',
     unit: 'EV/EBITDA', max: 30, ldosValue: null,
     peers: [
-      { name:'GD', value:15.0, status:'reference' },
-      { name:'NOC', value:14.8, status:'reference' },
-      { name:'LHX', value:15.3, status:'reference' },
-      { name:'J', value:22.4, status:'reference' },
-      { name:'HII', value:13.0, status:'reference' },
-      { name:'TDG', value:18.4, status:'reference' }
+      { name:'GD', value:15.6, status:'reference' },
+      { name:'NOC', value:15.4, status:'reference' },
+      { name:'LHX', value:15.5, status:'reference' },
+      { name:'J', value:23.6, status:'reference' },
+      { name:'HII', value:13.4, status:'reference' },
+      { name:'TDG', value:18.8, status:'reference' }
     ]
   }
 };
@@ -1796,7 +1796,7 @@ const LDOS_FUNDAMENTAL = {"ticker": "LDOS", "basis": "quarter", "asOf": "2026-10
 //
 // 갱신: python3 v2/build_peer_score.py LDOS --self v2/LDOS_multiples.json --card
 /* VALUATION:BEGIN */
-const LDOS_VALUATION = {"peer": {"score": 92.0, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 97.3, "rank": 3, "peers": 75}, {"metric": "pbr", "score": 78.4, "rank": 17, "peers": 74}, {"metric": "psr", "score": 89.7, "rank": 9, "peers": 78}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 76}, {"metric": "evebitda", "score": 94.7, "rank": 5, "peers": 76}]}, "self": {"score": 79.8, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 90.3, "percentile": 9.7, "current": 12.5823, "min": 9.16, "median": 18.16, "max": 108.08, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 65.8, "percentile": 34.2, "current": 3.3181, "min": 2.39, "median": 3.59, "max": 5.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 64.6, "percentile": 35.4, "current": 0.9644, "min": 0.72, "median": 1.03, "max": 1.65, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 88.8, "percentile": 11.2, "current": 8.7601, "min": 6.59, "median": 16.57, "max": 21.39, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 89.4, "percentile": 10.6, "current": 9.6135, "min": 7.78, "median": 12.05, "max": 23.04, "days": 1255, "currentNote": null}]}};
+const LDOS_VALUATION = {"peer": {"score": 92.0, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 97.3, "rank": 3, "peers": 75}, {"metric": "pbr", "score": 78.4, "rank": 17, "peers": 74}, {"metric": "psr", "score": 89.7, "rank": 9, "peers": 78}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 76}, {"metric": "evebitda", "score": 94.7, "rank": 5, "peers": 76}]}, "self": {"score": 79.8, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 90.3, "percentile": 9.7, "current": 12.5823, "min": 9.16, "median": 18.16, "max": 108.08, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 65.8, "percentile": 34.2, "current": 3.3181, "min": 2.39, "median": 3.59, "max": 5.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 64.6, "percentile": 35.4, "current": 0.9644, "min": 0.72, "median": 1.03, "max": 1.65, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 88.8, "percentile": 11.2, "current": 8.7601, "min": 6.59, "median": 16.57, "max": 21.39, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 89.4, "percentile": 10.6, "current": 9.6135, "min": 7.78, "median": 12.05, "max": 23.04, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2085,7 +2085,7 @@ const LDOS_ACTIVITY = {"ticker": "LDOS", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ldos/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const LDOS_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 17, nTargets: 12, mean: 147.83, median: 146,
+const LDOS_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 17, nTargets: 12, mean: 147.83, median: 146,
   low: 122, high: 170, strongBuy: 4, buy: 2, hold: 11, sell: 0, strongSell: 0 };
 (function(){
   const A = LDOS_ANALYST, last = (typeof LDOS_DAILY !== 'undefined' && LDOS_DAILY.length) ? LDOS_DAILY[LDOS_DAILY.length - 1] : null;

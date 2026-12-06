@@ -971,7 +971,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">손해보험 6곳 PER 비교 (점수는 S&amp;P500 보험사 기준) · 11/27 종가(PGR 막대는 12/4)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">손해보험 6곳 PER 비교 (점수는 S&amp;P500 보험사 기준) · 12/4 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1095,8 +1095,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 32%; background: var(--green);"></div><div data-an-bar="hold" style="width: 60%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 8%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-11-29</span></span>
-        <span class="op-val"><span data-an="mean">$233.53</span> <span class="op-sub op-up" data-an="upside">+1.9%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
+        <span class="op-val"><span data-an="mean">$231.53</span> <span class="op-sub op-up" data-an="upside">+1.0%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1300,50 +1300,50 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '손해보험 6곳 PER 비교 (점수는 S&P500 보험사 기준) · 11/27 종가(PGR 막대는 12/4)',
+    title: '손해보험 6곳 PER 비교 (점수는 S&P500 보험사 기준) · 12/4 종가',
     unit: 'PER', max: 20, pgrValue: null,
     peers: [
       { name:'TRV', value:10.7, status:'reference' },
       { name:'CB', value:13.4, status:'reference' },
-      { name:'ALL', value:6.2, status:'reference' },
-      { name:'AIG', value:13.4, status:'reference' },
-      { name:'HIG', value:9.2, status:'reference' },
-      { name:'WRB', value:16.8, status:'reference' }
+      { name:'ALL', value:5.3, status:'reference' },
+      { name:'AIG', value:13.1, status:'reference' },
+      { name:'HIG', value:8.9, status:'reference' },
+      { name:'WRB', value:16.3, status:'reference' }
     ]
   },
   pbr: {
-    title: '손해보험 PBR 비교 · 11/27 종가(PGR 막대는 12/4)',
+    title: '손해보험 PBR 비교 · 12/4 종가',
     unit: 'PBR', max: 5, pgrValue: null,
     peers: [
       { name:'TRV', value:2.9, status:'reference' },
       { name:'CB', value:2.0, status:'reference' },
       { name:'ALL', value:2.2, status:'reference' },
       { name:'AIG', value:1.1, status:'reference' },
-      { name:'HIG', value:2.0, status:'reference' },
-      { name:'WRB', value:3.1, status:'reference' }
+      { name:'HIG', value:1.9, status:'reference' },
+      { name:'WRB', value:3.0, status:'reference' }
     ]
   },
   psr: {
-    title: '손해보험 PSR 비교 (HIG 값 없음) · 11/27 종가(PGR 막대는 12/4)',
+    title: '손해보험 PSR 비교 (HIG 값 없음) · 12/4 종가',
     unit: 'PSR(TTM)', max: 5, pgrValue: null,
     peers: [
       { name:'TRV', value:1.7, status:'reference' },
-      { name:'CB', value:2.4, status:'reference' },
-      { name:'ALL', value:1.0, status:'reference' },
+      { name:'CB', value:2.3, status:'reference' },
+      { name:'ALL', value:0.9, status:'reference' },
       { name:'AIG', value:1.5, status:'reference' },
-      { name:'WRB', value:2.0, status:'reference' }
+      { name:'WRB', value:1.9, status:'reference' }
     ]
   },
   pcr: {
-    title: '손해보험 PCR(FCF) 비교 (TRV 값 없음·CB 값 없음·AIG 값 없음·WRB 값 없음) · 11/27 종가(PGR 막대는 12/4)',
+    title: '손해보험 PCR(FCF) 비교 (TRV 값 없음·CB 값 없음·AIG 값 없음·WRB 값 없음) · 12/4 종가',
     unit: 'PCR(FCF)', max: 15, pgrValue: null,
     peers: [
-      { name:'ALL', value:5.3, status:'reference' },
-      { name:'HIG', value:6.4, status:'reference' }
+      { name:'ALL', value:5.2, status:'reference' },
+      { name:'HIG', value:6.1, status:'reference' }
     ]
   },
   evebitda: {
-    title: '손해보험 EV/EBITDA 비교 (TRV 값 없음·CB 값 없음·ALL 값 없음·AIG 값 없음·HIG 값 없음·WRB 값 없음) · 11/27 종가(PGR 막대는 12/4)',
+    title: '손해보험 EV/EBITDA 비교 (TRV 값 없음·CB 값 없음·ALL 값 없음·AIG 값 없음·HIG 값 없음·WRB 값 없음) · 12/4 종가',
     unit: 'EV/EBITDA', max: 5, pgrValue: null,
     peers: [
 
@@ -1799,7 +1799,7 @@ const PGR_FUNDAMENTAL = {"ticker": "PGR", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py PGR --self v2/PGR_multiples.json --card
 /* VALUATION:BEGIN */
-const PGR_VALUATION = {"peer": {"score": 38.3, "sector": "Financials (S&P500 16종목)", "asOf": ["2026-11-27", "2026-11-27"], "priceSession": null, "metrics": [{"metric": "per", "score": 53.3, "rank": 8, "peers": 15}, {"metric": "pbr", "score": 0.0, "rank": 16, "peers": 15}, {"metric": "psr", "score": 61.5, "rank": 6, "peers": 13}]}, "self": {"score": 74.5, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 84.0, "percentile": 16.0, "current": 11.5446, "min": 9.68, "median": 20.44, "max": 126.27, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 76.4, "percentile": 23.6, "current": 3.85, "min": 3.08, "median": 4.83, "max": 6.67, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 68.0, "percentile": 32.0, "current": 1.4473, "min": 1.19, "median": 1.56, "max": 2.29, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 69.4, "percentile": 30.6, "current": 8.7209, "min": 6.45, "median": 10.16, "max": 13.74, "days": 1255, "currentNote": null}]}};
+const PGR_VALUATION = {"peer": {"score": 38.3, "sector": "Financials (S&P500 16종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 53.3, "rank": 8, "peers": 15}, {"metric": "pbr", "score": 0.0, "rank": 16, "peers": 15}, {"metric": "psr", "score": 61.5, "rank": 6, "peers": 13}]}, "self": {"score": 74.5, "window": ["2021-12-06", "2026-12-04"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 84.0, "percentile": 16.0, "current": 11.5446, "min": 9.68, "median": 20.44, "max": 126.27, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 76.4, "percentile": 23.6, "current": 3.85, "min": 3.08, "median": 4.83, "max": 6.67, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 68.0, "percentile": 32.0, "current": 1.4473, "min": 1.19, "median": 1.56, "max": 2.29, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 69.4, "percentile": 30.6, "current": 8.7209, "min": 6.45, "median": 10.16, "max": 13.74, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2097,7 +2097,7 @@ const PGR_ACTIVITY = {"ticker": "PGR", "status": "N/A", "reason": "보험사라 
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/pgr/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const PGR_ANALYST = { asOf: '2026-11-29', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 25, nTargets: 19, mean: 233.53, median: 235,
+const PGR_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 25, nTargets: 19, mean: 231.53, median: 232,
   low: 194, high: 265, strongBuy: 4, buy: 4, hold: 15, sell: 1, strongSell: 1 };
 (function(){
   const A = PGR_ANALYST, last = (typeof PGR_DAILY !== 'undefined' && PGR_DAILY.length) ? PGR_DAILY[PGR_DAILY.length - 1] : null;
