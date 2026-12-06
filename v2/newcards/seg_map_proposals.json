@@ -4438,5 +4438,35 @@
     "#c9a27e"
    ]
   }
+ },
+ "MDT": {
+  "concepts": [
+   "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  ],
+  "axis": "us-gaap:StatementBusinessSegmentsAxis",
+  "extra": {
+   "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember"
+  },
+  "members": {
+   "mdt:CardiovascularMember": [
+    "심혈관(Cardiovascular)",
+    "#1f4e9c"
+   ],
+   "mdt:NeuroscienceGroupMember": [
+    "신경과학(Neuroscience)",
+    "#5f8fd6"
+   ],
+   "mdt:MedicalSurgicalMember": [
+    "외과(Medical Surgical)",
+    "#7a9cc6"
+   ],
+   "mdt:OtherOperatingSegmentsIncludingDiabetesMember": [
+    "기타(당뇨 사업 포함)",
+    "#b8c4d6"
+   ]
+  },
+  "ignore_candidates": [
+   "us-gaap:ReportableSegmentAggregationBeforeOtherOperatingSegmentMember"
+  ]
  }
 }
