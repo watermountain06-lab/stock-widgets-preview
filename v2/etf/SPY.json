@@ -2,35 +2,30 @@
  "etf": "SPY",
  "name": "SPDR S&P 500 ETF Trust",
  "status": "held",
- "reason": "file_date",
- "reasonText": "보유 파일 날짜",
+ "reason": "code_sig",
+ "reasonText": "카드 판정 코드 변경 — 승인 필요",
  "reasons": [
-  {
-   "key": "file_date",
-   "text": "보유 파일 날짜",
-   "detail": "보유 파일 기준일 2026-12-03 ≠ 허용 ['2026-12-04'] (P=2026-12-04, 규칙 same)"
-  },
   {
    "key": "code_sig",
    "text": "카드 판정 코드 변경 — 승인 필요",
-   "detail": "승인 목록에 없는 판정 코드 해시 392장: A, AAPL, ABBV, ABT, ACGL, ACN, ADBE, ADI"
+   "detail": "승인 목록에 없는 판정 코드 해시 400장: A, AAPL, ABBV, ABNB, ABT, ACGL, ACN, ADBE"
   }
  ],
- "detail": "보유 파일 기준일 2026-12-03 ≠ 허용 ['2026-12-04'] (P=2026-12-04, 규칙 same)",
+ "detail": "승인 목록에 없는 판정 코드 해시 400장: A, AAPL, ABBV, ABNB, ABT, ACGL, ACN, ADBE",
  "verdict": null,
  "nbar": null,
- "coverage": 0.8925761489240822,
+ "coverage": 0.8933198972193627,
  "range": null,
  "edgeNear": false,
  "bar": {
-  "저평가": 0.0024701513644501947,
-  "적정~저평가": 0.09266922607444168,
-  "적정": 0.027242489374290146,
-  "적정~고평가": 0.3860581219327108,
-  "고평가": 0.38413616017818925,
-  "카드 없음": 0.0574805636989931,
-  "판정 보류": 0.04947111491665792,
-  "그 밖 제외": 0.00047217246026682935,
+  "저평가": 0.0025042977574983283,
+  "적정~저평가": 0.0891016537615052,
+  "적정": 0.028856762066638387,
+  "적정~고평가": 0.3867799779256776,
+  "고평가": 0.38607720570804316,
+  "카드 없음": 0.04986239867158245,
+  "판정 보류": 0.055389130288601325,
+  "그 밖 제외": 0.0014285738204535892,
   "분류 안 됨": 0
  },
  "top10": [
@@ -40,7 +35,7 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.07930922455229428,
+   "weight": 0.08025992385785453,
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
@@ -52,7 +47,7 @@
    "lines": [
     "NVDA"
    ],
-   "weight": 0.057090062307998554,
+   "weight": 0.05341297443478576,
    "card": "NVDA",
    "verdict": "적정~저평가",
    "n": 2.0,
@@ -64,7 +59,7 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.054344432732722,
+   "weight": 0.0531315086273521,
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -77,7 +72,7 @@
     "GOOGL",
     "GOOG"
    ],
-   "weight": 0.04825195341418853,
+   "weight": 0.0478890901601232,
    "card": "GOOGL",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -89,7 +84,7 @@
    "lines": [
     "AMZN"
    ],
-   "weight": 0.039799233324490896,
+   "weight": 0.03972553905579702,
    "card": "AMZN",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -101,7 +96,7 @@
    "lines": [
     "AVGO"
    ],
-   "weight": 0.02564907648736731,
+   "weight": 0.02399506535517944,
    "card": "AVGO",
    "verdict": "고평가",
    "n": -3.0,
@@ -113,7 +108,7 @@
    "lines": [
     "META"
    ],
-   "weight": 0.021683082448002034,
+   "weight": 0.021941710430435652,
    "card": "META",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -125,7 +120,7 @@
    "lines": [
     "TSLA"
    ],
-   "weight": 0.018757810604239,
+   "weight": 0.01840407804392954,
    "card": "TSLA",
    "verdict": "고평가",
    "n": -4.0,
@@ -137,7 +132,7 @@
    "lines": [
     "LLY"
    ],
-   "weight": 0.017439735582620276,
+   "weight": 0.018120185979980996,
    "card": "LLY",
    "verdict": "고평가",
    "n": -3.0,
@@ -149,7 +144,7 @@
    "lines": [
     "BRK.B"
    ],
-   "weight": 0.01676445307760989,
+   "weight": 0.017235314187636235,
    "card": "BRKB",
    "verdict": "판정 보류",
    "n": null,
@@ -162,13 +157,13 @@
   "lines": 505,
   "nonEquity": 2,
   "companies": 500,
-  "cardsMatched": 404,
-  "cardsUsed": 332,
+  "cardsMatched": 412,
+  "cardsUsed": 334,
   "cardsExcluded": {
    "추출 오류": 0,
    "규칙 불일치": 1,
-   "날짜 불일치": 0,
-   "판정 보류": 71
+   "날짜 불일치": 1,
+   "판정 보류": 76
   }
  },
  "cards": [
@@ -192,6 +187,15 @@
    "n": -4.0,
    "date": "2026-12-04",
    "excluded": []
+  },
+  {
+   "card": "ABNB",
+   "verdict": "판정 보류",
+   "n": null,
+   "date": "2026-12-04",
+   "excluded": [
+    "판정 보류"
+   ]
   },
   {
    "card": "ABT",
@@ -398,6 +402,15 @@
    "excluded": []
   },
   {
+   "card": "APP",
+   "verdict": "판정 보류",
+   "n": null,
+   "date": "2026-12-04",
+   "excluded": [
+    "판정 보류"
+   ]
+  },
+  {
    "card": "APTV",
    "verdict": "판정 보류",
    "n": null,
@@ -497,6 +510,16 @@
    "n": -1.0,
    "date": "2026-12-04",
    "excluded": []
+  },
+  {
+   "card": "BDX",
+   "verdict": "판정 보류",
+   "n": null,
+   "date": "2026-11-27",
+   "excluded": [
+    "날짜 불일치",
+    "판정 보류"
+   ]
   },
   {
    "card": "BE",
@@ -1204,6 +1227,15 @@
    "excluded": []
   },
   {
+   "card": "EW",
+   "verdict": "판정 보류",
+   "n": null,
+   "date": "2026-12-04",
+   "excluded": [
+    "판정 보류"
+   ]
+  },
+  {
    "card": "EXC",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -1694,6 +1726,15 @@
    ]
   },
   {
+   "card": "J",
+   "verdict": "판정 보류",
+   "n": null,
+   "date": "2026-12-04",
+   "excluded": [
+    "판정 보류"
+   ]
+  },
+  {
    "card": "JBHT",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -1970,6 +2011,13 @@
    "excluded": []
   },
   {
+   "card": "MDT",
+   "verdict": "적정",
+   "n": 0.0,
+   "date": "2026-12-04",
+   "excluded": []
+  },
+  {
    "card": "META",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -2237,6 +2285,13 @@
    "excluded": []
   },
   {
+   "card": "OKTA",
+   "verdict": "고평가",
+   "n": -3.0,
+   "date": "2026-12-04",
+   "excluded": []
+  },
+  {
    "card": "OMC",
    "verdict": "판정 보류",
    "n": null,
@@ -2265,6 +2320,15 @@
    "n": 0.0,
    "date": "2026-12-04",
    "excluded": []
+  },
+  {
+   "card": "OXY",
+   "verdict": "판정 보류",
+   "n": null,
+   "date": "2026-12-04",
+   "excluded": [
+    "판정 보류"
+   ]
   },
   {
    "card": "P",
@@ -3145,7 +3209,7 @@
    "excluded": []
   }
  ],
- "S": "2026-12-03",
+ "S": "2026-12-04",
  "builtFor": "2026-12-04",
  "expense": {
   "pct": 0.0945,
@@ -3156,10 +3220,10 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-06T01:08:49Z",
- "fetchedAt": "2026-12-06T01:08:50Z",
+ "runAt": "2026-12-08T03:51:03Z",
+ "fetchedAt": "2026-12-08T03:51:03Z",
  "inputHash": {
-  "xlsx": "9707a015f2c9a6353af89338e07a60483b1aea5cae3f50b3b39cead754b936a6",
+  "xlsx": "41799529d3ff296c29c6c66e2d9337f2ff8b86cc28f76a973bee789ee5261d70",
   "alias": "cd884e524b4f6045",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
@@ -3168,16 +3232,15 @@
  "evaluation": {
   "status": "held",
   "holds": [
-   "file_date",
    "code_sig"
   ],
-  "S": "2026-12-03"
+  "S": "2026-12-04"
  },
- "runId": "47591509516.1",
+ "runId": "47981960415.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "bad",
+  "file_date": "ok",
   "tools": "ok",
   "code_sig": "bad",
   "sig_err": "ok",
@@ -3203,12 +3266,15 @@
     "TFC"
    ],
    "42206c42fd9e": [
+    "ABNB",
     "ALB",
+    "APP",
     "APTV",
     "ARE",
     "AWK",
     "AXON",
     "BAX",
+    "BDX",
     "BG",
     "BXP",
     "CARR",
@@ -3225,6 +3291,7 @@
     "DOW",
     "EIX",
     "EL",
+    "EW",
     "F",
     "FANG",
     "FISV",
@@ -3238,6 +3305,7 @@
     "INVH",
     "IP",
     "IVZ",
+    "J",
     "KHC",
     "KMB",
     "LYB",
@@ -3247,6 +3315,7 @@
     "MOS",
     "NSC",
     "OMC",
+    "OXY",
     "PTC",
     "ROP",
     "RVTY",
@@ -3459,6 +3528,7 @@
     "MCK",
     "MCO",
     "MDLZ",
+    "MDT",
     "META",
     "MMM",
     "MNST",
@@ -3490,6 +3560,7 @@
     "O",
     "ODFL",
     "OKE",
+    "OKTA",
     "ORCL",
     "ORLY",
     "OTIS",

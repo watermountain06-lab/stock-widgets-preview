@@ -2,34 +2,29 @@
  "etf": "DIA",
  "name": "SPDR Dow Jones Industrial Average ETF Trust",
  "status": "held",
- "reason": "file_date",
- "reasonText": "보유 파일 날짜",
+ "reason": "code_sig",
+ "reasonText": "카드 판정 코드 변경 — 승인 필요",
  "reasons": [
-  {
-   "key": "file_date",
-   "text": "보유 파일 날짜",
-   "detail": "보유 파일 기준일 2026-12-03 ≠ 허용 ['2026-12-04'] (P=2026-12-04, 규칙 same)"
-  },
   {
    "key": "code_sig",
    "text": "카드 판정 코드 변경 — 승인 필요",
    "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX"
   }
  ],
- "detail": "보유 파일 기준일 2026-12-03 ≠ 허용 ['2026-12-04'] (P=2026-12-04, 규칙 same)",
+ "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX",
  "verdict": null,
  "nbar": null,
- "coverage": 0.9257004355775764,
+ "coverage": 0.9249859732353777,
  "range": null,
  "edgeNear": false,
  "bar": {
   "저평가": 0.0,
-  "적정~저평가": 0.021684550028742478,
-  "적정": 0.06341894172538864,
-  "적정~고평가": 0.4758517704115673,
-  "고평가": 0.36474517341187795,
-  "카드 없음": 0.027572750287985837,
-  "판정 보류": 0.04672681413443785,
+  "적정~저평가": 0.020327082984568395,
+  "적정": 0.06325581771988868,
+  "적정~고평가": 0.47269752803428705,
+  "고평가": 0.3687055444966336,
+  "카드 없음": 0.02725972821670313,
+  "판정 보류": 0.04775429854791918,
   "그 밖 제외": 0.0,
   "분류 안 됨": 0
  },
@@ -40,7 +35,7 @@
    "lines": [
     "GS"
    ],
-   "weight": 0.09789300248118275,
+   "weight": 0.09598413007280608,
    "card": "GS",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -52,7 +47,7 @@
    "lines": [
     "CAT"
    ],
-   "weight": 0.06925833948632881,
+   "weight": 0.06868691964712365,
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
@@ -64,7 +59,7 @@
    "lines": [
     "AMGN"
    ],
-   "weight": 0.05548010477137948,
+   "weight": 0.05684673079772403,
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
@@ -76,7 +71,7 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.054270632385798746,
+   "weight": 0.052706349782851734,
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -88,7 +83,7 @@
    "lines": [
     "V"
    ],
-   "weight": 0.04999738303991855,
+   "weight": 0.05047746120611415,
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
@@ -100,7 +95,7 @@
    "lines": [
     "TRV"
    ],
-   "weight": 0.04672681413443785,
+   "weight": 0.04775429854791918,
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
@@ -109,27 +104,27 @@
    ]
   },
   {
-   "company": "UNH",
-   "name": "UNITEDHEALTH GROUP INC",
-   "lines": [
-    "UNH"
-   ],
-   "weight": 0.04217123968084149,
-   "card": "UNH",
-   "verdict": "적정",
-   "n": 0.0,
-   "excluded": []
-  },
-  {
    "company": "SHW",
    "name": "SHERWIN WILLIAMS CO/THE",
    "lines": [
     "SHW"
    ],
-   "weight": 0.04188659016753995,
+   "weight": 0.042457892045465476,
    "card": "SHW",
    "verdict": "고평가",
    "n": -3.0,
+   "excluded": []
+  },
+  {
+   "company": "UNH",
+   "name": "UNITEDHEALTH GROUP INC",
+   "lines": [
+    "UNH"
+   ],
+   "weight": 0.042146338721791736,
+   "card": "UNH",
+   "verdict": "적정",
+   "n": 0.0,
    "excluded": []
   },
   {
@@ -138,7 +133,7 @@
    "lines": [
     "HD"
    ],
-   "weight": 0.041230155988454274,
+   "weight": 0.04178911523065309,
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -150,7 +145,7 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.04029835989941897,
+   "weight": 0.0405100999921107,
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
@@ -377,7 +372,7 @@
    "excluded": []
   }
  ],
- "S": "2026-12-03",
+ "S": "2026-12-04",
  "builtFor": "2026-12-04",
  "expense": {
   "pct": 0.16,
@@ -388,10 +383,10 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-06T01:08:57Z",
- "fetchedAt": "2026-12-06T01:08:57Z",
+ "runAt": "2026-12-08T03:51:08Z",
+ "fetchedAt": "2026-12-08T03:51:08Z",
  "inputHash": {
-  "xlsx": "fb21dbc73a0f7eae9b1304ef39b5b46e4e2cc5ea212ac825ede65fcec907b4da",
+  "xlsx": "05f52afb18200f636a1dfdd487ca559087abc10af461c163aeef459e9f9a8d3c",
   "alias": "cd884e524b4f6045",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
@@ -400,16 +395,15 @@
  "evaluation": {
   "status": "held",
   "holds": [
-   "file_date",
    "code_sig"
   ],
-  "S": "2026-12-03"
+  "S": "2026-12-04"
  },
- "runId": "47591509516.1",
+ "runId": "47981960415.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "bad",
+  "file_date": "ok",
   "tools": "ok",
   "code_sig": "bad",
   "sig_err": "ok",
