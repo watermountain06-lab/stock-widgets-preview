@@ -2,35 +2,30 @@
  "etf": "SPY",
  "name": "SPDR S&P 500 ETF Trust",
  "status": "held",
- "reason": "file_date",
- "reasonText": "보유 파일 날짜",
+ "reason": "code_sig",
+ "reasonText": "카드 판정 코드 변경 — 승인 필요",
  "reasons": [
-  {
-   "key": "file_date",
-   "text": "보유 파일 날짜",
-   "detail": "보유 파일 기준일 2026-12-04 ≠ 허용 ['2026-12-07'] (P=2026-12-07, 규칙 same)"
-  },
   {
    "key": "code_sig",
    "text": "카드 판정 코드 변경 — 승인 필요",
    "detail": "승인 목록에 없는 판정 코드 해시 400장: A, AAPL, ABBV, ABNB, ABT, ACGL, ACN, ADBE"
   }
  ],
- "detail": "보유 파일 기준일 2026-12-04 ≠ 허용 ['2026-12-07'] (P=2026-12-07, 규칙 same)",
+ "detail": "승인 목록에 없는 판정 코드 해시 400장: A, AAPL, ABBV, ABNB, ABT, ACGL, ACN, ADBE",
  "verdict": null,
  "nbar": null,
- "coverage": 0.8933198972193627,
+ "coverage": 0.8929245169182812,
  "range": null,
  "edgeNear": false,
  "bar": {
-  "저평가": 0.0025042977574983283,
-  "적정~저평가": 0.08930592049801063,
-  "적정": 0.02953382799623907,
-  "적정~고평가": 0.4239690963897874,
-  "고평가": 0.3480067545778272,
-  "카드 없음": 0.04986239867158245,
-  "판정 보류": 0.05632952525689421,
-  "그 밖 제외": 0.00048817885216070124,
+  "저평가": 0.0024920005615917127,
+  "적정~저평가": 0.08571301037211121,
+  "적정": 0.029559333484923928,
+  "적정~고평가": 0.4273988156101763,
+  "고평가": 0.3477613568894781,
+  "카드 없음": 0.0499395821684264,
+  "판정 보류": 0.05663280248852947,
+  "그 밖 제외": 0.000503098424762918,
   "분류 안 됨": 0
  },
  "top10": [
@@ -40,22 +35,10 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.08025992385785453,
+   "weight": 0.08192448211708085,
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
-   "excluded": []
-  },
-  {
-   "company": "NVDA",
-   "name": "NVIDIA CORP",
-   "lines": [
-    "NVDA"
-   ],
-   "weight": 0.05341297443478576,
-   "card": "NVDA",
-   "verdict": "적정~저평가",
-   "n": 2.0,
    "excluded": []
   },
   {
@@ -64,10 +47,22 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.0531315086273521,
+   "weight": 0.05469854355021313,
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
+   "excluded": []
+  },
+  {
+   "company": "NVDA",
+   "name": "NVIDIA CORP",
+   "lines": [
+    "NVDA"
+   ],
+   "weight": 0.050874061073189016,
+   "card": "NVDA",
+   "verdict": "적정~저평가",
+   "n": 2.0,
    "excluded": []
   },
   {
@@ -77,7 +72,7 @@
     "GOOGL",
     "GOOG"
    ],
-   "weight": 0.0478890901601232,
+   "weight": 0.048810393004010244,
    "card": "GOOGL",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -89,7 +84,7 @@
    "lines": [
     "AMZN"
    ],
-   "weight": 0.03972553905579702,
+   "weight": 0.040249548368951164,
    "card": "AMZN",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -101,7 +96,7 @@
    "lines": [
     "AVGO"
    ],
-   "weight": 0.02399506535517944,
+   "weight": 0.023709172494530896,
    "card": "AVGO",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -113,22 +108,10 @@
    "lines": [
     "META"
    ],
-   "weight": 0.021941710430435652,
+   "weight": 0.023048811947076628,
    "card": "META",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "excluded": []
-  },
-  {
-   "company": "TSLA",
-   "name": "TESLA INC",
-   "lines": [
-    "TSLA"
-   ],
-   "weight": 0.01840407804392954,
-   "card": "TSLA",
-   "verdict": "고평가",
-   "n": -4.0,
    "excluded": []
   },
   {
@@ -137,7 +120,7 @@
    "lines": [
     "LLY"
    ],
-   "weight": 0.018120185979980996,
+   "weight": 0.018363493554844762,
    "card": "LLY",
    "verdict": "고평가",
    "n": -3.0,
@@ -149,19 +132,31 @@
    "lines": [
     "BRK.B"
    ],
-   "weight": 0.017235314187636235,
+   "weight": 0.01724238556804347,
    "card": "BRKB",
    "verdict": "판정 보류",
    "n": null,
    "excluded": [
     "판정 보류"
    ]
+  },
+  {
+   "company": "TSLA",
+   "name": "TESLA INC",
+   "lines": [
+    "TSLA"
+   ],
+   "weight": 0.016667178173794026,
+   "card": "TSLA",
+   "verdict": "고평가",
+   "n": -4.0,
+   "excluded": []
   }
  ],
  "counts": {
-  "lines": 505,
+  "lines": 506,
   "nonEquity": 2,
-  "companies": 500,
+  "companies": 501,
   "cardsMatched": 412,
   "cardsUsed": 334,
   "cardsExcluded": {
@@ -3213,7 +3208,7 @@
    "excluded": []
   }
  ],
- "S": "2026-12-04",
+ "S": "2026-12-07",
  "builtFor": "2026-12-07",
  "expense": {
   "pct": 0.0945,
@@ -3224,10 +3219,10 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-08T09:59:22Z",
- "fetchedAt": "2026-12-08T09:59:22Z",
+ "runAt": "2026-12-08T21:34:17Z",
+ "fetchedAt": "2026-12-08T21:34:18Z",
  "inputHash": {
-  "xlsx": "41799529d3ff296c29c6c66e2d9337f2ff8b86cc28f76a973bee789ee5261d70",
+  "xlsx": "fdaac9dcb968d61ac661378eba24b4219f246da67552a8d523d620a735b93e1d",
   "alias": "cd884e524b4f6045",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
@@ -3236,16 +3231,15 @@
  "evaluation": {
   "status": "held",
   "holds": [
-   "file_date",
    "code_sig"
   ],
-  "S": "2026-12-04"
+  "S": "2026-12-07"
  },
- "runId": "48034949593.1",
+ "runId": "48166637998.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "bad",
+  "file_date": "ok",
   "tools": "ok",
   "code_sig": "bad",
   "sig_err": "ok",

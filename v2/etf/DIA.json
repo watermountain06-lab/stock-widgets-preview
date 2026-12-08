@@ -2,34 +2,29 @@
  "etf": "DIA",
  "name": "SPDR Dow Jones Industrial Average ETF Trust",
  "status": "held",
- "reason": "file_date",
- "reasonText": "보유 파일 날짜",
+ "reason": "code_sig",
+ "reasonText": "카드 판정 코드 변경 — 승인 필요",
  "reasons": [
-  {
-   "key": "file_date",
-   "text": "보유 파일 날짜",
-   "detail": "보유 파일 기준일 2026-12-04 ≠ 허용 ['2026-12-07'] (P=2026-12-07, 규칙 same)"
-  },
   {
    "key": "code_sig",
    "text": "카드 판정 코드 변경 — 승인 필요",
    "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX"
   }
  ],
- "detail": "보유 파일 기준일 2026-12-04 ≠ 허용 ['2026-12-07'] (P=2026-12-07, 규칙 same)",
+ "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX",
  "verdict": null,
  "nbar": null,
- "coverage": 0.9249859732353777,
+ "coverage": 0.9246773763116343,
  "range": null,
  "edgeNear": false,
  "bar": {
   "저평가": 0.0,
-  "적정~저평가": 0.020327082984568395,
-  "적정": 0.06325581771988868,
-  "적정~고평가": 0.47269752803428705,
-  "고평가": 0.3687055444966336,
-  "카드 없음": 0.02725972821670313,
-  "판정 보류": 0.04775429854791918,
+  "적정~저평가": 0.019457331387874463,
+  "적정": 0.0635151336770692,
+  "적정~고평가": 0.4735679744768967,
+  "고평가": 0.368136936769794,
+  "카드 없음": 0.027141368091286207,
+  "판정 보류": 0.04818125559707947,
   "그 밖 제외": 0.0,
   "분류 안 됨": 0
  },
@@ -40,7 +35,7 @@
    "lines": [
     "GS"
    ],
-   "weight": 0.09598413007280608,
+   "weight": 0.09448113682744896,
    "card": "GS",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -52,7 +47,7 @@
    "lines": [
     "CAT"
    ],
-   "weight": 0.06868691964712365,
+   "weight": 0.0664479942997633,
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
@@ -64,7 +59,7 @@
    "lines": [
     "AMGN"
    ],
-   "weight": 0.05684673079772403,
+   "weight": 0.0567311195794544,
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
@@ -76,7 +71,7 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.052706349782851734,
+   "weight": 0.05405640761695493,
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -88,7 +83,7 @@
    "lines": [
     "V"
    ],
-   "weight": 0.05047746120611415,
+   "weight": 0.05110822323847865,
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
@@ -100,7 +95,7 @@
    "lines": [
     "TRV"
    ],
-   "weight": 0.04775429854791918,
+   "weight": 0.04818125559707947,
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
@@ -114,7 +109,7 @@
    "lines": [
     "SHW"
    ],
-   "weight": 0.042457892045465476,
+   "weight": 0.04246758930442335,
    "card": "SHW",
    "verdict": "고평가",
    "n": -3.0,
@@ -126,7 +121,7 @@
    "lines": [
     "UNH"
    ],
-   "weight": 0.042146338721791736,
+   "weight": 0.04227190825037024,
    "card": "UNH",
    "verdict": "적정",
    "n": 0.0,
@@ -138,7 +133,7 @@
    "lines": [
     "HD"
    ],
-   "weight": 0.04178911523065309,
+   "weight": 0.04151747635761962,
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -150,7 +145,7 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.0405100999921107,
+   "weight": 0.04119448485902686,
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
@@ -377,7 +372,7 @@
    "excluded": []
   }
  ],
- "S": "2026-12-04",
+ "S": "2026-12-07",
  "builtFor": "2026-12-07",
  "expense": {
   "pct": 0.16,
@@ -388,10 +383,10 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-08T09:59:28Z",
- "fetchedAt": "2026-12-08T09:59:29Z",
+ "runAt": "2026-12-08T21:34:23Z",
+ "fetchedAt": "2026-12-08T21:34:23Z",
  "inputHash": {
-  "xlsx": "05f52afb18200f636a1dfdd487ca559087abc10af461c163aeef459e9f9a8d3c",
+  "xlsx": "1da4fb486005bee44b5d44b908376353dddfc9a744ef3a847eed855764765a35",
   "alias": "cd884e524b4f6045",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
@@ -400,16 +395,15 @@
  "evaluation": {
   "status": "held",
   "holds": [
-   "file_date",
    "code_sig"
   ],
-  "S": "2026-12-04"
+  "S": "2026-12-07"
  },
- "runId": "48034949593.1",
+ "runId": "48166637998.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "bad",
+  "file_date": "ok",
   "tools": "ok",
   "code_sig": "bad",
   "sig_err": "ok",
