@@ -3488,80 +3488,90 @@
  },
  "constituents": {
   "holdings": {
-   "S": "2026-12-07",
-   "held": true,
-   "reasonText": "보유 파일 날짜",
-   "bar": null,
+   "S": "2026-12-08",
+   "held": false,
+   "reasonText": null,
+   "bar": {
+    "저평가": 0.0,
+    "적정~저평가": 0.019239260468789886,
+    "적정": 0.06383724693102205,
+    "적정~고평가": 0.4747718892833839,
+    "고평가": 0.3671578494590034,
+    "카드 없음": 0.027141599968491185,
+    "판정 보류": 0.04785215388930965,
+    "그 밖 제외": 0.0,
+    "분류 안 됨": 0
+   },
    "top10": [
     {
      "company": "GS",
      "name": "GOLDMAN SACHS GROUP INC",
-     "weight": 0.09448113682744896,
+     "weight": 0.09444270230610678,
      "card": "GS",
      "verdict": "적정~고평가"
     },
     {
      "company": "CAT",
      "name": "CATERPILLAR INC",
-     "weight": 0.0664479942997633,
+     "weight": 0.06599732475700178,
      "card": "CAT",
      "verdict": "고평가"
     },
     {
      "company": "AMGN",
      "name": "AMGEN INC",
-     "weight": 0.0567311195794544,
+     "weight": 0.0563589535905371,
      "card": "AMGN",
      "verdict": "고평가"
     },
     {
      "company": "MSFT",
      "name": "MICROSOFT CORP",
-     "weight": 0.05405640761695493,
+     "weight": 0.05586226878124512,
      "card": "MSFT",
      "verdict": "적정~고평가"
     },
     {
      "company": "V",
      "name": "VISA INC CLASS A SHARES",
-     "weight": 0.05110822323847865,
+     "weight": 0.05124573581158609,
      "card": "V",
      "verdict": "고평가"
     },
     {
      "company": "TRV",
      "name": "TRAVELERS COS INC/THE",
-     "weight": 0.04818125559707947,
+     "weight": 0.04785215388930965,
      "card": "TRV",
      "verdict": "판정 보류"
     },
     {
-     "company": "SHW",
-     "name": "SHERWIN WILLIAMS CO/THE",
-     "weight": 0.04246758930442335,
-     "card": "SHW",
-     "verdict": "고평가"
-    },
-    {
      "company": "UNH",
      "name": "UNITEDHEALTH GROUP INC",
-     "weight": 0.04227190825037024,
+     "weight": 0.042355899520141946,
      "card": "UNH",
      "verdict": "적정"
     },
     {
-     "company": "HD",
-     "name": "HOME DEPOT INC",
-     "weight": 0.04151747635761962,
-     "card": "HD",
-     "verdict": "적정~고평가"
+     "company": "SHW",
+     "name": "SHERWIN WILLIAMS CO/THE",
+     "weight": 0.04155347694900432,
+     "card": "SHW",
+     "verdict": "고평가"
     },
     {
      "company": "AAPL",
      "name": "APPLE INC",
-     "weight": 0.04119448485902686,
+     "weight": 0.04147382297676355,
      "card": "AAPL",
      "verdict": "고평가"
+    },
+    {
+     "company": "HD",
+     "name": "HOME DEPOT INC",
+     "weight": 0.040815485101009116,
+     "card": "HD",
+     "verdict": "적정~고평가"
     }
    ],
    "cards": [
@@ -3684,49 +3694,49 @@
    ]
   },
   "sectors": {
-   "asOf": "2026-12-07",
+   "asOf": "2026-12-08",
    "rows": [
     [
      "Financials",
-     26.72
+     26.63
     ],
     [
      "Information Technology",
-     17.66
+     18.13
     ],
     [
      "Health Care",
-     14.74
+     14.69
     ],
     [
      "Industrials",
-     13.56
+     13.48
     ],
     [
      "Consumer Discretionary",
-     10.91
+     10.84
     ],
     [
      "Communication Services",
-     4.96
+     4.89
     ],
     [
      "Consumer Staples",
-     4.7
+     4.69
     ],
     [
      "Materials",
-     4.25
+     4.16
     ],
     [
      "Energy",
-     2.5
+     2.49
     ]
    ]
   },
   "chars": {
-   "pe": 19.82,
-   "peAsOf": "2026-12-07"
+   "pe": 19.95,
+   "peAsOf": "2026-12-08"
   },
   "dgs10": {
    "date": "2026-12-07",
@@ -3735,7 +3745,7 @@
  },
  "index": "DIA",
  "name": "DIA",
- "runId": "48265992514.1",
- "runAt": "2026-12-09T08:59:02Z",
+ "runId": "48339714463.1",
+ "runAt": "2026-12-09T15:43:00Z",
  "source": "Yahoo Finance DIA 일봉 종가"
 }

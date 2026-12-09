@@ -1,35 +1,27 @@
 {
  "etf": "DIA",
  "name": "SPDR Dow Jones Industrial Average ETF Trust",
- "status": "held",
- "reason": "file_date",
- "reasonText": "보유 파일 날짜",
- "reasons": [
-  {
-   "key": "file_date",
-   "text": "보유 파일 날짜",
-   "detail": "보유 파일 기준일 2026-12-07 ≠ 허용 ['2026-12-08'] (P=2026-12-08, 규칙 same)"
-  },
-  {
-   "key": "code_sig",
-   "text": "카드 판정 코드 변경 — 승인 필요",
-   "detail": "승인 목록에 없는 판정 코드 해시 26장: AAPL, AMGN, AMZN, BA, CAT, CRM, CSCO, CVX"
-  }
+ "status": "ok",
+ "reason": null,
+ "reasonText": null,
+ "reasons": [],
+ "detail": null,
+ "verdict": "적정~고평가",
+ "nbar": -2.071806413432473,
+ "coverage": 0.9250062461421993,
+ "range": [
+  -2.2164088886537083,
+  -1.6914526116491033
  ],
- "detail": "보유 파일 기준일 2026-12-07 ≠ 허용 ['2026-12-08'] (P=2026-12-08, 규칙 same)",
- "verdict": null,
- "nbar": null,
- "coverage": 0.9246773763116343,
- "range": null,
  "edgeNear": false,
  "bar": {
   "저평가": 0.0,
-  "적정~저평가": 0.019457331387874463,
-  "적정": 0.0635151336770692,
-  "적정~고평가": 0.4735679744768967,
-  "고평가": 0.368136936769794,
-  "카드 없음": 0.027141368091286207,
-  "판정 보류": 0.04818125559707947,
+  "적정~저평가": 0.019239260468789886,
+  "적정": 0.06383724693102205,
+  "적정~고평가": 0.4747718892833839,
+  "고평가": 0.3671578494590034,
+  "카드 없음": 0.027141599968491185,
+  "판정 보류": 0.04785215388930965,
   "그 밖 제외": 0.0,
   "분류 안 됨": 0
  },
@@ -40,7 +32,7 @@
    "lines": [
     "GS"
    ],
-   "weight": 0.09448113682744896,
+   "weight": 0.09444270230610678,
    "card": "GS",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -52,7 +44,7 @@
    "lines": [
     "CAT"
    ],
-   "weight": 0.0664479942997633,
+   "weight": 0.06599732475700178,
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
@@ -64,7 +56,7 @@
    "lines": [
     "AMGN"
    ],
-   "weight": 0.0567311195794544,
+   "weight": 0.0563589535905371,
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
@@ -76,7 +68,7 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.05405640761695493,
+   "weight": 0.05586226878124512,
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -88,7 +80,7 @@
    "lines": [
     "V"
    ],
-   "weight": 0.05110822323847865,
+   "weight": 0.05124573581158609,
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
@@ -100,7 +92,7 @@
    "lines": [
     "TRV"
    ],
-   "weight": 0.04818125559707947,
+   "weight": 0.04785215388930965,
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
@@ -109,39 +101,27 @@
    ]
   },
   {
-   "company": "SHW",
-   "name": "SHERWIN WILLIAMS CO/THE",
-   "lines": [
-    "SHW"
-   ],
-   "weight": 0.04246758930442335,
-   "card": "SHW",
-   "verdict": "고평가",
-   "n": -3.0,
-   "excluded": []
-  },
-  {
    "company": "UNH",
    "name": "UNITEDHEALTH GROUP INC",
    "lines": [
     "UNH"
    ],
-   "weight": 0.04227190825037024,
+   "weight": 0.042355899520141946,
    "card": "UNH",
    "verdict": "적정",
    "n": 0.0,
    "excluded": []
   },
   {
-   "company": "HD",
-   "name": "HOME DEPOT INC",
+   "company": "SHW",
+   "name": "SHERWIN WILLIAMS CO/THE",
    "lines": [
-    "HD"
+    "SHW"
    ],
-   "weight": 0.04151747635761962,
-   "card": "HD",
-   "verdict": "적정~고평가",
-   "n": -2.0,
+   "weight": 0.04155347694900432,
+   "card": "SHW",
+   "verdict": "고평가",
+   "n": -3.0,
    "excluded": []
   },
   {
@@ -150,10 +130,22 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.04119448485902686,
+   "weight": 0.04147382297676355,
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
+   "excluded": []
+  },
+  {
+   "company": "HD",
+   "name": "HOME DEPOT INC",
+   "lines": [
+    "HD"
+   ],
+   "weight": 0.040815485101009116,
+   "card": "HD",
+   "verdict": "적정~고평가",
+   "n": -2.0,
    "excluded": []
   }
  ],
@@ -377,7 +369,7 @@
    "excluded": []
   }
  ],
- "S": "2026-12-07",
+ "S": "2026-12-08",
  "builtFor": "2026-12-08",
  "expense": {
   "pct": 0.16,
@@ -388,67 +380,31 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-09T08:58:53Z",
- "fetchedAt": "2026-12-09T08:58:54Z",
+ "runAt": "2026-12-09T15:42:51Z",
+ "fetchedAt": "2026-12-09T15:42:52Z",
  "inputHash": {
-  "xlsx": "1da4fb486005bee44b5d44b908376353dddfc9a744ef3a847eed855764765a35",
-  "alias": "cd884e524b4f6045",
+  "xlsx": "4b9af6e14ac95664ee1e0307ff5fd18f209845be481df7bc274312b0432b52f3",
+  "alias": "2593982576e929f6",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
   "script": "10d2ba9ea8dae2e2"
  },
  "evaluation": {
-  "status": "held",
-  "holds": [
-   "file_date",
-   "code_sig"
-  ],
-  "S": "2026-12-07"
+  "status": "ok",
+  "holds": [],
+  "S": "2026-12-08"
  },
- "runId": "48265992514.1",
+ "runId": "48339714463.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "bad",
+  "file_date": "ok",
   "tools": "ok",
-  "code_sig": "bad",
+  "code_sig": "ok",
   "sig_err": "ok",
   "structure": "ok",
   "unclassified": "ok",
   "run": "ok"
  },
- "checkDetail": {
-  "code_sig": {
-   "70a968020162": [
-    "UNH"
-   ],
-   "9bc4a13021b1": [
-    "AAPL",
-    "AMGN",
-    "AMZN",
-    "BA",
-    "CAT",
-    "CRM",
-    "CSCO",
-    "CVX",
-    "DIS",
-    "GOOGL",
-    "HD",
-    "IBM",
-    "JNJ",
-    "KO",
-    "MCD",
-    "MMM",
-    "MRK",
-    "MSFT",
-    "NKE",
-    "NVDA",
-    "PG",
-    "SHW",
-    "TRV",
-    "V",
-    "WMT"
-   ]
-  }
- }
+ "checkDetail": {}
 }

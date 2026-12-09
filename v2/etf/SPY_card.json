@@ -3950,78 +3950,88 @@
  },
  "constituents": {
   "holdings": {
-   "S": "2026-12-07",
-   "held": true,
-   "reasonText": "보유 파일 날짜",
-   "bar": null,
+   "S": "2026-12-08",
+   "held": false,
+   "reasonText": null,
+   "bar": {
+    "저평가": 0.002649048747213427,
+    "적정~저평가": 0.08538077704467373,
+    "적정": 0.025119329717794157,
+    "적정~고평가": 0.40743544640668533,
+    "고평가": 0.37267742502403134,
+    "카드 없음": 0.049779624940482534,
+    "판정 보류": 0.056448338756749074,
+    "그 밖 제외": 0.0005100093623705856,
+    "분류 안 됨": 0
+   },
    "top10": [
     {
      "company": "AAPL",
      "name": "APPLE INC",
-     "weight": 0.08192448211708085,
+     "weight": 0.08260724895499516,
      "card": "AAPL",
      "verdict": "고평가"
     },
     {
      "company": "MSFT",
      "name": "MICROSOFT CORP",
-     "weight": 0.05469854355021313,
+     "weight": 0.0566130645817478,
      "card": "MSFT",
      "verdict": "적정~고평가"
     },
     {
      "company": "NVDA",
      "name": "NVIDIA CORP",
-     "weight": 0.050874061073189016,
+     "weight": 0.05024224893253575,
      "card": "NVDA",
      "verdict": "적정~저평가"
     },
     {
      "company": "GOOGL",
      "name": "ALPHABET INC CL A",
-     "weight": 0.048810393004010244,
+     "weight": 0.047980986173979674,
      "card": "GOOGL",
      "verdict": "적정~고평가"
     },
     {
      "company": "AMZN",
      "name": "AMAZON.COM INC",
-     "weight": 0.040249548368951164,
+     "weight": 0.04071324748165707,
      "card": "AMZN",
      "verdict": "적정~고평가"
     },
     {
      "company": "AVGO",
      "name": "BROADCOM INC",
-     "weight": 0.023709172494530896,
+     "weight": 0.023735277848721033,
      "card": "AVGO",
      "verdict": "고평가"
     },
     {
      "company": "META",
      "name": "META PLATFORMS INC CLASS A",
-     "weight": 0.023048811947076628,
+     "weight": 0.023292897416268065,
      "card": "META",
      "verdict": "적정~고평가"
     },
     {
      "company": "LLY",
      "name": "ELI LILLY + CO",
-     "weight": 0.018363493554844762,
+     "weight": 0.01821969494008468,
      "card": "LLY",
      "verdict": "고평가"
     },
     {
      "company": "BRKB",
      "name": "BERKSHIRE HATHAWAY INC CL B",
-     "weight": 0.01724238556804347,
+     "weight": 0.017193138919226934,
      "card": "BRKB",
      "verdict": "판정 보류"
     },
     {
      "company": "TSLA",
      "name": "TESLA INC",
-     "weight": 0.016667178173794026,
+     "weight": 0.016434100686231606,
      "card": "TSLA",
      "verdict": "고평가"
     }
@@ -5674,57 +5684,57 @@
    ]
   },
   "sectors": {
-   "asOf": "2026-12-07",
+   "asOf": "2026-12-08",
    "rows": [
     [
      "Information Technology",
-     34.12
+     34.43
     ],
     [
      "Financials",
-     12.72
+     12.68
     ],
     [
      "Health Care",
-     10.74
+     10.67
     ],
     [
      "Consumer Discretionary",
-     9.71
+     9.69
     ],
     [
      "Communication Services",
-     9.29
+     9.27
     ],
     [
      "Industrials",
-     8.5
+     8.45
     ],
     [
      "Consumer Staples",
-     5.37
+     5.33
     ],
     [
      "Energy",
-     3.63
+     3.62
     ],
     [
      "Utilities",
-     2.2
+     2.16
     ],
     [
      "Real Estate",
-     1.93
+     1.91
     ],
     [
      "Materials",
-     1.8
+     1.77
     ]
    ]
   },
   "chars": {
-   "pe": 22.03,
-   "peAsOf": "2026-12-07"
+   "pe": 22.15,
+   "peAsOf": "2026-12-08"
   },
   "dgs10": {
    "date": "2026-12-07",
@@ -5733,7 +5743,7 @@
  },
  "index": "SPY",
  "name": "SPY",
- "runId": "48265992514.1",
- "runAt": "2026-12-09T08:58:59Z",
+ "runId": "48339714463.1",
+ "runAt": "2026-12-09T15:42:56Z",
  "source": "Yahoo Finance SPY 일봉 종가"
 }
