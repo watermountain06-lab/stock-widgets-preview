@@ -26,6 +26,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(HERE, "newcards"))
+import head_meta  # noqa: E402 — <head> 제목·description·OG·favicon(2026-11-08). 규칙은 그 파일에
 TEMPLATE = os.path.join(HERE, "newcards", "template", "NVDA_template.html")   # 테마 전 NVDA 틀(2026-10-07) — 공개 NVDA 카드는 밝은 테마가 입혀져 cfg 치환 문자열이 맞지 않는다. 틀 수준 수정은 이 파일에
 
 # 틀(NVDA)의 브랜드 색. --accent 셋과, 틀 안에 리터럴로 박힌 초록.
@@ -133,7 +135,7 @@ def main():
     h = h.replace("NVDA_", f"{t}_")
     h = re.sub(r"\bnvda(?=[A-Z])", lo, h)
     d = DISPLAY.get(t, t)
-    one("<title>NVDA 종합 분석 위젯", f"<title>{d} 종합 분석 위젯")
+    h = head_meta.apply(h, t, d)   # 틀의 head-meta 블록(NVDA 값)을 이 종목 값으로(한글명은 site_data/stocks.json)
     one('<span class="ticker-badge">NVDA</span>', f'<span class="ticker-badge">{d}</span>')
     one("NASDAQ · AI 반도체", meta["sub"])
     one('<div class="company-name">NVIDIA Corporation</div>', f'<div class="company-name">{meta["name"]}</div>')
