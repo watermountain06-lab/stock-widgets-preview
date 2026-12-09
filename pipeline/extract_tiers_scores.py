@@ -142,7 +142,9 @@ def main():
 
     data_path, hist_path, scores_dir = Path(args.data), Path(args.history), Path(args.scores_dir)
     data = json.loads(data_path.read_text(encoding="utf-8"))
-    config = json.loads((scores_dir / "fundamental_score_config_v1.json").read_text(encoding="utf-8"))
+    # One config for the whole repo, in v2/ (the scripts/ copy went stale and was removed 2026-12-09).
+    config_path = Path(__file__).resolve().parent.parent / "v2" / "fundamental_score_config_v1.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
     if config.get("version") != data.get("scoreVersion"):
         sys.exit(f"score config version {config.get('version')} != stocks.json scoreVersion {data.get('scoreVersion')}")
     banks = set(config["bank_exclude_tickers"])

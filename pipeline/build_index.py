@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MACRO_PATH = ROOT / "site_data" / "macro.json"
-SCORE_CONFIG = ROOT / "scripts" / "fundamental_score_config_v1.json"
+SCORE_CONFIG = ROOT / "v2" / "fundamental_score_config_v1.json"   # the one copy (scripts/ had a stale second one until 2026-12-09)
 
 
 class ConfigError(Exception):
