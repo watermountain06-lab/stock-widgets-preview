@@ -52,6 +52,9 @@ from datetime import date, datetime, time as dtime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from market_calendar import trading_day   # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 MAX_NOT_FRESH = 6
 MARKET_KEYS = ("sp500", "vix", "usdkrw")
@@ -64,7 +67,9 @@ NO_BASELINE = "no valuation baseline"
 ONBOARDING_PRICE = "새 종목"
 ET = ZoneInfo("America/New_York")
 SETTLE = dtime(16, 20)   # the cutoff fetch_prices.py uses to call a bar complete
-MAX_SESSION_LAG = 2      # weekdays behind before a quiet provider counts as a failure
+MAX_SESSION_LAG = 2      # sessions behind before a quiet provider counts as a failure
+STALE_TICKER_SESSIONS = 2   # one ticker this many sessions behind the others is a standing problem
+V2_STALL_SESSIONS = 2       # a v2 card this many sessions behind its own price is stalled
 
 
 def expected_session(now_et):
@@ -72,20 +77,41 @@ def expected_session(now_et):
     d = now_et.date()
     if now_et < datetime.combine(d, SETTLE, ET):
         d -= timedelta(days=1)
-    while d.weekday() >= 5:
+    while not trading_day(d):
         d -= timedelta(days=1)
     return d
 
 
 def weekday_lag(session, expected):
-    """Weekdays after `session` up to and including `expected`, so 0 means the
-    data is current and 1 is the gap a single market holiday can account for."""
+    """Sessions after `session` up to and including `expected`, so 0 means the data is
+    current. Listed holidays are not counted (market_calendar.py, 2026-12-09); the name
+    is from when this counted plain weekdays."""
     n, d = 0, session
     while d < expected:
         d += timedelta(days=1)
-        if d.weekday() < 5:
+        if trading_day(d):
             n += 1
     return n
+
+
+def alert_day(lag, start):
+    """Whether a standing one-ticker problem fails the run today.
+
+    Such a problem (a delisted ticker, a card that keeps failing) stays until a person
+    acts, and this check runs three times a day. Failing every run sent the same mail for
+    days and, while Site UI ran only after a successful refresh, froze the home page:
+    11-18~11-24 had 13 failed runs in a row for two stalled cards. So it fails on the
+    first two sessions past the limit (two, so a holiday jump cannot skip it) and then on
+    every fifth session as a reminder; in between it is a warning on the run page."""
+    return lag in (start, start + 1) or (lag > start + 1 and lag % 5 == 0)
+
+
+def lag_between(older, newer):
+    """Sessions from `older` to `newer` (ISO dates); None when either is not a date."""
+    a, b = iso_day(older), iso_day(newer)
+    if not a or not b:
+        return None
+    return weekday_lag(date.fromisoformat(a), date.fromisoformat(b))
 
 
 def session_age(session, now_et):
@@ -105,7 +131,7 @@ def session_age(session, now_et):
     if lag >= MAX_SESSION_LAG:
         return note, None
     if lag:
-        return None, f"{note} (a market holiday looks the same)"
+        return None, f"{note} (an unlisted holiday or early close looks the same)"
     return None, None
 
 
@@ -150,6 +176,13 @@ def main():
             onboarding.append(line)
         else:
             not_fresh.append(line)
+            # 한 종목만 여러 세션째 멈춘 것은 MAX_NOT_FRESH 아래라 아무 말 없이 통과했다 — AES·TECH가 12-01 봉에서
+            # 멈춘 채 실행은 계속 성공이었다(인수 종결·상장폐지로 보임, 2026-12-09). 사람이 카드를 내리거나 고쳐야 끝난다.
+            behind = lag_between(price.get("session") or t.get("cardAsOf"), session)
+            if behind is not None and behind >= STALE_TICKER_SESSIONS:
+                msg = (f"{t['ticker']} has had no new price for {behind} sessions "
+                       f"(last {price.get('session') or 'none'}) - delisted, renamed or halted? fix or retire the card")
+                (problems if alert_day(behind, STALE_TICKER_SESSIONS) else warnings).append(msg)
     if len(not_fresh) >= MAX_NOT_FRESH:
         problems.append(f"{len(not_fresh)} tickers not fresh (limit {MAX_NOT_FRESH - 1})")
     if onboarding:
@@ -167,7 +200,7 @@ def main():
         if macro.get("nextFomc") is None:
             problems.append("FOMC schedule exhausted - add next year's dates to fetch_macro.py")
 
-    card_lines = []
+    card_lines, v2_stalled = [], []
     if args.cards:
         cards_path = Path(args.cards)
         if not cards_path.exists():
@@ -196,13 +229,23 @@ def main():
                     # v2 재빌드가 돌지 않았거나 그 카드가 계속 실패하는 것이다(Codex 2026-10-07).
                     own = next((t for t in stocks["tickers"] if t["ticker"] == tk), {}).get("price", {})
                     if c.get("lastBar") and own.get("prevSession") and c["lastBar"] < own["prevSession"]:
-                        problems.append(f"card {tk}: v2 카드가 {c['lastBar']}에 멈춰 있다(가격 {own.get('session')}) — v2 재빌드 확인")
+                        behind = lag_between(c["lastBar"], own.get("session")) or V2_STALL_SESSIONS
+                        v2_stalled.append((tk, behind, f"card {tk}: v2 카드가 {c['lastBar']}에 멈춰 있다"
+                                                       f"(가격 {own.get('session')}, {behind}세션째) — v2 재빌드 확인"))
                     continue
                 if c["status"] not in ("failed", "held"):
                     continue
                 card_lines.append(f"{tk} {c['status']}: {why}")
                 if c["status"] == "failed" or any(k in why for k in NEEDS_PERSON):
                     problems.append(f"card {tk} {c['status']}: {why}")
+
+    # 멈춘 v2 카드: 여러 장이면 v2 재빌드 자체가 안 돈 것이라 매번 실패로 알린다. 한두 장은 그 카드의 문제이고
+    # v2 재빌드가 아는 문제 원장(v2/known_problems.json)으로 따로 알리므로, 여기서는 alert_day 날에만 실패로 둔다.
+    rebuild_down = len(v2_stalled) >= MAX_NOT_FRESH
+    if rebuild_down:
+        problems.append(f"{len(v2_stalled)} v2 cards stalled - the v2 rebuild is not running")
+    for _tk, behind, msg in v2_stalled:
+        (problems if rebuild_down or alert_day(behind, V2_STALL_SESSIONS) else warnings).append(msg)
 
     print(f"priceSession {stocks.get('priceSession')}: "
           f"{len(stocks['tickers']) - len(not_fresh) - len(onboarding)} fresh, {len(not_fresh)} not fresh"

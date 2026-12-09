@@ -182,6 +182,7 @@ def first_session_after(accepted_utc):
     return day.isoformat()
 
 
+FILING_WAIT_ALERT_DAYS = 21   # 새 분기 보고서가 접수 뒤 이만큼 지나도 카드에 없으면 problems로 올린다(2026-12-09)
 RETRY_SESSIONS = 3   # 요약 자료에 아직 없는 새 공시로 같은 세션을 다시 도는 기간 — 접수 뒤 첫 세션부터 평일 세션 수(휴일은 세지 않는다)
 
 
@@ -523,6 +524,16 @@ def weekly_post(status, work, jobs=1):
     try:
         nf = json.loads(out.strip().splitlines()[-1])
         status["newFilings"], status["filingChecksMissed"] = nf["pending"], nf["unchecked"]
+        # 접수된 지 오래인데 카드가 옛 분기에 머문 것은 알린다 — SEC 요약 자료를 기다리는 것 자체는 그대로 둔다(2026-10-24 사용자 결정).
+        # 2026-12-06: 19건이 4~6주째 대기였는데(DUK·SO는 두 분기) 어디에도 알림이 없었다. 아는 문제 원장이 종목별로 한 번, 그 뒤 7일마다만 메일을 보낸다.
+        for f in nf["pending"] or []:
+            try:
+                late = (dt.date.fromisoformat(status["session"]) - dt.date.fromisoformat(f["filed"])).days
+            except (KeyError, TypeError, ValueError):
+                continue
+            if late >= FILING_WAIT_ALERT_DAYS:
+                status["problems"].append(f"{f['ticker']}: {f.get('form', '분기 보고서')} 접수 뒤 {FILING_WAIT_ALERT_DAYS}일 넘게 카드 미반영"
+                                          f"(접수 {f['filed']}, 카드 {f.get('cardAsOf')}) — overlay 보충이나 손 반영 검토")
         if nf["unchecked"]:
             status["problems"].append(f"새 분기 보고서 점검 못 한 카드 {nf['unchecked']}")
     except Exception:

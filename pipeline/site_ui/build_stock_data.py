@@ -97,6 +97,9 @@ def band_position(price, b):
     return out
 
 
+MAX_NO_CAP = 5   # 시총 없는 행이 이보다 많으면 새 카드 몇 장이 아니라 원천 문제다
+
+
 class BuildError(Exception):
     """Refuse to write rather than publish a page built on a guess."""
 
@@ -126,8 +129,15 @@ def preview_data():
         rows = [r for r in rows if r["ticker"] in live]   # 자동 승격: 라이브에 아직 없는 새 종목은 뺀다
     # 순위는 그날 시가총액 순(2026-10-15 사용자 결정: 주가·등락률처럼 시총 순위도 매일 바뀐 대로 보여 준다).
     # preview의 rank는 카드를 만든 순서라 고정돼 있었다. 카드의 "시총 N위"와 이전/다음 링크(fix_backbar_chain)도 이 순서를 쓴다.
-    if any(not isinstance(r.get("marketCap"), (int, float)) or r["marketCap"] <= 0 for r in rows):
-        raise BuildError("a homepage row has no positive marketCap - cannot rank by market cap")
+    # 시총이 없는 행은 순위에서 뺀다 — 새 카드가 첫 가격을 받기 전(BDX 2026-12-06)에는 price·marketCap이 null인데,
+    # 그 한 줄 때문에 전체를 멈추면 같은 단계의 Tracking·가치 격차·뉴스도 그날 못 나간다. 여러 줄이 비면 원천이
+    # 깨진 것이므로 그때는 쓰지 않는다(2026-12-09).
+    no_cap = [r["ticker"] for r in rows if not isinstance(r.get("marketCap"), (int, float)) or r["marketCap"] <= 0]
+    if len(no_cap) > MAX_NO_CAP:
+        raise BuildError(f"{len(no_cap)} homepage rows have no positive marketCap - cannot rank by market cap: {no_cap[:10]}")
+    if no_cap:
+        print(f"::warning::no market cap yet, left out of the home list: {', '.join(no_cap)}")
+        rows = [r for r in rows if r["ticker"] not in no_cap]
     rows = [dict(r, rank=i + 1) for i, r in enumerate(sorted(rows, key=lambda r: (-r["marketCap"], r["ticker"])))]
     return rows, meta, macro
 

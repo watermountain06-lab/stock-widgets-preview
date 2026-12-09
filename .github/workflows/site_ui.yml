@@ -29,7 +29,9 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # 앞 작업이 실패로 끝나도 돈다(취소만 뺀다, 2026-12-09). 앞 작업은 자료를 올린 뒤에 건강 검사로 실패하는 일이 많아서
+    # (최근 60회 중 21회), 성공일 때만 돌면 그때마다 홈·Tracking이 하루 묵었다. 자료가 안 바뀌었으면 여기서 커밋할 것도 없다.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

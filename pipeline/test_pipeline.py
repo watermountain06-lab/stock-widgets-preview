@@ -1153,6 +1153,61 @@ def test_no_change_and_health():
     check("a weekend run measures against Friday, not the weekend day",
           out.returncode == 0 and "is 1 weekday(s) behind 2026-09-11" in out.stdout, out.stdout)
 
+    # 2026-12-09: 휴장일은 세션으로 세지 않는다. 추수감사절(11-26) 다음 날 실행이 "2 weekday(s) behind"로 실패했다.
+    hol = json.loads(stocks.read_text(encoding="utf-8"))
+    hol["priceSession"] = "2026-11-25"
+    hol_path = tmp / "holiday.json"
+    hol_path.write_text(json.dumps(hol, ensure_ascii=False), encoding="utf-8")
+    out = run("health_check.py", "--stocks", str(hol_path), "--macro", str(healthy),
+              "--now", datetime(2026, 11, 27, 18, 0, tzinfo=ET).isoformat())
+    check("a listed holiday is not counted as a missed session",
+          out.returncode == 0 and "is 1 weekday(s) behind 2026-11-27" in out.stdout, out.stdout)
+
+    # 2026-12-09: 한 종목만 여러 세션째 멈춘 것(AES·TECH, 인수 종결)은 6종목 한도 아래라 조용히 통과했다.
+    # 넘은 첫 두 세션과 그 뒤 다섯 세션마다 실패로 알리고, 사이에는 경고만 낸다(같은 메일이 매일 세 번 오지 않게).
+    one_path = tmp / "one_stale.json"
+    def one_stale(last):
+        d = json.loads(stocks.read_text(encoding="utf-8"))
+        d["tickers"][0]["price"] = dict(d["tickers"][0]["price"], status="stale", statusReason="test", session=last)
+        one_path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        return run("health_check.py", "--stocks", str(one_path), "--macro", str(healthy), "--now", AFTER.isoformat(),
+                   env={"GITHUB_ACTIONS": None})
+    out = one_stale("2026-09-09")
+    check("one ticker one session behind passes", out.returncode == 0 and "no new price" not in out.stdout, out.stdout)
+    out = one_stale("2026-09-08")
+    check("one ticker two sessions behind fails", out.returncode == 1 and "no new price for 2 sessions" in out.stdout, out.stdout)
+    out = one_stale("2026-09-03")   # 09-07은 휴장(노동절) - 4세션
+    check("between reminders a long-stale ticker only warns",
+          out.returncode == 0 and "WARNING:" in out.stdout and "no new price for 4 sessions" in out.stdout, out.stdout)
+    out = one_stale("2026-09-02")
+    check("every fifth session it fails again as a reminder",
+          out.returncode == 1 and "no new price for 5 sessions" in out.stdout, out.stdout)
+
+    # 멈춘 v2 카드도 같은 박자다. 여러 장이 함께 멈추면 v2 재빌드가 안 도는 것이라 날짜와 무관하게 실패한다.
+    v2_stocks, v2_cards = tmp / "v2_stocks.json", tmp / "v2_cards.json"
+    def v2_stall(last_bar, n=1):
+        d = json.loads(stocks.read_text(encoding="utf-8"))
+        names = []
+        for t in d["tickers"][:n]:
+            t["price"] = dict(t["price"], session="2026-09-10", prevSession="2026-09-09")
+            names.append(t["ticker"])
+        v2_stocks.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        v2_cards.write_text(json.dumps({"priceSession": d["priceSession"],
+                                        "cards": {k: {"status": "v2", "reasons": [], "lastBar": last_bar} for k in names}}),
+                            encoding="utf-8")
+        return run("health_check.py", "--stocks", str(v2_stocks), "--macro", str(healthy), "--cards", str(v2_cards),
+                   "--now", AFTER.isoformat(), env={"GITHUB_ACTIONS": None})
+    out = v2_stall("2026-09-09")
+    check("a v2 card one session behind is normal", out.returncode == 0 and "멈춰" not in out.stdout, out.stdout)
+    out = v2_stall("2026-09-08")
+    check("a v2 card two sessions behind fails", out.returncode == 1 and "멈춰 있다" in out.stdout, out.stdout)
+    out = v2_stall("2026-09-03")
+    check("a v2 card stalled for a while only warns between reminders",
+          out.returncode == 0 and "WARNING: card" in out.stdout and "4세션째" in out.stdout, out.stdout)
+    out = v2_stall("2026-09-03", n=6)
+    check("many stalled v2 cards fail whatever the day - the rebuild is not running",
+          out.returncode == 1 and "6 v2 cards stalled" in out.stdout, out.stdout)
+
     d = json.loads(stocks.read_text(encoding="utf-8"))
     for t in d["tickers"][:6]:
         t["price"] = dict(t["price"], status="stale", statusReason="test")
