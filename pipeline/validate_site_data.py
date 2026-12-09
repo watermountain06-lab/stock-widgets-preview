@@ -183,7 +183,13 @@ def check_stocks(data, r):
     if ranks != list(range(1, len(tickers) + 1)):
         r.err("cardRank must run 1..N with no gaps")
 
-    cards = {p.name for p in ROOT.glob("*_full_widget.html")}
+    # 내린 종목(retire_ticker.py)의 루트 카드는 "거래 종료" 표시를 달고 남는다 — 목록에는 없어야 한다(2026-12-09).
+    retired_path = ROOT / "site_data" / "retired.json"
+    retired = json.loads(retired_path.read_text(encoding="utf-8")) if retired_path.exists() else {}
+    back = sorted(set(retired) & {t.get("ticker") for t in tickers})
+    if back:
+        r.err(f"retired tickers still in the list: {back}")
+    cards = {p.name for p in ROOT.glob("*_full_widget.html")} - {f"{k}_full_widget.html" for k in retired}
     hrefs = {t.get("href") for t in tickers}
     if cards != hrefs:
         r.err(f"card files vs tickers mismatch: only cards {sorted(cards - hrefs)}, "

@@ -29,8 +29,12 @@ const text = s => s.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;
   .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 const CATEGORY = { '': 'major', green: 'positive', red: 'negative', neutral: 'neutral' };
 const out = {};
+// 내린 종목(pipeline/retire_ticker.py)의 루트 카드는 남아 있지만 소식 칸에는 싣지 않는다(2026-12-09).
+const retiredPath = path.join(CARDS, 'site_data', 'retired.json');
+const retired = fs.existsSync(retiredPath) ? JSON.parse(fs.readFileSync(retiredPath, 'utf8')) : {};
 for (const f of fs.readdirSync(CARDS).filter(f => f.endsWith('_full_widget.html')).sort()) {
   const T = f.replace('_full_widget.html', '');
+  if (retired[T]) continue;
   const html = fs.readFileSync(path.join(CARDS, f), 'utf8');
   try {
     const daily = value(html, T, 'DAILY') || [];
