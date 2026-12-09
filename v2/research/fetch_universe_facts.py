@@ -19,7 +19,10 @@ OUT = os.path.join(HERE, ".facts")
 SP500 = "/Users/watermountain/Workspace/stock-widgets-redesign/scripts/sp500.json"
 SOURCES = [os.path.join(V2, f) for f in ("build_multiple_history.py", "build_dcf.py", "build_fundamental_score.py")] + \
     ["/Users/watermountain/Workspace/stock-widgets-redesign/scripts/fetch_financials.py"]
-UA = "kim research gptjhss@gmail.com"
+import pathlib as _pl, sys as _sys   # SEC User-Agent는 scripts/sec_ua.py 한 곳에서 읽는다 — 메일 주소를 저장소에 적지 않는다(2026-12-09)
+_sys.path.append(str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "scripts" / "sec_ua.py").exists()) / "scripts"))
+import sec_ua   # noqa: E402
+UA = sec_ua.ua()
 
 
 def wanted_tags():

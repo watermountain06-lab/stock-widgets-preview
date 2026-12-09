@@ -22,7 +22,10 @@ V2 = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(V2), "scripts"))
 import fetch_eps_history as feh  # noqa: E402
 
-UA = "kim research gptjhss@gmail.com"
+import pathlib as _pl, sys as _sys   # SEC User-Agent는 scripts/sec_ua.py 한 곳에서 읽는다 — 메일 주소를 저장소에 적지 않는다(2026-12-09)
+_sys.path.append(str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "scripts" / "sec_ua.py").exists()) / "scripts"))
+import sec_ua   # noqa: E402
+UA = sec_ua.ua()
 SINCE = "2019-01-01"
 # 표지에는 '유통'으로 적지만 재무제표·EPS가 유통 주식으로 세지 않는 클래스 — 합산에서 뺀다(2026-12-06 사용자 승인).
 # ABNB Class H: 920만 주, 재무상태표 "issued and zero shares outstanding", 기본 EPS 주식 수 = A+B.

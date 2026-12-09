@@ -38,6 +38,7 @@ Usage:
     python3 fetch_eps_history.py NVDA --cik 0001045810 --out data/eps_quarterly/NVDA.json
 """
 import argparse
+import sec_ua   # SEC User-Agent(메일 주소를 저장소에 적지 않는다, 2026-12-09) — 이 파일과 같은 scripts/ 폴더
 import json
 import os
 import subprocess
@@ -47,7 +48,7 @@ from datetime import date, timedelta
 
 def curl_json(url):
     result = subprocess.run(
-        ["curl", "-s", "-A", "Mozilla/5.0 (research; contact gptjhss@gmail.com)", url],
+        ["curl", "-s", "-A", sec_ua.ua(), url],
         capture_output=True, text=True, timeout=30,
     )
     return json.loads(result.stdout)

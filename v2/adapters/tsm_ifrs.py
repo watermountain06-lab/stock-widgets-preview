@@ -53,7 +53,10 @@ MANIFEST = os.path.join(HERE, "tsm_manifest.json")
 FX_PATH = os.path.join(CACHE, "fx_DEXTAUS.csv")
 OUT = os.path.join(CACHE, "0001046179_facts.json")
 CIK = "0001046179"
-UA = "kim research gptjhss@gmail.com"
+import pathlib as _pl, sys as _sys   # SEC User-Agent는 scripts/sec_ua.py 한 곳에서 읽는다 — 메일 주소를 저장소에 적지 않는다(2026-12-09)
+_sys.path.append(str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "scripts" / "sec_ua.py").exists()) / "scripts"))
+import sec_ua   # noqa: E402
+UA = sec_ua.ua()
 ADS_RATIO = 5          # 1 ADS = 보통주 5주 (예전 ADR 조사에서 확인, 출처 기록)
 # 값의 통화. "TWD"면 환산하지 않고 대만달러 그대로 둔다(2026-09-25 사용자 결정, Fable 지적 —
 # 분기 평균 환율 환산은 가격의 매일 환율과 섞여 배수를 최대 10% 흔들었다). 가격과 만나는 곳의

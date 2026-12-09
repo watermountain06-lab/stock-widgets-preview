@@ -20,7 +20,10 @@ import sys
 import time
 import urllib.request
 
-DEFAULT_USER_AGENT = "second-brain-stock-widgets gptjhss@gmail.com"
+import pathlib as _pl, sys as _sys   # SEC User-Agent는 scripts/sec_ua.py 한 곳에서 읽는다 — 메일 주소를 저장소에 적지 않는다(2026-12-09)
+_sys.path.append(str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "scripts" / "sec_ua.py").exists()) / "scripts"))
+import sec_ua   # noqa: E402
+DEFAULT_USER_AGENT = sec_ua.ua()
 
 # Fallback tag lists: US GAAP tagging isn't fully standardized across filers,
 # so try each concept name in order until one has data.

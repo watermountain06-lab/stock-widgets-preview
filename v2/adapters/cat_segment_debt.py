@@ -20,7 +20,10 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 V2 = os.path.dirname(HERE)
 CIK = "0000018230"
-UA = "kim research gptjhss@gmail.com"
+import pathlib as _pl, sys as _sys   # SEC User-Agent는 scripts/sec_ua.py 한 곳에서 읽는다 — 메일 주소를 저장소에 적지 않는다(2026-12-09)
+_sys.path.append(str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "scripts" / "sec_ua.py").exists()) / "scripts"))
+import sec_ua   # noqa: E402
+UA = sec_ua.ua()
 RAW = os.path.join(V2, ".sec_cache", "cat_filings")
 OUT = os.path.join(V2, ".sec_cache", "overlay", f"{CIK}.json")
 # 표준 태그 → CAT 전용 이름(부문 차입금). 옛 공시의 유동·비유동 태그도 같은 줄로 받는다.

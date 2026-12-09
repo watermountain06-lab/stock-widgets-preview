@@ -22,9 +22,16 @@ REPO = os.path.dirname(V2)
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 import fetch_eps_history as feh   # noqa: E402
 
-UA = "kim research gptjhss@gmail.com"
+import pathlib as _pl, sys as _sys   # SEC User-Agent는 scripts/sec_ua.py 한 곳에서 읽는다 — 메일 주소를 저장소에 적지 않는다(2026-12-09)
+_sys.path.append(str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "scripts" / "sec_ua.py").exists()) / "scripts"))
+import sec_ua   # noqa: E402
+UA = sec_ua.ua()
 FORMS = ("10-Q", "10-K", "20-F", "10-Q/A", "10-K/A", "20-F/A")
 EXTRA_CIK = {"BRKB": "0001067983"}   # 손 카드(cfg 없음)
+# 회사가 재편돼 새 회사 번호로 공시하는 카드 — 카드 cfg의 CIK(옛 번호)에는 새 분기 보고서가 안 올라온다.
+# XOM: 2026-07-01 지주사 재편 뒤 10-Q가 ExxonMobil Holdings(2115436)로 나간다. 3분기 10-Q(2026-11-02)가 이 점검에 한 번도
+# 안 잡혀 카드가 2분기에 머물렀다(2026-12-09). 여기서는 찾기만 한다 — 두 번호의 재무를 잇는 일은 카드 쪽(adapters/predecessor_facts.py) 몫이다.
+SUCCESSOR_CIK = {"XOM": "0002115436"}
 OUTSIDE = {"SKHY": "한국 공시(KIND)", "ASML": "6-K 분기 보고", "TSM": "6-K 분기 보고"}
 
 
@@ -59,8 +66,12 @@ def main():
             unchecked.append(T)
             continue
         try:
-            req = urllib.request.Request(f"https://data.sec.gov/submissions/CIK{str(cik).zfill(10)}.json", headers={"User-Agent": UA})
-            r = json.loads(urllib.request.urlopen(req, timeout=30).read())["filings"]["recent"]
+            r = {"form": [], "reportDate": [], "filingDate": []}
+            for c in [cik] + ([SUCCESSOR_CIK[T]] if T in SUCCESSOR_CIK else []):
+                req = urllib.request.Request(f"https://data.sec.gov/submissions/CIK{str(c).zfill(10)}.json", headers={"User-Agent": UA})
+                one = json.loads(urllib.request.urlopen(req, timeout=30).read())["filings"]["recent"]
+                for k in r:
+                    r[k] += one[k]
         except Exception as e:
             print(f"{T}: SEC 조회 실패 {type(e).__name__}")
             unchecked.append(T)

@@ -27,7 +27,10 @@ V2 = os.path.dirname(HERE)
 OUT = os.path.join(V2, "research", "bank_sec_values.json")
 TAGS = os.path.join(V2, "research", "bank_sec_tags.json")
 CACHE = os.path.join(V2, ".sec_cache", "ixbrl_bank")
-UA = "kim research gptjhss@gmail.com"
+import pathlib as _pl, sys as _sys   # SEC User-Agent는 scripts/sec_ua.py 한 곳에서 읽는다 — 메일 주소를 저장소에 적지 않는다(2026-12-09)
+_sys.path.append(str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "scripts" / "sec_ua.py").exists()) / "scripts"))
+import sec_ua   # noqa: E402
+UA = sec_ua.ua()
 EXTRACT_VERSION = 2   # 8판 §1-3: 캐시에 단위(measure)도 저장 — 1판 캐시(판 키 없는 목록)는 단위가 없다
 SINCE = "2020-06-30"   # 5년 자기 이력 + 출발 TTM·기초 자본
 CARDS = {"JPM": "0000019617", "BAC": "0000070858", "WFC": "0000072971", "GS": "0000886982", "MS": "0000895421",

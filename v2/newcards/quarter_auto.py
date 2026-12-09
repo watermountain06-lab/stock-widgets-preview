@@ -33,7 +33,10 @@ _BANK_CFG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bank/cfg")
 BANK_TICKERS = {f[4:-3].upper() for f in os.listdir(_BANK_CFG) if f.startswith("cfg_") and f.endswith(".py")}   # 은행 카드(은행 RIM 경로) — 이름 하드코딩 대신 bank/cfg 목록(dr 2026-10-13)
 
 feh = bmh.feh
-UA = "kim research gptjhss@gmail.com"
+import pathlib as _pl, sys as _sys   # SEC User-Agent는 scripts/sec_ua.py 한 곳에서 읽는다 — 메일 주소를 저장소에 적지 않는다(2026-12-09)
+_sys.path.append(str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "scripts" / "sec_ua.py").exists()) / "scripts"))
+import sec_ua   # noqa: E402
+UA = sec_ua.ua()
 FIELDS = ("CUR", "YO", "QO", "QLABEL", "YL", "QQL", "L8", "TENQ", "TENQ_NAME", "FY_ENDS", "FY_LABEL")
 
 

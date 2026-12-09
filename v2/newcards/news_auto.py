@@ -27,7 +27,10 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 V2 = os.path.dirname(HERE)
 OUT = os.path.join(V2, "news_auto.json")
-UA = "kim research gptjhss@gmail.com"
+import pathlib as _pl, sys as _sys   # SEC User-Agent는 scripts/sec_ua.py 한 곳에서 읽는다 — 메일 주소를 저장소에 적지 않는다(2026-12-09)
+_sys.path.append(str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "scripts" / "sec_ua.py").exists()) / "scripts"))
+import sec_ua   # noqa: E402
+UA = sec_ua.ua()
 OUTSIDE = {"ASML", "TSM", "SKHY"}
 # 은행 카드: 실적 보도자료 첫머리가 회사마다 다르다("Morgan Stanley Second Quarter 2026 Net Revenues", AXP "American Express Company reported", C "Citigroup Reports") — 분기·실적 낱말이 함께 있으면 실적
 BANK_RESULTS = re.compile(r"(first|second|third|fourth|full[- ]year)\s+quarter|\bQ[1-4]\b|\b[1-4]Q(\d\d)?\b|quarterly|press release|earnings release|\breport(s|ed)\b.{0,80}(earnings|net income|net revenues?|results)", re.I)

@@ -30,6 +30,9 @@ defaults:
   run:
     shell: bash
 
+env:
+  SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # SEC 요청 연락처 — 값은 저장소 secret에만 둔다(scripts/sec_ua.py, 2026-12-09)
+
 jobs:
   etf-index:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'

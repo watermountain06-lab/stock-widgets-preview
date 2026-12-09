@@ -47,6 +47,9 @@ defaults:
   run:
     shell: bash
 
+env:
+  SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # SEC 요청 연락처 — 값은 저장소 secret에만 둔다(scripts/sec_ua.py, 2026-12-09)
+
 jobs:
   rebuild:
     # 가격 작업은 마지막 점검(health check) 전에 커밋한다 — 점검이 실패해도 새 가격은 올라갔으니 v2도 돈다(Codex).

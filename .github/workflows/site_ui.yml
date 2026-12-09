@@ -27,6 +27,9 @@ concurrency:
   group: site-ui
   cancel-in-progress: false
 
+env:
+  SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # SEC 요청 연락처 — 값은 저장소 secret에만 둔다(scripts/sec_ua.py, 2026-12-09)
+
 jobs:
   build:
     # 앞 작업이 실패로 끝나도 돈다(취소만 뺀다, 2026-12-09). 앞 작업은 자료를 올린 뒤에 건강 검사로 실패하는 일이 많아서
