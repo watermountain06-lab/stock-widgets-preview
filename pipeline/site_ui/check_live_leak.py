@@ -30,6 +30,13 @@ NEEDLES = [
     "pf-login",            # Portfolio tab login button (file names and menu href are caught by "preview-only")
     "pf-strategy",         # Portfolio tab strategy comparison section (2026-10-20)
     "pf-tabs",             # Portfolio tab sub-tab bar (2026-10-20)
+    # Portfolio tab code that carries no "preview-only" text inside (2026-12-09): the engine and the sector table
+    # passed this check when copied by hand, because only their file names said preview-only.
+    "firebase",            # Portfolio tab storage and login (Firebase config, Firestore reads and writes)
+    "firestore",
+    "strategy_ledger",     # Portfolio strategy comparison's daily records
+    "sectorGroups",        # preview-only-portfolio-sectors.js
+    "PICK_RANK",           # preview-only-portfolio-engine.js
     # ETF home tab and ETF card pages are shared with live since 2026-10-21 (etf.js, etf.css, etf-*.html via the
     # live scripts/sync_etf.py) - their old needles ETF_DATA, etf-strip, etf-index-link were removed. The preview-only
     # window.ETF_FILES line in preview index.html is still caught by "preview-only".
@@ -40,8 +47,12 @@ def scan(live):
     files = []
     for base in (live, live / "dist"):
         if base.is_dir():
-            files += [p for p in sorted(base.iterdir()) if p.is_file() and p.suffix in (".html", ".css", ".js")]
+            files += [p for p in sorted(base.iterdir()) if p.is_file() and p.suffix in (".html", ".css", ".js", ".mjs")]
     hits = []
+    # A preview-only file is a leak whatever is inside it and wherever it sits (2026-12-09).
+    for p in sorted(live.rglob("preview-only*")):
+        if ".git" not in p.parts:
+            hits.append(f"{p.relative_to(live)}: file name")
     for p in files:
         for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             for needle in NEEDLES:
