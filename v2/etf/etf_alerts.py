@@ -41,6 +41,17 @@ KIND_TEXT = {"code_sig": "카드 판정 코드 변경 — 승인 필요", "sig_e
              "tools": "카드 판정 추출기 실패(이어짐)", "run": "ETF 스크립트 실패(이어짐)",
              "file_date": "운용사 보유 파일이 이틀째 홈 세션과 다름"}
 DIFF_MAX = 200
+REMIND_DAYS = 7   # 승인 대기 이슈가 이만큼 조용하면 댓글로 다시 알린다(2026-12-09 — 10-22에 연 이슈가 6주 동안 그대로였고 ETF 판정은 내내 보류였다)
+
+
+def quiet_days(issue, now=None):
+    """이슈가 마지막으로 바뀐 뒤 지난 날 수. updatedAt이 없거나 못 읽으면 None(다시 알리지 않는다)."""
+    from datetime import datetime, timezone
+    try:
+        at = datetime.fromisoformat(str(issue["updatedAt"]).replace("Z", "+00:00"))
+    except (KeyError, TypeError, ValueError):
+        return None
+    return ((now or datetime.now(timezone.utc)) - at).days
 
 
 def gh(args, stdin=None):
@@ -202,7 +213,7 @@ def issue_hashes(body):
     return [h for h in (m.group(1).split(",") if m else []) if h]
 
 
-def run_code_sig(etfs, root, v2, repo, dry=False, runner=gh, approved=None):
+def run_code_sig(etfs, root, v2, repo, dry=False, runner=gh, approved=None, now=None):
     """ETF 공통 code_sig 이슈. approved = 설정의 승인 해시 집합(닫기·남기기 판단)."""
     if approved is None:
         try:
@@ -217,7 +228,7 @@ def run_code_sig(etfs, root, v2, repo, dry=False, runner=gh, approved=None):
             ress[e] = {}
     st = {e: ((r.get("checks") or {}).get("code_sig", "unchecked") if fresh(r) else "unchecked") for e, r in ress.items()}
     issues = json.loads(runner(["issue", "list", "--label", LABEL, "--state", "open", "--limit", "100",
-                                "--json", "number,title,body"]) or "[]")
+                                "--json", "number,title,body,updatedAt"]) or "[]")
     cur = next((i for i in issues if i["title"].startswith(CODE_SIG_TITLE) or i["title"].startswith(LEGACY_CODE_SIG)), None)
     old = issue_hashes(cur["body"]) if cur else []
     merged = {}
@@ -253,6 +264,11 @@ def run_code_sig(etfs, root, v2, repo, dry=False, runner=gh, approved=None):
             if not dry:
                 runner(["issue", "comment", str(cur["number"]), "--body-file", "-"], "사건이 바뀌었다.\n\n" + body)
                 runner(["issue", "edit", str(cur["number"]), "--body-file", "-"], body)
+        elif (quiet_days(cur, now) or 0) >= REMIND_DAYS:   # 같은 사건이 그대로 — 조용히 묻히지 않게 다시 알린다
+            acts.append(("remind", "code_sig"))
+            if not dry:
+                runner(["issue", "comment", str(cur["number"]), "--body-file", "-"],
+                       f"아직 승인 대기다({quiet_days(cur, now)}일째 그대로). 그동안 ETF 판정은 계속 보류된다 — 승인 방법은 본문 끝에 있다.")
     elif cur and all(v == "ok" for v in st.values()):   # 모든 ETF가 이번 실행에서 명시적으로 ok일 때만(설계 r3 C-3)
         acts.append(("close", "code_sig"))
         if not dry:

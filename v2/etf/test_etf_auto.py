@@ -201,6 +201,14 @@ def test_alerts(tmp, v2):
     gh.calls.clear()
     both(root, v2, gh)
     check("알림: 같은 키 → 아무것도 안 함", acts_of(gh) == [], acts_of(gh))
+    from datetime import datetime, timezone   # 2026-12-09: 같은 키라도 이슈가 7일 넘게 조용하면 댓글로 다시 알린다
+    gh.issues[0]["updatedAt"] = "2026-10-22T01:44:32Z"
+    gh.calls.clear()
+    etf_alerts.run_code_sig(["SPY"], root, v2, "o/r", runner=gh, approved=set(), now=datetime(2026, 10, 25, tzinfo=timezone.utc))
+    check("알림: 같은 키, 3일째 → 아직 조용히", acts_of(gh) == [], acts_of(gh))
+    etf_alerts.run_code_sig(["SPY"], root, v2, "o/r", runner=gh, approved=set(), now=datetime(2026, 10, 30, tzinfo=timezone.utc))
+    check("알림: 같은 키, 8일째 → 다시 알리는 댓글 하나", acts_of(gh) == ["comment"], acts_of(gh))
+    del gh.issues[0]["updatedAt"]
     put(dict(allok, code_sig="bad"), {"code_sig": {"aaaaaaaaaaaa": ["NVDA"], "bbbbbbbbbbbb": ["JPM"]}})
     gh.calls.clear()
     both(root, v2, gh)
