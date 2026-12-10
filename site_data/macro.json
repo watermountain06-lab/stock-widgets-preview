@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T10:30:15Z",
+  "generatedAt": "2026-12-10T22:18:19Z",
   "priceSession": "2026-12-09",
   "indicators": {
     "sp500": {
@@ -38,10 +38,9 @@
     },
     "cpiYoy": {
       "value": 3.7,
-      "asOf": "2026-09",
-      "status": "stale",
-      "source": "FRED API CPIAUCSL, YoY computed",
-      "statusReason": "fetch-failed: no CPI observation for 2025-10"
+      "asOf": "2026-11",
+      "status": "fresh",
+      "source": "FRED API CPIAUCSL, YoY computed"
     }
   },
   "nextFomc": {
@@ -51,10 +50,6 @@
   "fomcScheduleThrough": "2027-12",
   "history": {
     "sp500": [
-      [
-        "2026-11-10",
-        7520.93
-      ],
       [
         "2026-11-11",
         7619.38
@@ -228,10 +223,6 @@
     ],
     "usdkrw": [
       [
-        "2026-11-10",
-        1342.03
-      ],
-      [
         "2026-11-11",
         1338.26
       ],
@@ -404,10 +395,6 @@
     ],
     "cpiYoy": [
       [
-        "2025-09",
-        3.0
-      ],
-      [
         "2025-11",
         2.7
       ],
@@ -449,6 +436,10 @@
       ],
       [
         "2026-09",
+        3.7
+      ],
+      [
+        "2026-11",
         3.7
       ]
     ]
