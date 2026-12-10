@@ -178,6 +178,7 @@ async function fileToCSV(file) {
   return null;
 }
 let currentMain = {};    // 지금 올라가 있는 원칙·보유·관심 종목 — CSV·Excel은 이 가운데 보유만 바꾼다
+let mainUnreadable = false;   // 저장된 데이터를 읽지 못했다 — 이때 currentMain은 빈 값이라, 보유만 바꾸는 표(CSV·Excel)를 올리면 원칙·관심 종목이 빈 채로 덮어써진다(2026-12-10)
 let refreshTabs = null;  // 올린 뒤 한눈에·기록·관리를 새 보유로 다시 그린다
 
 if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authDomain || !firebaseConfig.appId) {
@@ -211,6 +212,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
     show('in');
     $('pf-account').textContent = user.email || '';
     let main = {};
+    mainUnreadable = false;
     if (!snap.exists()) { render({}); $('pf-updated').textContent = '아직 올린 데이터가 없습니다'; }
     else {
       try {
@@ -220,7 +222,8 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
       } catch (e) {
         // 저장된 데이터가 깨져도 올리기 칸은 남겨 둔다 — 새 파일로 바꿔 복구한다
         render({});
-        $('pf-upload-msg').textContent = '저장된 데이터를 읽지 못했습니다(' + e.message + '). 새 파일을 올려 바꾸세요.';
+        mainUnreadable = true;
+        $('pf-upload-msg').textContent = '저장된 데이터를 읽지 못했습니다(' + e.message + '). 전체 데이터 파일(JSON)을 올려 바꾸세요. 표(CSV·Excel)는 원칙·관심 종목을 지우게 되어 받지 않습니다.';
       }
     }
     currentMain = main;
@@ -485,6 +488,10 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
         text = await file.text();
         d = validate(JSON.parse(text));
       } else {
+        if (mainUnreadable) {   // "원칙·관심 종목은 그대로"라고 안내하면서 실제로는 비우게 된다 — 전체 파일만 받는다
+          if (current()) $('pf-upload-msg').textContent = '저장된 데이터를 읽지 못한 상태라 표(CSV·Excel)는 올릴 수 없습니다 — 원칙·관심 종목이 지워집니다. 전체 데이터 파일(JSON)을 올려 주세요.';
+          return;
+        }
         text = csv;
         const res = importTable(parseCSV(csv));
         const today = etDate(Date.now());
@@ -509,6 +516,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
         // 여기까지 오면 저장을 보낸다. 보낸 뒤 로그아웃해도 저장은 취소되지 않고, 결과 문구만 띄우지 않는다.
         await setDoc(ref(user), { json, uploaded: serverTimestamp() });
         currentMain = d;
+        mainUnreadable = false;
         if (current()) { $('pf-upload-msg').textContent = file.name + '을(를) 올렸습니다.'; if (refreshTabs) refreshTabs(d); }
       } catch (err) {
         if (current()) $('pf-upload-msg').textContent = '올리지 못했습니다(' + (err.code || err.message) + '). 새로고침하면 저장된 데이터가 보입니다.';
