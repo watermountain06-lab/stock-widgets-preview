@@ -5,7 +5,7 @@
 # 엔진: 영업이익 줄이 없어 DERIVED_OPINC(세전이익 + 이자비용), 차입금 DebtCurrent + LongTermDebtAndCapitalLeaseObligations, 단기투자 없음 — build_multiple_history.
 # 재현 모드: python3 v2/newcards/build.py XOM --from-card (마지막 종가 2026-09-25).
 BUILD = {'overlay': True, 'sum_tags': True}   # companyfacts에 2분기 10-Q가 없다(인라인 XBRL 보충) · 재고 = 두 태그 합(financials_sum_tags, InventoryNet은 2012년에 멈춤)
-CIK = '0000034088'
+CIK = '0002115436'   # 2026-07-01 지주사 재편(ExxonMobil Holdings). 옛 CIK 0000034088의 2026-06-30 이전 행은 overlay로 이어 붙였다(adapters/predecessor_facts.py, 2026-12-10)
 CUR, YO, QO = '2026-06-30', '2025-06-30', '2026-03-31'
 QLABEL, YL, QQL = 'Q2 2026', 'Q2 2025', 'Q1 2026'
 L8 = ['Q3 2024', 'Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026']

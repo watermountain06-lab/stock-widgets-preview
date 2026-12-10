@@ -33,14 +33,16 @@ def facts(cik):
         raw = subprocess.run(["curl", "-s", "-A", UA, f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"],
                              capture_output=True, text=True).stdout
         time.sleep(0.2)
+        data = json.loads(raw)   # 거절(403 HTML)이면 여기서 멈춘다 — 캐시에 쓰지 않는다(2026-12-10)
         open(p, "w").write(raw)
+        return data
     return json.load(open(p))
 
 
 def main(new_cik, old_cik, cutoff):
     """cutoff: 옛 CIK에서 받을 마지막 결산일(재편 직전 분기말, BLK 2024-09-30). 그 뒤 옛 회사 공시는 자회사 기준이라 버린다."""
     new_cik, old_cik = new_cik.zfill(10), old_cik.zfill(10)
-    new, old = facts(new_cik)["facts"], facts(old_cik)["facts"]
+    old = facts(old_cik)["facts"]   # 새 CIK 자료는 쓰지 않는다 — 받지 않는다(2026-12-10, XOM: 이 맥은 SEC 연락처가 없어 403이었다)
     op = os.path.join(CACHE, "overlay", f"{new_cik}.json")
     data = json.load(open(op)) if os.path.exists(op) else {}
     added = 0

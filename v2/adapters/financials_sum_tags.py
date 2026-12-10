@@ -18,7 +18,7 @@ V2 = os.path.dirname(HERE)
 sys.path.insert(0, V2)
 import build_multiple_history as bmh  # noqa: E402
 
-SUMS = {"XOM": {"cik": "0000034088",
+SUMS = {"XOM": {"cik": "0002115436",
                 "inventory": ["EnergyRelatedInventory", "InventoryPartsAndComponentsNetOfReserves"]}}
 
 

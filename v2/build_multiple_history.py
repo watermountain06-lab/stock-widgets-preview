@@ -1305,7 +1305,7 @@ DERIVED_OPINC = {# VICI: 손익계산서에 영업이익 줄이 없다(태그 20
                  # XOM: 손익계산서에 영업이익 줄이 없다. 영업이익 = 세전이익 + 이자비용(2026-09-29 사용자 결정) — 지분법 이익
                  # (카타르 LNG 등 합작 생산)·기타수익은 영업으로 본다(지분법 투자는 비영업 자산에 더하지 않는다). Q2 2026:
                  # 세전 19,424 + 이자 227 = 19,651(10-Q 대조).
-                 "0000034088": ("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+                 "0002115436": ("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
                                 [(["InterestExpense"], -1)]),
                  # CVX: XOM과 같은 구조(영업이익 줄 없음) → 같은 규칙. 영업이익 = 세전이익 + 이자비용("Interest and debt
                  # expense", InterestExpenseDebt). 지분법 이익(TCO 등)·기타수익은 영업. Q2 2026: 세전 16,684 + 352 = 17,036.
@@ -2620,7 +2620,7 @@ DEBT_TOTAL_TAG = {"0001289490": ["OtherNotesPayable", "UnsecuredDebt", ("SeniorN
                   "0001393818": "LoansPayable",
                   # BA: LongTermDebt는 장기차입금 유동분까지만 담아 단기차입금이 빠진다($45,596M 대 재무상태표 $45,900M, 2026-10-02).
                   "0000012927": ["DebtCurrent", "LongTermDebtAndCapitalLeaseObligations"], "0000059478": ["DebtCurrent", "LongTermDebtNoncurrent"],
-                  "0000034088": ["DebtCurrent", "LongTermDebtAndCapitalLeaseObligations"],
+                  "0002115436": ["DebtCurrent", "LongTermDebtAndCapitalLeaseObligations"],
                   # INTC: 10-Q는 1년 안 만기 차입금을 DebtCurrent로만 낸다(LongTermDebtCurrent는 10-K에만) — 기본 목록으론
                   # 2026-06-27 단기 $1,988M이 빠져 $48,549M이었다(10-Q 합계 $50,537M, 2026-09-29).
                   "0000050863": ["DebtCurrent", "LongTermDebtNoncurrent"],
@@ -2988,7 +2988,7 @@ EV_TAGS_BY_CIK = {"0001705696": {"sti": [], "lease": ["OperatingLeaseLiability"]
                   # JNJ: 비유동 리스 태그는 2019년에 멈췄고 총 리스부채(OperatingLeaseLiability, 10-K 연간)만 이어진다.
                   "0000200406": {"lease": ["OperatingLeaseLiability"]},
                   # XOM: 단기투자 줄이 없다(ShortTermInvestments 태그가 2011-06에 멈춰 그 값이 계속 쓰였다). 리스는 10-K 연간 총액.
-                  "0000034088": {"sti": [], "lease": ["OperatingLeaseLiability"]},
+                  "0002115436": {"sti": [], "lease": ["OperatingLeaseLiability"]},
                   # MA: 유동 투자증권은 V처럼 Investments($318M, 2026-06-30)로 낸다 — 기본 목록으론 0이었다(Codex, 2026-09-29).
                   "0001141391": {"sti": ["Investments"]},
                   # CVX: 재무상태표 현금을 2024-09부터 회사 고유 태그(cvx:CashAndCashEquivalentsExcludingTimeDeposits)로 내
