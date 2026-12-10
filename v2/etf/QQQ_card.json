@@ -4668,82 +4668,92 @@
  ],
  "crossCheck": {
   "status": "ok",
-  "text": "Invesco QQQ NAV 이력과 2544거래일(2016-10-25~2026-12-08) 대조: 거래일마다 NAV 있음, 비거래일 NAV는 직전 값 반복, 종가와 NAV 차이 최대 -1.43%(2020-03-13), 최근 250거래일 최대 0.25% · 마지막 2026-12-09 종가는 NAV 게시 전이라 대조 전(Yahoo 값)"
+  "text": "Invesco QQQ NAV 이력과 2545거래일(2016-10-25~2026-12-09) 대조: 거래일마다 NAV 있음, 비거래일 NAV는 직전 값 반복, 종가와 NAV 차이 최대 -1.43%(2020-03-13), 최근 250거래일 최대 0.25%"
  },
  "constituents": {
   "holdings": {
-   "S": "2026-12-08",
-   "held": true,
-   "reasonText": "보유 파일 날짜",
-   "bar": null,
+   "S": "2026-12-09",
+   "held": false,
+   "reasonText": null,
+   "bar": {
+    "저평가": 0.006239378202585256,
+    "적정~저평가": 0.1175657381155776,
+    "적정": 0.018970915938357043,
+    "적정~고평가": 0.28347330980609525,
+    "고평가": 0.4734755132942954,
+    "카드 없음": 0.055810953649386395,
+    "판정 보류": 0.04446419099370309,
+    "그 밖 제외": 0.0,
+    "분류 안 됨": 0
+   },
    "top10": [
     {
      "company": "AAPL",
      "name": "Apple Inc",
-     "weight": 0.08938474378599046,
+     "weight": 0.08840155144954698,
      "card": "AAPL",
      "verdict": "고평가"
     },
     {
      "company": "MSFT",
      "name": "Microsoft Corp",
-     "weight": 0.06138206237535025,
+     "weight": 0.05858840416487507,
      "card": "MSFT",
-     "verdict": "적정~고평가"
-    },
-    {
-     "company": "GOOGL",
-     "name": "Alphabet Inc",
-     "weight": 0.05570460681283653,
-     "card": "GOOGL",
      "verdict": "적정~고평가"
     },
     {
      "company": "NVDA",
      "name": "NVIDIA Corp",
-     "weight": 0.05424247160478674,
+     "weight": 0.05514307823837016,
      "card": "NVDA",
      "verdict": "적정~저평가"
     },
     {
+     "company": "GOOGL",
+     "name": "Alphabet Inc",
+     "weight": 0.05502756683295062,
+     "card": "GOOGL",
+     "verdict": "적정~고평가"
+    },
+    {
      "company": "AMZN",
      "name": "Amazon.com Inc",
-     "weight": 0.048407448571608724,
+     "weight": 0.047768221718935876,
      "card": "AMZN",
      "verdict": "적정~고평가"
     },
     {
      "company": "MU",
      "name": "Micron Technology Inc",
-     "weight": 0.035875767982460186,
+     "weight": 0.039624036810008346,
      "card": "MU",
      "verdict": "적정~저평가"
     },
     {
+     "company": "AMD",
+     "name": "Advanced Micro Devices Inc",
+     "weight": 0.03393077442326756,
+     "card": "AMD",
+     "verdict": "고평가"
+    },
+    {
      "company": "META",
      "name": "Meta Platforms Inc",
-     "weight": 0.03398198441870395,
+     "weight": 0.03329485089285931,
      "card": "META",
      "verdict": "적정~고평가"
     },
     {
      "company": "TSLA",
      "name": "Tesla Inc",
-     "weight": 0.033142459007199365,
+     "weight": 0.03152716391482972,
      "card": "TSLA",
-     "verdict": "고평가"
-    },
-    {
-     "company": "AMD",
-     "name": "Advanced Micro Devices Inc",
-     "weight": 0.0326629476297736,
-     "card": "AMD",
      "verdict": "고평가"
     },
     {
      "company": "WMT",
      "name": "Walmart Inc",
-     "weight": 0.029336097132455274,
+     "weight": 0.029139233959520103,
      "card": "WMT",
      "verdict": "고평가"
     }
@@ -5120,7 +5130,7 @@
  },
  "index": "QQQ",
  "name": "QQQ",
- "runId": "48499439633.1",
- "runAt": "2026-12-10T07:53:36Z",
+ "runId": "48555038820.1",
+ "runAt": "2026-12-10T13:20:23Z",
  "source": "Yahoo Finance QQQ 일봉 종가"
 }
