@@ -151,6 +151,7 @@ def one(arg):
             import build_dcf as bd
             import build_multiple_history as bmh
             import fx
+            _memo_approved(bmh)
             day = bmh.load_daily(t)[-1]
             base = bd.base_inputs(t)
             hist = bd.history(t)
@@ -180,6 +181,27 @@ def one(arg):
             return t, out
     except Exception as e:  # 엔진 예외(승인한 공시 없음, 분할 목록 없음 등)는 자료 오류다
         return t, {**out, "state": ERR, "why": type(e).__name__}   # 문구는 싣지 않는다(경로가 섞일 수 있고 이 파일은 공개 저장소에 커밋된다)
+
+
+_APPR = {}
+
+
+def _memo_approved(bmh):
+    """엔진의 _approved()는 부를 때마다 sec_approved.json을 다시 읽고 검사한다(카드 한 장에 3만 번, 계산 시간의 대부분).
+    이 스크립트 안에서만, 파일의 수정 시각·크기가 같으면 읽어 둔 표를 돌려준다. 엔진 파일은 고치지 않는다."""
+    if getattr(bmh._approved, "_rv_memo", False):
+        return
+    orig = bmh._approved
+
+    def fast():
+        st = os.stat(bmh.SEC_APPROVED)
+        key = (st.st_mtime_ns, st.st_size)
+        if key not in _APPR:
+            _APPR.clear()
+            _APPR[key] = orig()
+        return _APPR[key]
+    fast._rv_memo = True
+    bmh._approved = fast
 
 
 def rim_card(t, session, dcf):
