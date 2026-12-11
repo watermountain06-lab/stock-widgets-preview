@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:37:03Z",
+  "generatedAt": "2026-12-11T22:18:14Z",
   "priceSession": "2026-12-10",
   "indicators": {
     "sp500": {
@@ -24,9 +24,9 @@
       "source": "Yahoo KRW=X hourly bar ending 16:00 ET"
     },
     "fedTarget": {
-      "lower": 3.75,
-      "upper": 4.0,
-      "asOf": "2026-12-09",
+      "lower": 4.0,
+      "upper": 4.25,
+      "asOf": "2026-12-11",
       "status": "fresh",
       "source": "FRED API DFEDTARL/DFEDTARU"
     },
@@ -50,10 +50,6 @@
   "fomcScheduleThrough": "2027-12",
   "history": {
     "sp500": [
-      [
-        "2026-11-11",
-        7619.38
-      ],
       [
         "2026-11-12",
         7592.4
@@ -227,10 +223,6 @@
     ],
     "usdkrw": [
       [
-        "2026-11-11",
-        1338.26
-      ],
-      [
         "2026-11-12",
         1334.8
       ],
@@ -317,7 +309,7 @@
     ],
     "fedTarget": [
       [
-        "2024-12-09",
+        "2024-12-11",
         4.5,
         4.75
       ],
@@ -345,6 +337,11 @@
         "2026-09-17",
         3.75,
         4.0
+      ],
+      [
+        "2026-12-10",
+        4.0,
+        4.25
       ]
     ],
     "unemployment": [
