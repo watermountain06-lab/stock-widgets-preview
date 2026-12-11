@@ -37,6 +37,8 @@ NEEDLES = [
     "strategy_ledger",     # Portfolio strategy comparison's daily records
     "sectorGroups",        # preview-only-portfolio-sectors.js
     "PICK_RANK",           # preview-only-portfolio-engine.js
+    "NewTracking",         # Tracking "새 기준(시범)" 보기 (2026-12-11): preview-only-tracking-new.js와 그 데이터
+    "nv-switch",           # 같은 보기의 전환 버튼 마크업
     # ETF home tab and ETF card pages are shared with live since 2026-10-21 (etf.js, etf.css, etf-*.html via the
     # live scripts/sync_etf.py) - their old needles ETF_DATA, etf-strip, etf-index-link were removed. The preview-only
     # window.ETF_FILES line in preview index.html is still caught by "preview-only".
