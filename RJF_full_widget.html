@@ -536,7 +536,7 @@ Chart.overrides.doughnut.animation = false;
   <div class="header-meta" style="grid-template-columns:repeat(4,1fr);">
     <div class="meta-item">
       <span class="meta-label">종합 평가 (밸류에이션)</span>
-      <span class="meta-value" data-verdict style="font-size:22px;color:var(--gold);">판정 보류</span>
+      <span class="meta-value" data-verdict style="font-size:22px;color:var(--gold);">적정~고평가</span>
     </div>
     <div class="meta-item">
       <span class="meta-label">현재가 요구 ROE (5년 · 최근 4분기 18.9%)</span>
@@ -568,9 +568,9 @@ Chart.overrides.doughnut.animation = false;
       <div class="logic-head"><span class="logic-tag">기본적 분석 <span class="logic-denom">재무제표</span></span><span class="logic-verdict" id="rjfFundVerdict">판정 안 함</span></div>
       <div class="logic-score" id="rjfFundScore">—</div>
     </div>
-    <div class="logic-box logic-neutral" id="rjfPeerBox">
-      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="rjfPeerVerdict">기권</span></div>
-      <div class="logic-score" id="rjfPeerScore">—</div>
+    <div class="logic-box logic-negative" id="rjfPeerBox">
+      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="rjfPeerVerdict">비싼 편</span></div>
+      <div class="logic-score" id="rjfPeerScore">3.9<span class="logic-denom">/100</span></div>
     </div>
     <div class="logic-box logic-positive" id="rjfSelfBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="rjfSelfVerdict">싼 편</span></div>
@@ -935,17 +935,17 @@ Chart.overrides.doughnut.animation = false;
   <div class="section-title">밸류에이션 (Valuation Multiples) — 현재가 <span data-vs="price">$154.01</span></div>
 
   <div class="card val-summary">
-    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>판정 보류</span><span class="vs-asof"><span data-vs="asof">2026.12.10</span> 종가 기준</span></div>
+    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>적정~고평가</span><span class="vs-asof"><span data-vs="asof">2026.12.10</span> 종가 기준</span></div>
     <div class="vs-table-wrap"><div class="vs-table" id="valComp">
       <div></div><div></div><div class="vc-head">PER</div><div class="vc-head">P/TBV</div><div class="vc-head">PSR</div><div class="vc-head">PCR</div><div class="vc-head">EV/EBITDA</div><div></div>
       <div class="vs-name" title="지난 5년 RJF 자신의 배수보다 지금이 얼마나 낮은가. 높을수록 싸다. 은행 규칙에 따라 P/TBV·PER 두 배수가 모두 70 이상이면 +1, 모두 30 미만이면 −1이다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">82.5</div><div class="sc-tile" data-vc="self" data-m="per">89</div><div class="sc-tile" data-vc="self" data-m="pbr">76</div><div class="sc-tile none" data-vc="self" data-m="psr">—</div><div class="sc-tile none" data-vc="self" data-m="pcr">—</div><div class="sc-tile none" data-vc="self" data-m="evebitda">—</div><div class="vs-pill" data-vs-pill="self">싸다</div>
       <div class="vs-name" title="은행은 초과이익모형(장부가치 + 자기자본비용 10%를 넘는 이익의 현재가치)으로 계산한다. 기본 시나리오.">초과이익 (내재가치)</div><div class="vs-val" data-vs="dcf">$116</div><div class="vs-note">현재가 <span data-vs="price">$154.01</span> 대비 <strong data-vs="upside">−24.5%</strong> · 초과이익모형 기본</div><div class="vs-pill-wrap"><div class="vs-pill high" data-vs-pill="dcf" title="현재가 ÷ 기본 내재가치 = 1.32
 시나리오 범위: 1.32 ~ 1.34(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다">비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 은행(대형·지역) 대비 P/TBV·PER 순위. 높을수록 싸다. 두 배수가 같은 방향일 때만 표를 준다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">—</div><div class="sc-tile none" data-vc="peer" data-m="per">—</div><div class="sc-tile none" data-vc="peer" data-m="pbr">—</div><div class="sc-tile none" data-vc="peer" data-m="psr">—</div><div class="sc-tile none" data-vc="peer" data-m="pcr">—</div><div class="sc-tile none" data-vc="peer" data-m="evebitda">—</div><div class="vs-pill mid" data-vs-pill="peer">표본 부족</div>
+      <div class="vs-name" title="S&amp;P500 은행(대형·지역) 대비 P/TBV·PER 순위. 높을수록 싸다. 두 배수가 같은 방향일 때만 표를 준다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">3.9</div><div class="sc-tile low" data-vc="peer" data-m="per">8</div><div class="sc-tile low" data-vc="peer" data-m="pbr">0</div><div class="sc-tile none" data-vc="peer" data-m="psr">—</div><div class="sc-tile none" data-vc="peer" data-m="pcr">—</div><div class="sc-tile none" data-vc="peer" data-m="evebitda">—</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
     </div></div>
-    <div class="vs-premise">P/TBV 2.73배는 자기 5년 이력의 아래쪽(상위 76%). <strong>초과이익모형 기본 가치 $116은 현재가의 75%</strong>로, 지금 가격은 ROE 24.9%가 5년 이어진다는 값이다(최근 4분기 18.9%, GAAP).</div>
-    <div class="verdict-summary-risk">⚠️ 현재가 ÷ 기본 가치가 1.32로 "비싸다"다. 세 칸이 자기 이력 +1 · 동종업 기권 · 초과이익 −1로 종합 평가는 판정 보류다. 재무는 관문을 통과한 Q3 FY26에 머물러 있다(N4 미통과 분기 반영 보류).</div>
+    <div class="vs-premise">P/TBV 2.73배는 자기 5년 이력의 아래쪽(상위 76%)이고 비교군 S&P500 대형·지역 은행 13곳(증권·자산관리 회사 SCHW·MS·GS는 들어 있지 않다)과 견주면 가장 비싸다. <strong>초과이익모형 기본 가치 $116은 현재가의 75%</strong>로, 지금 가격은 ROE 24.9%가 5년 이어진다는 값이다(최근 4분기 18.9%, GAAP).</div>
+    <div class="verdict-summary-risk">⚠️ 현재가 ÷ 기본 가치가 1.32로 "비싸다"다. 세 칸이 자기 이력 +1 · 동종업 −1 · 초과이익 −1로 종합 평가는 적정~고평가다. 재무는 관문을 통과한 Q3 FY26에 머물러 있다(N4 미통과 분기 반영 보류).</div>
   </div>
 
   <div class="grid-2">
@@ -1029,8 +1029,8 @@ Chart.overrides.doughnut.animation = false;
 
   <div class="card">
     <div class="card-title">종합 해석</div>
-    <div class="verdict-summary-head">지배적 내러티브 · Q3 FY26 순이익(보통주 귀속) $595M(+36.8%), 최근 4분기 ROE 18.9%. 주가는 1년 새 -7%<span class="tag">수익성 높음 · 판정 보류</span></div>
-    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 +1 · 동종업 기권 · 초과이익 −1, 종합 "판정 보류"이다. 초과이익모형 기본 가치($116)는 현재가의 75%다.</div>
+    <div class="verdict-summary-head">지배적 내러티브 · Q3 FY26 순이익(보통주 귀속) $595M(+36.8%), 최근 4분기 ROE 18.9%. 주가는 1년 새 -7%<span class="tag">수익성 높음 · 밸류 부담</span></div>
+    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 +1 · 동종업 −1 · 초과이익 −1, 종합 "적정~고평가"이다. 초과이익모형 기본 가치($116)는 현재가의 75%다.</div>
     <div class="verdict-summary-next">🔍 다음 확인 포인트 · Q4 FY26 10-K(실적은 10월 28일 발표됨) 반영.</div>
   </div>
 
@@ -1318,14 +1318,76 @@ const MULTIPLE_DATA = {
     "unit": "PER(TTM)",
     "max": 25,
     "rjfValue": null,
-    "peers": []
+    "peers": [
+      {
+        "name": "JPM",
+        "value": 12.71,
+        "status": "reference"
+      },
+      {
+        "name": "USB",
+        "value": 10.41,
+        "status": "reference"
+      },
+      {
+        "name": "FITB",
+        "value": 16.17,
+        "status": "reference"
+      },
+      {
+        "name": "RF",
+        "value": 9.77,
+        "status": "reference"
+      },
+      {
+        "name": "MTB",
+        "value": 10.2,
+        "status": "reference"
+      },
+      {
+        "name": "HBAN",
+        "value": 11.19,
+        "status": "reference"
+      }
+    ]
   },
   "pbr": {
     "title": "S&P500 은행 P/TBV 비교 · 12/10 종가",
     "unit": "P/TBV",
     "max": 4,
     "rjfValue": null,
-    "peers": []
+    "peers": [
+      {
+        "name": "JPM",
+        "value": 2.72,
+        "status": "reference"
+      },
+      {
+        "name": "USB",
+        "value": 1.87,
+        "status": "reference"
+      },
+      {
+        "name": "FITB",
+        "value": 2.14,
+        "status": "reference"
+      },
+      {
+        "name": "RF",
+        "value": 2.0,
+        "status": "reference"
+      },
+      {
+        "name": "MTB",
+        "value": 1.68,
+        "status": "reference"
+      },
+      {
+        "name": "HBAN",
+        "value": 1.44,
+        "status": "reference"
+      }
+    ]
   },
   "psr": {
     "title": "PSR — 은행에 해당 없음 (은행 매출에는 이자수익이 들어 있다)",
@@ -1471,7 +1533,7 @@ const DCF_RULE_TEXT = '0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이�
 //       python3 v2/build_fundamental_score.py RJF
 const RJF_SCORES = {
   fundamental: null,   // 은행 — 일반 재무비율 산식이 맞지 않아 매기지 않는다
-  peer: null,          // S&P500 은행 대비 P/TBV·PER 순위 평균(표시용). 표는 두 배수가 같은 방향일 때만
+  peer: 3.9,          // S&P500 은행 대비 P/TBV·PER 순위 평균(표시용). 표는 두 배수가 같은 방향일 때만
   selfHistory: 82.5,   // P/TBV·PER 자기 5년 백분위 평균(표시용)
   asOf: "2026-12-10",
   fundamentalAsOf: "2026-06-30",   // Q3 FY26 10-Q (2026-08-05 공시)
@@ -1798,7 +1860,7 @@ const RJF_FUNDAMENTAL = {"ticker": "RJF", "basis": "quarter", "asOf": "2026-06-3
 //
 // 갱신: python3 v2/build_peer_score.py RJF --self v2/RJF_multiples.json --card
 /* VALUATION:BEGIN */
-const RJF_VALUATION = {"peer": {"score": null, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-12-10", "2026-12-10"], "metrics": [{"metric": "per", "score": null, "rank": null, "peers": 0}, {"metric": "pbr", "score": null, "rank": null, "peers": 0}]}, "self": {"score": 82.5, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-12-10", "2026-12-10"], "metrics": [{"metric": "per", "score": 89.3, "percentile": 10.7, "current": 12.9312, "min": 11.12, "median": 14.7, "max": 18.81, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 75.8, "percentile": 24.2, "current": 2.7266, "min": 2.25, "median": 2.88, "max": 3.73, "days": 1255, "gapDays": 0}]}};
+const RJF_VALUATION = {"peer": {"score": 3.9, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-12-10", "2026-12-10"], "metrics": [{"metric": "per", "score": 7.7, "rank": 13, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 82.5, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-12-10", "2026-12-10"], "metrics": [{"metric": "per", "score": 89.3, "percentile": 10.7, "current": 12.9312, "min": 11.12, "median": 14.7, "max": 18.81, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 75.8, "percentile": 24.2, "current": 2.7266, "min": 2.25, "median": 2.88, "max": 3.73, "days": 1255, "gapDays": 0}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2173,8 +2235,8 @@ const RJF_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 
   }
   put('rjfPeerBox', 'rjfPeerScore', 'rjfPeerVerdict', S.peer, WORDS.val,
       `S&P500 은행(대형 7·지역 6) 안에서 P/TBV·PER 순위를 매긴 값이다(표시 점수는 두 배수 평균).`
-      + `\nP/TBV는 유형자본을 만들 수 있는 0곳, PER은 0곳과 비교했다.`
-      + ``);
+      + `\nP/TBV는 유형자본을 만들 수 있는 13곳, PER은 13곳과 비교했다.`
+      + `\nPNC: 무형자산 줄 없음(11-3 0 규칙) — TCE가 실제보다 커 P/TBV가 싼 쪽으로 잡힌다. 참고 규모(2026-09-30 분기 기준): 규제자본 차감 무형자산 $666M(2026-06 규제자본 표, 그 분기 TCE의 약 1.5%)·2026-01 FirstBank 인수 식별 무형자산 $761M(그 분기 TCE의 약 1.8%, 겹칠 수 있음). 2026-03부터 누락이 커졌을 수 있다(자기 이력 계단).`);
   put('rjfSelfBox', 'rjfSelfScore', 'rjfSelfVerdict', S.selfHistory, WORDS.val,
       `이 종목 자신의 5년 배수 분포에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
       + `\nP/TBV 2.73배(5년 중 상위 76%)·PER 12.9배(상위 89%).`
