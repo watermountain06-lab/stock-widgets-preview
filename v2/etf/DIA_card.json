@@ -3481,17 +3481,17 @@
  },
  "constituents": {
   "holdings": {
-   "S": "2026-12-09",
+   "S": "2026-12-10",
    "held": false,
    "reasonText": null,
    "bar": {
-    "저평가": 0.0,
-    "적정~저평가": 0.019692204461421357,
-    "적정": 0.0626197247321214,
-    "적정~고평가": 0.47330415493045136,
-    "고평가": 0.369310533687568,
-    "카드 없음": 0.02763142123842901,
-    "판정 보류": 0.04744196095000894,
+    "저평가": 0.015185794861122304,
+    "적정~저평가": 0.004122665420388704,
+    "적정": 0.06233467188523843,
+    "적정~고평가": 0.6046671949554532,
+    "고평가": 0.238956751308453,
+    "카드 없음": 0.027471571581217605,
+    "판정 보류": 0.047261349988126686,
     "그 밖 제외": 0.0,
     "분류 안 됨": 0
    },
@@ -3499,72 +3499,72 @@
     {
      "company": "GS",
      "name": "GOLDMAN SACHS GROUP INC",
-     "weight": 0.09563261337135404,
+     "weight": 0.09561596324968957,
      "card": "GS",
      "verdict": "적정~고평가"
     },
     {
      "company": "CAT",
      "name": "CATERPILLAR INC",
-     "weight": 0.06735561049712853,
+     "weight": 0.06411967396032453,
      "card": "CAT",
-     "verdict": "고평가"
+     "verdict": "적정~고평가"
     },
     {
      "company": "AMGN",
      "name": "AMGEN INC",
-     "weight": 0.0564649586230564,
+     "weight": 0.057041355376604146,
      "card": "AMGN",
      "verdict": "고평가"
     },
     {
      "company": "MSFT",
      "name": "MICROSOFT CORP",
-     "weight": 0.05364944969297485,
+     "weight": 0.053404849832203276,
      "card": "MSFT",
      "verdict": "적정~고평가"
     },
     {
      "company": "V",
      "name": "VISA INC CLASS A SHARES",
-     "weight": 0.05152052777802224,
+     "weight": 0.05206367489451174,
      "card": "V",
      "verdict": "고평가"
     },
     {
      "company": "TRV",
      "name": "TRAVELERS COS INC/THE",
-     "weight": 0.04744196095000894,
+     "weight": 0.047261349988126686,
      "card": "TRV",
      "verdict": "판정 보류"
     },
     {
      "company": "UNH",
      "name": "UNITEDHEALTH GROUP INC",
-     "weight": 0.04214250430787019,
+     "weight": 0.04184588703863066,
      "card": "UNH",
      "verdict": "적정"
     },
     {
+     "company": "HD",
+     "name": "HOME DEPOT INC",
+     "weight": 0.041740681712668926,
+     "card": "HD",
+     "verdict": "적정~고평가"
+    },
+    {
      "company": "SHW",
      "name": "SHERWIN WILLIAMS CO/THE",
-     "weight": 0.04207923714718911,
+     "weight": 0.04168625963409377,
      "card": "SHW",
-     "verdict": "고평가"
+     "verdict": "적정~고평가"
     },
     {
      "company": "AAPL",
      "name": "APPLE INC",
-     "weight": 0.041274304858587164,
+     "weight": 0.04129079988095509,
      "card": "AAPL",
      "verdict": "고평가"
-    },
-    {
-     "company": "HD",
-     "name": "HOME DEPOT INC",
-     "weight": 0.04108097516986461,
-     "card": "HD",
-     "verdict": "적정~고평가"
     }
    ],
    "cards": [
@@ -3590,7 +3590,7 @@
     ],
     [
      "CAT",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "CRM",
@@ -3642,7 +3642,7 @@
     ],
     [
      "MMM",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "MRK",
@@ -3658,7 +3658,7 @@
     ],
     [
      "NVDA",
-     "적정~저평가"
+     "저평가"
     ],
     [
      "PG",
@@ -3666,7 +3666,7 @@
     ],
     [
      "SHW",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "TRV",
@@ -3687,49 +3687,49 @@
    ]
   },
   "sectors": {
-   "asOf": "2026-12-09",
+   "asOf": "2026-12-10",
    "rows": [
     [
      "Financials",
-     26.79
+     26.81
     ],
     [
      "Information Technology",
-     17.83
+     17.81
     ],
     [
      "Health Care",
-     14.64
+     14.69
     ],
     [
      "Industrials",
-     13.66
+     13.3
     ],
     [
      "Consumer Discretionary",
-     10.84
+     11.03
     ],
     [
      "Communication Services",
-     4.87
+     4.89
     ],
     [
      "Consumer Staples",
-     4.67
+     4.76
     ],
     [
      "Materials",
-     4.21
+     4.17
     ],
     [
      "Energy",
-     2.49
+     2.54
     ]
    ]
   },
   "chars": {
-   "pe": 19.93,
-   "peAsOf": "2026-12-09"
+   "pe": 19.31,
+   "peAsOf": "2026-12-10"
   },
   "dgs10": {
    "date": "2026-12-09",
@@ -3738,7 +3738,7 @@
  },
  "index": "DIA",
  "name": "DIA",
- "runId": "48743794285.1",
- "runAt": "2026-12-11T08:20:03Z",
+ "runId": "48795105022.1",
+ "runAt": "2026-12-11T13:45:31Z",
  "source": "Yahoo Finance DIA 일봉 종가"
 }
