@@ -4590,5 +4590,26 @@
     "#484848"
    ]
   }
+ },
+ "JCI": {
+  "concepts": [
+   "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  ],
+  "axis": "us-gaap:StatementBusinessSegmentsAxis",
+  "extra": {},
+  "members": {
+   "jci:AmericasSegmentMember": [
+    "미주",
+    "#0071ce"
+   ],
+   "jci:EMEASegmentMember": [
+    "유럽·중동·아프리카",
+    "#5aa7e6"
+   ],
+   "jci:APACSegmentMember": [
+    "아시아·태평양",
+    "#9cc9f0"
+   ]
+  }
  }
 }

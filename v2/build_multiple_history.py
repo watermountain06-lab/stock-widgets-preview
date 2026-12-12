@@ -1403,7 +1403,11 @@ DERIVED_OPINC = {# VICI: 손익계산서에 영업이익 줄이 없다(태그 20
                  # OXY: COP·XOM과 같은 구조(영업이익 줄 없음) → 같은 규칙. 영업이익 = 계속사업 세전이익 + "Interest and debt expense, net"
                  # (지분법 이익(WES 등)·기타 수익·처분 손익은 영업). Q3 2026: 2,395 + 78 = 2,473(10-Q 대조, 2026-12-06).
                  "0000797468": ("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
-                                [(["InterestAndDebtExpense"], -1)])}
+                                [(["InterestAndDebtExpense"], -1)]),
+                 # JCI: 영업이익 줄이 없다(태그 2016에 멈춤) — 영업이익 = 세전이익 + 순금융비용(회사 고유 태그 jci:NetFinancingCharges → cfg company_tags).
+                 # us-gaap InterestExpense는 2023 3분기~FY2024가 비어 있어 쓰지 않는다. FY2026 3,426 + 279 = 3,705(10-K, 2026-12-11)
+                 "0000833444": (["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"],
+                                [(["NetFinancingChargesJci"], -1)])}
 
 
 def _derived_opinc(cik, taxonomy):
@@ -2547,6 +2551,9 @@ DEBT_TOTAL_TAG = {"0001289490": ["OtherNotesPayable", "UnsecuredDebt", ("SeniorN
                   # CSX: "Current Maturities of Long-term Debt" + "Long-term Debt"를 …AndCapitalLeaseObligations(Current) 두 태그로만 낸다 —
                   # 기본 선택이 2012년에 멈춘 LongTermDebt($9,832M)를 잡았다(2026-06-30 원문 $1,702M + $17,162M = $18,864M, 2026-10-18).
                   "0000277948": ["LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtAndCapitalLeaseObligations"],
+                  # JCI: 재무상태표 "Short-term debt" + "Current portion of long-term debt" + "Long-term debt" — 기본 합이 유동분을 빠뜨려
+                  # $8,211M이었다(2026-09-30 원문 $678M + $1,066M + $7,533M = $9,277M, 2026-12-11).
+                  "0000833444": ["ShortTermBorrowings", "LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtAndCapitalLeaseObligations"],
                   # MRSH: 재무상태표 "Short-term debt"(DebtCurrent — 기업어음 + 1년 안 만기) + "Long-term debt"(LongTermDebtNoncurrent).
                   # 기본 합이 $22,133M(1년 안 만기·기업어음 겹침)으로 원문 $1,644M + $18,889M = $20,533M보다 컸다(2026-10-18).
                   "0000062709": ["DebtCurrent", "LongTermDebtNoncurrent"],
@@ -3504,6 +3511,9 @@ HISTORY_START = {"VICI": "2023-05-01",   # VICI: 2022-04 MGP 합병·2023-01 MGM
                  # AMT: 인도 사업(ATC TIPL) 매각 완료 2024-09-12. 2024년 1·2분기는 인도 포함 값으로 처음 공시됐고, 계속사업 기준 분기·연간 재작성 값이
                  # 처음 함께 나온 것은 FY2024 10-K(2025-02-25)다 — 그날부터(WDC 방식, 2026-10-21). 그날 최근 4분기 합 = 2024년 계속사업 연간.
                  "AMT": "2025-02-25",
+                 # JCI: 주거·경상업 공조(RLC) 매각 완료 2025-07-31 — 그 뒤 첫 재무상태표가 나온 FY2025 10-K 공시일(GE 방식, 2026-12-11). 계속사업 재작성 값이
+                 # FY2024 분기부터 있어 그날 최근 4분기 합은 모두 계속사업 기준. 그 전 창은 주가에 RLC 가치가 남아 있다.
+                 "JCI": "2025-11-14",
                  # VRSK: 에너지(Wood Mackenzie) 중단사업 재작성 — 계속사업 연간이 처음 나온 FY2022 10-K(2023-02-28)부터. 그 전 최근 4분기 합은 에너지 포함 원공시와 섞였다(2021 Q4 매출 $229.9M, Codex r1 2026-10-30).
                  "VRSK": "2023-02-28",
                  # EVRG: 2021년 1~3분기 장기부채가 SEC 요약 자료에 없다(차원·고유 태그) — 차입금이 $1.0~1.7B로만 잡혀 EV/EBITDA가 6.6배로 낮게 나왔다. 장기부채가 다시 잡히는 FY2021 10-K(2022-02-25)부터(Codex r1, 2026-10-30).
