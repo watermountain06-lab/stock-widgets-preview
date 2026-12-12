@@ -380,7 +380,7 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-12T02:00:31Z",
+ "runAt": "2026-12-12T03:52:56Z",
  "fetchedAt": "2026-12-12T02:00:31Z",
  "inputHash": {
   "xlsx": "30dee7f38861b7c77cecb343b541ccbc9aa86b8243fc41a03ee7e84dace14d16",
@@ -390,15 +390,17 @@
   "script": "10d2ba9ea8dae2e2"
  },
  "evaluation": {
-  "status": "ok",
-  "holds": [],
+  "status": "held",
+  "holds": [
+   "file_date"
+  ],
   "S": "2026-12-10"
  },
- "runId": "48916404806.1",
+ "runId": "48927557804.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "ok",
+  "file_date": "bad",
   "tools": "ok",
   "code_sig": "ok",
   "sig_err": "ok",
@@ -406,5 +408,21 @@
   "unclassified": "ok",
   "run": "ok"
  },
- "checkDetail": {}
+ "checkDetail": {},
+ "pending": {
+  "kind": "issuer_lag",
+  "P": "2026-12-11",
+  "S": "2026-12-10",
+  "at": "2026-12-12T03:52:56Z",
+  "fetchedAt": "2026-12-12T03:52:56Z",
+  "inputHash": {
+   "xlsx": "30dee7f38861b7c77cecb343b541ccbc9aa86b8243fc41a03ee7e84dace14d16",
+   "alias": "2593982576e929f6",
+   "extractor": "b50460aad021b74b",
+   "sigScript": "819ec80766479439",
+   "script": "10d2ba9ea8dae2e2"
+  },
+  "ruleVersion": "etf-v1",
+  "dateRule": "same"
+ }
 }
