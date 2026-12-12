@@ -1,157 +1,23 @@
 {
- "asOf": "2026-12-10",
+ "asOf": "2026-12-11",
  "subIndustries": [
   "Diversified Banks",
   "Regional Banks"
  ],
- "tickers": {
-  "BAC": {
-   "ptbv": 1.5614,
-   "ptbv_end": "2026-09-30",
-   "per": 10.8162,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockIncludingAdditionalPaidInCapital·bac:PreferredStockRedeemableAndNonRedeemableValue",
-    "intangibles": "IntangibleAssetsNetExcludingGoodwill",
-    "shares": "Issued−Treasury"
-   }
-  },
-  "C": {
-   "ptbv": 1.0853,
-   "ptbv_end": "2026-06-30",
-   "per": 11.7446,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockValue",
-    "intangibles": "IntangibleAssetsNetExcludingGoodwill",
-    "shares": "Issued−Treasury"
-   }
-  },
-  "CFG": {
-   "ptbv": 1.6043,
-   "ptbv_end": "2026-09-30",
-   "per": 11.2359,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockValue",
-    "intangibles": "Finite+Indefinite",
-    "shares": "Issued−Treasury"
-   }
-  },
-  "FITB": {
-   "ptbv": 2.141,
-   "ptbv_end": "2026-09-30",
-   "per": 16.1684,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockValue",
-    "intangibles": "IntangibleAssetsNetExcludingGoodwill",
-    "shares": "Issued−Treasury"
-   }
-  },
-  "HBAN": {
-   "ptbv": 1.4434,
-   "ptbv_end": "2026-09-30",
-   "per": 11.1901,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockValue",
-    "intangibles": "Finite+Indefinite",
-    "shares": "CommonStockSharesOutstanding"
-   }
-  },
-  "JPM": {
-   "ptbv": 2.7214,
-   "ptbv_end": "2026-09-30",
-   "per": 12.7119,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockLiquidationPreferenceValue·us-gaap:PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
-    "intangibles": "Finite+Indefinite",
-    "shares": "Issued−Treasury"
-   }
-  },
-  "KEY": {
-   "ptbv": 1.4857,
-   "ptbv_end": "2026-09-30",
-   "per": 10.044,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockValue",
-    "intangibles": "IntangibleAssetsNetExcludingGoodwill",
-    "shares": "Issued−Treasury"
-   }
-  },
-  "MTB": {
-   "ptbv": 1.6845,
-   "ptbv_end": "2026-09-30",
-   "per": 10.2046,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockValue",
-    "intangibles": "IntangibleAssetsNetExcludingGoodwill",
-    "shares": "Issued−Treasury"
-   }
-  },
-  "PNC": {
-   "ptbv": 1.848,
-   "ptbv_end": "2026-09-30",
-   "per": 10.6839,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "8판 표: 자본변동표 차원 값(PreferredStockIncludingAdditionalPaidInCapitalMember)",
-    "intangibles": "IntangibleAssetsNetExcludingGoodwill",
-    "shares": "Issued−Treasury"
-   },
-   "ia_note": "무형자산 줄 없음(11-3 0 규칙) — TCE가 실제보다 커 P/TBV가 싼 쪽으로 잡힌다. 참고 규모(2026-09-30 분기 기준): 규제자본 차감 무형자산 $666M(2026-06 규제자본 표, 그 분기 TCE의 약 1.5%)·2026-01 FirstBank 인수 식별 무형자산 $761M(그 분기 TCE의 약 1.8%, 겹칠 수 있음). 2026-03부터 누락이 커졌을 수 있다(자기 이력 계단)."
-  },
-  "RF": {
-   "ptbv": 2.0022,
-   "ptbv_end": "2026-09-30",
-   "per": 9.7656,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockValueOutstanding",
-    "intangibles": "IntangibleAssetsNetExcludingGoodwill",
-    "shares": "Issued−Treasury"
-   }
-  },
-  "TFC": {
-   "ptbv": 1.3587,
-   "ptbv_end": "2026-09-30",
-   "per": 11.036,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
-    "intangibles": "IntangibleAssetsNetExcludingGoodwill",
-    "shares": "CommonStockSharesOutstanding"
-   }
-  },
-  "USB": {
-   "ptbv": 1.8708,
-   "ptbv_end": "2026-09-30",
-   "per": 10.4133,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
-    "intangibles": "IntangibleAssetsNetExcludingGoodwill",
-    "shares": "Issued−Treasury"
-   },
-   "near_biased": [
-    "PNC"
-   ]
-  },
-  "WFC": {
-   "ptbv": 1.7244,
-   "ptbv_end": "2026-09-30",
-   "per": 10.8489,
-   "tags": {
-    "equity": "StockholdersEquity",
-    "preferred": "7판 표: us-gaap:PreferredStockValue",
-    "intangibles": "Finite+Indefinite",
-    "shares": "Issued−Treasury"
-   }
-  }
- },
- "skipped": {}
+ "tickers": {},
+ "skipped": {
+  "BAC": "기준일 종가 없음",
+  "C": "기준일 종가 없음",
+  "CFG": "기준일 종가 없음",
+  "FITB": "기준일 종가 없음",
+  "HBAN": "기준일 종가 없음",
+  "JPM": "기준일 종가 없음",
+  "KEY": "기준일 종가 없음",
+  "MTB": "기준일 종가 없음",
+  "PNC": "기준일 종가 없음",
+  "RF": "기준일 종가 없음",
+  "TFC": "기준일 종가 없음",
+  "USB": "기준일 종가 없음",
+  "WFC": "기준일 종가 없음"
+ }
 }

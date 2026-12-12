@@ -1,86 +1,86 @@
 {
  "ticker": "FIX",
  "window": [
-  "2021-12-10",
-  "2026-12-10"
+  "2021-12-13",
+  "2026-12-11"
  ],
  "multiples": {
   "PER": {
    "days": 1255,
-   "current": 23.29,
-   "currentFull": 23.2856,
+   "current": 23.71,
+   "currentFull": 23.7148,
    "min": 13.43,
    "p10": 18.23,
    "median": 27.6,
    "p90": 46.5,
    "max": 59.67,
    "mean": 30.17,
-   "percentile": 28.0,
-   "score": 72.0,
+   "percentile": 30.6,
+   "score": 69.4,
    "eps": 46.32
   },
   "PSR": {
    "days": 1255,
-   "current": 3.01,
-   "currentFull": 3.0084,
+   "current": 3.06,
+   "currentFull": 3.0639,
    "min": 0.82,
    "p10": 1.03,
    "median": 1.93,
    "p90": 5.31,
    "max": 7.18,
    "mean": 2.46,
-   "percentile": 72.6,
-   "score": 27.4
+   "percentile": 72.7,
+   "score": 27.3
   },
   "PBR": {
    "days": 1255,
-   "current": 11.31,
-   "currentFull": 11.3142,
+   "current": 11.52,
+   "currentFull": 11.5227,
    "min": 3.09,
    "p10": 4.04,
-   "median": 7.88,
+   "median": 7.89,
    "p90": 18.91,
    "max": 25.84,
-   "mean": 9.47,
-   "percentile": 72.2,
-   "score": 27.8
+   "mean": 9.48,
+   "percentile": 72.4,
+   "score": 27.6
   },
   "PCR": {
    "days": 1255,
-   "current": 15.46,
-   "currentFull": 15.4565,
+   "current": 15.74,
+   "currentFull": 15.7414,
    "min": 10.64,
-   "p10": 15.92,
+   "p10": 15.87,
    "median": 22.42,
    "p90": 46.82,
    "max": 59.11,
    "mean": 26.55,
-   "percentile": 7.3,
-   "score": 92.7
+   "percentile": 9.1,
+   "score": 90.9
   },
   "EV/EBITDA": {
    "days": 1255,
-   "current": 15.76,
-   "currentFull": 15.7554,
+   "current": 16.06,
+   "currentFull": 16.0628,
    "min": 11.26,
    "p10": 13.61,
    "median": 16.88,
    "p90": 31.01,
    "max": 41.28,
-   "mean": 19.78,
-   "percentile": 39.1,
-   "score": 60.9
+   "mean": 19.79,
+   "percentile": 43.4,
+   "score": 56.6
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 39.98,
+  "per_p25": 39.93,
   "per_p75": 51.61,
   "low": 1850,
   "high": 2390,
   "unit": 10,
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "basis": "diluted"
  }
 }
