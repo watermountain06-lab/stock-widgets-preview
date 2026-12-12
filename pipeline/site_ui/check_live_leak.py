@@ -35,6 +35,7 @@ NEEDLES = [
     "firebase",            # Portfolio tab storage and login (Firebase config, Firestore reads and writes)
     "firestore",
     "strategy_ledger",     # Portfolio strategy comparison's daily records
+    "revised_ledger",      # 새 기준(시범)의 날짜별 전체 카드 상태 (2026-12-11, Portfolio 회차 재확인용)
     "sectorGroups",        # preview-only-portfolio-sectors.js
     "PICK_RANK",           # preview-only-portfolio-engine.js
     "NewTracking",         # Tracking "새 기준(시범)" 보기 (2026-12-11): preview-only-tracking-new.js와 그 데이터

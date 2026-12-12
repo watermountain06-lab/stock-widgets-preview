@@ -7,7 +7,7 @@
 import { el, twoStep, msgLine, usd, pct, pp, shares, label, summarize } from './preview-only-portfolio-strategy.js?v=27';
 import { renderStrategy } from './preview-only-portfolio-rank.js?v=21';
 import { renderManage } from './preview-only-portfolio-records.js?v=18';
-import { ENGINE_VERSION, principleFor, tierWeights, PRINCIPLE_FROM, CASH_FROM, cashTarget, PRINCIPLE_SELL, PICK_FROM, PICK_FROM_ROUND, PICK_MAX, pickTop, _internal, depositTiming, twr as engineTwr } from './preview-only-portfolio-engine.js?v=14';
+import { ENGINE_VERSION, principleFor, tierWeights, PRINCIPLE_FROM, CASH_FROM, cashTarget, PRINCIPLE_SELL, PICK_FROM, PICK_FROM_ROUND, PICK_MAX, pickTop, _internal, depositTiming, twr as engineTwr, openUtcMs } from './preview-only-portfolio-engine.js?v=14';
 import { effectiveDeposits, actualAccount } from './preview-only-portfolio-actual.js?v=18';
 import { ledgerActive, ledgerDeposits, incomeList, kwState, tradesOf, acctOf, RH, KW, fxSeries, krwPerformance } from './preview-only-portfolio-accounts.js?v=7';
 import { renderAccounts } from './preview-only-portfolio-acctview.js?v=9';
@@ -445,6 +445,177 @@ export function buyPlan({ cands, picked, budget, spent = 0, bought = {}, boughtN
   return out;
 }
 
+// ── 새 기준 매수(2026-12-11 사용자 결정, NEWRULE_FROM 달 계획부터 · 키움 묶음 화면에서만) ──
+// 원칙 1: 그달 돈의 절반은 판정 종목에, 절반은 SPY에. 판정 몫은 회차마다 그 회차 기록에서 지금 판정(살 단계)과 새 기준 "해당"을
+// 둘 다 통과한 종목끼리 똑같이 나눈다. 통과한 종목이 없는 회차의 판정 몫은 SPY로 간다. 1주 값에 모자라는 돈은 그 종목 앞으로 쌓아
+// 두었다가(통과하지 못한 회차에는 쌓지 않고, 쌓인 돈은 그대로) 1주 값이 되고 그 회차에도 통과하면 산다. SPY도 같은 적립 방식이다.
+// 새 기준 기록이 없는 회차에는 판정 몫을 나누지 않고 다음 회차로 넘긴다(SPY로 돌리지 않는다).
+export const NEWRULE_FROM = '2026-12';
+export const SPY_TICKER = 'SPY';
+export const NEW_YES = '해당';
+// 새 기준을 처음 쓰는 회차(2026-12 3회차). 그 앞 회차는 새 기준 파일이 언제 만들어졌는지와 무관하게 "기록 없음"으로 고정한다(dr r2)
+export const NEWRULE_FIRST_ROUND = '2026-12-15';
+// 넘어온 판정 공동 몫을 적립 스냅샷에 적는 이름(종목 코드가 아니다 — 고를 수 없으므로 다음 달에 released로 풀려 판정 몫에 그대로 더해진다)
+export const POOL_KEY = '_POOL';
+// 만든 시각과 공개(푸시) 사이의 여유. 기록 파일의 generatedAt에 이만큼을 더한 시각이 주문일 개장보다 앞서야 그 회차가 쓴다
+export const PUBLISH_LAG_MS = 30 * 60 * 1000;
+// 그 회차의 주문일: 회차 날짜가 든 주의 마지막 거래일(금요일이 휴장이면 그 앞 거래일 — 12/25 주는 12/24)
+export function orderDay(roundDate) {
+  const end = weekEnd(roundDate);
+  let out = null;
+  for (const d of cal().sessions) { if (d > end) break; if (d >= roundDate) out = d; }
+  return out || roundDate;
+}
+// 회차 기록: 주문일 장이 열리기 전에 공개된, 주문일보다 앞선 마지막 완전한 기록(판정과 새 기준 상태를 이 한 날짜로 본다).
+// 공개 시각은 그 기록 자신의 generatedAt + PUBLISH_LAG_MS로 본다 — 뒤에 기록이 더해져도 같은 회차의 답이 바뀌지 않는다(dr r2).
+// 시각을 읽을 수 없는 기록은 쓰지 않는다
+export function roundRecord(recs, roundDate) {
+  const od = orderDay(roundDate), cut = openUtcMs(od);
+  for (let k = (recs || []).length - 1; k >= 0; k--) {
+    if (!recs[k].pipelineFull || !(recs[k].session < od)) continue;
+    const at = Date.parse(recs[k].generatedAt || '');
+    if (!Number.isNaN(at) && at + PUBLISH_LAG_MS < cut) return recs[k];
+  }
+  return null;
+}
+// 그 회차가 쓸 수 있는 새 기준 날짜 파일: 회차 기록과 같은 날짜이고 주문일 장이 열리기 전에 만들어진 것만. 날짜 파일은 뒤늦게 채워질 수
+// 있어서(파이프라인이 빠진 날을 다음 실행에 채운다) 만든 시각이 없거나 늦으면 그 회차에는 "기록 없음"이다 — 나중에 다시 계산해도 같다(dr r1)
+export function roundRevised(revised, rec, roundDate) {
+  const day = rec && !(roundDate < NEWRULE_FIRST_ROUND) ? revised?.[rec.session] : null;
+  if (!day) return null;
+  const at = Date.parse(day.generatedAt || '');
+  return !Number.isNaN(at) && at + PUBLISH_LAG_MS < openUtcMs(orderDay(roundDate)) ? day : null;
+}
+// 새 기준 상태 한 칸: day = 그 회차의 날짜 파일(roundRevised). 없으면 null, 파일에 없는 종목은 '카드 없음'
+export function newState(day, t) {
+  if (!day) return null;
+  return day.cards?.[t] || { kind: null, state: '카드 없음' };
+}
+// 일반 카드의 "해당"만 통과다(은행·보험용 계산은 참고 목록이라 매수 대상이 아니다)
+export const newPass = (st) => !!st && st.kind === 'dcf' && st.state === NEW_YES;
+export const newLabel = (st) => (!st ? '기록 없음' : st.kind === 'rim' ? `은행·보험 참고(${st.state})` : st.state === '보류' && st.why ? `보류(${st.why})` : st.state);
+
+// 회차별 계산(센트 정수). rounds: 그달 회차 날짜(밀린 회차 제외), cur: 이번 회차 번호(0부터, 회차가 다 지났으면 rounds.length),
+// pass[i]: i회차에 통과한 종목(고른 종목 가운데) 또는 null(그 회차의 새 기준 기록 없음), buys: 그달 매수 [{ticker, date, amount}],
+// piles: 지난달에서 넘어온 종목별 적립(달러), spyPile: 넘어온 SPY 적립. 돌려주는 모양은 buyPlan의 'equal' 칸과 같고 spy·pool·carry가 더 있다.
+// 매수는 그 날짜보다 늦지 않은 마지막 회차(첫 회차 전이면 첫 회차)의 것으로 친다 — 회차 주가 끝난 뒤 산 것도 앞 회차 것이다(nowBought와 같다). 종목에 쌓인 돈보다 더 샀으면 판정 공동 몫 → 다른 종목에 쌓인 돈 → SPY 몫 → SPY 적립 순으로 줄인다.
+// 뒤 회차 예상(sched·shares)은 이번 회차의 통과 목록이 이어진다고 보고 그린다.
+export function poolPlan({ picked = [], budget = 0, piles = {}, spyPile = 0, released = 0, rounds = [], cur = 0, pass = [], buys = [], unitOf = {}, minOf = {}, spyUnit = null, spyMin = null, minOrder = MIN_ORDER }) {
+  const n = rounds.length, sel = [...new Set(picked)], minC = toC(minOrder);
+  const pile = Object.fromEntries(sel.map((t) => [t, toC(piles[t])]));
+  let spy = toC(spyPile);
+  const B = toC(budget);
+  // released: 지난달에 쌓였지만 이번 달에 고르지 않은 종목의 돈 — 반으로 나누지 않고 판정 공동 몫에 더한다(사용자 결정 3, dr r1)
+  let rel = toC(released);
+  let pre = sel.reduce((a, t) => a + pile[t], 0) + spy + rel;
+  if (pre > B) {   // 방어: 넘어온 적립의 합은 그달 돈을 넘지 않는다
+    for (const t of sel) pile[t] = mulDiv(pile[t], B, pre);
+    spy = mulDiv(spy, B, pre); rel = mulDiv(rel, B, pre); pre = sel.reduce((a, t) => a + pile[t], 0) + spy + rel;
+  }
+  const free = B - pre, half = Math.floor(free / 2);
+  let S = half, V = free - half + rel;
+  const win = (d) => { let k = 0; for (let i = 0; i < n; i++) if (rounds[i] <= d) k = i; return k; };
+  const byRound = rounds.map(() => []);
+  // 이번 회차보다 뒤 날짜로 적힌 매수도 이번 회차에서 뺀다(빠뜨리면 그 돈을 두 번 센다, dr r2)
+  for (const b of buys) if (n && toC(b.amount) > 0) byRound[Math.min(win(b.date), Math.max(0, Math.min(cur, n - 1)))].push(b);
+  // 산 돈을 빼는 순서(dr r1 — 모자란 돈을 지우지 않는다): 판정 종목은 제 쌓인 돈 → 판정 공동 몫 → 다른 종목에 쌓인 돈(비례) → SPY 몫 → SPY 적립,
+  // SPY는 SPY 적립 → SPY 몫 → 판정 공동 몫 → 종목에 쌓인 돈(비례). 그달 돈 전체보다 더 산 부분만 버린다(뺄 곳이 없다)
+  const takeV = (d) => { const x = Math.min(V, d); V -= x; return d - x; };
+  const takeS = (d) => { const x = Math.min(S, d); S -= x; return d - x; };
+  const takeSpy = (d) => { const x = Math.min(spy, d); spy -= x; return d - x; };
+  const takePiles = (d, skip) => {
+    const ks = sel.filter((t) => t !== skip && pile[t] > 0), tot = ks.reduce((a, t) => a + pile[t], 0);
+    if (!(d > 0) || !tot) return d;
+    const x = Math.min(tot, d);
+    let got = 0;
+    for (const t of ks) { const c = Math.min(pile[t], mulDiv(pile[t], x, tot)); pile[t] -= c; got += c; }
+    for (const t of ks) { if (got >= x) break; const c = Math.min(pile[t], x - got); pile[t] -= c; got += c; }   // 내림 나머지
+    return d - got;
+  };
+  const spend = (b) => {
+    let d = toC(b.amount);
+    if (b.ticker === SPY_TICKER) { d = takeSpy(d); d = takeS(d); d = takeV(d); takePiles(d, null); return; }
+    if (b.ticker in pile) { const own = Math.min(pile[b.ticker], d); pile[b.ticker] -= own; d -= own; }
+    d = takeV(d); d = takePiles(d, b.ticker in pile ? b.ticker : null); d = takeS(d); takeSpy(d);
+  };
+  if (!n) buys.forEach(spend);   // 회차가 없는 달(달력 밖): 나누지 않고 산 돈만 뺀다
+  const passAt = (i) => (Array.isArray(pass[i]) ? [...new Set(pass[i])].filter((t) => t in pile) : null);
+  const shifts = [];
+  const allocate = (i, P) => {
+    const left = n - i, potS = Math.floor(S / left), potV = Math.floor(V / left);
+    S -= potS; spy += potS;
+    let shift = 0, each = 0;
+    if (P && !P.length) { V -= potV; spy += potV; shift = potV; }
+    else if (P) { each = Math.floor(potV / P.length); for (const t of P) pile[t] += each; V -= each * P.length; }
+    shifts[i] = shift;
+    return { potV, potS, shift, each };
+  };
+  const usdOf = (o) => Object.fromEntries(Object.entries(o).map(([t, c]) => [t, c / 100]));
+  const wrap = (x) => ({ equal: x });
+  const past = Math.min(cur, n);
+  let info = null;
+  for (let i = 0; i < past; i++) { info = allocate(i, passAt(i)); byRound[i].forEach(spend); }
+  if (cur >= n) {   // 회차가 다 지남: 남은 것은 다음 달로 넘어갈 적립뿐
+    return { sel, by: wrap(null), round: wrap(null), todo: wrap(null), rest: wrap(usdOf(pile)), missed: wrap([]), capped: wrap(false), skip: wrap(null), sched: wrap(null), shares: wrap(null), why: wrap(null), groups: wrap(null),
+      spy: { pile: spy / 100, left: S / 100, half: half / 100, shifts: shifts.map((c) => c / 100), todo: 0, n: 0, sched: [] }, pool: { left: V / 100, passers: null, noRecord: false, piles: usdOf(pile) },
+      carry: { piles: usdOf(Object.fromEntries(sel.filter((t) => pile[t] > 0).map((t) => [t, pile[t]]))), spy: (spy + S) / 100, pool: V / 100 } };
+  }
+  const P = passAt(cur);
+  info = allocate(cur, P);
+  const start = { ...pile }, spyStart = spy;
+  const nowC = {};
+  for (const b of byRound[cur]) nowC[b.ticker] = (nowC[b.ticker] || 0) + toC(b.amount);
+  byRound[cur].forEach(spend);
+  const on = new Set(P || []);
+  const mOf = (t) => Math.max(minC, toC(minOf[t])), uOf = (t) => toC(unitOf[t]);
+  const todo = Object.fromEntries(sel.map((t) => [t, on.has(t) && !(nowC[t] > 0) ? pile[t] : 0]));
+  const round = Object.fromEntries(sel.map((t) => [t, on.has(t) ? start[t] : 0]));
+  // 뒤 회차 예상: 같은 통과 목록, 1주 단위로만 쓰고 남는 돈은 그 종목에 남는다
+  const fp = { ...pile }, sched = {}, shares = {}, skip = {}, rest = {};
+  let fV = V, fS = S, fspy = spy;
+  for (const t of sel) {
+    const u = uOf(t), m = mOf(t), ok = todo[t] > 0 && todo[t] >= m, n0 = ok && u > 0 ? Math.floor(todo[t] / u) : 0;
+    sched[t] = [ok ? todo[t] : 0]; shares[t] = [{ n: n0, amt: n0 > 0 ? todo[t] : 0 }];
+    fp[t] -= n0 * u;
+  }
+  const sU = toC(spyUnit), sM = Math.max(minC, toC(spyMin)), spyNow = nowC[SPY_TICKER] > 0;
+  const spyTodo = spyNow ? 0 : spy, sN0 = sU > 0 && spyTodo >= sM ? Math.floor(spyTodo / sU) : 0;
+  const spySched = [{ n: sN0, amt: sN0 > 0 ? spyTodo : 0 }];
+  fspy -= sN0 * sU;
+  for (let j = cur + 1; j < n; j++) {
+    const left = n - j, potS = Math.floor(fS / left), potV = Math.floor(fV / left);
+    fS -= potS; fspy += potS;
+    let each = 0;
+    if (P && !P.length) { fV -= potV; fspy += potV; }
+    else if (P) { each = Math.floor(potV / P.length); fV -= each * P.length; }
+    for (const t of sel) {
+      if (on.has(t)) fp[t] += each;
+      const u = uOf(t), m = mOf(t), x = fp[t], k = on.has(t) && u > 0 && x >= m ? Math.floor(x / u) : 0;
+      sched[t].push(k > 0 ? x : 0); shares[t].push({ n: k, amt: k > 0 ? x : 0 });
+      fp[t] -= k * u;
+    }
+    const k = sU > 0 && fspy >= sM ? Math.floor(fspy / sU) : 0;
+    spySched.push({ n: k, amt: k > 0 ? fspy : 0 }); fspy -= k * sU;
+  }
+  for (const t of sel) {
+    // 남은 몫(화면 문구용) = 지금 쌓인 돈 + 뒤 회차에 받을 것으로 보는 돈
+    rest[t] = pile[t] + (on.has(t) ? Math.max(0, fp[t] + shares[t].reduce((a, x) => a + x.n, 0) * uOf(t) - pile[t]) : 0);
+    const m = mOf(t);
+    if (todo[t] > 0 && todo[t] < m) {
+      const later = sched[t].some((x, i) => i > 0 && x > 0);
+      skip[t] = { kind: later ? 'next' : 'month', amt: todo[t] / 100, ...(todo[t] >= minC && m > minC ? { lt: 'share' } : {}) };
+      todo[t] = 0;
+    }
+  }
+  return { sel, by: wrap(usdOf(rest)), round: wrap(usdOf(round)), todo: wrap(usdOf(todo)), rest: wrap(usdOf(rest)), missed: wrap([]), capped: wrap(false), skip: wrap(skip),
+    sched: wrap(Object.fromEntries(sel.map((t) => [t, sched[t].map((c) => c / 100)]))),
+    shares: wrap(Object.fromEntries(sel.map((t) => [t, shares[t].map((x) => ({ n: x.n, amt: x.amt / 100 }))]))),
+    why: wrap(Object.fromEntries(sel.map((t) => [t, null]))), groups: wrap(null),
+    spy: { pile: spy / 100, left: S / 100, start: spyStart / 100, half: half / 100, pot: info.potS / 100, shift: info.shift / 100, shifts: shifts.map((c) => c / 100), bought: (nowC[SPY_TICKER] || 0) / 100,
+      todo: (sN0 > 0 ? spyTodo : 0) / 100, n: sN0, unit: sU / 100, min: sM / 100, sched: spySched.map((x) => ({ n: x.n, amt: x.amt / 100 })) },
+    pool: { left: V / 100, pot: info.potV / 100, each: info.each / 100, passers: P, noRecord: P === null, piles: usdOf(pile), start: usdOf(start) } };
+}
+
 // 업종 먼저 나누기(2026-11-19): 화면이 buyPlan에 넘기는 묶음 키. 기술은 아래 갈래(반도체 등)로, 분류 안 된 종목은 각자 한 묶음
 export const buyGroup = (t) => { const c = catOf(t); return c.sub || (c.top === 'none' ? `solo:${t}` : c.top); };
 export const groupLabel = (k) => (k.startsWith('solo:') ? `분류 안 됨 · ${k.slice(5)}` : SUB_LABEL[k] || TOPS.find((d) => d.id === k)?.label || EXTRA_LABEL[k] || k);
@@ -677,6 +848,13 @@ export function monthBuyList(trades, month, today) {
   const cancelled = new Set(real.filter(([, x]) => x.cancels).map(([, x]) => x.cancels));
   return real.filter(([id, x]) => !x.cancels && !cancelled.has(id) && x.side === 'buy' && x.date.slice(0, 7) === month && x.date <= today)
     .map(([, x]) => ({ date: x.date, amount: Math.round(x.qty * x.price * 100) / 100 })).sort((a, b) => (a.date < b.date ? -1 : 1));
+}
+// 그달 매수 줄(새 기준 회차 계산용, 2026-12-11): 취소 빼고 [{ticker, date, amount}], 산 돈 = 대금 + 수수료(monthBuys와 같은 센트 셈)
+export function monthBuyRows(trades, month, today) {
+  const real = Object.entries(trades || {});
+  const cancelled = new Set(real.filter(([, x]) => x.cancels).map(([, x]) => x.cancels));
+  return real.filter(([id, x]) => !x.cancels && !cancelled.has(id) && x.side === 'buy' && x.date.slice(0, 7) === month && x.date <= today)
+    .map(([, x]) => ({ ticker: x.ticker, date: x.date, amount: (Math.round(x.qty * x.price * 100) + Math.round((Number(x.fee) || 0) * 100)) / 100 })).sort((a, b) => (a.date < b.date ? -1 : 1));
 }
 // 이번 달 판 기록(매도 탭, 2026-11-03): 취소 안 된 매도, 받은 돈 = 수량 × 체결가 − 수수료(monthSells와 같은 센트 셈, 배당은 뺌)
 export function monthSellList(trades, month, today) {
@@ -1360,6 +1538,20 @@ export function buyBox(args) {
   // 적립(DESIGN E-1 1·2): 지난달 고르고 한 푼도 안 산 종목의 남은 몫. 처음 체크를 저장하거나 주문을 내보낼 때 지난달 값을 한 번 적어 두고(trades.earmark.<달>),
   // 그 뒤로는 다시 계산하지 않는다. 쓰는 값 = 적어 둔 값 가운데 지금 체크한 종목 → 잔금·한도 안으로 줄인 E*. 현금 기준 한도(ct)에서는 쓰지 않는다
   const pm = prevMonth(month);
+  // 새 기준(2026-12-11): 지난 회차에 통과한 종목 = 그 회차 기록(주문일 앞 마지막 완전한 기록)에서 지금 판정이 살 단계이고 새 기준이 "해당"인 고른 종목.
+  // 그 날짜의 새 기준 기록이 없으면 null(그 회차는 판정 몫을 나누지 않는다)
+  const recsAll = model.records || [];
+  // 묵음은 주문일 기준으로 본다(주문일 전에 열면 오늘) — 이번 회차와 지난 회차 재현이 같은 날짜를 쓴다(dr r1)
+  const asOfRound = (d) => { const od = orderDay(d); return today < od ? today : od; };
+  // 통과하지 못한 까닭(없으면 통과): 회차 기록의 판정·묵음 → 새 기준. 화면 문구도 이 한 곳에서 낸다
+  const failWhy = (rec, day, d, m) => (t) => {
+    const c = rec?.cards?.[t], hold = c ? holdReason(c, rec, asOfRound(d)) : 'noCard';
+    if (hold) return `${HOLD_TEXT[hold] || '데이터 문제'} — 보류(원칙 6)`;
+    if (!principleFor(m).includes(c.tier)) return '살 단계 벗어남(원칙 2)';
+    const st = newState(day, t);
+    return newPass(st) ? null : `새 기준 ${newLabel(st)}`;
+  };
+  const passOf = (list, d, m) => { const rec = roundRecord(recsAll, d), day = roundRevised(model.revised, rec, d); return day ? list.filter((t) => !failWhy(rec, day, d, m)(t)) : null; };
   let em = null;
   if (kiwoom && !ct) {
     const soldOf = (m) => monthSells(model.trades, m, today, args.income);
@@ -1368,12 +1560,30 @@ export function buyBox(args) {
     const amts = (m) => Object.fromEntries(Object.entries(m || {}).filter(([, v]) => v?.amt > 0).map(([t, v]) => [t, v.amt]));
     // freshOf(m): m달에 넘어올 적립 후보 = 지난달(p) 체크 종목 가운데 p달에 한 푼도 안 산 종목의 남은 몫(p달 적립 포함, 균등·회차 끝 기준).
     // p달 적립은 적어 둔 값이 있으면 그것을, 없으면(그달 체크 저장·내보내기가 한 번도 없었던 달) 같은 식으로 거슬러 구한다(dr r14) — EARMARK_FROM에서 멈춘다
+    let planMiss = false;   // 재현에 쓴 달 가운데 계획(회차 날짜)을 찾지 못한 새 기준 달이 있다(dr r4) — 적립을 확정하지 않는다
+    const planOf = (p) => (mv.scenario?.months || []).find((x) => x.rounds?.[0]?.date?.slice(0, 7) === p) || null;
     const freshMemo = new Map();
     const freshOf = (m) => {
       if (freshMemo.has(m)) return freshMemo.get(m);
       const p = prevMonth(m), pp = p >= EARMARK_FROM ? model.picks?.[p] || [] : [];
       let out = {};
-      if (pp.length) {
+      if (p >= NEWRULE_FROM) {
+        // 새 기준 달(2026-12-11): 회차가 끝났을 때 종목별로 쌓여 있던 돈, SPY 적립, 나누지 못한 판정 공동 몫이 그대로 넘어온다.
+        // 다음 달에 고르지 않은 종목의 돈과 판정 공동 몫은 released로 풀려 반으로 나누지 않고 판정 몫에 더해진다
+        const pG = Math.max(0, Math.round((netOf(p) + soldOf(prevMonth(p)) + carryOf(p)) * 100) / 100);
+        const pS = model.earmark?.[p] ? amts(model.earmark[p]) : freshOf(p);
+        const pNew = prevMonth(p) >= NEWRULE_FROM;   // p달로 넘어온 것이 새 기준 달의 쌓인 돈인가(고르지 않은 종목 몫은 판정 공동 몫으로)
+        const pE = earmarkCap(Object.fromEntries(Object.entries(pS).filter(([t]) => pNew || pp.includes(t))), carryOf(p), pG);
+        // 회차 날짜와 판정 달은 그달 화면이 쓴 계획에서 읽는다(밀린 회차 제외) — 계획이 없을 때만 달력으로 구한다(dr r2)
+        const pPlan = planOf(p);
+        if (!pPlan) planMiss = true;
+        const pR = pPlan ? pPlan.rounds.filter((r) => !r.dropped).map((r) => r.date) : monthRounds(p);
+        const pW = pPlan ? (pPlan.checkDate || pPlan.decisionDate || p).slice(0, 7) : p;
+        const c = poolPlan({ picked: pp, budget: pG, piles: Object.fromEntries(Object.entries(pE).filter(([t]) => pp.includes(t))), spyPile: pE[SPY_TICKER] || 0,
+          released: Object.entries(pE).filter(([t]) => t !== SPY_TICKER && !pp.includes(t)).reduce((a, [, v]) => a + v, 0), rounds: pR, cur: pR.length,
+          pass: pR.map((d) => passOf(pp, d, pW)), buys: monthBuyRows(model.trades, p, today) }).carry;
+        out = { ...c.piles, ...(c.spy > 0 ? { [SPY_TICKER]: c.spy } : {}), ...(c.pool > 0 ? { [POOL_KEY]: c.pool } : {}) };
+      } else if (pp.length) {
         const pb = Object.fromEntries([...monthBuys(model.trades, p, today)].map(([t, x]) => [t, x.amount]));
         const pG = Math.max(0, Math.round((netOf(p) + soldOf(prevMonth(p)) + carryOf(p)) * 100) / 100);
         const pS = model.earmark?.[p] ? amts(model.earmark[p]) : freshOf(p);
@@ -1385,20 +1595,43 @@ export function buyBox(args) {
       return out;
     };
     const fresh = freshOf(month);
+    // 새 기준 파일을 받지 못한 채로 구한 적립은 확정하지 않는다(다음에 열면 다시 계산, dr r2)
+    // 같은 까닭으로(dr r3): 새 기준 파일이 하나도 없거나, 지난달 계획(회차 날짜)을 찾지 못했거나, 지난달 마지막 회차의 주문일 장이 아직 열리지 않았으면 확정하지 않는다
+    const pmPlan = pm >= NEWRULE_FROM ? planOf(pm) : null, pmLast = pmPlan ? pmPlan.rounds.filter((r) => !r.dropped).map((r) => r.date).pop() : null;
+    const revBad = pm >= NEWRULE_FROM && ((model.revisedMissing || []).length > 0 || !Object.keys(model.revised || {}).length || !pmPlan || planMiss
+      || (!!pmLast && (model.now ?? Date.now()) < openUtcMs(orderDay(pmLast))));
     const snap = stored ? amts(stored) : open.length ? {} : fresh;
-    const patch = !stored && !open.length ? Object.fromEntries(Object.entries(fresh).map(([t, a]) => [t, { amt: a, from: pm, computedAt: new Date(model.now ?? Date.now()).toISOString(), engineVersion: ENGINE_VERSION }])) : undefined;
-    em = { stored, open, fresh, patch, amts, drift: !!stored && canon(amts(stored)) !== canon(fresh),
-      star: earmarkCap(Object.fromEntries(Object.entries(snap).filter(([t]) => picked.includes(t))), carry, budget) };
+    const patch = !stored && !open.length && !revBad ? Object.fromEntries(Object.entries(fresh).map(([t, a]) => [t, { amt: a, from: pm, computedAt: new Date(model.now ?? Date.now()).toISOString(), engineVersion: ENGINE_VERSION }])) : undefined;
+    // 새 기준 달에서 넘어온 것(pm이 새 기준 달)이면 고르지 않은 종목의 쌓인 돈도 함께 상한을 재고 released로 따로 둔다 — 반으로 나누지 않고 판정 공동 몫이 된다
+    const fromNew = pm >= NEWRULE_FROM;
+    const starAll = earmarkCap(Object.fromEntries(Object.entries(snap).filter(([t]) => fromNew || picked.includes(t))), carry, budget);
+    em = { stored, open, fresh, patch, amts, revBad, drift: !!stored && canon(amts(stored)) !== canon(fresh),
+      star: Object.fromEntries(Object.entries(starAll).filter(([t]) => picked.includes(t))), spy: starAll[SPY_TICKER] || 0,
+      released: Math.round(Object.entries(starAll).filter(([t]) => t !== SPY_TICKER && !picked.includes(t)).reduce((a, [, v]) => a + Math.round(v * 100), 0)) / 100 };
   }
   // 가격이 없으면 1주 값을 모른다 → 키움 달에는 사지 않는다(NO_PRICE: 닿을 수 없는 최소 주문, dr r14). 화면에는 '가격 없음'으로
   const minPx = (t) => (minOf && minOf[t] < NO_PRICE ? minOf[t] : null);
   const minOf = kiwoom ? Object.fromEntries(cands.map((t) => [t, minOrderOf(close(t), KIWOOM_FEE) ?? NO_PRICE])) : null;
   const planArgs = { cands, budget, spent, bought: Object.fromEntries([...bought].map(([t, b]) => [t, b.amount])), boughtNow: nowBought, tiers, caps: model.caps || {}, rounds, roundsLeft, weights, minOrder: MIN_ORDER, minOf, earmark: em ? em.star : null, unitOf: kiwoom ? Object.fromEntries(cands.map((t) => [t, minOrderOf(close(t), KIWOOM_FEE, 0)])) : null };
-  const bp = method ? buyPlan({ ...planArgs, picked, groupOf: gOf, order: gOrder }) : null;
+  // 새 기준 매수(2026-12-11 사용자 결정): 키움 묶음 화면의 진행 중 회차에서만 쓴다. 업종 먼저 나누기·회차가 끝난 달은 예전 계산 그대로
+  const curI = mv.next ? active.indexOf(mv.next) : -1;
+  // 새 기준을 처음 쓰는 회차(NEWRULE_FIRST_ROUND) 앞 회차는 예전 계산 그대로다(dr r4) — 그 회차들에서 산 돈은 뒤 회차의 poolPlan이 buys로 뺀다
+  const preNew = !!mv.next && mv.next.date < NEWRULE_FIRST_ROUND;
+  const newRule = kiwoom && !sectorOn && !!em && month >= NEWRULE_FROM && curI >= 0 && !preNew;
+  const rr = newRule ? roundRecord(recsAll, mv.next.date) : null;   // 이번 회차 기록(판정과 새 기준을 같은 날짜로 본다)
+  const rDay = newRule ? roundRevised(model.revised, rr, mv.next.date) : null;
+  const nsOf = (t) => newState(rDay, t);
+  const whyNot = newRule ? failWhy(rr, rDay, mv.next.date, wMonth) : () => null;
+  const canBuy = newRule ? (t) => !!rDay && !whyNot(t) : nowBuyable;
+  const spyU = newRule ? minOrderOf(close(SPY_TICKER), KIWOOM_FEE, 0) : null;
+  const bp = newRule ? poolPlan({ picked, budget, piles: em.star, spyPile: em.spy, released: em.released, rounds: active.map((r) => r.date), cur: curI,
+    pass: active.slice(0, curI + 1).map((r) => passOf(picked, r.date, wMonth)),
+    buys: monthBuyRows(model.trades, month, today), unitOf: planArgs.unitOf, minOf, spyUnit: spyU, spyMin: minOrderOf(close(SPY_TICKER), KIWOOM_FEE) ?? NO_PRICE })
+    : method ? buyPlan({ ...planArgs, picked, groupOf: gOf, order: gOrder }) : null;
   // 체크 안 한 줄에도 '체크하면' 금액을 흐리게(사용자 결정 2026-10-25): 아무것도 안 골랐으면 전부 체크한 것으로, 골랐으면 그 종목을 더한 것으로 계산
   const hintPlans = new Map();
   const hint = (t, c) => {
-    if (!method || !mv.next || !(budget > 0)) return null;
+    if (!method || !mv.next || !(budget > 0) || newRule) return null;
     const hp = picked.length ? [...picked, t] : cands, key = picked.length ? t : '*';
     if (!hintPlans.has(key)) hintPlans.set(key, buyPlan({ ...planArgs, picked: hp, groupOf: gOf, order: gOrder }));
     const r = hintPlans.get(key)?.todo[method]?.[t];
@@ -1410,6 +1643,13 @@ export function buyBox(args) {
       : `(종목 달 몫 − 지난 회차까지 산 돈) ÷ 남은 회차 ${roundsLeft}회 · 회차 안에서는 고정`) + (bp?.capped[method] ? ' · 남은 돈에 맞춰 비례로 줄임' : '')
       + (method === 'cap' ? ' · 시총은 오늘 기준' : method === 'tier' ? ` · 무게는 점검일 판정 ${wText}` : '')
       + (kiwoom ? ' · 균등으로 고정(원칙 3) · 1주 값이 모이는 회차에 삼' : '')));
+  if (kiwoom && sectorOn && month >= NEWRULE_FROM) box.appendChild(el('p', 'pf-warn', '⚠ 업종 먼저 나누기를 켜면 새 기준(둘 다 통과)과 SPY 절반 나누기가 적용되지 않습니다. 원칙 1대로 보려면 스위치를 끄세요.'));
+  if (kiwoom && month >= NEWRULE_FROM && preNew) box.appendChild(el('p', 'pf-note', `새 기준(둘 다 통과한 종목만 · 절반은 SPY)은 ${md(NEWRULE_FIRST_ROUND)} 회차부터 적용합니다. 이번 회차는 예전 계산입니다.`));
+  else if (kiwoom && !sectorOn && !!em && month >= NEWRULE_FROM && mv.next && !newRule) box.appendChild(el('p', 'pf-warn', '⚠ 이번 회차를 계획에서 찾지 못해 새 기준 계산을 쓰지 못했습니다. 아래 금액은 예전 계산입니다 — 주문 전에 새로 고쳐 확인하세요.'));
+  if (em?.revBad || (newRule && (model.revisedMissing || []).length)) box.appendChild(el('p', 'pf-warn', (model.revisedMissing || []).length ? '⚠ 새 기준 파일 일부를 받지 못했습니다. "기록 없음"으로 보이는 회차가 실제와 다를 수 있습니다 — 새로 고친 뒤 주문하세요. 이 상태에서는 적립을 확정하지 않습니다.'
+    : `⚠ ${+pm.slice(5)}월 회차 기록이 아직 다 갖춰지지 않아(새 기준 파일 없음, 그달 계획 없음, 또는 마지막 회차 주문일 전) 넘어올 적립을 확정하지 않습니다. 아래 적립 금액은 바뀔 수 있습니다.`));
+  if (newRule) box.appendChild(el('p', 'pf-note', '달 중간에 고른 종목을 바꾸면 이번 달 판정 몫을 새 목록 기준으로 처음 회차부터 다시 나눕니다(사용자 결정 2026-12-12). 이미 산 돈과 SPY 몫은 그대로입니다.'));
+  if (newRule) mh.lastChild.textContent = '절반은 SPY, 절반은 판정 종목(원칙 1) · 판정 몫은 회차마다 둘 다 통과한 종목끼리 똑같이 · 1주 값이 모이는 회차에 삼';
   // 키움 달 묶음 화면(시안 A, 2026-11-30 사용자 결정): 살 종목 / 1주 값을 모으는 중 / 이번 달엔 못 삼 세 묶음을 먼저 보이고,
   // 체크 목록과 업종 스위치는 '종목 고르기' 접는 칸에 둔다. 업종 먼저 나누기를 켜면 예전 화면(업종 탭) 그대로다
   const modeA = kiwoom && !sectorOn && !!mv.next;
@@ -1521,7 +1761,8 @@ export function buyBox(args) {
     const c = close(t);
     if (!on) { /* 체크 안 한 줄: '체크하면 …' 금액을 빼고 보유 주식 수만(사용자 결정 2026-11-10) */ }
     else if (!mv.next) note('이번 달 회차 끝');
-    else if (!nowBuyable(t)) note(nowHold(t) ? `${HOLD_TEXT[nowHold(t)] || '데이터 문제'} — 보류(원칙 6)` : '살 단계 벗어남 — 이번 회차 건너뜀(원칙 2)');
+    else if (newRule && !canBuy(t)) note(`${whyNot(t) || '새 기준 기록 없음'} — 이번 회차 건너뜀`);
+    else if (!newRule && !nowBuyable(t)) note(nowHold(t) ? `${HOLD_TEXT[nowHold(t)] || '데이터 문제'} — 보류(원칙 6)` : '살 단계 벗어남 — 이번 회차 건너뜀(원칙 2)');
     else if (!bp) note('방법을 고르면 금액');
     else if (!(budget > 0)) note('쓸 돈 없음');
     else if (!bp.by[method]) note(method === 'cap' ? '시총 없는 종목이 있음' : !hasRec ? '점검일 기록이 없어 판정 가중을 못 씀' : '무게 밖 판정이 있음(초저평가~적정만)');
@@ -1571,7 +1812,7 @@ export function buyBox(args) {
     for (const r of skipped) { const sn = r.querySelector('.pf-skipnote'); if (sn) sn.textContent = sn.dataset.amt + (r.dataset.cand && !allCand ? ' · 적립 후보로' : r.dataset.skip === 'month' && !allMonth ? ' · 다음 달로' : mixedK ? ' · 다음 회차로' : ''); list.appendChild(r); }
   }
   // 칸 2: 체크한 종목 가운데 이번 회차에 살 수 있는 종목의 회차 금액 합(체크·방법을 바꾸면 바로 바뀜), 앞으로 = 남은 몫 합
-  const ok = bp && bp.round[method] && mv.next ? picked.filter((t) => nowBuyable(t)) : [];
+  const ok = bp && bp.round[method] && mv.next ? picked.filter((t) => canBuy(t)) : [];
   if (sectorOn) {
     // 업종 탭(2026-11-19): [전체] + 묶음. 줄은 모두 list 안에 두고 묶음 순서로 다시 배열, 탭에 따라 클래스로 감춘다(hidden 속성은 .pf-buyrow의 display에 진다)
     const sp = bp && bp.todo[method] && mv.next ? { todo: bp.todo[method], groups: bp.groups[method] } : null;
@@ -1665,14 +1906,16 @@ export function buyBox(args) {
   pickHost.appendChild(list);
   let shownA = null;   // 세 묶음에 나온 종목
   if (modeA) {
-    const E = method, live = bp && bp.by[E] && budget > 0 ? picked.filter((t) => nowBuyable(t)) : [];
+    const E = method, live = bp && bp.by[E] && budget > 0 ? picked.filter((t) => canBuy(t)) : [];
     const sk = bp?.skip[E] || {}, sc = bp?.sched[E] || {}, td = bp?.todo[E] || {};
     const left4 = active.filter((r) => r.date >= mv.next.date);
     const sec = (title, right) => { const x = el('section', 'pf-kasec'), h = el('div', 'pf-kahead'); h.appendChild(el('h4', null, title)); if (right) h.appendChild(el('span', 'pf-note', right)); x.appendChild(h); gA.appendChild(x); return x; };
     const nameOf = (t) => {
       const n = el('span', 'pf-buyname'); n.appendChild(tickName(t));
-      n.appendChild(el('span', 'pf-chip ' + (TIER_CLS[tiers[t]] || 'pf-t-none'), tiers[t] || '판정 없음'));
-      if (em?.star[t] > 0) { const eb = el('span', 'pf-badge', `적립 ${usd0(em.star[t])}`); eb.title = `${+pm.slice(5)}월에 사지 못한 몫 ${usd(em.star[t])} — 이번 달 몫에 더해 1회차부터 씁니다`; n.appendChild(eb); }
+      const tr = newRule ? rr?.cards?.[t]?.tier : tiers[t];   // 새 기준 달은 이번 회차 기록의 판정(통과 여부를 가른 바로 그 값)
+      n.appendChild(el('span', 'pf-chip ' + (TIER_CLS[tr] || 'pf-t-none'), tr || '판정 없음'));
+      if (newRule) n.appendChild(el('span', 'pf-chip ' + (newPass(nsOf(t)) ? 'pf-t-low' : 'pf-t-none'), `새 기준 ${newLabel(nsOf(t))}`));
+      else if (em?.star[t] > 0) { const eb = el('span', 'pf-badge', `적립 ${usd0(em.star[t])}`); eb.title = `${+pm.slice(5)}월에 사지 못한 몫 ${usd(em.star[t])} — 이번 달 몫에 더해 1회차부터 씁니다`; n.appendChild(eb); }
       return n;
     };
     const pair = (a, m) => { const x = el('span', 'pf-kapair'); x.appendChild(el('strong', null, usd0(a))); x.appendChild(el('span', 'pf-note', ` / ${m == null ? '가격 없음' : usd0(m)}`)); return x; };
@@ -1683,9 +1926,11 @@ export function buyBox(args) {
     const listShown = !(month >= CASH_FROM);   // 회차 띠가 살 종목을 보여 주는 달(fillCells의 listOn과 같은 조건)
     // 1) 이번 회차에 살 종목
     // 2026-12-04 시안: 이번 회차에 이미 산 종목과 뒤 회차에 살 종목은 회차 띠가 보여 준다 — 이 묶음은 지금 살 것이 있거나 안내할 말이 있을 때만
-    const quiet = !buy.length && picked.length && budget > 0;
-    const s1 = quiet ? el('section') : sec(`이번 회차에 살 종목${done.length + buy.length ? ' · ' + (done.length + buy.length) : ''}`, '균등 · 1주 단위' + (bp?.capped[E] ? ' · 남은 돈에 맞춰 줄임' : ''));
-    if (!done.length && !buy.length) s1.appendChild(el('p', 'pf-note', !picked.length ? '아래에서 종목을 고르세요.' : !(budget > 0) ? '쓸 돈이 없습니다.' : '오늘은 1주 값이 모인 종목이 없습니다.'));
+    const quiet = !buy.length && picked.length && budget > 0 && !(newRule && (bp.pool.noRecord || !bp.pool.passers.length));   // 새 기준: 통과 종목이 없거나 기록이 없으면 그 까닭을 이 묶음에 적는다
+    const s1 = quiet ? el('section') : sec(`이번 회차에 살 종목${done.length + buy.length ? ' · ' + (done.length + buy.length) : ''}`, newRule ? (bp.pool.noRecord ? '새 기준 기록 없음' : !bp.pool.passers.length ? `이번 회차 판정 몫 ${usd0(bp.pool.pot)} · 통과한 종목 없음` : `이번 회차 판정 몫 ${usd0(bp.pool.pot)} · 통과 ${bp.pool.passers.length}종목에 똑같이 · 1주 단위`) : '균등 · 1주 단위' + (bp?.capped[E] ? ' · 남은 돈에 맞춰 줄임' : ''));
+    if (newRule && bp.pool.noRecord) s1.appendChild(el('p', 'pf-warn', `⚠ 이번 회차 기록(${rr ? md(rr.session) : '없음'})의 새 기준 상태가 없습니다(주문일 장이 열리기 전에 만들어진 것만 씁니다). 판정 종목은 사지 않고 몫을 다음 회차로 넘깁니다(SPY로 돌리지 않음).`));
+    else if (newRule && !bp.pool.passers.length && picked.length) s1.appendChild(el('p', 'pf-note', `고른 종목 가운데 지금 판정과 새 기준을 둘 다 통과한 종목이 없습니다. 이번 회차 판정 몫 ${usd(bp.spy.shift)}은 SPY로 갑니다(원칙 1).`));
+    if (!done.length && !buy.length && !(newRule && (bp.pool.noRecord || !bp.pool.passers.length) && picked.length)) s1.appendChild(el('p', 'pf-note', !picked.length ? '아래에서 종목을 고르세요.' : !(budget > 0) ? '쓸 돈이 없습니다.' : '오늘은 1주 값이 모인 종목이 없습니다.'));
     for (const t of [...done, ...buy]) {
       const row = el('div', 'pf-karow'); row.appendChild(nameOf(t));
       const act = el('span', 'pf-buyact');
@@ -1701,7 +1946,7 @@ export function buyBox(args) {
       row.appendChild(act); s1.appendChild(row);
     }
     // 2) 1주 값을 모으는 중: 이번 회차 금액 / 1주 값 막대와 살 수 있는 회차
-    if (saving.length && !listShown) {
+    if (saving.length && (!listShown || newRule)) {   // 새 기준 달에는 통과했지만 모으는 중인 종목도 상태와 함께 보인다
       const s2 = sec(`1주 값을 모으는 중 · ${saving.length}`, '모인 돈 / 1주 값');
       for (const t of saving) {
         const row = el('div', 'pf-kasave'), top = el('div', 'pf-karow'); top.appendChild(nameOf(t)); top.appendChild(pair(sk[t].amt, minPx(t))); row.appendChild(top);
@@ -1713,19 +1958,20 @@ export function buyBox(args) {
     }
     // 3) 이번 달엔 못 삼: 남은 몫 전체가 1주 값 미만. 이번 달 한 푼도 안 산 종목은 다음 달 적립 후보
     if (miss.length) {
-      const cand = (t) => !!em && !(bought.get(t)?.amount > 0), allC = miss.every(cand);
+      const cand = (t) => !!em && (newRule || !(bought.get(t)?.amount > 0)), allC = miss.every(cand);
       const s3 = sec(`돈이 모자라 이번 달엔 못 사는 종목${allC ? ' → 다음 달 적립' : ''} · ${miss.length}`, '모인 돈 / 1주 값');
       for (const t of miss) {
         // 2026-12-04 시안: 모인 돈 막대와 모자란 돈(1주 값 − 모인 돈, 달러 올림)
         const row = el('div', 'pf-kashort'); const n = el('span', 'pf-buyname'); n.appendChild(tickName(t));
-        if (em?.star[t] > 0) n.appendChild(el('span', 'pf-badge', `적립 ${usd0(em.star[t])}`));
+        if (!newRule && em?.star[t] > 0) n.appendChild(el('span', 'pf-badge', `적립 ${usd0(em.star[t])}`));
         if (!allC) n.appendChild(el('span', 'pf-note', cand(t) ? '다음 달 적립' : '일부 삼 · 다음 달 쓸 돈으로'));
         row.appendChild(n);
         const mid = el('div', 'pf-kashortmid'), bar = el('div', 'pf-kabar'), fill = el('i'); fill.style.width = Math.max(2, Math.min(100, (sk[t].amt / minPx(t)) * 100)) + '%'; bar.appendChild(fill); bar.setAttribute('aria-hidden', 'true');
         mid.appendChild(bar); mid.appendChild(el('span', 'pf-note', `${usd0(sk[t].amt)} / ${usd0(minPx(t))}`)); row.appendChild(mid);
         row.appendChild(el('span', 'pf-kaneed', `${usd0(Math.ceil(minPx(t) - sk[t].amt))} 모자람`)); s3.appendChild(row);
       }
-      if (miss.some(cand)) s3.appendChild(el('p', 'pf-note', '다음 달에도 고르면 모인 돈이 그 종목 몫으로 넘어갑니다(지난달 잔금 안에서). 돈을 더 넣으면 고른 종목에 똑같이 나뉘어 모자란 돈이 줄어듭니다.'));
+      if (newRule) s3.appendChild(el('p', 'pf-note', '쌓인 돈은 그 종목 앞으로 남습니다. 다음 달에도 고르면 그대로 넘어가고, 고르지 않으면 다음 달 쓸 돈에 더합니다.'));
+      else if (miss.some(cand)) s3.appendChild(el('p', 'pf-note', '다음 달에도 고르면 모인 돈이 그 종목 몫으로 넘어갑니다(지난달 잔금 안에서). 돈을 더 넣으면 고른 종목에 똑같이 나뉘어 모자란 돈이 줄어듭니다.'));
     }
   }
   if (modeA && bp && bp.by[method] && budget > 0) {
@@ -1733,28 +1979,43 @@ export function buyBox(args) {
     const rest = picked.filter((t) => !shownA.has(t));
     if (rest.length) {
       const x = el('section', 'pf-kasec'), h = el('div', 'pf-kahead'); h.appendChild(el('h4', null, `이번 회차 해당 없음 · ${rest.length}`)); x.appendChild(h);
-      for (const t of rest) { const row = el('div', 'pf-karow pf-kamiss'); const n = el('span', 'pf-buyname'); n.appendChild(tickName(t)); if (em?.star[t] > 0) n.appendChild(el('span', 'pf-badge', `적립 ${usd0(em.star[t])}`)); row.appendChild(n);
-        row.appendChild(el('span', 'pf-note', !nowBuyable(t) ? (nowHold(t) ? '보류(원칙 6)' : '살 단계 벗어남(원칙 2)') : minPx(t) == null ? '가격 없음 — 가격이 들어오면 다시 계산' : bp.rest[method][t] > 0 ? '이번 회차 몫 없음' : '달 몫을 다 샀거나 남은 돈 없음')); x.appendChild(row); }
+      for (const t of rest) { const row = el('div', 'pf-karow pf-kamiss'); const n = el('span', 'pf-buyname'); n.appendChild(tickName(t));
+        const kept = newRule ? bp.pool.piles[t] : em?.star[t]; if (kept > 0) n.appendChild(el('span', 'pf-badge', `${newRule ? '쌓인 돈' : '적립'} ${usd0(kept)}`)); row.appendChild(n);
+        row.appendChild(el('span', 'pf-note', newRule && !canBuy(t) ? (whyNot(t) || '새 기준 기록 없음') : !newRule && !nowBuyable(t) ? (nowHold(t) ? '보류(원칙 6)' : '살 단계 벗어남(원칙 2)') : minPx(t) == null ? '가격 없음 — 가격이 들어오면 다시 계산' : newRule ? '이번 회차에 살 돈 없음' : bp.rest[method][t] > 0 ? '이번 회차 몫 없음' : '달 몫을 다 샀거나 남은 돈 없음')); x.appendChild(row); }
       gA.appendChild(x);
     }
+  }
+  if (modeA && newRule && budget > 0) {
+    // SPY 줄(원칙 1·3, 2026-12-11): 그달 돈의 절반을 회차마다 쌓아 1주 값이 되면 산다. 둘 다 통과한 종목이 없는 회차의 판정 몫도 여기로 온다
+    const sp = bp.spy, x = el('section', 'pf-kasec'), h = el('div', 'pf-kahead');
+    h.appendChild(el('h4', null, 'SPY · 지수 ETF 몫')); h.appendChild(el('span', 'pf-note', `이번 회차 ${usd0(sp.pot)}${sp.shift > 0 ? ` + 판정 몫 ${usd0(sp.shift)}` : ''} · 모인 돈 / 1주 값`)); x.appendChild(h);
+    const row = el('div', 'pf-kasave'), top = el('div', 'pf-karow'), n = el('span', 'pf-buyname'); n.appendChild(el('strong', null, SPY_TICKER)); top.appendChild(n);
+    const pr = el('span', 'pf-kapair'); pr.appendChild(el('strong', null, usd0(sp.pile))); pr.appendChild(el('span', 'pf-note', ` / ${sp.unit > 0 ? usd0(sp.unit) : '가격 없음'}`)); top.appendChild(pr); row.appendChild(top);
+    const bar = el('div', 'pf-kabar'), fill = el('i'); fill.style.width = Math.max(2, Math.min(100, sp.unit > 0 ? (sp.pile / sp.unit) * 100 : 0)) + '%'; bar.appendChild(fill); row.appendChild(bar);
+    const li = sp.sched.findIndex((q, i) => i > 0 && q.n > 0), left4 = active.filter((r) => r.date >= mv.next.date);
+    row.appendChild(el('span', 'pf-note', sp.bought > 0 ? `이번 회차에 ${usd(sp.bought)} 삼` : sp.n > 0 ? `이번 회차에 ${sp.n}주 살 차례 · 약 ${usd0(sp.n * sp.unit)}`
+      : !(sp.unit > 0) ? 'SPY 가격이 없어 살 차례를 정하지 못했습니다 — 가격이 들어오면 다시 계산'
+      : li > 0 ? `${nextIdx + li}회차${left4[li] ? `(${md(left4[li].date)})` : ''}에 1주 값이 모입니다` : '이번 달에는 1주 값이 모이지 않습니다 — 모인 돈은 다음 달 SPY 적립으로 넘어갑니다'));
+    x.appendChild(row); gA.appendChild(x);
   }
   box.appendChild(pickMsg);
   if (em) {
     // 적립 경고 한 줄(있을 때만). 묶음 화면에서는 '확정 예정' 안내를 빼고 문제만 알린다
     const eTxt = em.open.length && !em.stored ? `${+pm.slice(5)}월 자동 주문 ${em.open.length}건이 끝나지 않아 적립을 정하지 못했습니다 — 주문 정리 먼저`
       : em.stored && em.drift ? '적립 기록이 지금 계산과 다릅니다(지난달 기록이 바뀜) — 적어 둔 값을 그대로 씁니다'
-      : !modeA && !em.stored && Object.keys(em.fresh).length ? `${+pm.slice(5)}월에 사지 못한 몫이 있습니다(${Object.keys(em.fresh).join(' · ')}) — 체크를 저장하거나 주문을 내보낼 때 적립으로 확정` : null;
+      : !modeA && !em.stored && Object.keys(em.fresh).filter((t) => t !== POOL_KEY && t !== SPY_TICKER).length ? `${+pm.slice(5)}월에 사지 못한 몫이 있습니다(${Object.keys(em.fresh).filter((t) => t !== POOL_KEY && t !== SPY_TICKER).join(' · ')}) — 체크를 저장하거나 주문을 내보낼 때 적립으로 확정` : null;
     if (eTxt) box.appendChild(el('p', 'pf-note pf-emnote', eTxt));
     // 이번 회차 주문 내보내기(kiwoom-trader DESIGN E-2 1): 주문 프로그램이 읽을 JSON 파일. 업종 먼저 나누기에서는 막는다
     if (mv.next) {
       const exRow = el('div', 'pf-exrow'), exMsg = msgLine();
       const seq = [...ordered, ...byCap(base.filter((t) => !ordered.includes(t)), model.caps || {}), ...promoted];   // 원칙 3 순서(판정 → 카드 점수)
       const C = (v) => Math.round((v || 0) * 100);
-      const items = bp?.todo.equal ? picked.map((t) => ({ ticker: t, order: (seq.indexOf(t) + 1) || seq.length + 1, todoC: nowBuyable(t) && !(nowBought[t] > 0) && close(t) != null ? C(bp.todo.equal[t]) : 0,   // 이번 회차에 이미 산 종목·가격 없는 종목은 내보내지 않는다(화면과 같은 기준, dr r14)
+      const items = bp?.todo.equal ? picked.map((t) => ({ ticker: t, order: (seq.indexOf(t) + 1) || seq.length + 1, todoC: canBuy(t) && !(nowBought[t] > 0) && close(t) != null ? C(bp.todo.equal[t]) : 0,   // 이번 회차에 이미 산 종목·가격 없는 종목은 내보내지 않는다(화면과 같은 기준, dr r14)
         roundC: C(bp.round.equal[t]), restC: C(bp.rest.equal[t]),
-        earmarkC: C(em.star[t]), pC: close(t) == null ? null : C(close(t)), minC: minPx(t) == null ? null : C(minPx(t)), tier: tierOf(t), tierDate: args.recDay || null, priceDate: args.recDay || null, buyable: !!nowBuyable(t) })).sort((a, b) => a.order - b.order) : [];
+        earmarkC: C(em.star[t]), pC: close(t) == null ? null : C(close(t)), minC: minPx(t) == null ? null : C(minPx(t)), tier: tierOf(t), tierDate: args.recDay || null, priceDate: args.recDay || null, buyable: !!canBuy(t) })).sort((a, b) => a.order - b.order) : [];
       const sumC = items.reduce((a, x) => a + x.todoC, 0), nOrd = items.filter((x) => x.todoC > 0).length;
-      const no = sectorOn ? '업종 먼저 나누기를 끄면 주문을 내보낼 수 있습니다' : em.open.length ? '지난달 주문 정리 먼저' : null;
+      const no = sectorOn ? '업종 먼저 나누기를 끄면 주문을 내보낼 수 있습니다' : em.open.length ? '지난달 주문 정리 먼저'
+        : month >= NEWRULE_FROM && !preNew ? '새 기준 계산은 아직 주문 프로그램과 맞추지 않아 내보내기를 막아 두었습니다 — 이번 회차는 앱에서 직접 주문하세요' : null;
       const can = !no && sumC > 0;
       const eb = el('button', 'pf-btn' + (can ? '' : ' pf-btn-quiet'), can ? `주문 ${nOrd}건 내보내기 · ${usd0(sumC / 100)}` : no ? '주문 내보내기' : '오늘은 낼 주문이 없습니다'); eb.type = 'button';
       eb.disabled = !can;   // 체크 저장 중인지는 누를 때 본다(저장 중에 그려진 버튼이 꺼진 채 남지 않게, dr r16)
@@ -1792,19 +2053,22 @@ export function buyBox(args) {
   // 무엇을 언제 사나(2026-12-04): 회차별 살 종목(예정)과 회차별로 실제 산 종목
   let listA = null;
   if (modeA && bp && bp.by[method]) {
-    const ds = active.map((r) => r.date), liveT = budget > 0 ? picked.filter((t) => nowBuyable(t)) : [];
+    const ds = active.map((r) => r.date), liveT = budget > 0 ? [...picked.filter((t) => canBuy(t)), ...(newRule ? [SPY_TICKER] : [])] : [];
     const since = ds.map((d) => monthBuys(model.trades, month, today, d));
     const got = ds.map((d, i) => [...since[i]].map(([t, b]) => { const nx = since[i + 1]?.get(t); return { t, qty: Math.round((b.qty - (nx?.qty || 0)) * 1e6) / 1e6, amount: Math.round(b.amount * 100 - (nx?.amount || 0) * 100) / 100 }; }).filter((x) => x.amount > 0));
-    listA = { ...buySchedule({ tickers: liveT, shares: bp.shares?.[method] || {}, unit: (t) => minOrderOf(close(t), KIWOOM_FEE, 0) }),
+    listA = { ...buySchedule({ tickers: liveT, shares: newRule ? { ...bp.shares.equal, [SPY_TICKER]: bp.spy.sched } : bp.shares?.[method] || {}, unit: (t) => minOrderOf(close(t), KIWOOM_FEE, 0) }),
       got, idx: nextIdx, doneNow: liveT.filter((t) => nowBought[t] > 0) };
   }
-  const tot = ok.length ? roundTotals(bp.sched[method], ok) : null;   // [이번 회차, 다음, …] — skip 종목은 0
+  const spyAmt = newRule ? bp.spy.sched.map((x) => x.amt || 0) : null;   // 회차별 SPY 살 차례의 모인 돈(종목 칸의 sched와 같은 뜻 — 살 회차에만 금액)
+  const tot0 = ok.length ? roundTotals(bp.sched[method], ok) : null;   // [이번 회차, 다음, …] — skip 종목은 0
+  const tot = spyAmt && spyAmt.some((v) => v > 0) ? spyAmt.map((v, i) => Math.round((v + (tot0?.[i] || 0)) * 100) / 100) : tot0;
   const week = tot ? tot[0] : null;
   const allSkip = week === 0 && ok.some((t) => bp.skip[method]?.[t]);   // 이번 주 $0인 까닭이 최소 주문일 때
-  const weekLeft = ok.length ? Math.round(ok.reduce((a, t) => a + (bp.todo[method][t] || 0), 0) * 100) / 100 : null;
+  const spyTodo = newRule ? bp.spy.todo || 0 : 0;
+  const weekLeft = ok.length || spyTodo > 0 ? Math.round((ok.reduce((a, t) => a + (bp.todo[method][t] || 0), 0) + spyTodo) * 100) / 100 : null;
   const future = bp && bp.rest[method] ? Math.round(picked.reduce((a, t) => a + (bp.rest[method][t] || 0), 0) * 100) / 100 : null;
-  fillCells({ week, weekLeft, pending: !!mv.next && (!method || !picked.length), weekLabel: mv.next ? `이번 주 매수(${nextIdx}/${rounds}회)` : '이번 주 매수',
-    weekNote: !mv.next ? '회차 끝' : !method || !picked.length ? '종목·방법을 고르세요'
+  fillCells({ week, weekLeft, pending: !!mv.next && (!method || !picked.length) && !(newRule && bp.spy.n > 0), weekLabel: mv.next ? `이번 주 매수(${nextIdx}/${rounds}회)` : '이번 주 매수',
+    weekNote: !mv.next ? '회차 끝' : !method || !picked.length ? (newRule && bp.spy.n > 0 ? 'SPY만 삽니다 · 판정 종목은 고르지 않음' : '종목·방법을 고르세요')
       : bp && !bp.by[method] ? (method === 'cap' ? '시총 없는 종목이 있음' : '무게 밖 판정이 있음') : allSkip ? (kiwoom ? '최소 주문 미만은 건너뜀' : `$${MIN_ORDER} 미만은 건너뜀`) : null,
     future, ahead: tot ? tot.slice(1) : null, dates: active.map((r) => r.date), next: mv.next ? mv.next.date : null, list: listA });
   freshSection(args, box, plan, bought);

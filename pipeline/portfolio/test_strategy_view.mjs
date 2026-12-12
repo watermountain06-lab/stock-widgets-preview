@@ -1232,3 +1232,148 @@ test('buyPlan shares·buySchedule: 1주 단위로 쓰고 남은 돈은 뒤 회�
   assert.ok(q.shares.equal.B.slice(1).some((y) => y.n > 0));
   assert.deepEqual(buySchedule({ tickers: [], unit: () => 1 }), { rounds: [[]], plan: 0 });
 });
+
+// ── 새 기준 매수(2026-12-11): 회차별 계산 ──
+import { poolPlan, orderDay, roundRecord, roundRevised, newState, newPass, newLabel, monthBuyRows } from '../../preview-only-portfolio-home.js';
+const NR = ['2026-12-01', '2026-12-08', '2026-12-15', '2026-12-22'];
+const U = { AAA: 40, BBB: 130, CCC: 50 };
+const pp = (o) => poolPlan({ picked: ['AAA', 'BBB', 'CCC'], budget: 800, rounds: NR, unitOf: U, minOf: U, spyUnit: 700, spyMin: 700, ...o });
+test('새 기준: 주문일과 회차 기록', () => {
+  assert.deepEqual(NR.map(orderDay), ['2026-12-04', '2026-12-11', '2026-12-18', '2026-12-24']);   // 12/25 휴장 → 12/24
+  const recs = [{ session: '2026-12-16', pipelineFull: true, generatedAt: '2026-12-17T03:00:00Z' }, { session: '2026-12-17', pipelineFull: false, generatedAt: '2026-12-18T03:00:00Z' }, { session: '2026-12-18', pipelineFull: true, generatedAt: '2026-12-19T03:00:00Z' }];
+  assert.equal(roundRecord(recs, '2026-12-15').session, '2026-12-16');   // 주문일(12/18)보다 앞선 마지막 완전한 기록
+  assert.equal(roundRecord(recs, '2026-12-08'), null);
+});
+test('새 기준: 상태 읽기 — 일반 카드의 "해당"만 통과', () => {
+  const rv = { '2026-12-10': { cards: { A: { kind: 'dcf', state: '해당' }, B: { kind: 'rim', state: '해당' }, C: { kind: 'dcf', state: '보류', why: '이익률' }, D: { kind: 'dcf', state: '자료 오류' } } } };
+  const st = (t, d = '2026-12-10') => newState(rv[d], t);
+  assert.deepEqual(['A', 'B', 'C', 'D', 'Z'].map((t) => newPass(st(t))), [true, false, false, false, false]);
+  assert.equal(st('A', '2026-12-11'), null);   // 그 날짜 파일 없음
+  assert.equal(newPass(null), false);
+  assert.deepEqual([newLabel(st('C')), newLabel(st('Z')), newLabel(null), newLabel(st('B'))], ['보류(이익률)', '카드 없음', '기록 없음', '은행·보험 참고(해당)']);
+});
+test('새 기준: 절반은 SPY, 판정 몫은 통과한 종목끼리 똑같이, 1주 값이 모이면 산다', () => {
+  const p = pp({ cur: 0, pass: [['AAA', 'BBB']] });
+  assert.equal(p.spy.half, 400); assert.equal(p.spy.pile, 100); assert.equal(p.pool.pot, 100);
+  assert.deepEqual(p.todo.equal, { AAA: 50, BBB: 0, CCC: 0 });
+  assert.deepEqual(p.skip.equal, { BBB: { kind: 'next', amt: 50, lt: 'share' } });
+  assert.deepEqual(p.shares.equal.AAA.map((x) => x.n), [1, 1, 1, 2]);   // 남는 돈은 그 종목에 남아 뒤 회차에 쓰인다
+  assert.deepEqual(p.shares.equal.BBB.map((x) => x.n), [0, 0, 1, 0]);
+  assert.deepEqual(p.shares.equal.CCC.map((x) => x.n), [0, 0, 0, 0]);   // 통과하지 못한 종목에는 쌓지 않는다
+  assert.equal(p.spy.n, 0);
+});
+test('새 기준: 통과한 종목이 없는 회차의 판정 몫은 SPY로, 기록이 없는 회차는 넘긴다', () => {
+  const none = pp({ cur: 0, pass: [[]] });
+  assert.equal(none.spy.shift, 100); assert.equal(none.spy.pile, 200); assert.equal(none.pool.left, 300);
+  assert.deepEqual(none.todo.equal, { AAA: 0, BBB: 0, CCC: 0 });
+  const norec = pp({ cur: 0, pass: [null] });
+  assert.equal(norec.pool.noRecord, true); assert.equal(norec.spy.shift, 0); assert.equal(norec.spy.pile, 100); assert.equal(norec.pool.left, 400);
+  // 기록이 없던 1회차의 몫은 남은 회차로: 2회차 판정 몫 = 400 ÷ 3
+  const r2 = pp({ cur: 1, pass: [null, ['AAA']] });
+  assert.equal(r2.pool.pot, 133.33); assert.equal(r2.pool.piles.AAA, 133.33);
+});
+test('새 기준: 쌓인 돈은 통과하지 못한 회차에도 그대로, 다시 통과하면 쓴다', () => {
+  const p = pp({ cur: 2, pass: [['BBB'], [], ['BBB']] });
+  // 1회차 100 → BBB, 2회차 100 → SPY, 3회차 (400−200) ÷ 2 = 100 → BBB
+  assert.equal(p.pool.piles.BBB, 200); assert.equal(p.todo.equal.BBB, 200); assert.equal(p.shares.equal.BBB[0].n, 1);
+  assert.deepEqual(p.spy.shifts, [0, 100, 0]); assert.equal(p.spy.pile, 400);
+  const off = pp({ cur: 2, pass: [['BBB'], ['BBB'], ['AAA']] });
+  assert.equal(off.pool.piles.BBB, 200); assert.equal(off.todo.equal.BBB, 0);   // 이번 회차에 통과하지 못하면 쌓인 돈이 있어도 사지 않는다
+});
+test('새 기준: 산 돈은 그 종목에 쌓인 돈에서, 넘겨 산 돈과 고르지 않은 종목은 판정 공동 몫에서 뺀다', () => {
+  const buys = [{ ticker: 'AAA', date: '2026-12-04', amount: 80 }, { ticker: 'ZZZ', date: '2026-12-02', amount: 20 }];
+  const p = pp({ cur: 1, pass: [['AAA'], ['AAA']], buys });
+  // 1회차: AAA 100 쌓임 → 80 삼(20 남음), ZZZ 20은 공동 몫 300 → 280. 2회차 몫 93.33
+  assert.equal(p.pool.pot, 93.33); assert.equal(p.pool.piles.AAA, 113.33);
+  const over = pp({ cur: 1, pass: [['AAA'], ['AAA']], buys: [{ ticker: 'AAA', date: '2026-12-03', amount: 160 }] });
+  assert.equal(over.pool.pot, 80);   // (300 − 60) ÷ 3
+  const spy = pp({ cur: 1, pass: [[], []], buys: [{ ticker: 'SPY', date: '2026-12-04', amount: 150 }] });
+  assert.equal(spy.spy.pile, 250);   // 1회차 200 − 150 = 50, 2회차 100 + 100
+  const now = pp({ cur: 0, pass: [['AAA']], buys: [{ ticker: 'AAA', date: '2026-12-01', amount: 40 }] });
+  assert.equal(now.todo.equal.AAA, 0); assert.equal(now.round.equal.AAA, 100);   // 이번 회차에 이미 산 종목은 더 사지 않는다
+});
+test('새 기준: 넘어온 적립은 반으로 나누기 전에 떼고, 회차가 끝나면 쌓인 돈이 다음 달로', () => {
+  const p = pp({ cur: 0, pass: [['BBB']], piles: { BBB: 100 }, spyPile: 300 });
+  assert.equal(p.spy.half, 200); assert.equal(p.spy.pile, 350); assert.equal(p.pool.piles.BBB, 150);
+  assert.equal(p.shares.equal.BBB[0].n, 1);
+  const end = pp({ cur: 4, pass: [['BBB'], ['BBB'], [], null], buys: [{ ticker: 'BBB', date: '2026-12-11', amount: 130 }] });
+  // BBB: 100 + 100 − 130 = 70. 3회차 100은 SPY로. 4회차는 기록 없음 → 공동 몫 100이 남는다(다음 달 쓸 돈)
+  assert.deepEqual(end.carry, { piles: { BBB: 70 }, spy: 500, pool: 100 });   // 나누지 못한 판정 공동 몫도 따로 넘어간다(다음 달에 반으로 나누지 않는다, dr r2)
+  assert.equal(end.pool.left, 100);
+  // 다음 달: 넘어온 공동 몫 100은 released로 들어가 판정 몫에만 더해진다 — 그달 돈 800 − (70 + 500 + 100) = 130 → 절반 65씩
+  const nx = pp({ cur: 0, pass: [['BBB']], piles: end.carry.piles, spyPile: end.carry.spy, released: end.carry.pool });
+  assert.equal(nx.spy.half, 65); assert.equal(Math.round((nx.pool.left + nx.pool.piles.BBB - 70) * 100), 16500);
+});
+test('새 기준: SPY도 1주 단위로, 그달 매수 줄은 수수료 포함', () => {
+  const p = poolPlan({ picked: [], budget: 3000, rounds: NR, cur: 1, pass: [[], []], spyUnit: 700, spyMin: 700 });
+  // 1회차 375 + 375, 2회차 375 + 375 → 1,500 → 2주
+  assert.equal(p.spy.pile, 1500); assert.equal(p.spy.n, 2); assert.deepEqual(p.spy.sched.map((x) => x.n), [2, 1, 1]);
+  // dr r3: 화면의 "이번 주 매수" 칸이 쓰는 값의 모양 — sched[i] = {n: 주 수, amt: 그 회차에 모인 돈(달러)}, todo = 이번 회차에 모인 돈(달러), unit = 1주 값(달러)
+  assert.deepEqual(p.spy.sched, [{ n: 2, amt: 1500 }, { n: 1, amt: 850 }, { n: 1, amt: 900 }]); assert.equal(p.spy.todo, 1500); assert.equal(p.spy.unit, 700);
+  const got = poolPlan({ picked: [], budget: 3000, rounds: NR, cur: 1, pass: [[], []], spyUnit: 700, spyMin: 700, buys: [{ ticker: 'SPY', date: '2026-12-09', amount: 1400 }] });
+  assert.equal(got.spy.todo, 0); assert.equal(got.spy.sched[0].n, 0); assert.equal(got.spy.sched[0].amt, 0);   // 이번 회차에 이미 샀으면 더 살 것 없음
+  const rows = monthBuyRows({ a: { side: 'buy', ticker: 'AAA', date: '2026-12-02', qty: 2, price: 10, fee: 0.05 }, b: { side: 'buy', ticker: 'BBB', date: '2026-12-03', qty: 1, price: 5 }, c: { cancels: 'b' }, d: { side: 'sell', ticker: 'AAA', date: '2026-12-03', qty: 1, price: 9 } }, '2026-12', '2026-12-31');
+  assert.deepEqual(rows, [{ ticker: 'AAA', date: '2026-12-02', amount: 20.05 }]);
+});
+
+test('새 기준(dr r1): 주문일 장이 열린 뒤 공개된 기록·날짜 파일은 그 회차에 쓰지 않는다', () => {
+  // 3회차 주문일 12/18(장 열림 14:30Z). 12/17 기록이 12/18 20:00Z에야 공개됐으면 12/16 기록을 쓴다
+  const recs = [{ session: '2026-12-16', pipelineFull: true, generatedAt: '2026-12-17T03:00:00Z' },
+    { session: '2026-12-17', pipelineFull: true, generatedAt: '2026-12-18T19:59:00Z', prevPublishedAt: '2026-12-17T03:01:00Z' },
+    { session: '2026-12-18', pipelineFull: true, generatedAt: '2026-12-19T03:00:00Z', prevPublishedAt: '2026-12-18T20:00:00Z' }];
+  assert.equal(roundRecord(recs, '2026-12-15').session, '2026-12-16');
+  const onTime = recs.map((r) => ({ ...r })); onTime[1].generatedAt = '2026-12-18T03:00:00Z';
+  assert.equal(roundRecord(onTime, '2026-12-15').session, '2026-12-17');
+  // dr r2: 뒤에 기록이 더해지거나 다음 기록의 prevPublishedAt이 달라져도 같은 답(그 기록 자신의 만든 시각만 본다)
+  assert.equal(roundRecord(recs.slice(0, 2), '2026-12-15').session, '2026-12-16');
+  assert.equal(roundRecord(onTime.slice(0, 2), '2026-12-15').session, '2026-12-17');
+  const late = onTime.map((r) => ({ ...r })); late[2].prevPublishedAt = '2026-12-18T20:00:00Z';
+  assert.equal(roundRecord(late, '2026-12-15').session, '2026-12-17');
+  // 만든 시각 + 30분이 개장(14:30Z)보다 앞서야 한다: 14:05Z에 만든 기록은 쓰지 않고 13:55Z는 쓴다
+  const edge = (at) => roundRecord([recs[0], { ...recs[1], generatedAt: at }], '2026-12-15').session;
+  assert.equal(edge('2026-12-18T14:05:00Z'), '2026-12-16'); assert.equal(edge('2026-12-18T13:55:00Z'), '2026-12-17');
+  // 만든 시각이 없는 기록은 쓰지 않는다
+  assert.equal(roundRecord([{ session: '2026-12-16', pipelineFull: true }], '2026-12-15'), null);
+  const rec = { session: '2026-12-16' };
+  const day = (at) => ({ '2026-12-16': { generatedAt: at, cards: {} } });
+  assert.ok(roundRevised(day('2026-12-17T03:05:00Z'), rec, '2026-12-15'));
+  assert.equal(roundRevised(day('2026-12-18T14:30:00Z'), rec, '2026-12-15'), null);   // 장이 열린 시각부터는 늦은 것
+  assert.equal(roundRevised(day('2026-12-18T14:05:00Z'), rec, '2026-12-15'), null);   // 공개 여유 30분
+  // dr r2: 새 기준은 12월 3회차(12-15)부터 — 그 앞 회차는 파일이 제때 있었어도 기록 없음
+  assert.equal(roundRevised({ '2026-12-09': { generatedAt: '2026-12-10T03:00:00Z', cards: {} } }, { session: '2026-12-09' }, '2026-12-08'), null);
+  assert.equal(roundRevised(day('2026-12-19T03:05:00Z'), rec, '2026-12-15'), null);   // 뒤늦게 채운 파일
+  assert.equal(roundRevised({ '2026-12-16': { cards: {} } }, rec, '2026-12-15'), null);   // 만든 시각이 없으면 쓰지 않는다
+  assert.equal(roundRevised(day('2026-12-17T03:05:00Z'), null, '2026-12-15'), null);
+});
+test('새 기준(dr r1): 넘겨 산 돈은 지우지 않는다 — 그달 돈 = 산 돈 + 남은 돈', () => {
+  const total = (p) => Math.round((Object.values(p.pool.piles).reduce((a, v) => a + v, 0) + p.pool.left + p.spy.pile + p.spy.left) * 100) / 100;
+  // 고르지 않은 종목을 750 삼(그달 돈 800 안): 남은 돈은 50뿐이어야 한다
+  const big = pp({ picked: ['AAA', 'BBB'], cur: 0, pass: [['AAA', 'BBB']], buys: [{ ticker: 'ZZZ', date: '2026-12-02', amount: 750 }], unitOf: { AAA: 40, BBB: 40 }, minOf: { AAA: 40, BBB: 40 } });
+  assert.equal(total(big), 50);
+  assert.equal(Object.values(big.shares.equal).reduce((a, x) => a + x[0].n, 0), 0);   // 25씩 남아 1주(40)를 못 산다
+  // 여러 입력에서 보존: 산 돈이 그달 돈 안이면 남은 돈 = 그달 돈 − 산 돈
+  const cases = [
+    { cur: 2, pass: [['AAA'], [], ['AAA', 'BBB']], buys: [{ ticker: 'AAA', date: '2026-12-03', amount: 260 }, { ticker: 'SPY', date: '2026-12-09', amount: 330 }] },
+    { cur: 3, pass: [null, ['CCC'], ['BBB'], ['BBB']], buys: [{ ticker: 'BBB', date: '2026-12-16', amount: 455.55 }, { ticker: 'QQQ', date: '2026-12-17', amount: 120.01 }], piles: { CCC: 33.33 }, spyPile: 12.34 },
+    { cur: 1, pass: [['AAA', 'BBB', 'CCC'], ['AAA']], buys: [{ ticker: 'SPY', date: '2026-12-01', amount: 799.99 }] },
+    { cur: 4, pass: [['AAA'], ['AAA'], ['AAA'], ['AAA']], buys: [{ ticker: 'CCC', date: '2026-12-30', amount: 500 }], released: 77.77 },
+  ];
+  for (const c of cases) { const p = pp(c), spent = c.buys.reduce((a, b) => a + b.amount, 0); assert.equal(total(p), Math.round((800 - spent) * 100) / 100, JSON.stringify(c.pass)); }
+  // 그달 돈보다 더 사면 남은 돈은 0(음수가 되지 않는다)
+  assert.equal(total(pp({ cur: 0, pass: [['AAA']], buys: [{ ticker: 'AAA', date: '2026-12-02', amount: 900 }] })), 0);
+  // 회차가 없는 달에도 산 돈은 뺀다
+  const none = poolPlan({ picked: ['AAA'], budget: 800, rounds: [], cur: 0, buys: [{ ticker: 'AAA', date: '2026-12-02', amount: 100 }] });
+  assert.equal(none.pool.left + none.carry.spy, 700);
+});
+test('새 기준(dr r1): 고르지 않은 종목의 쌓인 돈은 반으로 나누지 않고 판정 공동 몫으로', () => {
+  // 지난달 AAA 100, 이번 달 새 돈 900, BBB만 고름 → SPY 450, 판정 550
+  const p = poolPlan({ picked: ['BBB'], budget: 1000, released: 100, rounds: NR, cur: 0, pass: [null], unitOf: U, minOf: U, spyUnit: 700, spyMin: 700 });
+  assert.equal(p.spy.half, 450); assert.equal(p.pool.left, 550);
+});
+
+test('새 기준(dr r2): 이번 회차보다 뒤 날짜로 적힌 매수도 빠진다(돈 보존)', () => {
+  // 화면은 아직 1회차(cur 0)인데 매수 날짜가 2회차 창(12-08 이후)인 경우
+  const p = pp({ cur: 0, pass: [['AAA']], buys: [{ ticker: 'AAA', date: '2026-12-09', amount: 40 }] });
+  const tot = Object.values(p.pool.piles).reduce((a, v) => a + v, 0) + p.pool.left + p.spy.pile + p.spy.left;
+  assert.equal(Math.round(tot * 100), 76000);
+});

@@ -69,6 +69,12 @@ jobs:
         run: |
           python3 pipeline/site_ui/test_tracking_new.py
           python3 pipeline/site_ui/build_tracking_new.py
+          # 날짜별 전체 카드 상태(2026-12-11): Portfolio 탭의 회차 재확인이 읽는다. 있던 날짜 파일은 고치지 않는다
+          # 실패하거나 있던 날짜 파일이 바뀌면 이 폴더의 변경을 모두 되돌려 커밋에 들어가지 않게 한다(단계가 continue-on-error라 exit만으로는 막지 못한다)
+          undo() { git checkout -- site_data/revised_ledger 2>/dev/null || true; git clean -fdxq -- site_data/revised_ledger; }
+          python3 pipeline/site_ui/build_revised_ledger.py || { undo; exit 1; }
+          if git status --porcelain -- site_data/revised_ledger | grep -v 'index.json' | grep -v '^??'; then
+            echo "revised_ledger: an existing record changed"; undo; exit 1; fi
 
       - name: Strategy ledger (Portfolio tab, preview only)
         env:
@@ -85,6 +91,7 @@ jobs:
         run: |
           git add stock-data.js value-data.js stock-news.js tracking-data.js market-news-snapshot.json site_data/strategy_ledger
           if [ -f preview-only-tracking-new-data.js ]; then git add preview-only-tracking-new-data.js; fi
+          if [ -d site_data/revised_ledger ]; then git add site_data/revised_ledger; fi
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

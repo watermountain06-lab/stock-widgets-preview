@@ -98,4 +98,28 @@ try:
     eq(tn.build()[1]["asOf"], None, "기록이 없으면 빈 자료")
 finally:
     Path.read_text = _read
+# 날짜별 상태 파일(build_revised_ledger, 2026-12-11): 날것 상태, 한 번 쓴 날짜는 고치지 않는다
+import json          # noqa: E402
+import tempfile      # noqa: E402
+import build_revised_ledger as rl   # noqa: E402
+r16 = rl.record(by["2026-12-16"])
+eq(r16["cards"]["A"], {"kind": "dcf", "state": "보류", "why": "매출 감소"}, "보류는 사유와 함께")
+eq(r16["cards"]["C"], {"kind": "dcf", "state": "자료 오류"}, "자료 오류는 이어 쓰지 않는다(날것)")
+eq(r16["cards"]["B1"]["kind"], "rim", "은행·보험 종류")
+from datetime import datetime, timezone   # noqa: E402
+eq(rl.record(by["2026-12-16"], datetime(2026, 12, 17, 3, 5, 9, tzinfo=timezone.utc))["generatedAt"], "2026-12-17T03:05:09Z", "만든 시각(UTC)")
+eq("E" in rl.record(by["2026-12-18"])["cards"], False, "그 실행에 없는 카드는 파일에도 없다")
+eq(rl.record({"session": "2026-12-14", "cards": {"Z": {"kind": "dcf", "state": "이상한 값"}}})["cards"]["Z"]["state"], "자료 오류", "모르는 상태는 자료 오류")
+eq(rl.record({"session": "2026-12-14", "cards": {"Z": {"kind": "dcf", "state": "해당", "ratio": 0.7}}})["cards"]["Z"], {"kind": "dcf", "state": "해당", "ratio": 0.7}, "가격÷가치")
+with tempfile.TemporaryDirectory() as td:
+    out = Path(td)
+    wrote, have = rl.build(runs[:2], out, "2026-12-18")
+    eq((wrote, have), (["2026-12-14", "2026-12-15"], ["2026-12-14", "2026-12-15"]), "없는 세션만 쓴다")
+    first = (out / "2026-12-14.json").read_text(encoding="utf-8")
+    again = [run("2026-12-14", A="비해당"), *runs]   # 같은 세션을 다른 값으로 다시 돌린 이력
+    wrote, have = rl.build(again, out, "2026-12-17")
+    eq(wrote, ["2026-12-16", "2026-12-17"], "기준일보다 늦은 세션은 쓰지 않고, 있던 날짜는 건너뛴다")
+    eq((out / "2026-12-14.json").read_text(encoding="utf-8"), first, "한 번 쓴 날짜 파일은 그대로")
+    eq(sorted(q.name for q in out.iterdir() if q.name.startswith(".")), [], "임시 파일이 남지 않는다")
+    eq(json.loads((out / "index.json").read_text())["sessions"], ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"], "index")
 print(f"OK - {n} checks")

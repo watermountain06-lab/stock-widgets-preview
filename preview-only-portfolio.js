@@ -13,7 +13,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteField, serverTimestamp, runTransaction }
   from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { toEngineInput } from './preview-only-portfolio-strategy.js?v=27';
-import { renderTabs, etDate, autoOpen, prevMonth } from './preview-only-portfolio-home.js?v=99';
+import { renderTabs, etDate, autoOpen, prevMonth } from './preview-only-portfolio-home.js?v=100';
 import { parseCSV, importTable } from './preview-only-portfolio-import.js?v=1';
 import { replay, ENGINE_VERSION } from './preview-only-portfolio-engine.js?v=14';
 import { attachActual } from './preview-only-portfolio-actual.js?v=18';
@@ -250,6 +250,25 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
     ledger = recs;
     return recs;
   }
+  // 새 기준(시범)의 날짜별 전체 카드 상태(2026-12-11): { 날짜: 파일 }. 회차 재확인(둘 다 통과)에 쓴다. 못 받은 날짜는 빠진다 —
+  // 그 날짜를 쓰는 회차는 "새 기준 기록 없음"이 되어 판정 종목을 사지 않는다. 날짜 파일은 고치지 않으므로 받은 것은 다시 받지 않는다
+  const revised = {};
+  let revisedMissing = [];
+  async function loadRevised() {
+    try {
+      const base = 'site_data/revised_ledger/';
+      const res = await fetch(base + 'index.json', { cache: 'no-cache' });
+      revisedMissing = [];
+      if (res.status === 404) return revised;   // 아직 한 번도 만들지 않음 — 기록 없음이 맞다
+      if (!res.ok) { revisedMissing = ['index']; return revised; }
+      const { sessions } = await res.json();
+      // 목록에 있는데 받지 못한 날짜는 따로 적는다 — "기록 없음"과 구분해 적립 확정을 막는다(dr r2)
+      await Promise.all((sessions || []).filter((d) => !revised[d]).map(async (d) => {
+        try { const r = await fetch(base + d + '.json'); if (r.ok) revised[d] = await r.json(); else revisedMissing.push(d); } catch (_) { revisedMissing.push(d); }
+      }));
+    } catch (_) { revisedMissing = ['index']; }
+    return revised;
+  }
   // 시가총액(다음 할 일 카드의 "시총 비중"): 공개 카드 데이터 site_data/stocks.json의 미국 기준 주식 수 × 종가. 못 받으면 빈 지도(그 방법만 계산 못 함)
   let caps = null, sharesMap = {};   // sharesMap: 오늘 카드의 미국 기준 주식 수(시총 비중 전략이 10/27 전 기록에 쓴다, 10-25)
   async function loadCaps() {
@@ -418,7 +437,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
       },
       goto: (tab) => selectTab(tab),
     };
-    const model = { main, trades, result, bundle, byId, records, now: Date.now(), allDeposits, pastBundles, picks, promoted, demoted, earmark, autoLog, caps: await capsP, ledger, fxHistory: await loadFx() };
+    const model = { main, trades, result, bundle, byId, records, now: Date.now(), allDeposits, pastBundles, picks, promoted, demoted, earmark, autoLog, caps: await capsP, ledger, fxHistory: await loadFx(), revised: await loadRevised(), revisedMissing };
     // 다시 불러오지 않고 다시 그리기(picks처럼 계산과 무관한 값만 바뀐 때)
     function draw() {
       renderTabs({ home: $('pf-home'), accounts: $('pf-accounts'), strategy: $('pf-strategy'), manage: $('pf-manage') }, model,
