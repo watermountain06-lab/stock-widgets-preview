@@ -1,5 +1,12 @@
 # preview 화면과 라이브 화면의 차이
 
+> **2026-12-11 사용자 결정: 라이브(stock-widgets-redesign)를 내린다.** 자동 승격은 껐고(저장소 변수 `AUTO_PROMOTE=off`), 라이브의
+> 뉴스 수집 작업(`Market news snapshot`)과 GitHub Pages도 껐다. 이제 사이트는 preview 하나다. 아래 내용(라이브로 손으로 옮기는 규칙,
+> 4절 승격 순서, `check_live_leak.py`)은 라이브를 다시 켜지 않는 한 쓰지 않는다. 기록으로 남겨 둔다.
+> 다시 켜려면: 라이브 저장소 Settings → Pages에서 main / root를 고르고, `gh variable set AUTO_PROMOTE -b on -R watermountain06-lab/stock-widgets-redesign`,
+> `gh workflow enable "Market news snapshot" -R watermountain06-lab/stock-widgets-redesign`.
+> 라이브 저장소와 로컬 폴더 `~/Workspace/stock-widgets-redesign`은 지우지 않았다(다른 코드가 그 폴더의 `scripts/`·`data/`를 읽는다).
+
 2026-10-17 사용자 결정(dr 5라운드 합의). 화면 코드(index.html·today.html·market-news.html과 그 CSS·JS)는
 **preview가 원본**이다. 디자인·구현은 preview에서 먼저 만들고, 사용자가 말할 때만 라이브
 (stock-widgets-redesign, stock-as.kro.kr)로 손으로 옮긴다. 라이브 화면 파일은 직접 고치지 않는다 — 고친 일이

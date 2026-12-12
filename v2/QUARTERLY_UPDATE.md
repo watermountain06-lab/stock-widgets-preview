@@ -53,4 +53,4 @@ REFRESH=1 python3 v2/newcards/build.py T --weekly     # EPS·재무·SEC·추적
 ## 6. 검토·반영
 - Codex(코드·자료), Fable(카드 문장 ↔ 원자료 대조) 검토를 반영한다.
 - preview 커밋(카드·cfg·원자료 기록·`sec_approved.json`·EPS/재무 파일) → `python3 pipeline/sync_v2_home.py` → 첫 화면.
-- 판정이 바뀌면 목록으로 보고한다. 라이브(redesign) 승격은 승인 때.
+- 판정이 바뀌면 목록으로 보고한다. 라이브(redesign) 승격은 승인 때(2026-12-11부터 라이브는 내렸다 — `pipeline/site_ui/UI_DIFF.md` 머리말).

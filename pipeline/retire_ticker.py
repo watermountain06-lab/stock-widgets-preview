@@ -17,6 +17,7 @@
 5. 이 카드를 이전/다음으로 가리키던 이웃 카드(meta와 루트·v2 카드 파일)의 링크를 이 카드의 이전/다음으로 잇는다.
 은행 카드(v2/newcards/bank/cfg/)는 아직 다루지 않는다 — 그 경우 멈춘다.
 라이브(stock-widgets-redesign)는 자동 승격이 빠진 종목의 카드를 지운다(scripts/auto_promote.sh) — 거래 종료 띠가 달린 카드는 preview에만 남는다.
+(2026-12-11부터 라이브는 내렸고 자동 승격은 꺼져 있다 — pipeline/site_ui/UI_DIFF.md 머리말.)
 """
 import argparse
 import json
