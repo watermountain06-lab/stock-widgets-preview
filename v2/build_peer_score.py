@@ -298,6 +298,23 @@ def peer_per_na(t, mp):
 UNIVERSE_NAME = {"BFB": "BF.B"}   # 사이트 티커 → 비교군(S&P500) 파일 표기
 
 
+def rank_score(mine, peers_all):
+    """한 배수의 동종업 순위 점수 → (적자가 아닌 동종 값의 정렬 목록, 나보다 싼 동종 종목 수, 점수 0~100).
+
+    본인이 적자(NEGATIVE)면 동종업이 어떻든 0점이다(N5, research/n5_peer_negative_prereg.md — 2026-12-11에 새로 정한 규칙).
+    예전에는 본인 적자도 100 − (적자 아닌 동종 수 ÷ 전체 동종 수) × 100으로 계산해서, 동종업에 적자가 섞이면 0보다 높게,
+    동종업이 전부 적자면 100점(가장 싸다)이 나왔다. 결정 H(C11, 2026-10-04)는 동종 종목의 적자를 어떻게 셀지만 정했고
+    본인 적자의 점수는 정하지 않았다 — 이 규칙은 그 취지(적자는 싸지 않다)를 본인 쪽으로 넓힌 것이다.
+    은행 카드(adapters/bank_card.peer_scores)의 본인 적자 0점과 결과가 같다. 순위(cheaper + 1)는 바꾸지 않았다 —
+    본인 적자의 순위는 적자가 아닌 동종 수 + 1이고, 동종 적자가 섞이면 순위로 계산한 점수와 이 0점이 다르다.
+    본인이 적자가 아니면 그대로다: 동종 종목의 적자는 나보다 싸지 않은 것으로 세고 분모에는 남는다."""
+    peers = sorted(v for v in peers_all if v != NEGATIVE)
+    if mine == NEGATIVE:
+        return peers, len(peers), 0.0
+    cheaper = sum(1 for x in peers if x < mine)
+    return peers, cheaper, 100 - cheaper / len(peers_all) * 100
+
+
 def peer_score(ticker, sectors, prices, self_path=None):
     sector = sectors.get(ticker)
     if not sector:
@@ -364,9 +381,7 @@ def peer_score(ticker, sectors, prices, self_path=None):
         # PER은 예외: 동종 종목에도 A3를 적용해(C9, 2026-10-04 사용자 결정) 적자·순이익률 2% 미만 종목은 비교군 파일에서
         # PER을 뺐다(파일의 perNA). 남은 NEGATIVE 가운데 EV/EBITDA·PBR은 위에서 뺐고(C11) PCR만 남는다.
         peers_all = [v for t, v in vals.items() if t != ticker]
-        peers = sorted(v for v in peers_all if v != NEGATIVE)
-        cheaper = len(peers) if mine == NEGATIVE else sum(1 for x in peers if x < mine)
-        score = 100 - cheaper / len(peers_all) * 100
+        peers, cheaper, score = rank_score(mine, peers_all)
         rows.append({"metric": m, "value": mine, "rank": cheaper + 1,
                      "peers": len(peers_all), "median": statistics.median(peers) if peers else None,
                      "score": round(score, 1)})
