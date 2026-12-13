@@ -5,7 +5,6 @@
 // 저장은 preview-only-portfolio.js가 넘겨 준 handlers로 한다. 순수 함수(currentHoldings·monthView)는 node 시험이 부른다
 // (pipeline/portfolio/test_strategy_view.mjs). 실제 매매 기록은 모의 전략 계산에는 넣지 않고, 전략 비교의 "내 실제 계좌" 줄만 쓴다(preview-only-portfolio-actual.js).
 import { el, twoStep, msgLine, usd, pct, pp, shares, label, summarize } from './preview-only-portfolio-strategy.js?v=27';
-import { renderStrategy } from './preview-only-portfolio-rank.js?v=21';
 import { renderManage } from './preview-only-portfolio-records.js?v=18';
 import { ENGINE_VERSION, principleFor, tierWeights, PRINCIPLE_FROM, CASH_FROM, cashTarget, PRINCIPLE_SELL, PICK_FROM, PICK_FROM_ROUND, PICK_MAX, pickTop, _internal, depositTiming, twr as engineTwr, openUtcMs } from './preview-only-portfolio-engine.js?v=14';
 import { effectiveDeposits, actualAccount } from './preview-only-portfolio-actual.js?v=18';
@@ -1482,7 +1481,7 @@ export function buyBox(args) {
     else if (later) { const k0 = rs.rounds.findIndex((r) => r.state === 'now'); if (k0 >= 0) rs.rounds = rs.rounds.map((r, i) => (r.state === 'plan' ? { ...r, amount: later[i - k0 - 1] ?? r.amount } : r)); }   // 예정 칸 = 회차별 계획(0도 그대로)
     if (listOn) {
       // 회차마다 무엇을 사나: 지난·이번 회차는 실제로 산 종목, 이번·남은 회차는 1주 값이 모이는 종목(금액이 아니라 살 것)
-      const hd = el('div', 'pf-striphead'); hd.appendChild(el('span', 'pf-k', `${mLabel} ${dates.length}회 매수 · 회차마다 무엇을 사나`)); hd.appendChild(el('span', 'pf-s', '1주 값이 모인 회차에만 삼')); strip.appendChild(hd);
+      const hd = el('div', 'pf-striphead'); hd.appendChild(el('span', 'pf-k', `${mLabel} ${dates.length}회 매수`)); strip.appendChild(hd);
       const row2 = el('div', 'pf-striprow pf-striplist'), k0 = next ? dates.indexOf(next) : dates.length;
       const qty = (q) => (Number.isInteger(q) ? String(q) : String(Math.round(q * 10000) / 10000));
       dates.forEach((d, i) => {
@@ -1495,10 +1494,7 @@ export function buyBox(args) {
         const names = [...got.map((x) => `${x.t} ${qty(x.qty)}주`), ...todo2.map((x) => `${x.t} ${x.n}주`)];
         c.appendChild(el('strong', null, names.length ? names.join(' · ') : i < k0 ? '안 삼' : '살 것 없음'));
         const amt = [got.length ? `${usd(gotSum)} 삼` : null, todo2.length ? `약 ${usd0(todoSum)} ${i === k0 ? '살 차례' : '예정'}` : null].filter(Boolean).join(' · ');
-        c.appendChild(el('span', 'pf-stripamt', amt || '—'));
-        const one = todo2.length === 1 && Math.round(todo2[0].amt) > Math.round(todo2[0].cost) ? todo2[0] : null;
-        c.appendChild(el('span', 'pf-s', one ? `모인 돈 ${usd0(one.amt)} 가운데 1주 값만` : !names.length && i >= k0 ? '1주 값이 모인 종목 없음' : ''));
-        c.title = TXT0[state] + (todo2.length ? ' · ' + todo2.map((x) => `${x.t} 모인 돈 ${usd(x.amt)} → ${x.n}주 약 ${usd(x.cost)}`).join(' · ') : '');
+        c.title = TXT0[state] + (amt ? ' · ' + amt : '') + (todo2.length ? ' · ' + todo2.map((x) => `${x.t} 모인 돈 ${usd(x.amt)} → ${x.n}주 약 ${usd(x.cost)}`).join(' · ') : '');
         row2.appendChild(c);
       });
       strip.appendChild(row2);
@@ -2144,8 +2140,6 @@ export function buyBox(args) {
     weekNote: !mv.next ? '회차 끝' : !method || !picked.length ? (newRule ? (bp.spy.n > 0 ? 'SPY만 삽니다 · ' : '') + (bp.pool.noRecord ? '새 기준 기록 없음' : candNow.length ? '후보의 체크를 모두 풂' : '통과한 후보 없음') : '종목·방법을 고르세요')
       : bp && !bp.by[method] ? (method === 'cap' ? '시총 없는 종목이 있음' : '무게 밖 판정이 있음') : allSkip ? (kiwoom ? '최소 주문 미만은 건너뜀' : `$${MIN_ORDER} 미만은 건너뜀`) : null,
     future, ahead: tot ? tot.slice(1) : null, dates: active.map((r) => r.date), next: mv.next ? mv.next.date : null, list: listA });
-  // 새 기준 회차의 주간 확인(사용자 결정 2026-12-12): 칸은 그대로 두고 '후보로' 버튼 자리에 후보가 아닌 까닭을 적는다
-  freshSection(args, box, plan, bought, newRule ? { cands: candNow, why: (t) => (!rDay ? '새 기준 기록 없음' : whyNot(t) || '이번 회차 기록에서 시총 200위 밖이거나 시총 모름(원칙 3)') } : null);
   return box;
 }
 
@@ -2271,89 +2265,6 @@ function moveBtn(sym, label, list, args, month, msg, field = 'promoted') {
   return b;
 }
 
-// 주간 확인(원칙 2·6): 점검일 뒤 살 단계에 든 종목 — 보여 주기만, 살지는 사용자가 판단(사면 그달 남은 돈에서). 회차가 남았을 때만
-function freshSection(args, box, plan, bought, nr = null) {
-  const { model, mv, dlg, tierOf, nowBuyable } = args;
-  // 원칙 3 상한에서 밀린 점검일 후보(passedList)는 새로 든 종목이 아니라 빼고 센다(2026-11-05)
-  const month = args.month || args.today.slice(0, 7);
-  const promoted = (mv.demo ? [] : model.promoted?.[month] || []);
-  const demoted = (mv.demo ? [] : model.demoted?.[month] || []).filter((t) => plan.candidates.includes(t));   // 구매 후보에서 내린 종목은 여기로
-  const known = [...(plan.passedList || plan.candidates), ...(nr ? [] : promoted)].filter((t) => !demoted.includes(t));   // 새 기준 회차에는 올린 종목도 후보가 아니면 여기에 까닭과 함께 보인다(dr r2)
-  const all = Object.keys(model.lastCards || {}).sort().filter((t) => !known.includes(t) && (nowBuyable(t) || demoted.includes(t)) && !(nr && nr.cands.includes(t)));
-  if (!all.length || !mv.next) return;
-  // 순서(사용자 결정 2026-11-09): 구매 후보와 같은 기준 — 200위 안을 위에, 밖을 아래에, 각각 판정이 싼 순서 → 카드 점수 순.
-  // 순위는 마지막 기록의 시총, 시총을 모르는 종목은 맨 뒤 티커순
-  const lastRec = { cards: model.lastCards };
-  const inRange = pickTop(all, lastRec, { max: Infinity });
-  const outRange = pickTop(all, lastRec, { max: Infinity, rankMax: Infinity }).filter((t) => !inRange.includes(t));
-  const fresh = [...inRange, ...outRange, ...all.filter((t) => !inRange.includes(t) && !outRange.includes(t))];
-  // 접었다 폈다(사용자 결정 2026-11-09): 처음엔 접힘, 연 상태는 이 브라우저에 기억
-  let open = false; try { open = localStorage.getItem('pf-fresh-open') === '1'; } catch (e) { /* 저장소 없음 — 접힘 */ }
-  // 모양(2026-11-19 시안): 테두리 버튼 + 한 줄 설명. 펴면 옅은 상자 — 200위 안은 한 줄씩, 200위 밖은 티커 칩(누르면 그 종목 줄이 아래에)
-  const fh = el('div', 'pf-freshhead');
-  const tg = el('button', 'pf-freshtoggle'); tg.type = 'button'; tg.setAttribute('aria-expanded', String(open));
-  const ic = chevron('M5.5 3.5L9 7l-3.5 3.5'); ic.classList.add('pf-freshicon'); tg.appendChild(ic);
-  tg.appendChild(el('span', null, `주간 확인 ${fresh.length}종목`));
-  tg.title = '살지는 직접 판단 · 사면 그달 남은 돈에서(원칙 2·6)';
-  fh.appendChild(tg);
-  fh.appendChild(el('span', 'pf-note', '점검일 뒤 지금 판정을 통과한 종목' + (inRange.length ? ` · 200위 안 ${inRange.length}` : '')));
-  box.appendChild(fh);
-  const fl = el('div', 'pf-freshbox'); fl.id = 'pf-freshbox'; tg.setAttribute('aria-controls', fl.id);
-  fl.hidden = !open;
-  tg.addEventListener('click', () => {
-    const o = tg.getAttribute('aria-expanded') !== 'true';
-    tg.setAttribute('aria-expanded', String(o)); fl.hidden = !o;
-    try { localStorage.setItem('pf-fresh-open', o ? '1' : '0'); } catch (e) { /* 기억 못 함 */ }
-  });
-  const tierSum = (list) => { const m = new Map(); for (const t of list) { const k = tierOf(t) || '판정 없음'; m.set(k, (m.get(k) || 0) + 1); } return [...m].map(([k, n]) => (m.size === 1 ? k : `${k} ${n}`)).join(', '); };
-  // 한 종목 줄: 티커·판정 + 후보로 올리기 + 기록
-  const pill = (t) => {
-    const row = el('div', 'pf-freshpill');
-    const nm = el('span', 'pf-buyname'); nm.appendChild(tickName(t));
-    nm.appendChild(el('span', 'pf-chip ' + (TIER_CLS[tierOf(t)] || 'pf-t-none'), tierOf(t) || '판정 없음'));
-    row.appendChild(nm);
-    // ↑ 그달 구매 후보로 올리기(사용자 결정 2026-11-09). 내렸던 점검일 후보면 내린 것을 되돌린다
-    if (!mv.demo && nr) {
-      row.appendChild(el('span', 'pf-note', nr.why(t)));
-      const go = el('button', 'pf-btn pf-btn-quiet', '기록'); go.type = 'button'; go.addEventListener('click', () => dlg.open(t)); row.appendChild(go);
-    } else if (!mv.demo) {
-      const up = demoted.includes(t) ? moveBtn('up', `${t} 구매 후보로 되돌리기`, demoted.filter((x) => x !== t), args, month, null, 'demoted')
-        : moveBtn('up', `${t} 구매 후보로 올리기`, [...promoted, t], args, month, null);
-      up.appendChild(el('span', null, demoted.includes(t) ? '되돌리기' : '후보로'));
-      row.appendChild(up);
-      const go = el('button', 'pf-btn pf-btn-quiet', '기록'); go.type = 'button'; go.addEventListener('click', () => dlg.open(t)); row.appendChild(go);
-    }
-    return row;
-  };
-  const rest = fresh.slice(inRange.length);
-  if (inRange.length) {
-    const g = el('div', 'pf-freshgroup');
-    g.appendChild(el('strong', null, `200위 안 ${inRange.length} · ${tierSum(inRange)}`));
-    for (const t of inRange) g.appendChild(pill(t));
-    fl.appendChild(g);
-  }
-  if (rest.length) {
-    const g = el('div', 'pf-freshgroup');
-    g.appendChild(el('strong', null, (inRange.length ? `200위 밖 ${rest.length}` : `${rest.length}종목`) + ` · ${tierSum(rest)}`));
-    const chips = el('div', 'pf-freshchips'), slot = el('div', 'pf-freshslot'); slot.id = 'pf-freshslot';
-    let cur = null;
-    for (const t of rest) {
-      const c = el('button', 'pf-freshchip', t); c.type = 'button'; c.setAttribute('aria-expanded', 'false'); c.setAttribute('aria-controls', slot.id); c.title = `${t} · ${tierOf(t) || '판정 없음'}`;
-      c.addEventListener('click', () => {
-        const same = cur === c;
-        if (cur) cur.setAttribute('aria-expanded', 'false');
-        slot.textContent = ''; cur = null;
-        if (!same) { cur = c; c.setAttribute('aria-expanded', 'true'); slot.appendChild(pill(t)); }
-      });
-      chips.appendChild(c);
-    }
-    g.appendChild(chips); g.appendChild(slot);
-    g.appendChild(el('span', 'pf-note', mv.demo ? '티커를 누르면 판정이 보입니다' : nr ? '티커를 누르면 후보가 아닌 까닭·기록' : '티커를 누르면 후보로 올리기·기록'));
-    fl.appendChild(g);
-  }
-  box.appendChild(fl);
-}
-
 // 매매 기록 창(<dialog>). 한 페이지에 하나만 두고 그릴 때마다 내용을 바꾼다. open(ticker)는 그 종목·매수로 채워 연다
 function tradeDialog(model, handlers, recs, mv, today) {
   let dlg = document.getElementById('pf-tradedlg');
@@ -2476,28 +2387,8 @@ export function accountsState(model) {
 export function renderTabs(roots, model, smodel, handlers) {
   renderHome(roots.home, model, handlers);
   if (roots.accounts) renderAccounts(roots.accounts, accountsState(model), handlers);
-  const st = roots.strategy, { result } = model, recs = smodel.records || [];
-  st.textContent = '';
-  const lastRec = recs.length ? recs[recs.length - 1].session : null;
-  if (smodel.recordsError) st.appendChild(el('p', 'pf-warn', '일별 기록을 불러오지 못했습니다. 새로고침해 보세요.'));
-  else if (smodel.calcError) st.appendChild(el('p', 'pf-warn', '계산하지 못했습니다: ' + smodel.calcError));
-  else if (!result && !(smodel.bundle && !smodel.bundle.closed)) st.appendChild(el('p', 'pf-note', '전략 비교를 시작하면(기록·관리 탭의 시작 스냅샷) 여기에 비교 표·그래프·매매 기록이 보입니다.'));
-  // 순위·편집기·내 전략 카드·접은 표(2026-10-21 디자인 시안 선택 — -rank.js). 모형 설명은 순위 제목 옆 "?"에서 펼친다
-  const infoBase = (r) => r ? `큰 사건 예외를 뺀 정기 운용 모형 · 엔진 ${ENGINE_VERSION} · 마지막 기록 ${lastRec} · 빠진 날 ${r.missingSessions.length}일` : '';
-  // A(그대로 보유)는 화면에서 숨긴다 — 계산(다른 전략 출발점·SPY 기준선)에는 그대로 쓰므로 baseA로 넘긴다(사용자 결정 2026-10-22)
-  let shown = result ? { ...result, scenarios: result.scenarios.filter((s) => s.id !== 'A'), baseA: result.scenarios.find((s) => s.id === 'A') || null } : null;
-  // 모든 줄을 10/01부터(사용자 결정 2026-10-25): 출발일까지의 공통 과거(내 실제 계좌)를 각 줄의 날마다 수익률·SPY 대비와 SPY 점선 앞에 곱한다
-  const A0 = shown?.baseA, hist = A0?.started ? historyPrefix(model.main?.preStart, model.pastBundles, smodel.bundle?.snapshot, A0.started, A0.startValue, { records: recs, trades: model.trades }) : null;
-  let histNote = '', since = '';
-  if (shown && hist && !hist.why) {
-    const fix = (s) => ({ ...s, twrSince: summarize(s).twr, days: (s.days || []).map((d) => { if (d.twr == null) return d; const w = withPrefix(d.twr, d.vs?.SPY ?? null, hist); return { ...d, twr: w.twr, vs: d.vs ? { SPY: w.vsSPY } : d.vs }; }),
-      baselines: s.baselines ? { ...s.baselines, SPY: (s.baselines.SPY || []).map((p) => (p.twr == null || hist.spy == null ? p : { ...p, twr: (1 + hist.spy) * (1 + p.twr) - 1 })) } : s.baselines });
-    shown = { ...shown, scenarios: shown.scenarios.map(fix), baseA: fix(shown.baseA) };
-    histNote = ` · ${md(hist.from)}부터 이어 봄(${md(A0.started)}까지는 모든 줄이 내 실제 계좌)`;
-    since = `수익률은 ${md(hist.from)}부터 — ${md(A0.started)}까지는 모든 줄이 내 실제 계좌 기록이고, 차이는 그 뒤에만 생깁니다.`;
-  } else if (hist?.why) { histNote = ` · ${md(model.main.preStart.from)} 기록 못 이음: ${hist.why}`; since = `${md(model.main.preStart.from)}부터 이어 보지 못함: ${hist.why}.`; }
-  else if (shown && model.main?.preStart && !A0?.started) since = `${md(model.main.preStart.from)}부터 이어 보기는 비교가 출발하면(시작 뒤 첫 완전한 기록) 붙습니다.`;
-  renderStrategy(st, smodel.recordsError || smodel.calcError ? { ...model, result: null } : { ...model, result: shown }, { ...smodel, info: infoBase(result) + histNote, since, from: hist && !hist.why ? hist.from : A0?.started || null, startDay: A0?.started || null }, handlers);
+  // 전략 비교 탭은 뺐다(2026-12-13 사용자 결정: 필수만). 모의 전략 계산(model.result)은 자산 요약과 내 계좌가 계속 쓴다
+  const recs = smodel.records || [], lastRec = recs.length ? recs[recs.length - 1].session : null;
   // 시작 폼 미리 채우기: 내 자산과 같은 계산으로 마지막 기록일까지(그 뒤 매매는 빼고)
   const hh = model.main?.holdings || {};
   const pc = currentHoldings(hh.rows, hh.asOf, model.trades, lastRec || etDate(model.now ?? Date.now()));

@@ -13,7 +13,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteField, serverTimestamp, runTransaction }
   from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { toEngineInput } from './preview-only-portfolio-strategy.js?v=27';
-import { renderTabs, etDate, autoOpen, prevMonth } from './preview-only-portfolio-home.js?v=103';
+import { renderTabs, etDate, autoOpen, prevMonth } from './preview-only-portfolio-home.js?v=104';
 import { parseCSV, importTable } from './preview-only-portfolio-import.js?v=1';
 import { replay, ENGINE_VERSION } from './preview-only-portfolio-engine.js?v=14';
 import { attachActual } from './preview-only-portfolio-actual.js?v=18';
@@ -128,7 +128,7 @@ function show(state, msg) {
   $('pf-lock').hidden = state === 'in';
   $('pf-body').hidden = state !== 'in';
   if (state !== 'in') {
-    ['pf-principles', 'pf-holdings', 'pf-scenarios', 'pf-strategy', 'pf-home', 'pf-manage', 'pf-account', 'pf-updated', 'pf-holdings-asof', 'pf-holdings-note', 'pf-upload-msg']
+    ['pf-principles', 'pf-holdings', 'pf-scenarios', 'pf-home', 'pf-manage', 'pf-account', 'pf-updated', 'pf-holdings-asof', 'pf-holdings-note', 'pf-upload-msg']
       .forEach((id) => { $(id).textContent = ''; });
     $('pf-sample').hidden = true;
     pending = null;
@@ -306,7 +306,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
   const tref = (user) => doc(db, 'users', user.uid, 'portfolio', 'trades');
 
   async function loadAll(user, g, main) {
-    ['pf-home', 'pf-accounts', 'pf-strategy', 'pf-manage'].forEach((id) => { $(id).textContent = '불러오는 중…'; });
+    ['pf-home', 'pf-accounts', 'pf-manage'].forEach((id) => { $(id).textContent = '불러오는 중…'; });
     let records = [], recordsError = false;
     try { records = await loadLedger(); } catch (_) { recordsError = true; }
     const capsP = loadCaps();
@@ -339,7 +339,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
         ledger = Object.fromEntries(Object.entries(td.ledger || {}).map(([k, v]) => [k, { ...v, recordedAt: iso(v.recordedAt) }]));
       }
     } catch (e) {
-      if (g === gen) ['pf-home', 'pf-accounts', 'pf-strategy', 'pf-manage'].forEach((id) => { $(id).textContent = '불러오지 못했습니다(' + (e.code || e.message) + '). 규칙을 새로 게시했는지 확인하세요(SETUP.md 7절).'; });
+      if (g === gen) ['pf-home', 'pf-accounts', 'pf-manage'].forEach((id) => { $(id).textContent = '불러오지 못했습니다(' + (e.code || e.message) + '). 규칙을 새로 게시했는지 확인하세요(SETUP.md 7절).'; });
       return;
     }
     if (g !== gen) return;
@@ -447,7 +447,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
     const model = { main, trades, result, bundle, byId, records, now: Date.now(), allDeposits, pastBundles, picks, unpicks, promoted, demoted, earmark, autoLog, caps: await capsP, ledger, fxHistory: await loadFx(), revised: await loadRevised(), revisedMissing };
     // 다시 불러오지 않고 다시 그리기(picks처럼 계산과 무관한 값만 바뀐 때)
     function draw() {
-      renderTabs({ home: $('pf-home'), accounts: $('pf-accounts'), strategy: $('pf-strategy'), manage: $('pf-manage') }, model,
+      renderTabs({ home: $('pf-home'), accounts: $('pf-accounts'), manage: $('pf-manage') }, model,
         { bundle, bundleNo: no, closedCount, records, recordsError, calcError, holdingsRows: (main.holdings && main.holdings.rows) || [] }, handlers);
     }
     draw();
