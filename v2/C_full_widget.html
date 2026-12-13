@@ -1017,7 +1017,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">S&amp;P500 은행 PER 비교 · 12/10 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">S&amp;P500 은행 PER 비교 · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1108,12 +1108,12 @@ Chart.overrides.doughnut.animation = false;
     <div class="op-strip">
       <div class="op-cell">
         <span class="op-label">애널리스트 <span data-an="n">25명 · 목표가 18</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">20</span> · 유지 <span data-an="hold">5</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 80%; background: var(--green);"></div><div data-an-bar="hold" style="width: 20%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">21</span> · 유지 <span data-an="hold">4</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 84%; background: var(--green);"></div><div data-an-bar="hold" style="width: 16%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
-        <span class="op-val"><span data-an="mean">$150.08</span> <span class="op-sub op-up" data-an="upside">+39.4%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-val"><span data-an="mean">$149.64</span> <span class="op-sub op-up" data-an="upside">+39.0%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1317,14 +1317,14 @@ function renderSegmentChart() {
 // 은행 동종업(peer_universe/banks.json, 은행 사전 등록 §3)에서 고른 6곳. 값이 없는 은행은 뺀다.
 const MULTIPLE_DATA = {
   "per": {
-    "title": "S&P500 은행 PER 비교 · 12/10 종가",
+    "title": "S&P500 은행 PER 비교 · 12/11 종가",
     "unit": "PER(TTM)",
     "max": 25,
     "cValue": null,
     "peers": [
       {
         "name": "JPM",
-        "value": 12.71,
+        "value": 12.7,
         "status": "reference"
       },
       {
@@ -1334,28 +1334,28 @@ const MULTIPLE_DATA = {
       },
       {
         "name": "USB",
-        "value": 10.41,
+        "value": 10.23,
         "status": "reference"
       },
       {
         "name": "FITB",
-        "value": 16.17,
+        "value": 15.92,
         "status": "reference"
       },
       {
         "name": "MTB",
-        "value": 10.2,
+        "value": 9.98,
         "status": "reference"
       },
       {
         "name": "RF",
-        "value": 9.77,
+        "value": 9.53,
         "status": "reference"
       }
     ]
   },
   "pbr": {
-    "title": "S&P500 은행 P/TBV 비교 · 12/10 종가",
+    "title": "S&P500 은행 P/TBV 비교 · 12/11 종가",
     "unit": "P/TBV",
     "max": 4,
     "cValue": null,
@@ -1372,22 +1372,22 @@ const MULTIPLE_DATA = {
       },
       {
         "name": "USB",
-        "value": 1.87,
+        "value": 1.84,
         "status": "reference"
       },
       {
         "name": "FITB",
-        "value": 2.14,
+        "value": 2.11,
         "status": "reference"
       },
       {
         "name": "MTB",
-        "value": 1.68,
+        "value": 1.65,
         "status": "reference"
       },
       {
         "name": "RF",
-        "value": 2.0,
+        "value": 1.95,
         "status": "reference"
       }
     ]
@@ -2162,8 +2162,8 @@ const C_ACTIVITY = {"ticker": "C", "status": "na", "reason": "은행이라 매�
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/c/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const C_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 25, nTargets: 18, mean: 150.08, median: 150,
-  low: 135, high: 165, strongBuy: 15, buy: 5, hold: 5, sell: 0, strongSell: 0 };
+const C_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 25, nTargets: 18, mean: 149.64, median: 150,
+  low: 135, high: 160, strongBuy: 15, buy: 6, hold: 4, sell: 0, strongSell: 0 };
 (function(){
   const A = C_ANALYST, last = (typeof C_DAILY !== 'undefined' && C_DAILY.length) ? C_DAILY[C_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

@@ -944,7 +944,7 @@ Chart.overrides.doughnut.animation = false;
       <div class="vs-name" title="회사가 앞으로 벌어들일 현금만으로 계산한 주당 가치(기본 시나리오).">현금흐름 (내재가치)</div><div class="vs-val" data-vs="dcf">$48</div><div class="vs-note">현재가 <span data-vs="price">$139.17</span> 대비 <strong data-vs="upside">−65.7%</strong> · 기본 시나리오</div><div class="vs-pill-wrap"><div class="vs-pill high" data-vs-pill="dcf" title="현재가 ÷ 기본 내재가치 = 2.92
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다
 이 칸은 보수적으로 잡혀 있다(할인율 10%, 5년 뒤 영구성장 2.5%). S&amp;P500 비금융 종목의 83~91%가 매달 '매우 비싸다'에 들어간다(2024-10~2026-09). 다른 종목과 견주려면 위 비율 숫자를 함께 볼 것.">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 헬스케어 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">24.8</div><div class="sc-tile low" data-vc="peer" data-m="per">2</div><div class="sc-tile low" data-vc="peer" data-m="pbr">23</div><div class="sc-tile lost" data-vc="peer" data-m="psr">37</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">47</div><div class="sc-tile low" data-vc="peer" data-m="evebitda">15</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
+      <div class="vs-name" title="S&amp;P500 헬스케어 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">24.8</div><div class="sc-tile low" data-vc="peer" data-m="per">2</div><div class="sc-tile low" data-vc="peer" data-m="pbr">21</div><div class="sc-tile lost" data-vc="peer" data-m="psr">37</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">49</div><div class="sc-tile low" data-vc="peer" data-m="evebitda">15</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
     </div></div>
     <div class="vs-premise">PER 143.5배(5년 중앙값 20.3배)로 자기 이력 18.1점(비싸다), 동종업 24.8점(비싸다)이다. <strong>현금흐름 내재가치(기본 $47.72)는 현재가의 34%다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 −1 · 동종업 −1 · 현금흐름 −2, 합계 −4 “고평가”이다. 현금흐름 내재가치(기본 $47.72)는 현재가의 34%다. 현재가를 정당화하려면 영업이익률이 55.4%까지 올라야 한다(최근 4분기 8.1%, 5년 중앙값 26.0%). 내재가치에서 차입금 $53.8B를 빼고 현금·단기투자 $9.7B를 더한다.</div>
@@ -1016,7 +1016,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">대형 제약 PER 비교 · 12/4 종가(MRK 막대는 12/11)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">대형 제약 PER 비교 · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1117,8 +1117,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 67.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 32.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
-        <span class="op-val"><span data-an="mean">$161.96</span> <span class="op-sub op-up" data-an="upside">+16.4%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-val"><span data-an="mean">$161.69</span> <span class="op-sub op-up" data-an="upside">+16.2%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1322,62 +1322,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '대형 제약 PER 비교 · 12/4 종가(MRK 막대는 12/11)',
+    title: '대형 제약 PER 비교 · 12/11 종가',
     unit: 'PER', max: 165, mrkValue: null,
     peers: [
-      { name:'LLY', value:46.2, status:'reference' },
-      { name:'JNJ', value:28.3, status:'reference' },
-      { name:'ABBV', value:31.7, status:'reference' },
-      { name:'PFE', value:41.2, status:'reference' },
-      { name:'BMY', value:14.3, status:'reference' },
-      { name:'AMGN', value:28.1, status:'reference' }
-    ]
-  },
-  pbr: {
-    title: '대형 제약 PBR 비교 (ABBV 값 없음) · 12/4 종가(MRK 막대는 12/11)',
-    unit: 'PBR', max: 40, mrkValue: null,
-    peers: [
-      { name:'LLY', value:31.5, status:'reference' },
-      { name:'JNJ', value:7.9, status:'reference' },
-      { name:'PFE', value:1.9, status:'reference' },
-      { name:'BMY', value:5.7, status:'reference' },
-      { name:'AMGN', value:18.3, status:'reference' }
-    ]
-  },
-  psr: {
-    title: '대형 제약 PSR 비교 · 12/4 종가(MRK 막대는 12/11)',
-    unit: 'PSR(TTM)', max: 20, mrkValue: null,
-    peers: [
-      { name:'LLY', value:14.7, status:'reference' },
-      { name:'JNJ', value:6.5, status:'reference' },
-      { name:'ABBV', value:7.8, status:'reference' },
-      { name:'PFE', value:2.6, status:'reference' },
-      { name:'BMY', value:2.6, status:'reference' },
-      { name:'AMGN', value:6.8, status:'reference' }
-    ]
-  },
-  pcr: {
-    title: '대형 제약 PCR(FCF) 비교 · 12/4 종가(MRK 막대는 12/11)',
-    unit: 'PCR(FCF)', max: 75, mrkValue: null,
-    peers: [
-      { name:'LLY', value:64.5, status:'reference' },
-      { name:'JNJ', value:31.4, status:'reference' },
-      { name:'ABBV', value:27.1, status:'reference' },
-      { name:'PFE', value:14.0, status:'reference' },
-      { name:'BMY', value:14.3, status:'reference' },
+      { name:'LLY', value:44.6, status:'reference' },
+      { name:'JNJ', value:27.2, status:'reference' },
+      { name:'ABBV', value:31.9, status:'reference' },
+      { name:'PFE', value:39.7, status:'reference' },
+      { name:'BMY', value:13.2, status:'reference' },
       { name:'AMGN', value:27.4, status:'reference' }
     ]
   },
-  evebitda: {
-    title: '대형 제약 EV/EBITDA 비교 · 12/4 종가(MRK 막대는 12/11)',
-    unit: 'EV/EBITDA', max: 45, mrkValue: null,
+  pbr: {
+    title: '대형 제약 PBR 비교 (ABBV 값 없음) · 12/11 종가',
+    unit: 'PBR', max: 35, mrkValue: null,
     peers: [
-      { name:'LLY', value:35.4, status:'reference' },
-      { name:'JNJ', value:20.5, status:'reference' },
-      { name:'ABBV', value:20.1, status:'reference' },
-      { name:'PFE', value:10.6, status:'reference' },
-      { name:'BMY', value:11.3, status:'reference' },
+      { name:'LLY', value:30.4, status:'reference' },
+      { name:'JNJ', value:7.6, status:'reference' },
+      { name:'PFE', value:1.8, status:'reference' },
+      { name:'BMY', value:5.2, status:'reference' },
       { name:'AMGN', value:17.8, status:'reference' }
+    ]
+  },
+  psr: {
+    title: '대형 제약 PSR 비교 · 12/11 종가',
+    unit: 'PSR(TTM)', max: 20, mrkValue: null,
+    peers: [
+      { name:'LLY', value:14.2, status:'reference' },
+      { name:'JNJ', value:6.3, status:'reference' },
+      { name:'ABBV', value:7.8, status:'reference' },
+      { name:'PFE', value:2.5, status:'reference' },
+      { name:'BMY', value:2.5, status:'reference' },
+      { name:'AMGN', value:6.6, status:'reference' }
+    ]
+  },
+  pcr: {
+    title: '대형 제약 PCR(FCF) 비교 · 12/11 종가',
+    unit: 'PCR(FCF)', max: 75, mrkValue: null,
+    peers: [
+      { name:'LLY', value:62.3, status:'reference' },
+      { name:'JNJ', value:30.2, status:'reference' },
+      { name:'ABBV', value:27.2, status:'reference' },
+      { name:'PFE', value:13.4, status:'reference' },
+      { name:'BMY', value:13.2, status:'reference' },
+      { name:'AMGN', value:26.7, status:'reference' }
+    ]
+  },
+  evebitda: {
+    title: '대형 제약 EV/EBITDA 비교 · 12/11 종가',
+    unit: 'EV/EBITDA', max: 40, mrkValue: null,
+    peers: [
+      { name:'LLY', value:34.3, status:'reference' },
+      { name:'JNJ', value:19.8, status:'reference' },
+      { name:'ABBV', value:20.2, status:'reference' },
+      { name:'PFE', value:10.3, status:'reference' },
+      { name:'BMY', value:10.6, status:'reference' },
+      { name:'AMGN', value:17.3, status:'reference' }
     ]
   }
 };
@@ -1838,7 +1838,7 @@ const MRK_FUNDAMENTAL = {"ticker": "MRK", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py MRK --self v2/MRK_multiples.json --card
 /* VALUATION:BEGIN */
-const MRK_VALUATION = {"peer": {"score": 24.8, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 2.0, "rank": 49, "peers": 49}, {"metric": "pbr", "score": 23.1, "rank": 41, "peers": 52}, {"metric": "psr", "score": 36.8, "rank": 37, "peers": 57}, {"metric": "pcr", "score": 47.3, "rank": 30, "peers": 55}, {"metric": "evebitda", "score": 14.8, "rank": 47, "peers": 54}]}, "self": {"score": 18.1, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 7.8, "percentile": 92.2, "current": 143.4742, "min": 10.68, "median": 20.3, "max": 942.5, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 16.5, "percentile": 83.5, "current": 7.6424, "min": 3.82, "median": 5.87, "max": 9.2, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 17.0, "percentile": 83.0, "current": 5.092, "min": 2.89, "median": 4.45, "max": 5.8, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 31.2, "percentile": 68.8, "current": 23.2665, "min": 10.67, "median": 20.77, "max": 36.55, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 18.1, "percentile": 81.9, "current": 30.2506, "min": 8.49, "median": 14.91, "max": 58.18, "days": 1255, "currentNote": null}]}};
+const MRK_VALUATION = {"peer": {"score": 24.8, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 2.0, "rank": 49, "peers": 49}, {"metric": "pbr", "score": 21.2, "rank": 42, "peers": 52}, {"metric": "psr", "score": 36.8, "rank": 37, "peers": 57}, {"metric": "pcr", "score": 49.1, "rank": 29, "peers": 55}, {"metric": "evebitda", "score": 14.8, "rank": 47, "peers": 54}]}, "self": {"score": 18.1, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 7.8, "percentile": 92.2, "current": 143.4742, "min": 10.68, "median": 20.3, "max": 942.5, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 16.5, "percentile": 83.5, "current": 7.6424, "min": 3.82, "median": 5.87, "max": 9.2, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 17.0, "percentile": 83.0, "current": 5.092, "min": 2.89, "median": 4.45, "max": 5.8, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 31.2, "percentile": 68.8, "current": 23.2665, "min": 10.67, "median": 20.77, "max": 36.55, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 18.1, "percentile": 81.9, "current": 30.2506, "min": 8.49, "median": 14.91, "max": 58.18, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2127,7 +2127,7 @@ const MRK_ACTIVITY = {"ticker": "MRK", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/mrk/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const MRK_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 28, nTargets: 26, mean: 161.96, median: 170,
+const MRK_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 28, nTargets: 26, mean: 161.69, median: 165,
   low: 105, high: 180, strongBuy: 14, buy: 5, hold: 9, sell: 0, strongSell: 0 };
 (function(){
   const A = MRK_ANALYST, last = (typeof MRK_DAILY !== 'undefined' && MRK_DAILY.length) ? MRK_DAILY[MRK_DAILY.length - 1] : null;

@@ -56,7 +56,7 @@ NEWS = [
      '매출 $834M(+20%) · 희석 EPS −$0.07 · 조정 EBITDA $115M(+51%) — 다음 날 주가 −9.9%', 'q3old', 'CoStar 실적 보도자료 (SEC 8-K)'),
 ]
 ANALYST = {'rating': 'Buy', 'n': 22, 'nt': 19, 'mean': 38, 'median': 35, 'low': 26, 'high': 64, 'sb': 8, 'b': 4, 'h': 9, 's': 0, 'ss': 1}
-ANALYST_ASOF = '2026-12-05'
+ANALYST_ASOF = '2026-12-13'
 POST = [r"""
 h = h.replace('Q3 2026 10-Q 부문 표 (SEC)', 'Q3 2026 10-Q 부문 주석 (SEC)')
 import re as _rc

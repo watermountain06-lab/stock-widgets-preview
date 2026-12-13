@@ -1014,7 +1014,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">결제 처리 6곳 PER 비교 (점수는 S&amp;P500 결제·거래소·금융 데이터 기준) · 12/4 종가(JKHY 막대는 12/11)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">결제 처리 6곳 PER 비교 (점수는 S&amp;P500 결제·거래소·금융 데이터 기준) · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1103,13 +1103,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">21명 · 목표가 17</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">21명 · 목표가 18</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">15</span> · 유지 <span data-an="hold">6</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 71.4%; background: var(--green);"></div><div data-an-bar="hold" style="width: 28.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
-        <span class="op-val"><span data-an="mean">$199</span> <span class="op-sub op-up" data-an="upside">+29.7%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-val"><span data-an="mean">$198.83</span> <span class="op-sub op-up" data-an="upside">+29.6%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1313,62 +1313,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '결제 처리 6곳 PER 비교 (점수는 S&P500 결제·거래소·금융 데이터 기준) · 12/4 종가(JKHY 막대는 12/11)',
-    unit: 'PER', max: 150, jkhyValue: null,
+    title: '결제 처리 6곳 PER 비교 (점수는 S&P500 결제·거래소·금융 데이터 기준) · 12/11 종가',
+    unit: 'PER', max: 140, jkhyValue: null,
     peers: [
-      { name:'FISV', value:11.5, status:'reference' },
-      { name:'FIS', value:3.9, status:'reference' },
-      { name:'GPN', value:129.6, status:'reference' },
-      { name:'PYPL', value:11.0, status:'reference' },
-      { name:'V', value:35.0, status:'reference' },
-      { name:'MA', value:34.9, status:'reference' }
+      { name:'FISV', value:10.3, status:'reference' },
+      { name:'FIS', value:3.4, status:'reference' },
+      { name:'GPN', value:118.9, status:'reference' },
+      { name:'PYPL', value:10.6, status:'reference' },
+      { name:'V', value:34.9, status:'reference' },
+      { name:'MA', value:34.6, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/4 종가(JKHY 막대는 12/11)',
+    title: 'PBR 비교 · 12/11 종가',
     unit: 'PBR', max: 100, jkhyValue: null,
     peers: [
-      { name:'FISV', value:1.4, status:'reference' },
-      { name:'FIS', value:0.8, status:'reference' },
-      { name:'GPN', value:1.1, status:'reference' },
-      { name:'PYPL', value:2.5, status:'reference' },
-      { name:'V', value:22.3, status:'reference' },
-      { name:'MA', value:86.7, status:'reference' }
+      { name:'FISV', value:1.2, status:'reference' },
+      { name:'FIS', value:0.7, status:'reference' },
+      { name:'GPN', value:1.0, status:'reference' },
+      { name:'PYPL', value:2.4, status:'reference' },
+      { name:'V', value:22.2, status:'reference' },
+      { name:'MA', value:85.8, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/4 종가(JKHY 막대는 12/11)',
+    title: 'PSR 비교 · 12/11 종가',
     unit: 'PSR(TTM)', max: 25, jkhyValue: null,
     peers: [
-      { name:'FISV', value:1.4, status:'reference' },
-      { name:'FIS', value:1.1, status:'reference' },
-      { name:'GPN', value:2.2, status:'reference' },
-      { name:'PYPL', value:1.4, status:'reference' },
+      { name:'FISV', value:1.2, status:'reference' },
+      { name:'FIS', value:0.9, status:'reference' },
+      { name:'GPN', value:2.0, status:'reference' },
+      { name:'PYPL', value:1.3, status:'reference' },
       { name:'V', value:17.5, status:'reference' },
-      { name:'MA', value:16.1, status:'reference' }
+      { name:'MA', value:16.0, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (GPN 적자) · 12/4 종가(JKHY 막대는 12/11)',
+    title: 'PCR(FCF) 비교 (GPN 적자) · 12/11 종가',
     unit: 'PCR(FCF)', max: 45, jkhyValue: null,
     peers: [
-      { name:'FISV', value:9.1, status:'reference' },
-      { name:'FIS', value:4.9, status:'reference' },
-      { name:'PYPL', value:7.6, status:'reference' },
-      { name:'V', value:36.5, status:'reference' },
-      { name:'MA', value:36.4, status:'reference' }
+      { name:'FISV', value:8.2, status:'reference' },
+      { name:'FIS', value:4.2, status:'reference' },
+      { name:'PYPL', value:7.3, status:'reference' },
+      { name:'V', value:36.4, status:'reference' },
+      { name:'MA', value:36.0, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 12/4 종가(JKHY 막대는 12/11)',
-    unit: 'EV/EBITDA', max: 965, jkhyValue: null,
+    title: 'EV/EBITDA 비교 · 12/11 종가',
+    unit: 'EV/EBITDA', max: 915, jkhyValue: null,
     peers: [
-      { name:'FISV', value:837.5, status:'reference' },
-      { name:'FIS', value:7.4, status:'reference' },
-      { name:'GPN', value:11.5, status:'reference' },
-      { name:'PYPL', value:7.5, status:'reference' },
-      { name:'V', value:27.5, status:'reference' },
-      { name:'MA', value:26.6, status:'reference' }
+      { name:'FISV', value:794.4, status:'reference' },
+      { name:'FIS', value:7.0, status:'reference' },
+      { name:'GPN', value:10.9, status:'reference' },
+      { name:'PYPL', value:7.2, status:'reference' },
+      { name:'V', value:27.4, status:'reference' },
+      { name:'MA', value:26.4, status:'reference' }
     ]
   }
 };
@@ -1821,7 +1821,7 @@ const JKHY_FUNDAMENTAL = {"ticker": "JKHY", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py JKHY --self v2/JKHY_multiples.json --card
 /* VALUATION:BEGIN */
-const JKHY_VALUATION = {"peer": {"score": 71.6, "sector": "Financials (S&P500 18종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 81.2, "rank": 4, "peers": 16}, {"metric": "pbr", "score": 50.0, "rank": 9, "peers": 16}, {"metric": "psr", "score": 70.6, "rank": 6, "peers": 17}, {"metric": "pcr", "score": 75.0, "rank": 5, "peers": 16}, {"metric": "evebitda", "score": 81.2, "rank": 4, "peers": 16}]}, "self": {"score": 95.0, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 95.3, "percentile": 4.7, "current": 21.0797, "min": 17.26, "median": 31.95, "max": 43.63, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 92.9, "percentile": 7.1, "current": 5.0883, "min": 4.11, "median": 6.85, "max": 11.67, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 96.1, "percentile": 3.9, "current": 4.1073, "min": 3.49, "median": 5.62, "max": 8.05, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 95.1, "percentile": 4.9, "current": 14.8914, "min": 12.05, "median": 26.84, "max": 34.53, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 95.8, "percentile": 4.2, "current": 12.2749, "min": 10.23, "median": 18.0, "max": 24.18, "days": 1255, "currentNote": null}]}};
+const JKHY_VALUATION = {"peer": {"score": 71.6, "sector": "Financials (S&P500 18종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 81.2, "rank": 4, "peers": 16}, {"metric": "pbr", "score": 50.0, "rank": 9, "peers": 16}, {"metric": "psr", "score": 70.6, "rank": 6, "peers": 17}, {"metric": "pcr", "score": 75.0, "rank": 5, "peers": 16}, {"metric": "evebitda", "score": 81.2, "rank": 4, "peers": 16}]}, "self": {"score": 95.0, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 95.3, "percentile": 4.7, "current": 21.0797, "min": 17.26, "median": 31.95, "max": 43.63, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 92.9, "percentile": 7.1, "current": 5.0883, "min": 4.11, "median": 6.85, "max": 11.67, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 96.1, "percentile": 3.9, "current": 4.1073, "min": 3.49, "median": 5.62, "max": 8.05, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 95.1, "percentile": 4.9, "current": 14.8914, "min": 12.05, "median": 26.84, "max": 34.53, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 95.8, "percentile": 4.2, "current": 12.2749, "min": 10.23, "median": 18.0, "max": 24.18, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2109,7 +2109,7 @@ const JKHY_ACTIVITY = {"ticker": "JKHY", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/jkhy/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const JKHY_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 17, mean: 199, median: 199,
+const JKHY_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 18, mean: 198.83, median: 199,
   low: 168, high: 215, strongBuy: 11, buy: 4, hold: 6, sell: 0, strongSell: 0 };
 (function(){
   const A = JKHY_ANALYST, last = (typeof JKHY_DAILY !== 'undefined' && JKHY_DAILY.length) ? JKHY_DAILY[JKHY_DAILY.length - 1] : null;

@@ -984,7 +984,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">통신·케이블·미디어 6곳 PER 비교 (점수는 S&amp;P500 커뮤니케이션 기준) · 12/4 종가(CHTR 막대는 12/11)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">통신·케이블·미디어 6곳 PER 비교 (점수는 S&amp;P500 커뮤니케이션 기준) · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1090,8 +1090,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 23.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 47.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 28.6%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
-        <span class="op-val"><span data-an="mean">$169.64</span> <span class="op-sub op-down" data-an="upside">−3.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-val"><span data-an="mean">$152.86</span> <span class="op-sub op-down" data-an="upside">−13.0%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1295,63 +1295,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '통신·케이블·미디어 6곳 PER 비교 (점수는 S&P500 커뮤니케이션 기준) · 12/4 종가(CHTR 막대는 12/11)',
+    title: '통신·케이블·미디어 6곳 PER 비교 (점수는 S&P500 커뮤니케이션 기준) · 12/11 종가',
     unit: 'PER', max: 35, chtrValue: null,
     peers: [
-      { name:'CMCSA', value:7.7, status:'reference' },
-      { name:'T', value:12.3, status:'reference' },
-      { name:'VZ', value:10.4, status:'reference' },
-      { name:'TMUS', value:16.2, status:'reference' },
-      { name:'DIS', value:23.1, status:'reference' },
-      { name:'GOOGL', value:26.9, status:'reference' }
+      { name:'CMCSA', value:8.3, status:'reference' },
+      { name:'T', value:7.5, status:'reference' },
+      { name:'VZ', value:10.5, status:'reference' },
+      { name:'TMUS', value:16.6, status:'reference' },
+      { name:'DIS', value:27.2, status:'reference' },
+      { name:'GOOGL', value:25.4, status:'reference' }
     ]
   },
   pbr: {
-    title: '통신·케이블·미디어 PBR 비교 · 12/4 종가(CHTR 막대는 12/11)',
+    title: '통신·케이블·미디어 PBR 비교 · 12/11 종가',
     unit: 'PBR', max: 10, chtrValue: null,
     peers: [
-      { name:'CMCSA', value:1.1, status:'reference' },
+      { name:'CMCSA', value:1.2, status:'reference' },
       { name:'T', value:1.5, status:'reference' },
       { name:'VZ', value:1.9, status:'reference' },
-      { name:'TMUS', value:3.2, status:'reference' },
+      { name:'TMUS', value:3.0, status:'reference' },
       { name:'DIS', value:2.0, status:'reference' },
-      { name:'GOOGL', value:5.2, status:'reference' }
+      { name:'GOOGL', value:4.9, status:'reference' }
     ]
   },
   psr: {
-    title: '통신·케이블·미디어 PSR 비교 · 12/4 종가(CHTR 막대는 12/11)',
+    title: '통신·케이블·미디어 PSR 비교 · 12/11 종가',
     unit: 'PSR(TTM)', max: 10, chtrValue: null,
     peers: [
-      { name:'CMCSA', value:0.8, status:'reference' },
+      { name:'CMCSA', value:0.9, status:'reference' },
       { name:'T', value:1.2, status:'reference' },
       { name:'VZ', value:1.4, status:'reference' },
-      { name:'TMUS', value:1.9, status:'reference' },
+      { name:'TMUS', value:1.8, status:'reference' },
       { name:'DIS', value:2.2, status:'reference' },
-      { name:'GOOGL', value:7.5, status:'reference' }
+      { name:'GOOGL', value:7.0, status:'reference' }
     ]
   },
   pcr: {
-    title: '통신·케이블·미디어 PCR(FCF) 비교 · 12/4 종가(CHTR 막대는 12/11)',
-    unit: 'PCR(FCF)', max: 210, chtrValue: null,
+    title: '통신·케이블·미디어 PCR(FCF) 비교 · 12/11 종가',
+    unit: 'PCR(FCF)', max: 195, chtrValue: null,
     peers: [
-      { name:'CMCSA', value:5.1, status:'reference' },
-      { name:'T', value:8.7, status:'reference' },
-      { name:'VZ', value:9.0, status:'reference' },
-      { name:'TMUS', value:9.6, status:'reference' },
-      { name:'DIS', value:21.0, status:'reference' },
-      { name:'GOOGL', value:178.5, status:'reference' }
+      { name:'CMCSA', value:5.5, status:'reference' },
+      { name:'T', value:8.5, status:'reference' },
+      { name:'VZ', value:8.9, status:'reference' },
+      { name:'TMUS', value:9.0, status:'reference' },
+      { name:'DIS', value:21.3, status:'reference' },
+      { name:'GOOGL', value:168.1, status:'reference' }
     ]
   },
   evebitda: {
-    title: '통신·케이블·미디어 EV/EBITDA 비교 · 12/4 종가(CHTR 막대는 12/11)',
-    unit: 'EV/EBITDA', max: 25, chtrValue: null,
+    title: '통신·케이블·미디어 EV/EBITDA 비교 · 12/11 종가',
+    unit: 'EV/EBITDA', max: 20, chtrValue: null,
     peers: [
-      { name:'CMCSA', value:5.3, status:'reference' },
+      { name:'CMCSA', value:5.5, status:'reference' },
       { name:'T', value:7.3, status:'reference' },
-      { name:'VZ', value:7.5, status:'reference' },
-      { name:'TMUS', value:5.2, status:'reference' },
-      { name:'DIS', value:12.7, status:'reference' },
-      { name:'GOOGL', value:18.1, status:'reference' }
+      { name:'VZ', value:7.4, status:'reference' },
+      { name:'TMUS', value:4.9, status:'reference' },
+      { name:'DIS', value:12.9, status:'reference' },
+      { name:'GOOGL', value:17.0, status:'reference' }
     ]
   }
 };
@@ -1807,7 +1807,7 @@ const CHTR_FUNDAMENTAL = {"ticker": "CHTR", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py CHTR --self v2/CHTR_multiples.json --card
 /* VALUATION:BEGIN */
-const CHTR_VALUATION = {"peer": {"score": 76.5, "sector": "Communication Services (S&P500 20종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 52.9, "rank": 9, "peers": 17}, {"metric": "pbr", "score": 76.5, "rank": 5, "peers": 17}, {"metric": "psr", "score": 100.0, "rank": 1, "peers": 17}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 16}, {"metric": "evebitda", "score": 52.9, "rank": 9, "peers": 17}]}, "self": {"score": 54.0, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 8.0, "percentile": 92.0, "current": 18.1758, "min": 2.65, "median": 10.92, "max": 29.94, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 79.7, "percentile": 20.3, "current": 1.8316, "min": 0.72, "median": 3.8, "max": 7.85, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 87.9, "percentile": 12.1, "current": 0.3615, "min": 0.22, "median": 0.93, "max": 2.31, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 87.7, "percentile": 12.3, "current": 5.12, "min": 2.8, "median": 11.04, "max": 19.5, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 6.5, "percentile": 93.5, "current": 9.6272, "min": 5.22, "median": 7.03, "max": 10.78, "days": 1255, "currentNote": null}]}};
+const CHTR_VALUATION = {"peer": {"score": 76.5, "sector": "Communication Services (S&P500 20종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 52.9, "rank": 9, "peers": 17}, {"metric": "pbr", "score": 76.5, "rank": 5, "peers": 17}, {"metric": "psr", "score": 100.0, "rank": 1, "peers": 17}, {"metric": "pcr", "score": 100.0, "rank": 1, "peers": 16}, {"metric": "evebitda", "score": 52.9, "rank": 9, "peers": 17}]}, "self": {"score": 54.0, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 8.0, "percentile": 92.0, "current": 18.1758, "min": 2.65, "median": 10.92, "max": 29.94, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 79.7, "percentile": 20.3, "current": 1.8316, "min": 0.72, "median": 3.8, "max": 7.85, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 87.9, "percentile": 12.1, "current": 0.3615, "min": 0.22, "median": 0.93, "max": 2.31, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 87.7, "percentile": 12.3, "current": 5.12, "min": 2.8, "median": 11.04, "max": 19.5, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 6.5, "percentile": 93.5, "current": 9.6272, "min": 5.22, "median": 7.03, "max": 10.78, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2095,8 +2095,8 @@ const CHTR_ACTIVITY = {"ticker": "CHTR", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/chtr/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CHTR_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 21, nTargets: 14, mean: 169.64, median: 140,
-  low: 107, high: 435, strongBuy: 4, buy: 1, hold: 10, sell: 2, strongSell: 4 };
+const CHTR_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 21, nTargets: 14, mean: 152.86, median: 140,
+  low: 107, high: 345, strongBuy: 4, buy: 1, hold: 10, sell: 2, strongSell: 4 };
 (function(){
   const A = CHTR_ANALYST, last = (typeof CHTR_DAILY !== 'undefined' && CHTR_DAILY.length) ? CHTR_DAILY[CHTR_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

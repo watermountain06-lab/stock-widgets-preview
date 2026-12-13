@@ -1083,13 +1083,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">34명 · 목표가 25</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">27</span> · 유지 <span data-an="hold">7</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 79.4%; background: var(--green);"></div><div data-an-bar="hold" style="width: 20.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">35명 · 목표가 24</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">29</span> · 유지 <span data-an="hold">6</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 82.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 17.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-06</span></span>
-        <span class="op-val"><span data-an="mean">$483.76</span> <span class="op-sub op-up" data-an="upside">+7.9%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-val"><span data-an="mean">$498.50</span> <span class="op-sub op-up" data-an="upside">+11.1%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -2097,8 +2097,8 @@ const APP_ACTIVITY = {"ticker": "APP", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/app/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const APP_ANALYST = { asOf: '2026-12-06', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 34, nTargets: 25, mean: 483.76, median: 470,
-  low: 340, high: 710, strongBuy: 22, buy: 5, hold: 7, sell: 0, strongSell: 0 };
+const APP_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 35, nTargets: 24, mean: 498.5, median: 500,
+  low: 340, high: 710, strongBuy: 23, buy: 6, hold: 6, sell: 0, strongSell: 0 };
 (function(){
   const A = APP_ANALYST, last = (typeof APP_DAILY !== 'undefined' && APP_DAILY.length) ? APP_DAILY[APP_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

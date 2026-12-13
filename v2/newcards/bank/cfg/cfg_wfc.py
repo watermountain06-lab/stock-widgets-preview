@@ -7,6 +7,6 @@ PB = ['JPM', 'BAC', 'USB', 'FITB', 'RF', 'MTB']   # 비교 차트에 그릴 은�
 COLOR = '#b31b1b'
 BV_NOTE = ""
 ANALYST = {'rating': 'Buy', 'n': 28, 'nt': 22, 'mean': 97.36, 'median': 100, 'low': 79, 'high': 109, 'sb': 14, 'b': 5, 'h': 9, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-12-05'
+ANALYST_ASOF = '2026-12-13'
 NEWS = []   # 손 뉴스 없음 — 실적 보도자료 8-K는 news_auto.py가 넣는다
 NEWS_DAYS = 400

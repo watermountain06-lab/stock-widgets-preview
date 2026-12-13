@@ -581,7 +581,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="logic-box logic-neutral" id="irPeerBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="irPeerVerdict">중간</span></div>
-      <div class="logic-score" id="irPeerScore">62.8<span class="logic-denom">/100</span></div>
+      <div class="logic-score" id="irPeerScore">58.3<span class="logic-denom">/100</span></div>
     </div>
     <div class="logic-box logic-positive" id="irSelfBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="irSelfVerdict">싼 편</span></div>
@@ -943,9 +943,9 @@ Chart.overrides.doughnut.animation = false;
 시나리오 범위: 2.64 ~ 5.48(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다
 이 칸은 보수적으로 잡혀 있다(할인율 10%, 5년 뒤 영구성장 2.5%). S&amp;P500 비금융 종목의 83~91%가 매달 '매우 비싸다'에 들어간다(2024-10~2026-09). 다른 종목과 견주려면 위 비율 숫자를 함께 볼 것.">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 산업재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">62.8</div><div class="sc-tile lost" data-vc="peer" data-m="per">63</div><div class="sc-tile" data-vc="peer" data-m="pbr">82</div><div class="sc-tile lost" data-vc="peer" data-m="psr">37</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">65</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">67</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
+      <div class="vs-name" title="S&amp;P500 산업재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">58.3</div><div class="sc-tile lost" data-vc="peer" data-m="per">57</div><div class="sc-tile" data-vc="peer" data-m="pbr">82</div><div class="sc-tile lost" data-vc="peer" data-m="psr">35</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">59</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">58</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
     </div></div>
-    <div class="vs-premise">PER 24.0배(5년 중앙값 42.1배)로 자기 이력 80.3점(싸다), 동종업 62.8점(중간)이다. <strong>현금흐름 내재가치(기본 $25.52)는 현재가의 30%다</strong>.</div>
+    <div class="vs-premise">PER 24.0배(5년 중앙값 42.1배)로 자기 이력 80.3점(싸다), 동종업 58.3점(중간)이다. <strong>현금흐름 내재가치(기본 $25.52)는 현재가의 30%다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 +1 · 동종업 0 · 현금흐름 −2, 합계 −1 “적정~고평가”이다. 현금흐름 내재가치(기본 $25.52)는 현재가의 30%다. 현재가를 정당화하려면 영업이익률이 40.4%까지 올라야 한다(최근 4분기 22.9%, 5년 중앙값 15.1%). 내재가치에서 차입금 $4.7B를 빼고 현금·단기투자 $1.3B를 더한다. 작은 인수를 꾸준히 해서 무형자산 상각이 커 GAAP 이익이 조정 이익보다 낮게 나온다. Q2 2025 손상·지분법 손실(세전 주당 약 $0.97)로 2025년 하반기~2026년 상반기의 최근 4분기 EPS가 낮아 그 기간 PER이 높게 보인다 — 5년 PER 이력에 그 구간이 들어 있다 — 빼고 계산해도 자기 이력 점수는 약 89로 같다. 현금흐름 시나리오 순서가 뒤집힌 것은 낙관 시나리오가 처음부터 낮은 매출/자본 비율을 써서 성장에 드는 재투자가 이익 증가를 상쇄하기 때문이다.</div>
   </div>
 
@@ -1015,7 +1015,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">산업 기계 6곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 12/4 종가(IR 막대는 12/11)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">산업 기계 6곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1111,13 +1111,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">14명 · 목표가 9</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">8</span> · 유지 <span data-an="hold">6</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 57.1%; background: var(--green);"></div><div data-an-bar="hold" style="width: 42.9%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">15명 · 목표가 9</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">10</span> · 유지 <span data-an="hold">5</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 66.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 33.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
-        <span class="op-val"><span data-an="mean">$98.33</span> <span class="op-sub op-up" data-an="upside">+15.6%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-val"><span data-an="mean">$101</span> <span class="op-sub op-up" data-an="upside">+18.7%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1321,63 +1321,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '산업 기계 6곳 PER 비교 (점수는 S&P500 산업재 기준) · 12/4 종가(IR 막대는 12/11)',
+    title: '산업 기계 6곳 PER 비교 (점수는 S&P500 산업재 기준) · 12/11 종가',
     unit: 'PER', max: 40, irValue: null,
     peers: [
-      { name:'DOV', value:24.6, status:'reference' },
-      { name:'XYL', value:22.2, status:'reference' },
-      { name:'ITW', value:25.7, status:'reference' },
-      { name:'PH', value:32.7, status:'reference' },
-      { name:'IEX', value:32.9, status:'reference' },
-      { name:'GWW', value:32.5, status:'reference' }
+      { name:'DOV', value:22.8, status:'reference' },
+      { name:'XYL', value:21.3, status:'reference' },
+      { name:'ITW', value:24.5, status:'reference' },
+      { name:'PH', value:32.1, status:'reference' },
+      { name:'IEX', value:31.4, status:'reference' },
+      { name:'GWW', value:31.3, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/4 종가(IR 막대는 12/11)',
-    unit: 'PBR', max: 35, irValue: null,
+    title: 'PBR 비교 · 12/11 종가',
+    unit: 'PBR', max: 30, irValue: null,
     peers: [
-      { name:'DOV', value:3.7, status:'reference' },
-      { name:'XYL', value:2.2, status:'reference' },
-      { name:'ITW', value:26.1, status:'reference' },
-      { name:'PH', value:7.5, status:'reference' },
-      { name:'IEX', value:4.3, status:'reference' },
-      { name:'GWW', value:16.0, status:'reference' }
+      { name:'DOV', value:3.4, status:'reference' },
+      { name:'XYL', value:2.1, status:'reference' },
+      { name:'ITW', value:24.8, status:'reference' },
+      { name:'PH', value:7.4, status:'reference' },
+      { name:'IEX', value:4.1, status:'reference' },
+      { name:'GWW', value:15.4, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/4 종가(IR 막대는 12/11)',
+    title: 'PSR 비교 · 12/11 종가',
     unit: 'PSR(TTM)', max: 10, irValue: null,
     peers: [
-      { name:'DOV', value:3.3, status:'reference' },
-      { name:'XYL', value:2.5, status:'reference' },
-      { name:'ITW', value:4.9, status:'reference' },
+      { name:'DOV', value:3.0, status:'reference' },
+      { name:'XYL', value:2.4, status:'reference' },
+      { name:'ITW', value:4.7, status:'reference' },
       { name:'PH', value:5.3, status:'reference' },
-      { name:'IEX', value:4.8, status:'reference' },
-      { name:'GWW', value:3.6, status:'reference' }
+      { name:'IEX', value:4.5, status:'reference' },
+      { name:'GWW', value:3.5, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 12/4 종가(IR 막대는 12/11)',
-    unit: 'PCR(FCF)', max: 50, irValue: null,
+    title: 'PCR(FCF) 비교 · 12/11 종가',
+    unit: 'PCR(FCF)', max: 45, irValue: null,
     peers: [
-      { name:'DOV', value:23.6, status:'reference' },
-      { name:'XYL', value:25.0, status:'reference' },
-      { name:'ITW', value:28.6, status:'reference' },
-      { name:'PH', value:31.1, status:'reference' },
-      { name:'IEX', value:26.1, status:'reference' },
-      { name:'GWW', value:40.4, status:'reference' }
+      { name:'DOV', value:21.9, status:'reference' },
+      { name:'XYL', value:23.9, status:'reference' },
+      { name:'ITW', value:27.2, status:'reference' },
+      { name:'PH', value:30.6, status:'reference' },
+      { name:'IEX', value:24.9, status:'reference' },
+      { name:'GWW', value:38.9, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 12/4 종가(IR 막대는 12/11)',
-    unit: 'EV/EBITDA', max: 30, irValue: null,
+    title: 'EV/EBITDA 비교 · 12/11 종가',
+    unit: 'EV/EBITDA', max: 25, irValue: null,
     peers: [
-      { name:'DOV', value:16.0, status:'reference' },
-      { name:'XYL', value:12.9, status:'reference' },
-      { name:'ITW', value:18.7, status:'reference' },
-      { name:'PH', value:21.8, status:'reference' },
-      { name:'IEX', value:18.9, status:'reference' },
-      { name:'GWW', value:21.6, status:'reference' }
+      { name:'DOV', value:14.9, status:'reference' },
+      { name:'XYL', value:12.4, status:'reference' },
+      { name:'ITW', value:17.9, status:'reference' },
+      { name:'PH', value:21.4, status:'reference' },
+      { name:'IEX', value:18.1, status:'reference' },
+      { name:'GWW', value:20.9, status:'reference' }
     ]
   }
 };
@@ -1507,7 +1507,7 @@ const DCF_SKEW_NOTE = "이 칸은 보수적으로 잡혀 있다(할인율 10%, 5
 //       python3 v2/build_fundamental_score.py IR
 const IR_SCORES = {
   fundamental: 72.1,   // 재무건전성 + 성장·수익성 (밸류에이션 축 제외)
-  peer: 62.8,          // S&P500 산업재 대비 배수 순위 (v2/peer_universe/industrials.json)
+  peer: 58.3,          // S&P500 산업재 대비 배수 순위 (v2/peer_universe/industrials.json)
   selfHistory: 80.3,   // 자기 5년 배수 분포 백분위 (2021-12-13 ~ 2026-12-11)
   asOf: "2026-12-11",
   fundamentalAsOf: "2026-09-30",   // Q3 2026 10-Q
@@ -1838,7 +1838,7 @@ const IR_FUNDAMENTAL = {"ticker": "IR", "basis": "quarter", "asOf": "2026-09-30"
 //
 // 갱신: python3 v2/build_peer_score.py IR --self v2/IR_multiples.json --card
 /* VALUATION:BEGIN */
-const IR_VALUATION = {"peer": {"score": 62.8, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 62.7, "rank": 29, "peers": 75}, {"metric": "pbr", "score": 82.4, "rank": 14, "peers": 74}, {"metric": "psr", "score": 37.2, "rank": 50, "peers": 78}, {"metric": "pcr", "score": 64.5, "rank": 28, "peers": 76}, {"metric": "evebitda", "score": 67.1, "rank": 26, "peers": 76}]}, "self": {"score": 80.3, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 98.8, "percentile": 1.2, "current": 23.9606, "min": 22.06, "median": 42.07, "max": 72.98, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 43.5, "percentile": 56.5, "current": 3.11, "min": 1.8, "median": 3.02, "max": 4.15, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 61.5, "percentile": 38.5, "current": 4.0567, "min": 3.02, "median": 4.21, "max": 5.93, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 98.8, "percentile": 1.2, "current": 21.531, "min": 19.82, "median": 28.94, "max": 41.9, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 98.8, "percentile": 1.2, "current": 15.1088, "min": 14.02, "median": 20.98, "max": 26.78, "days": 1255, "currentNote": null}]}};
+const IR_VALUATION = {"peer": {"score": 58.3, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 57.3, "rank": 33, "peers": 75}, {"metric": "pbr", "score": 82.4, "rank": 14, "peers": 74}, {"metric": "psr", "score": 34.6, "rank": 52, "peers": 78}, {"metric": "pcr", "score": 59.2, "rank": 32, "peers": 76}, {"metric": "evebitda", "score": 57.9, "rank": 33, "peers": 76}]}, "self": {"score": 80.3, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 98.8, "percentile": 1.2, "current": 23.9606, "min": 22.06, "median": 42.07, "max": 72.98, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 43.5, "percentile": 56.5, "current": 3.11, "min": 1.8, "median": 3.02, "max": 4.15, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 61.5, "percentile": 38.5, "current": 4.0567, "min": 3.02, "median": 4.21, "max": 5.93, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 98.8, "percentile": 1.2, "current": 21.531, "min": 19.82, "median": 28.94, "max": 41.9, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 98.8, "percentile": 1.2, "current": 15.1088, "min": 14.02, "median": 20.98, "max": 26.78, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2127,8 +2127,8 @@ const IR_ACTIVITY = {"ticker": "IR", "status": "ok", "asOf": "2026-09-30", "prev
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ir/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const IR_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 14, nTargets: 9, mean: 98.33, median: 95,
-  low: 87, high: 113, strongBuy: 8, buy: 0, hold: 6, sell: 0, strongSell: 0 };
+const IR_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 15, nTargets: 9, mean: 101, median: 98,
+  low: 87, high: 113, strongBuy: 9, buy: 1, hold: 5, sell: 0, strongSell: 0 };
 (function(){
   const A = IR_ANALYST, last = (typeof IR_DAILY !== 'undefined' && IR_DAILY.length) ? IR_DAILY[IR_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

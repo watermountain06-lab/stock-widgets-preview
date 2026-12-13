@@ -1012,7 +1012,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">자동차·부품 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) (F 값 없음) · 12/4 종가(APTV 막대는 12/11)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">자동차·부품 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) (F 값 없음) · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1106,8 +1106,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 70%; background: var(--green);"></div><div data-an-bar="hold" style="width: 30%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-05</span></span>
-        <span class="op-val"><span data-an="mean">$59.88</span> <span class="op-sub op-up" data-an="upside">+64.8%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-val"><span data-an="mean">$59.81</span> <span class="op-sub op-up" data-an="upside">+64.6%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1311,57 +1311,57 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '자동차·부품 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) (F 값 없음) · 12/4 종가(APTV 막대는 12/11)',
-    unit: 'PER', max: 580, aptvValue: null,
+    title: '자동차·부품 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) (F 값 없음) · 12/11 종가',
+    unit: 'PER', max: 565, aptvValue: null,
     peers: [
-      { name:'GM', value:19.4, status:'reference' },
-      { name:'TSLA', value:451.3, status:'reference' },
-      { name:'GPC', value:501.0, status:'reference' },
-      { name:'AZO', value:20.6, status:'reference' },
-      { name:'ORLY', value:27.9, status:'reference' }
+      { name:'GM', value:19.3, status:'reference' },
+      { name:'TSLA', value:383.7, status:'reference' },
+      { name:'GPC', value:487.6, status:'reference' },
+      { name:'AZO', value:20.8, status:'reference' },
+      { name:'ORLY', value:27.8, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (AZO 값 없음·ORLY 값 없음) · 12/4 종가(APTV 막대는 12/11)',
+    title: 'PBR 비교 (AZO 값 없음·ORLY 값 없음) · 12/11 종가',
     unit: 'PBR', max: 20, aptvValue: null,
     peers: [
       { name:'GM', value:1.1, status:'reference' },
       { name:'F', value:1.3, status:'reference' },
-      { name:'TSLA', value:16.2, status:'reference' },
-      { name:'GPC', value:3.7, status:'reference' }
+      { name:'TSLA', value:13.8, status:'reference' },
+      { name:'GPC', value:3.6, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 (AZO 값 없음) · 12/4 종가(APTV 막대는 12/11)',
-    unit: 'PSR(TTM)', max: 20, aptvValue: null,
+    title: 'PSR 비교 (AZO 값 없음) · 12/11 종가',
+    unit: 'PSR(TTM)', max: 15, aptvValue: null,
     peers: [
       { name:'GM', value:0.4, status:'reference' },
-      { name:'F', value:0.3, status:'reference' },
-      { name:'TSLA', value:14.0, status:'reference' },
+      { name:'F', value:0.2, status:'reference' },
+      { name:'TSLA', value:11.9, status:'reference' },
       { name:'GPC', value:0.7, status:'reference' },
-      { name:'ORLY', value:3.9, status:'reference' }
+      { name:'ORLY', value:3.8, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (AZO 값 없음) · 12/4 종가(APTV 막대는 12/11)',
-    unit: 'PCR(FCF)', max: 505, aptvValue: null,
+    title: 'PCR(FCF) 비교 (AZO 값 없음) · 12/11 종가',
+    unit: 'PCR(FCF)', max: 430, aptvValue: null,
     peers: [
-      { name:'GM', value:5.0, status:'reference' },
-      { name:'F', value:9.3, status:'reference' },
-      { name:'TSLA', value:438.8, status:'reference' },
-      { name:'GPC', value:22.6, status:'reference' },
-      { name:'ORLY', value:34.7, status:'reference' }
+      { name:'GM', value:4.9, status:'reference' },
+      { name:'F', value:9.1, status:'reference' },
+      { name:'TSLA', value:373.1, status:'reference' },
+      { name:'GPC', value:22.0, status:'reference' },
+      { name:'ORLY', value:34.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (AZO 값 없음) · 12/4 종가(APTV 막대는 12/11)',
-    unit: 'EV/EBITDA', max: 180, aptvValue: null,
+    title: 'EV/EBITDA 비교 (AZO 값 없음) · 12/11 종가',
+    unit: 'EV/EBITDA', max: 155, aptvValue: null,
     peers: [
       { name:'GM', value:3.7, status:'reference' },
-      { name:'F', value:4.2, status:'reference' },
-      { name:'TSLA', value:154.7, status:'reference' },
-      { name:'GPC', value:14.5, status:'reference' },
-      { name:'ORLY', value:18.7, status:'reference' }
+      { name:'F', value:4.1, status:'reference' },
+      { name:'TSLA', value:131.0, status:'reference' },
+      { name:'GPC', value:14.2, status:'reference' },
+      { name:'ORLY', value:18.6, status:'reference' }
     ]
   }
 };
@@ -1817,7 +1817,7 @@ const APTV_FUNDAMENTAL = {"ticker": "APTV", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py APTV --self v2/APTV_multiples.json --card
 /* VALUATION:BEGIN */
-const APTV_VALUATION = {"peer": {"score": 93.4, "sector": "Consumer Discretionary (S&P500 47종목)", "asOf": ["2026-12-04", "2026-12-04"], "priceSession": null, "metrics": [{"metric": "per", "score": 97.8, "rank": 2, "peers": 45}, {"metric": "pbr", "score": 100.0, "rank": 1, "peers": 33}, {"metric": "psr", "score": 95.5, "rank": 3, "peers": 44}, {"metric": "pcr", "score": 81.0, "rank": 9, "peers": 42}, {"metric": "evebitda", "score": 92.9, "rank": 4, "peers": 42}]}, "self": {"score": 88.3, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 74.6, "percentile": 25.4, "current": 9.4145, "min": 4.93, "median": 26.42, "max": 271.78, "days": 1195, "currentNote": null}, {"metric": "pbr", "score": 99.8, "percentile": 0.2, "current": 0.8371, "min": 0.81, "median": 1.9, "max": 5.68, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 99.8, "percentile": 0.2, "current": 0.4402, "min": 0.43, "median": 0.99, "max": 3.0, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 67.3, "percentile": 32.7, "current": 11.3348, "min": 6.8, "median": 14.76, "max": 682.81, "days": 1191, "currentNote": null}, {"metric": "evebitda", "score": 99.8, "percentile": 0.2, "current": 5.0323, "min": 4.95, "median": 10.6, "max": 22.43, "days": 1255, "currentNote": null}]}};
+const APTV_VALUATION = {"peer": {"score": 93.4, "sector": "Consumer Discretionary (S&P500 47종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 97.8, "rank": 2, "peers": 45}, {"metric": "pbr", "score": 100.0, "rank": 1, "peers": 33}, {"metric": "psr", "score": 95.5, "rank": 3, "peers": 44}, {"metric": "pcr", "score": 81.0, "rank": 9, "peers": 42}, {"metric": "evebitda", "score": 92.9, "rank": 4, "peers": 42}]}, "self": {"score": 88.3, "window": ["2021-12-13", "2026-12-11"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 74.6, "percentile": 25.4, "current": 9.4145, "min": 4.93, "median": 26.42, "max": 271.78, "days": 1195, "currentNote": null}, {"metric": "pbr", "score": 99.8, "percentile": 0.2, "current": 0.8371, "min": 0.81, "median": 1.9, "max": 5.68, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 99.8, "percentile": 0.2, "current": 0.4402, "min": 0.43, "median": 0.99, "max": 3.0, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 67.3, "percentile": 32.7, "current": 11.3348, "min": 6.8, "median": 14.76, "max": 682.81, "days": 1191, "currentNote": null}, {"metric": "evebitda", "score": 99.8, "percentile": 0.2, "current": 5.0323, "min": 4.95, "median": 10.6, "max": 22.43, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2105,7 +2105,7 @@ const APTV_ACTIVITY = {"ticker": "APTV", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/aptv/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const APTV_ANALYST = { asOf: '2026-12-05', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 20, nTargets: 16, mean: 59.88, median: 57,
+const APTV_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 20, nTargets: 16, mean: 59.81, median: 57,
   low: 41, high: 94, strongBuy: 10, buy: 4, hold: 6, sell: 0, strongSell: 0 };
 (function(){
   const A = APTV_ANALYST, last = (typeof APTV_DAILY !== 'undefined' && APTV_DAILY.length) ? APTV_DAILY[APTV_DAILY.length - 1] : null;
