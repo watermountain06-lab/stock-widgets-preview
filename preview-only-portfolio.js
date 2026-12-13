@@ -13,7 +13,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteField, serverTimestamp, runTransaction }
   from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { toEngineInput } from './preview-only-portfolio-strategy.js?v=27';
-import { renderTabs, etDate, autoOpen, prevMonth } from './preview-only-portfolio-home.js?v=100';
+import { renderTabs, etDate, autoOpen, prevMonth } from './preview-only-portfolio-home.js?v=101';
 import { parseCSV, importTable } from './preview-only-portfolio-import.js?v=1';
 import { replay, ENGINE_VERSION } from './preview-only-portfolio-engine.js?v=14';
 import { attachActual } from './preview-only-portfolio-actual.js?v=18';
@@ -312,7 +312,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
     let records = [], recordsError = false;
     try { records = await loadLedger(); } catch (_) { recordsError = true; }
     const capsP = loadCaps();
-    let n = 1, cur = null, closedCount = 0, trades = {}, tradesExist = false, picks = {}, promoted = {}, demoted = {}, ledger = {}, earmark = {}, autoLog = {};   // ledger: 한국 계좌 장부(2026-10-28)
+    let n = 1, cur = null, closedCount = 0, trades = {}, tradesExist = false, picks = {}, unpicks = {}, promoted = {}, demoted = {}, ledger = {}, earmark = {}, autoLog = {};   // ledger: 한국 계좌 장부(2026-10-28)
     const allDeposits = {}, pastBundles = [];   // pastBundles: 끝낸 묶음(시작 뒤 수익률을 10/01부터 잇는 데 씀, 10-25)
     try {
       for (; n < 100; n++) {
@@ -332,6 +332,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
         const td = ts.data({ serverTimestamps: 'estimate' });
         const e = td.entries || {};
         picks = td.picks || {};
+        unpicks = td.unpicks || {};   // 새 기준 회차의 구매 후보 가운데 그달 체크를 푼 종목(2026-12-12)
         promoted = td.promoted || {};
         earmark = td.earmark || {};   // 종목별 적립(2026-11-29, 달 → 티커 → {amt, from, computedAt, engineVersion})
         autoLog = td.autoLog || {};   // 키움 주문 프로그램의 주문 기록(읽기만 — 쓰는 쪽은 프로그램)
@@ -421,6 +422,14 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
         if (em) { try { await writeEarmark(month, em); } catch (_) { /* 체크는 저장됐다 — 적립은 다음 저장·내보내기 때 다시 적는다 */ } }
         if (g === gen && auth.currentUser === user) draw();
       },
+      // 새 기준 회차(2026-12-12): 구매 후보 가운데 체크를 푼 종목만 적는다 — 체크(picks)와 같은 방식
+      unpick: async (month, list, em) => {
+        try { await setDoc(tref(user), { unpicks: { [month]: list } }, { merge: true }); } catch (e) { throw new Error(why(e)); }
+        tradesExist = true;
+        unpicks[month] = list;
+        if (em) { try { await writeEarmark(month, em); } catch (_) { /* 체크는 저장됐다 — 적립은 다음 저장·내보내기 때 다시 적는다 */ } }
+        if (g === gen && auth.currentUser === user) draw();
+      },
       // 그달 적립만 적는다(주문 내보내기 — 체크 목록은 건드리지 않는다, dr r14)
       earmark: async (month, em) => {
         // 서버가 정한 값(이미 있으면 그 값, 지난달 미완료 주문이 있으면 null)을 돌려준다. 내보내기 안내가 화면에 남도록 다시 그리지 않는다(dr r15)
@@ -437,7 +446,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
       },
       goto: (tab) => selectTab(tab),
     };
-    const model = { main, trades, result, bundle, byId, records, now: Date.now(), allDeposits, pastBundles, picks, promoted, demoted, earmark, autoLog, caps: await capsP, ledger, fxHistory: await loadFx(), revised: await loadRevised(), revisedMissing };
+    const model = { main, trades, result, bundle, byId, records, now: Date.now(), allDeposits, pastBundles, picks, unpicks, promoted, demoted, earmark, autoLog, caps: await capsP, ledger, fxHistory: await loadFx(), revised: await loadRevised(), revisedMissing };
     // 다시 불러오지 않고 다시 그리기(picks처럼 계산과 무관한 값만 바뀐 때)
     function draw() {
       renderTabs({ home: $('pf-home'), accounts: $('pf-accounts'), strategy: $('pf-strategy'), manage: $('pf-manage') }, model,
