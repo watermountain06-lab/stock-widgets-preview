@@ -123,23 +123,38 @@ window.PreviewOnly = (function () {
       }
       return (st = { ok: ok, set: set });
     }
-    function note() {
-      return state().ok ? '저평가 후보 가운데 보수적으로 계산한 가치보다도 10% 넘게 싼 종목 · 시범 기준이며 예측력은 확인되지 않았습니다'
-        : '지금 판정과 새 기준 자료의 날짜가 달라 함께 통과했는지 확인하지 못했습니다';
-    }
+    var MISMATCH = '지금 판정과 보수 기준 자료의 날짜가 달라 확인하지 못했습니다';
     return {
-      on: !!window.NewTracking, label: LABEL, wide: WIDE, note: note,
+      on: !!window.NewTracking, label: LABEL, wide: WIDE,
       is: function (d) { return !!state().set[d.ticker]; },
-      // 매수 기준가 칸: value-gap.js가 그리기 전에 목록을 둘 다 통과한 종목으로 줄인다(분기 기록은 지금 판정 그대로)
-      gap: function () { var V = window.ValueGap; if (V) { var set = state().set; V.stocks = V.stocks.filter(function (s) { return !!set[s.ticker]; }); } },
-      // 그린 뒤: 제목 옆 꼬리표(줄을 더하면 목록 칸 높이가 밀린다)와 빈 목록 문구를 이 기준에 맞춘다
+      // 매수 기준가 칸: value-gap.js가 그리기 전에 목록과 분기 기록을 '저평가'(둘 다 통과) 기준으로 바꾼다.
+      // 분기 기록은 보수 기준 기록이 시작된 분기부터만 있고, 그 분기에 보수 기준 목록에 든 적이 있는 종목만 남긴다.
+      // 진입일·진입가는 보수 기준에 든 날이 더 늦으면 그날 종가로 바꾼다(둘 다 통과한 첫날)
+      gap: function () {
+        var V = window.ValueGap, N = window.NewTracking;
+        if (!V || !N) return;
+        var set = state().set, q = function (d) { return d.slice(0, 4) + 'Q' + Math.ceil(Number(d.slice(5, 7)) / 3); };
+        var calls = {};
+        (N.calls || []).forEach(function (c) { if (c.kind === 'list' && (!calls[c.ticker] || c.start < calls[c.ticker].start)) calls[c.ticker] = c; });
+        V.label = LABEL;
+        V.stocks = V.stocks.filter(function (s) { return !!set[s.ticker]; });
+        V.history = !N.start ? [] : V.history.filter(function (h) { return h.quarter >= q(N.start); }).map(function (h) {
+          var stocks = h.stocks.filter(function (s) { return !!calls[s.ticker]; }).map(function (s) {
+            var c = calls[s.ticker];
+            if (c.start <= s.entryDate || c.startClose == null) return s;
+            var o = {}; for (var k in s) o[k] = s[k];
+            o.entryDate = c.start; o.entryPrice = c.startClose; o.change = s.current == null ? null : s.current / c.startClose - 1;
+            return o;
+          });
+          var o = {}; for (var k in h) o[k] = h[k];
+          o.stocks = stocks; o.under = stocks.length;
+          return o;
+        });
+      },
+      // 그린 뒤: 빈 목록 문구를 이 기준에 맞춘다
       gapText: function () {
-        var root = document.getElementById('value-gap'), h = root && root.querySelector('h2');
-        if (!h) return;
-        var ok = state().ok;
-        h.insertAdjacentHTML('beforeend', ' <small class="po-both-note" title="' + note() + '">' + LABEL + '</small>');
-        var empty = root.querySelector('.vg-empty');
-        if (empty) empty.textContent = ok ? '오늘은 저평가 후보 가운데 보수적으로 계산해도 싼 종목이 없습니다.' : note() + '.';
+        var root = document.getElementById('value-gap'), empty = root && root.querySelector('.vg-empty');
+        if (empty) empty.textContent = state().ok ? '오늘은 저평가 종목이 없습니다.' : MISMATCH + '.';
       }
     };
   })();

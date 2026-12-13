@@ -31,5 +31,5 @@
   :root:not([data-theme="light"]) .range-dd-opt:hover,:root:not([data-theme="light"]) .range-dd-opt[aria-selected="true"]{background:var(--bg3,#2a2e3b);}
 }
 
-/* preview-only:both — 홈 매수 기준가 칸의 "둘 다 통과" 꼬리표(2026-12-13) */
-.po-both-note{display:inline-block;margin-left:8px;padding:1px 8px;border:1px dashed var(--border);border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;color:var(--text2)}
+/* preview-only:both — 홈을 단순하게(2026-12-13 사용자 결정): 오늘의 발견의 안내 한 줄을 숨긴다 */
+.hero-menu .feature-intro{display:none}

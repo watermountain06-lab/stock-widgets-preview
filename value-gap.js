@@ -11,6 +11,7 @@
     nonop: '본업 밖 자산이 내재가치를 크게 좌우',
     nosol: '어떤 일정 성장률로도 현재가에 닿지 않음'
   };
+  var NAME = V.label || '적정~저평가 이하';  // 목록 이름. preview는 '저평가'(preview-only.js both.gap이 V.label과 목록·분기 기록을 바꿔 둔다)
   var LO = 0.6, HI = 1.4;  // 게이지 범위: 기준가의 0.6~1.4배
   function money(v){ return '$' + v.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
   // 카드 주소는 이 사이트의 stock-data.js href에서 읽는다(preview는 루트, 라이브는 cards/) — 화면 코드에 경로를 박지 않는다(2026-10-17)
@@ -45,7 +46,7 @@
   var shown = V.history.filter(function(h){ return h.total >= fullest / 2; });
   var max = Math.max.apply(null, shown.map(function(h){ return h.under; }).concat([1]));
   var hist = shown.map(function(h, i){
-    return '<li><button type="button" data-vg-quarter="' + i + '"' + (h.under ? '' : ' disabled') + ' aria-haspopup="dialog" aria-label="' + h.quarter + ' 적정~저평가 이하 ' + h.under + '종목 (' + h.total + '종목 중)">'
+    return '<li><button type="button" data-vg-quarter="' + i + '"' + (h.under ? '' : ' disabled') + ' aria-haspopup="dialog" aria-label="' + h.quarter + ' ' + NAME + ' ' + h.under + '종목 (' + h.total + '종목 중)">'
       + '<span class="vg-bar" style="height:' + Math.round(h.under / max * 24) + 'px"></span><b>' + h.under + '</b><small>' + h.quarter.replace(/^20/, '').replace('Q', '.Q') + '</small></button></li>';
   }).join('');
   // 팝업 카드의 가로 막대(2026-10-13 시안): 뒤에 진입일에 유효했던 카드 예상밴드(반투명 초록, 점선), 앞에 그 밴드와
@@ -97,7 +98,7 @@
     var dialog = document.getElementById('discovery-dialog');
     if (!dialog) return;
     var label = h.quarter.replace(/^(\d{4})Q(\d)$/, '$1년 $2분기');
-    document.getElementById('discovery-title').textContent = label + ' 적정~저평가 이하' + (h.running ? ' (진행 중)' : '');
+    document.getElementById('discovery-title').textContent = label + ' ' + NAME + (h.running ? ' (진행 중)' : '');
     // 설명 문장 없이 범례 한 줄만(2026-10-13 사용자: 글자 정리). '오늘의 발견'이 같은 대화상자를 열 때 textContent로 덮어 저절로 사라진다.
     document.getElementById('discovery-note').innerHTML = '<span class="vg-legend"><span><i class="vg-key-act"></i>실제 종가</span><span><i class="vg-key-band"></i>당시 예상 범위</span>'
       + '<span><i class="vg-key-entry"></i>진입가</span><span><i class="vg-key-cur"></i>현재가</span></span>';
@@ -152,7 +153,7 @@
   root.innerHTML = '<div class="vg-head"><p class="feature-kicker">VALUE CHECK</p><span class="vg-asof num">' + (V.asOf ? V.asOf.replace(/-/g, '.') + ' 종가' : '') + '</span></div>'
     + '<h2>매수 기준가와의 거리</h2>'
     + list
-    + '<div class="vg-history"><p>분기별 적정~저평가 이하 종목 수 <small>막대를 누르면 종목 보기</small></p><ol>' + hist + '</ol></div>';
+    + '<div class="vg-history"><p>분기별 ' + NAME + ' 종목 수 <small>막대를 누르면 종목 보기</small></p><ol>' + hist + '</ol></div>';
 
   // 종목이 VISIBLE개를 넘으면 시장 지표처럼 저절로 넘긴다 - 단, 세로로 한 줄씩 끊어서(2026-10-08 사용자 결정).
   // 1초마다(2026-10-08 사용자 요청, 처음엔 3.5초) 0.5초 동안 한 줄 올리고 맨 위 줄을 맨 아래로 옮긴다. 마우스·포커스가 있거나, 탭이 가려졌거나,

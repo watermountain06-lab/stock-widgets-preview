@@ -69,9 +69,9 @@
 <script src="theme.js?v=2"></script>
 <link rel="stylesheet" href="flow.css?v=16">
 <link rel="stylesheet" href="value-gap.css?v=12">
-<link rel="stylesheet" href="preview-only.css?v=5"><!-- preview-only:range -->
+<link rel="stylesheet" href="preview-only.css?v=6"><!-- preview-only:range -->
 <script src="preview-only-tracking-new-data.js"></script><!-- preview-only:both -->
-<script src="preview-only.js?v=8"></script><!-- preview-only:range -->
+<script src="preview-only.js?v=9"></script><!-- preview-only:range -->
 <script>window.ETF_FILES = {page: 'preview-only-etf-', data: 'preview-only-etf-data.js'};</script><!-- preview-only:etf-files -->
 <link rel="stylesheet" href="etf.css?v=7">
 <link rel="stylesheet" href="macro-cards.css?v=1">
@@ -659,7 +659,7 @@
     document.getElementById('discovery-note').textContent=category==='value'||category==='deep'?(category==='value'?'v2 판정 기준 · 저평가와 적정~저평가 포함':'v2 판정 기준 · 초저평가만'):'등록 종목의 저장 시세 기준';
     document.getElementById('discovery-grid').innerHTML=list.map(d=>'<a class="discovery-card" href="'+d.href+'"><img src="logos/'+d.ticker.toLowerCase()+'.png" alt=""><span><strong>'+d.ticker+'</strong><small>'+d.name+'</small></span><span class="discovery-quote"><strong>'+d.price+'</strong>'+changeCell(d.change)+'</span><small class="selection-reason">'+window.StockData.quoteLabel(d)+' '+'</small></a>').join('')||'<p class="empty-state">현재 조건에 해당하는 종목이 없습니다.</p>';
   }
-  if(window.PreviewOnly&&PreviewOnly.both.on){const B=PreviewOnly.both,sel0=selectedStocks,ren0=renderDiscovery;categories.unshift(['both',B.label]);categories.splice(categories.findIndex(c=>c[0]==='deep'),1);categories.find(c=>c[0]==='value')[1]=B.wide;selectedStocks=key=>key==='both'?DATA.filter(B.is):sel0(key);renderDiscovery=()=>{ren0();const i=document.querySelector('#discovery-tabs [data-category="both"] .discovery-icon');if(i)i.textContent='✓';if(category==='both')document.getElementById('discovery-note').textContent=B.note();};document.addEventListener('DOMContentLoaded',()=>renderDiscovery());} /* preview-only:both */
+  if(window.PreviewOnly&&PreviewOnly.both.on){const B=PreviewOnly.both,sel0=selectedStocks,ren0=renderDiscovery;categories.unshift(['both',B.label]);categories.splice(categories.findIndex(c=>c[0]==='deep'),1);categories.find(c=>c[0]==='value')[1]=B.wide;selectedStocks=key=>key==='both'?DATA.filter(B.is):sel0(key);renderDiscovery=()=>{ren0();const i=document.querySelector('#discovery-tabs [data-category="both"] .discovery-icon');if(i)i.textContent='✓';document.getElementById('discovery-note').textContent='';};document.addEventListener('DOMContentLoaded',()=>renderDiscovery());} /* preview-only:both */
   document.getElementById('discovery-tabs').addEventListener('click',e=>{const button=e.target.closest('[data-category]');if(button){category=button.dataset.category;discoveryIndex=0;discoveryElapsed=0;renderDiscovery();document.getElementById('discovery-title').textContent=categories.find(c=>c[0]===category)[1];document.getElementById('discovery-dialog').showModal();}});
   renderDiscovery();
 
@@ -673,7 +673,7 @@
 <script src="flow.js?v=8"></script>
 <script src="value-data.js?v=5"></script>
 <script>if(window.PreviewOnly&&PreviewOnly.both.on)PreviewOnly.both.gap();</script><!-- preview-only:both -->
-<script src="value-gap.js?v=19"></script>
+<script src="value-gap.js?v=20"></script>
 <script>if(window.PreviewOnly&&PreviewOnly.both.on)PreviewOnly.both.gapText();</script><!-- preview-only:both -->
 </body>
 </html>
