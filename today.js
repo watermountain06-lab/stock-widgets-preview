@@ -15,9 +15,9 @@ const rank=t=>{const f=stocks.find(x=>x.ticker===t);return f&&f.rank!=null?Numbe
 const sign=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 // 일지 문구: 저평가 목록 ↔ 관찰 목록(적정) 이동은 build_tracking이 저평가 목록 줄 하나로 합치므로 옮겨 간 곳을 말한다(2026-10-24)
 const moveText=j=>j.list!=='list'?(j.move==='in'?'관찰 목록에 들어옴':'관찰 목록에서 나감')
- :j.move==='out'&&j.to==='적정'?'저평가 목록에서 관찰 목록으로'
- :j.move==='in'&&j.from==='적정'?'관찰 목록에서 저평가 목록으로'
- :j.move==='in'?'저평가 목록에 들어옴':'저평가 목록에서 나감';
+ :j.move==='out'&&j.to==='적정'?'저평가 후보 목록에서 관찰 목록으로'
+ :j.move==='in'&&j.from==='적정'?'관찰 목록에서 저평가 후보 목록으로'
+ :j.move==='in'?'저평가 후보 목록에 들어옴':'저평가 후보 목록에서 나감';
 // 카드 주소는 이 사이트의 stock-data.js href에서 읽는다(preview는 루트, 라이브는 cards/) — 화면 코드에 경로를 박지 않는다(2026-10-17)
 const cardBase=(f=>f?f.href.slice(0,f.href.length-(f.ticker+'_full_widget.html').length):'')(stocks[0]);
 const card=t=>((stocks.find(s=>s.ticker===t)||{}).href)||cardBase+encodeURIComponent(t)+'_full_widget.html';
@@ -37,7 +37,7 @@ function callOn(c,s){
 
 function renderDays(){
  const d=D(),latest=day===T.days.length-1;
- document.getElementById('tk-title').textContent=latest?'지금 저평가 목록':md(d.session)+' 저평가 목록';
+ document.getElementById('tk-title').textContent=latest?'지금 저평가 후보 목록':md(d.session)+' 저평가 후보 목록';
  document.getElementById('tk-meta').textContent=md(d.session)+' 종가 · '+d.list.length+'종목';
  document.getElementById('tk-days').innerHTML=T.days.map((x,i)=>`<button type="button" aria-pressed="${i===day}" data-day="${i}"><strong>${md(x.session)}</strong><span>${x.list.length}종목</span></button>`).join('');
  keepVisible('tk-days');
@@ -48,7 +48,7 @@ function renderDays(){
  // 점수 변화는 아래 변화 일지에만 둔다.
  if(day!==0&&rows.length){
   const badge=j=>`<span class="tk-mv ${j.move}">${j.move==='in'?'▲':'▼'} ${esc(j.ticker)}${j.list==='list'&&j.move==='in'&&j.from==='적정'?' <small>관찰에서</small>':j.list==='list'&&j.move==='out'&&j.to==='적정'?' <small>관찰로</small>':''}</span>`;
-  document.getElementById('tk-change').innerHTML=[['list','저평가 목록'],['watch','관찰 목록']].map(([k,label])=>{
+  document.getElementById('tk-change').innerHTML=[['list','저평가 후보 목록'],['watch','관찰 목록']].map(([k,label])=>{
    const g=rows.filter(j=>j.list===k);return g.length?`<span class="tk-mv-row"><b>${label}</b><span>${g.map(badge).join('')}</span></span>`:'';}).join('')
    +'<small class="tk-mv-key">▲ 들어옴 · ▼ 나감</small>';
  }

@@ -501,11 +501,11 @@ export const roundFailWhy = (rec, day, d, m, today) => (t) => {
   const od = orderDay(d), asOf = today < od ? today : od;
   const c = rec?.cards?.[t], hold = c ? holdReason(c, rec, asOf) : 'noCard';
   if (hold) return `${HOLD_TEXT[hold] || '데이터 문제'} — 보류(원칙 6)`;
-  if (!principleFor(m).includes(c.tier)) return '살 단계 벗어남(원칙 2)';
+  if (!principleFor(m).includes(c.tier)) return '지금 판정 통과 못 함(원칙 2)';
   const st = newState(day, t);
   return newPass(st) ? null : `새 기준 ${newLabel(st)}`;
 };
-// 그 회차의 구매 후보(사용자 결정 2026-12-12): 그 회차 기록의 카드 가운데 지금 판정(살 단계)과 새 기준을 둘 다 통과하고 그 기록에서 시총 200위 안인
+// 그 회차의 구매 후보(사용자 결정 2026-12-12): 그 회차 기록의 카드 가운데 지금 판정과 새 기준을 둘 다 통과하고 그 기록에서 시총 200위 안인
 // 종목(원칙 3) — 판정이 싼 순서 → 점수 순. 그 회차가 쓸 새 기준 기록이 없으면 null. buyBox·다음 할 일 카드·기록 창이 같이 쓴다
 export function roundCands(model, d, m, today) {
   const rec = roundRecord(model.records || [], d), day = roundRevised(model.revised, rec, d);
@@ -1750,13 +1750,13 @@ export function buyBox(args) {
   // 이번 달 이미 산 종목과 회차가 끝난 달은 그대로 둔다. 숨긴 종목의 체크는 저장할 때 지우지 않는다
   // 순서(2026-11-10 사용자 지적): 원칙 순서 — 고른 기록에서 판정이 싼 순서 → 카드 점수 순. 예전에는 시총 순이라 저평가 종목이 아래로 갔다
   const lh = el('div', 'pf-buysechead');
-  const hidTxt = hiddenN ? ` · 지금 살 단계 아닌 ${hiddenN}개 숨김` : '';
+  const hidTxt = hiddenN ? ` · 지금 판정을 통과하지 못한 ${hiddenN}개 숨김` : '';
   if (newRule) {
-    // 새 기준 회차의 구매 후보(사용자 결정 2026-12-12): 이번 회차 기록에서 지금 판정(살 단계)과 새 기준을 둘 다 통과하고 시총 200위 안인 종목만
+    // 새 기준 회차의 구매 후보(사용자 결정 2026-12-12): 이번 회차 기록에서 지금 판정과 새 기준을 둘 다 통과하고 시총 200위 안인 종목만
     const offN = candNow.length - picked.length;
     lh.appendChild(el('span', 'pf-buylabel', `구매 후보 ${candNow.length}` + (offN ? ` · 체크 푼 ${offN}` : '')));
     const tags = el('span', 'pf-buytags');
-    tags.title = '이번 회차 기록에서 지금 판정(살 단계)과 새 기준을 둘 다 통과하고 시총 200위 안인 종목입니다(원칙 1·3). 후보는 회차마다 다시 정합니다. 새로 통과한 종목은 체크된 채로 나오고, 체크를 푼 종목은 이번 달 동안 풀린 채로 둡니다.';
+    tags.title = '이번 회차 기록에서 지금 판정과 새 기준을 둘 다 통과하고 시총 200위 안인 종목입니다(원칙 1·3). 후보는 회차마다 다시 정합니다. 새로 통과한 종목은 체크된 채로 나오고, 체크를 푼 종목은 이번 달 동안 풀린 채로 둡니다.';
     tags.appendChild(el('span', 'pf-badge', '둘 다 통과 · 200위 안'));
     tags.appendChild(el('span', 'pf-badge', rr ? `${md(rr.session)} 기록` : '기록 없음'));
     lh.appendChild(tags);
@@ -1841,7 +1841,7 @@ export function buyBox(args) {
     if (!on) { /* 체크 안 한 줄: '체크하면 …' 금액을 빼고 보유 주식 수만(사용자 결정 2026-11-10) */ }
     else if (!mv.next) note('이번 달 회차 끝');
     else if (newRule && !canBuy(t)) note(`${whyNot(t) || '새 기준 기록 없음'} — 이번 회차 건너뜀`);
-    else if (!newRule && !nowBuyable(t)) note(nowHold(t) ? `${HOLD_TEXT[nowHold(t)] || '데이터 문제'} — 보류(원칙 6)` : '살 단계 벗어남 — 이번 회차 건너뜀(원칙 2)');
+    else if (!newRule && !nowBuyable(t)) note(nowHold(t) ? `${HOLD_TEXT[nowHold(t)] || '데이터 문제'} — 보류(원칙 6)` : '지금 판정 통과 못 함 — 이번 회차 건너뜀(원칙 2)');
     else if (!bp) note('방법을 고르면 금액');
     else if (!(budget > 0)) note('쓸 돈 없음');
     else if (!bp.by[method]) note(method === 'cap' ? '시총 없는 종목이 있음' : !hasRec ? '점검일 기록이 없어 판정 가중을 못 씀' : '무게 밖 판정이 있음(초저평가~적정만)');
@@ -1964,7 +1964,7 @@ export function buyBox(args) {
         tn.appendChild(el('span', 'pf-chip ' + (TIER_CLS[tt] || 'pf-t-none'), tt || '판정 없음'));
         tn.appendChild(el('span', 'pf-badge', '시총 1위'));
         tr.appendChild(tn);
-        const ta = el('span', 'pf-buyact'); ta.appendChild(el('span', 'pf-note', demoted.includes(top1) ? '내린 종목' : '살 단계 아님'));
+        const ta = el('span', 'pf-buyact'); ta.appendChild(el('span', 'pf-note', demoted.includes(top1) ? '내린 종목' : '지금 판정 통과 못 함'));
         tr.appendChild(ta);
         tr.title = `${name} 시총 1위 — 구매 후보가 아니라 보여 주기만 합니다`;
         tops.set(g.key, tr); list.appendChild(tr);
@@ -2061,7 +2061,7 @@ export function buyBox(args) {
       const x = el('section', 'pf-kasec'), h = el('div', 'pf-kahead'); h.appendChild(el('h4', null, `이번 회차 해당 없음 · ${rest.length}`)); x.appendChild(h);
       for (const t of rest) { const row = el('div', 'pf-karow pf-kamiss'); const n = el('span', 'pf-buyname'); n.appendChild(tickName(t));
         const kept = newRule ? bp.pool.piles[t] : em?.star[t]; if (kept > 0) n.appendChild(el('span', 'pf-badge', `${newRule ? '쌓인 돈' : '적립'} ${usd0(kept)}`)); row.appendChild(n);
-        row.appendChild(el('span', 'pf-note', newRule && !canBuy(t) ? (whyNot(t) || '새 기준 기록 없음') : !newRule && !nowBuyable(t) ? (nowHold(t) ? '보류(원칙 6)' : '살 단계 벗어남(원칙 2)') : minPx(t) == null ? '가격 없음 — 가격이 들어오면 다시 계산' : newRule ? '이번 회차에 살 돈 없음' : bp.rest[method][t] > 0 ? '이번 회차 몫 없음' : '달 몫을 다 샀거나 남은 돈 없음')); x.appendChild(row); }
+        row.appendChild(el('span', 'pf-note', newRule && !canBuy(t) ? (whyNot(t) || '새 기준 기록 없음') : !newRule && !nowBuyable(t) ? (nowHold(t) ? '보류(원칙 6)' : '지금 판정 통과 못 함(원칙 2)') : minPx(t) == null ? '가격 없음 — 가격이 들어오면 다시 계산' : newRule ? '이번 회차에 살 돈 없음' : bp.rest[method][t] > 0 ? '이번 회차 몫 없음' : '달 몫을 다 샀거나 남은 돈 없음')); x.appendChild(row); }
       gA.appendChild(x);
     }
   }
@@ -2168,7 +2168,7 @@ function previewSection(args, box, month, budget, pn = 4) {
   box.appendChild(ph);
   // 새 기준 달(dr r1): 실제 후보는 회차마다 다시 정하고 체크는 unpicks만 읽는다 — 이 미리 보기의 목록·체크가 그대로 쓰이는 것으로 읽히지 않게
   if (month >= KIWOOM_FROM && month >= NEWRULE_FROM) box.appendChild(el('p', 'pf-note', '새 기준 회차에는 구매 후보를 회차마다 그 회차 기록에서 지금 판정과 새 기준을 둘 다 통과한 종목(시총 200위 안)으로 다시 정합니다. 아래는 지금 판정만 본 미리 보기이고, 여기서 한 체크는 새 기준 회차에 쓰이지 않습니다.'));
-  if (!cands.length) { box.appendChild(el('p', 'pf-note', '지금 판정으로는 살 단계인 종목이 없습니다.')); return { week: null, note: '후보 없음', month: 0 }; }
+  if (!cands.length) { box.appendChild(el('p', 'pf-note', '지금 판정을 통과한 종목이 없습니다.')); return { week: null, note: '후보 없음', month: 0 }; }
   const kiwoom = month >= KIWOOM_FROM;   // 균등 고정·1주 최소 주문(적립은 점검 뒤 확정이라 미리 보기에는 넣지 않는다)
   const method = kiwoom ? 'equal' : buyMethod;
   const minOf = kiwoom ? Object.fromEntries(cands.map((t) => [t, minOrderOf(close(t), KIWOOM_FEE) ?? NO_PRICE])) : null;   // 가격이 없으면 사지 않는다(매수 카드와 같은 기준)
@@ -2304,7 +2304,7 @@ function freshSection(args, box, plan, bought, nr = null) {
   tg.appendChild(el('span', null, `주간 확인 ${fresh.length}종목`));
   tg.title = '살지는 직접 판단 · 사면 그달 남은 돈에서(원칙 2·6)';
   fh.appendChild(tg);
-  fh.appendChild(el('span', 'pf-note', '점검일 뒤 살 단계가 된 종목' + (inRange.length ? ` · 200위 안 ${inRange.length}` : '')));
+  fh.appendChild(el('span', 'pf-note', '점검일 뒤 지금 판정을 통과한 종목' + (inRange.length ? ` · 200위 안 ${inRange.length}` : '')));
   box.appendChild(fh);
   const fl = el('div', 'pf-freshbox'); fl.id = 'pf-freshbox'; tg.setAttribute('aria-controls', fl.id);
   fl.hidden = !open;

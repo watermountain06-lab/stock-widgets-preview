@@ -107,7 +107,44 @@ window.PreviewOnly = (function () {
     document.addEventListener('click', function (e) { if (!list.hidden && !wrap.contains(e.target)) open(false); });
   }
 
-  return { filter: filter, init: init };
+  // 홈의 "둘 다 통과"(2026-12-13 사용자 결정, preview-only:both): 지금 판정(적정~저평가 이상)과 새 기준(시범)을 모두 통과한 종목.
+  // 시총 200위 제한은 Portfolio 구매 후보에만 있고 여기에는 없다. 자료는 Tracking 새 기준 보기와 같은 파일(NewTracking)이고,
+  // 지금 판정 쪽은 매수 기준가 칸의 자료(ValueGap)다. 두 자료의 날짜가 다르면 함께 통과했는지 알 수 없어 비운다(Tracking과 같은 규칙).
+  var both = (function () {
+    var LABEL = '저평가', WIDE = '저평가 후보', st = null;   // 탭 이름(2026-12-13 사용자 결정): 둘 다 통과한 종목이 '저평가', 지금 판정만 통과한 넓은 무리가 '저평가 후보'. 초저평가 탭은 뺀다(index.html 꼬리표 줄)
+    // 자료 파일이 이 파일보다 늦게 실릴 수 있어(value-data.js는 본문 끝) 처음 쓸 때 계산한다
+    function state() {
+      var N = window.NewTracking, V = window.ValueGap;
+      if (st || !N || !V) return st || { ok: false, set: {} };
+      var ok = !!N.asOf && N.asOf === V.asOf, now = {}, set = {};
+      if (ok) {
+        V.stocks.forEach(function (s) { now[s.ticker] = 1; });
+        N.list.forEach(function (x) { if (!x.err && now[x.ticker]) set[x.ticker] = 1; });
+      }
+      return (st = { ok: ok, set: set });
+    }
+    function note() {
+      return state().ok ? '저평가 후보 가운데 보수적으로 계산한 가치보다도 10% 넘게 싼 종목 · 시범 기준이며 예측력은 확인되지 않았습니다'
+        : '지금 판정과 새 기준 자료의 날짜가 달라 함께 통과했는지 확인하지 못했습니다';
+    }
+    return {
+      on: !!window.NewTracking, label: LABEL, wide: WIDE, note: note,
+      is: function (d) { return !!state().set[d.ticker]; },
+      // 매수 기준가 칸: value-gap.js가 그리기 전에 목록을 둘 다 통과한 종목으로 줄인다(분기 기록은 지금 판정 그대로)
+      gap: function () { var V = window.ValueGap; if (V) { var set = state().set; V.stocks = V.stocks.filter(function (s) { return !!set[s.ticker]; }); } },
+      // 그린 뒤: 제목 옆 꼬리표(줄을 더하면 목록 칸 높이가 밀린다)와 빈 목록 문구를 이 기준에 맞춘다
+      gapText: function () {
+        var root = document.getElementById('value-gap'), h = root && root.querySelector('h2');
+        if (!h) return;
+        var ok = state().ok;
+        h.insertAdjacentHTML('beforeend', ' <small class="po-both-note" title="' + note() + '">' + LABEL + '</small>');
+        var empty = root.querySelector('.vg-empty');
+        if (empty) empty.textContent = ok ? '오늘은 저평가 후보 가운데 보수적으로 계산해도 싼 종목이 없습니다.' : note() + '.';
+      }
+    };
+  })();
+
+  return { filter: filter, init: init, both: both };
 })();
 
 // Portfolio 메뉴(2026-10-19, preview-only:portfolio). 페이지마다 머리 메뉴 줄은 라이브와 같게 두고, 이 파일이 링크를 덧붙인다.
