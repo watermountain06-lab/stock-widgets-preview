@@ -722,3 +722,41 @@ details.pf-kapick .pf-buysechead{margin-bottom:0;align-items:center;padding-bott
 .pf-aptwo{display:flex;gap:8px}.pf-aptwo .pf-btn{flex:1;min-height:40px;justify-self:stretch}
 .pf-apslot{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
 .pf-apout .pf-buyname strong,.pf-apout .pf-buyamt,.pf-apout .pf-kapair{opacity:.45;text-decoration:line-through}
+/* 한눈에 화면(시안 B, 2026-12-13): 맨 위 한 줄 요약 + 새 기준 회차의 카드 둘('이번 주 살 것', '모으는 중') */
+.pf-bline{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 18px;border-radius:12px;font-size:13px;color:var(--muted);box-shadow:none;border-color:var(--line)}
+.pf-blitem b{margin-left:6px;font-size:15px;font-weight:700;color:var(--text,#1c1b22);font-variant-numeric:tabular-nums}.pf-blitem b.pf-up{color:#11734f}.pf-blitem b.pf-down{color:#b42318}
+:root[data-theme="dark"] .pf-blitem b.pf-up{color:#4cc38a}:root[data-theme="dark"] .pf-blitem b.pf-down{color:#ff8a80}
+.pf-next:has(.pf-buy-b){background:none;border:0;box-shadow:none;padding:0;gap:0}
+:root[data-theme="dark"] .pf-next:has(.pf-buy-b){background:none;border:0}
+.pf-next:has(.pf-buy-b) .pf-nextmain{display:none}.pf-next:has(.pf-buy-b) .pf-nexthead{justify-content:flex-end}.pf-next:has(.pf-buy-b) .pf-nexthead:not(:has(.pf-btn)){display:none}
+.pf-blwarn{font-size:11px;color:#b54708}.pf-buy-b>.pf-warn{margin:0 0 14px}
+.pf-next:has(.pf-buy-b) .pf-dotabs{width:auto;display:inline-flex;justify-self:start;margin:0 0 10px}.pf-next:has(.pf-buy-b) .pf-dotabs .pf-segbtn{flex:0 0 auto;min-height:36px;padding:0 18px;font-size:13px}
+.pf-next:has(.pf-buy-b) .pf-nextstats{margin-top:2px}
+.pf-next:has(.pf-buy-b) .pf-dopane[aria-labelledby=pf-dotab-sell]{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px}
+:root[data-theme="dark"] .pf-next:has(.pf-buy-b) .pf-dopane[aria-labelledby=pf-dotab-sell]{background:var(--panel);border-color:var(--border)}
+.pf-buy-b{display:block}
+.pf-buy-b>.pf-bcard{padding:20px 22px;margin:0 0 14px;border-radius:16px;box-shadow:none;border-color:var(--line);display:block}
+:root[data-theme="dark"] .pf-buy-b>.pf-bcard{border-color:var(--border)}
+.pf-bhead h3{margin:0 0 6px;font-size:15px;font-weight:700}.pf-bhead small{font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
+.pf-brow{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:44px;box-sizing:border-box;border-top:1px solid var(--line)}.pf-bhead+.pf-brow{border-top:0}
+.pf-btk{min-width:64px;font-size:17px;font-weight:800}.pf-btk a{color:inherit}
+.pf-bqty{flex:1;min-width:0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.pf-bqty .pf-note{font-size:12px;font-weight:400;margin:0}
+.pf-brow .pf-kabar{flex:1;min-width:40px;height:6px}.pf-bnum{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf-brow .pf-apslot{display:inline-flex;align-items:center;gap:6px;margin-left:0}.pf-brow .pf-apslot:empty{display:none}
+.pf-apout .pf-btk,.pf-apout .pf-bqty{opacity:.45;text-decoration:line-through}
+.pf-bcard>.pf-note{margin:8px 0 0}.pf-bcard>.pf-warn{margin:8px 0 0}
+details.pf-bmore{margin:10px 0 0;padding:0;border:0;border-radius:0;background:none;display:block}
+details.pf-bmore>summary{cursor:pointer;font-size:12px;color:var(--muted);min-height:44px;display:flex;align-items:center;list-style:none}details.pf-bmore>summary::-webkit-details-marker{display:none}
+details.pf-bmore>summary::after{content:'▾';margin-left:6px}details.pf-bmore[open]>summary::after{content:'▴'}
+.pf-bmorein{display:grid;gap:14px;padding-top:4px}
+@media(max-width:760px){.pf-buy-b>.pf-bcard{padding:16px}.pf-btk{min-width:52px;font-size:16px}.pf-bqty{font-size:16px}.pf-brow{flex-wrap:wrap}}
+/* 돈 칸(시안 B, 2026-12-13 사용자 결정): 칸·나눔 막대·더 넣기는 예전 모양 그대로 카드 위에 둔다. '이번 주 살 것' 칸만 아래 카드가 맡으므로 뺀다 */
+.pf-receipt-b{border-radius:16px;margin:0 0 14px;background:#fff}
+:root[data-theme="dark"] .pf-receipt-b{background:var(--panel)}
+.pf-receipt-b .pf-receiptweek{display:none}
+.pf-receipt-b .pf-receiptrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf-receipt-b .pf-receiptweek+.pf-receiptcell{border-left:0}
+.pf-receipt-b .pf-receiptcell{padding:14px 22px}.pf-receipt-b .pf-receiptcell strong{font-size:20px}
+.pf-receipt-b .pf-split{padding:12px 22px 14px}.pf-receipt-b .pf-depfold summary,.pf-receipt-b .pf-receiptadd{padding-left:22px;padding-right:22px}
+@media(max-width:720px){.pf-receipt-b .pf-receiptrow{grid-template-columns:repeat(3,minmax(0,1fr))}.pf-receipt-b .pf-receiptcell:nth-child(n+3){border-top:0}.pf-receipt-b .pf-receiptcell:nth-child(3){border-left:1px solid var(--line)}.pf-receipt-b .pf-receiptcell{padding:12px 10px}.pf-receipt-b .pf-receiptcell strong{font-size:16px}.pf-receipt-b .pf-split,.pf-receipt-b .pf-depfold summary,.pf-receipt-b .pf-receiptadd{padding-left:12px;padding-right:12px}}
+:root[data-theme="dark"] .pf-blwarn{color:#ffcf7a}

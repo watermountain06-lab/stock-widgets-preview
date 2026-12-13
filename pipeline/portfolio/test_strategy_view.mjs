@@ -1506,9 +1506,9 @@ test('approvalView·approvalBlock: 승인 칸의 상태와 승인할 수 없는 
   const S = ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21'], bl = (now, priceDay) => H.approvalBlock({ now, sessions: S, priceDay });
   assert.equal(bl(at(13), '2026-12-17'), null); assert.equal(bl(at(20, 59), '2026-12-17'), null);   // 개장 전·장중
   assert.match(bl(at(21), '2026-12-17'), /장이 끝났습니다/);
-  assert.match(bl(at(15, 0, 19), '2026-12-18'), /열리지 않는 날/);   // 토요일
-  assert.match(bl(at(15), '2026-12-16'), /아직 올라오지/); assert.match(bl(at(15), null), /아직 올라오지/);
-  assert.match(bl(at(15), '2026-12-18'), /이미 오늘 것으로/);
+  assert.match(bl(at(15, 0, 19), '2026-12-18'), /쉬는 날/);   // 토요일
+  assert.match(bl(at(15), '2026-12-16'), /자료가 아직 없습니다/); assert.match(bl(at(15), null), /자료가 아직 없습니다/);
+  assert.match(bl(at(15), '2026-12-18'), /이미 오늘 것/);
 });
 
 test('approvalCheck: 주문 프로그램이 받지 않을 승인 문서는 적기 전에 막는다(kt/approval.py load와 같은 기준, dr r1)', async () => {
