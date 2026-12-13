@@ -1067,9 +1067,16 @@ export function renderHome(root, model, handlers) {
   if (openBtn) openBtn.onclick = () => dlg.open();
 
   // 1) 자산 요약 띠
-  // 한 줄 요약(시안 B, 2026-12-13): 이름 · 값만 보이고 설명은 마우스를 올리면. '이번 달 남은 돈'은 매수 칸을 그린 뒤 붙인다
-  const band = el('section', 'pf-panel pf-bline');
-  const cell = (k, v, sub, cls) => { const d = el('span', 'pf-blitem', k); d.appendChild(el('b', cls || null, v)); if (sub) d.title = sub; band.appendChild(d); return d; };
+  // 요약(2026-12-13 사용자 선택 '자산 크게'): 첫 칸(내 자산)은 왼쪽에 크게, 나머지는 오른쪽 작은 칸. 설명은 마우스를 올리면.
+  // '이번 달 남은 돈'은 매수 칸을 그린 뒤 붙인다
+  const band = el('section', 'pf-panel pf-bsum'), bandRest = el('div', 'pf-bsrest');
+  const cell = (k, v, sub, cls) => {
+    const hero = !band.firstChild, d = el('div', hero ? 'pf-bshero' : 'pf-bschip');
+    d.appendChild(el('div', 'pf-bsk', k)); d.appendChild(el('div', 'pf-bsv' + (cls ? ' ' + cls : ''), v));
+    if (sub) d.title = sub;
+    if (hero) { band.appendChild(d); band.appendChild(bandRest); } else bandRest.appendChild(d);
+    return d;
+  };
   const sgn = (v) => (v > 0 ? 'pf-up' : v < 0 ? 'pf-down' : null);
   cell('내 자산', has ? usd0(total) : '—', !has ? '기록·관리 탭에서 보유를 올리세요'
     : (cur.hasCash ? `주식 ${usd0(total - cur.cash)} · 현금 ${usd0(cur.cash)}` + (cur.kwUsed ? ' · 키움 포함' : '') : '현금 모름(올린 보유에 현금 줄 없음)') + (missing.length ? ` · 가격 없음 ${missing.join(', ')}` : '')

@@ -723,9 +723,14 @@ details.pf-kapick .pf-buysechead{margin-bottom:0;align-items:center;padding-bott
 .pf-apslot{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
 .pf-apout .pf-buyname strong,.pf-apout .pf-buyamt,.pf-apout .pf-kapair{opacity:.45;text-decoration:line-through}
 /* 한눈에 화면(시안 B, 2026-12-13): 맨 위 한 줄 요약 + 새 기준 회차의 카드 둘('이번 주 살 것', '모으는 중') */
-.pf-bline{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 18px;border-radius:12px;font-size:13px;color:var(--muted);box-shadow:none;border-color:var(--line)}
-.pf-blitem b{margin-left:6px;font-size:15px;font-weight:700;color:var(--text,#1c1b22);font-variant-numeric:tabular-nums}.pf-blitem b.pf-up{color:#11734f}.pf-blitem b.pf-down{color:#b42318}
-:root[data-theme="dark"] .pf-blitem b.pf-up{color:#4cc38a}:root[data-theme="dark"] .pf-blitem b.pf-down{color:#ff8a80}
+.pf-bsum{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:16px 22px;border-radius:14px;box-shadow:none;border-color:var(--line)}
+.pf-bsk{font-size:12px;color:var(--muted)}.pf-bsv{font-variant-numeric:tabular-nums;color:var(--text,#1c1b22)}
+.pf-bshero .pf-bsv{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.pf-bsrest{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.pf-bschip{padding:8px 14px;border-radius:12px;background:#f6f4fb;min-width:112px}.pf-bschip .pf-bsk{font-size:11px}.pf-bschip .pf-bsv{font-size:16px;font-weight:700}
+.pf-bsv.pf-up{color:#11734f}.pf-bsv.pf-down{color:#b42318}
+:root[data-theme="dark"] .pf-bschip{background:var(--bg3)}:root[data-theme="dark"] .pf-bsv.pf-up{color:#4cc38a}:root[data-theme="dark"] .pf-bsv.pf-down{color:#ff8a80}
+@media(max-width:640px){.pf-bsrest{margin-left:0;width:100%}.pf-bschip{flex:1 1 0;min-width:0;padding:8px 10px}}
 .pf-next:has(.pf-buy-b){background:none;border:0;box-shadow:none;padding:0;gap:0}
 :root[data-theme="dark"] .pf-next:has(.pf-buy-b){background:none;border:0}
 .pf-next:has(.pf-buy-b) .pf-nextmain{display:none}.pf-next:has(.pf-buy-b) .pf-nexthead{justify-content:flex-end}.pf-next:has(.pf-buy-b) .pf-nexthead:not(:has(.pf-btn)){display:none}
