@@ -318,6 +318,24 @@ export async function orderExport({ now, month, round, rounds, fee, engineVersio
   const src = { v: 1, month, deposits: source.deposits || {}, ledger: strip(source.ledger), entries: strip(source.entries), picks: source.picks || [], earmark: source.earmark || {}, settings, rows };
   return { kind: 'kiwoom-orders', v: 1, createdAt: new Date(now).toISOString(), etDate: etDate(now), month, round, rounds, ...settings, items, inputDigest: await sha256Hex(canon(src)) };
 }
+// 승인 문서(kiwoom-trader DESIGN '승인 문서'): 새 기준 회차의 이번 주 주문을 Firestore trades.approval 한 칸에 적는다(마지막 승인만 남는다).
+// 주문 프로그램(kt/approval.py)이 이 값을 읽어 검사하고, 아래 지문 대상을 Firestore와 사이트 파일에서 따로 만들어 같은 지문이 나오는지 본다.
+// items [{ticker, kind:'stock'|'spy', order, todoC, roundC, restC, pC, minC, tier, tierDate, priceDate, buyable, newState:{kind,state}}] — 금액은 센트. SPY 줄은 tier·tierDate가 null이고 newState가 없다.
+// excluded = 이번 주만 건너뛰는 종목(금액은 그대로 적고 프로그램이 보내지 않는다). record = 회차 기록(roundRecord), price = 가격을 읽은 마지막 완전한 기록, revised = 회차의 새 기준 날짜 파일(roundRevised).
+// source = 계산의 기초 자료(입금·매매 기록·체크·푼 체크·적립). 없는 값은 undefined가 아니라 null로 넣는다(Firestore에 그대로 적히고, 지문에서도 null로 센다)
+export const APPROVAL_RULE = 'pool-1';
+export async function approvalDoc({ now, month, round, rounds, roundDate, fee, engineVersion, items, excluded = [], record, price, revised, source }) {
+  const createdAt = new Date(now).toISOString(), et = etDate(now), ex = [...excluded].sort();
+  const strip = (m) => Object.fromEntries(Object.entries(m || {}).map(([k, x]) => { const { recordedAt, ...r } = x || {}; return [k, r]; }));
+  const head = (r) => ({ session: r?.session ?? null, generatedAt: r?.generatedAt ?? null });
+  const rows = items.map(({ ticker, kind, order, todoC, roundC, restC, pC, tier, tierDate, priceDate, buyable }) => ({ ticker, kind, order, todoC, roundC, restC, pC, tier, tierDate, priceDate, buyable }));
+  const states = Object.fromEntries(items.filter((x) => x.kind === 'stock').map((x) => { const st = newState(revised, x.ticker); return [x.ticker, { kind: st?.kind ?? null, state: st?.state ?? null }]; }));
+  const src = { v: 2, kind: 'kiwoom-approval', rule: APPROVAL_RULE, month, round, rounds, roundDate, etDate: et, createdAt,
+    deposits: source.deposits || {}, ledger: strip(source.ledger), entries: strip(source.entries), picks: source.picks || [], unpicks: source.unpicks || [], earmark: source.earmark || {},
+    settings: { fee, engineVersion }, record: head(record), price: head(price), revised: { ...head(revised), states }, rows, excluded: ex };
+  return { kind: 'kiwoom-approval', v: 1, rule: APPROVAL_RULE, createdAt, etDate: et, month, round, rounds, roundDate, fee, engineVersion,
+    record: head(record), price: head(price), revised: head(revised), items, excluded: ex, inputDigest: await sha256Hex(canon(src)) };
+}
 export function buyPlan({ cands, picked, budget, spent = 0, bought = {}, boughtNow = {}, tiers = {}, caps = {}, rounds = 4, roundsLeft = rounds, weights = tierWeights('9999-12'), minOrder = 0, groupOf = null, order = null, earmark = null, minOf = null, unitOf = null }) {
   const sel = cands.filter((t) => picked.includes(t));
   const cents = toC(budget), left = Math.max(0, cents - toC(spent)), passed = Math.max(0, rounds - roundsLeft);

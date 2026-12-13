@@ -1431,3 +1431,30 @@ test('새 기준 달의 회차가 끝나면 다음 할 일 카드는 예전 점�
   const s = nextAction2({ ...mv, nrCands: [], nrEnd: true }).sub;
   assert.doesNotMatch(s, /OLD1|없음/); assert.match(s, /다음 달 회차마다 다시 정합니다/);
 });
+test('approvalDoc: 승인 문서의 지문은 계산 입력과 종목별 금액·회차·뺀 종목이 바뀌면 달라진다(kiwoom-trader DESIGN 승인 문서)', async () => {
+  const H = await import('../../preview-only-portfolio-home.js');
+  const DAY = '2026-12-17';
+  const record = { session: DAY, generatedAt: '2026-12-18T03:55:32Z' };
+  const revised = { session: DAY, generatedAt: '2026-12-18T04:16:42Z', cards: { MU: { kind: 'dcf', ratio: 0.9, state: '해당' } } };
+  const items = [{ ticker: 'MU', kind: 'stock', order: 1, todoC: 70000, roundC: 70000, restC: 70000, pC: 64700, minC: 65024, tier: '저평가', tierDate: DAY, priceDate: DAY, buyable: true, newState: { kind: 'dcf', state: '해당' } },
+    { ticker: 'SPY', kind: 'spy', order: 2, todoC: 71250, roundC: 71250, restC: 96250, pC: 70529, minC: 70882, tier: null, tierDate: null, priceDate: DAY, buyable: true }];
+  const src = { deposits: { 'b1:d1': { amount: 500, recordedAt: '2026-12-01T00:00:00.000Z' } }, ledger: {}, entries: { t1: { date: '2026-12-01', ticker: 'AAPL', side: 'buy', qty: 0.5, price: 200, recordedAt: 'x' } }, picks: [], unpicks: ['HPQ'], earmark: { SPY: { amt: 88 } } };
+  const base = { now: Date.UTC(2026, 11, 18, 15), month: '2026-12', round: 3, rounds: 4, roundDate: '2026-12-15', fee: 0.0025, engineVersion: 'e1', items, excluded: [], record, price: record, revised, source: src };
+  const dg = async (over) => (await H.approvalDoc({ ...base, ...over })).inputDigest;
+  const a = await H.approvalDoc(base);
+  assert.match(a.inputDigest, /^[0-9a-f]{64}$/);
+  assert.equal(a.kind, 'kiwoom-approval'); assert.equal(a.v, 1); assert.equal(a.rule, 'pool-1'); assert.equal(a.etDate, '2026-12-18'); assert.equal(a.roundDate, '2026-12-15');
+  assert.deepEqual(a.items, items); assert.deepEqual(a.record, record); assert.deepEqual(a.revised, { session: DAY, generatedAt: revised.generatedAt });
+  assert.equal(await dg({ source: { ...src, entries: { t1: { ...src.entries.t1, recordedAt: 'y' } } } }), a.inputDigest);   // 기록 시각은 보지 않는다
+  assert.equal(await dg({ revised: { ...revised, cards: { MU: { ...revised.cards.MU, ratio: 0.5 } } } }), a.inputDigest);   // 비율은 보지 않는다(상태만)
+  const moved = [
+    { source: { ...src, unpicks: [] } }, { source: { ...src, earmark: { SPY: { amt: 88.01 } } } }, { source: { ...src, entries: {} } },
+    { record: { ...record, generatedAt: '2026-12-18T03:55:33Z' } }, { price: { session: '2026-12-16', generatedAt: 'x' } }, { revised: { ...revised, generatedAt: '2026-12-18T04:16:43Z' } },
+    { revised: { ...revised, cards: { MU: { kind: 'dcf', state: '비해당' } } } }, { revised: { ...revised, cards: {} } },
+    { items: [{ ...items[0], todoC: 69999 }, items[1]] }, { items: [items[0], { ...items[1], restC: 96251 }] }, { round: 4 }, { roundDate: '2026-12-22' }, { excluded: ['MU'] }, { now: Date.UTC(2026, 11, 18, 15, 0, 1) }, { fee: 0.003 },
+  ];
+  const got = await Promise.all(moved.map(dg));
+  got.forEach((x, i) => assert.notEqual(x, a.inputDigest, `입력 ${i}`));
+  assert.equal(new Set(got).size, got.length);
+  assert.deepEqual((await H.approvalDoc({ ...base, excluded: ['SPY', 'MU'] })).excluded, ['MU', 'SPY']);   // 뺀 종목은 정렬해 적는다
+});
