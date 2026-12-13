@@ -336,6 +336,78 @@ export async function approvalDoc({ now, month, round, rounds, roundDate, fee, e
   return { kind: 'kiwoom-approval', v: 1, rule: APPROVAL_RULE, createdAt, etDate: et, month, round, rounds, roundDate, fee, engineVersion,
     record: head(record), price: head(price), revised: head(revised), items, excluded: ex, inputDigest: await sha256Hex(canon(src)) };
 }
+// 승인 문서의 종목 줄(화면의 '이번 회차에 살 종목'·SPY 줄과 같은 기준, 금액은 센트). picked = 이번 회차 구매 후보 가운데 체크를 풀지 않은 종목(원칙 3 순서),
+// buy = 화면이 이번 회차에 살 종목으로 보이는 것(통과 · 이번 회차에 아직 안 삼 · 1주 값이 모임), bp = poolPlan 결과. SPY 줄은 늘 맨 뒤에 넣는다.
+// 금액이 있는 줄은 buy의 종목과 살 차례인 SPY뿐이다 — 나머지는 0으로 적어 프로그램이 보내지 않는다. 없는 값은 null(undefined는 Firestore에 적히지 않는다)
+export function approvalItems({ picked, buy, bp, close, minPx, canBuy, tierOf, stateOf, tierDate, priceDate }) {
+  const C = (v) => Math.round((v || 0) * 100) + 0, cN = (v) => (v == null ? null : C(v));   // + 0: −0을 0으로(Firestore가 −0을 실수로 적는다)
+  const pxC = (v) => (typeof v === 'number' && Number.isFinite(v) && C(v) > 0 ? C(v) : null);   // 0·음수·숫자 아님은 가격 없음(프로그램은 pC ≤ 0인 줄이 하나라도 있으면 승인 전체를 받지 않는다)
+  const stocks = [...new Set(picked)].filter((t) => t !== SPY_TICKER);
+  const rows = stocks.map((t, i) => {
+    const st = stateOf(t);
+    return { ticker: t, kind: 'stock', order: i + 1, todoC: buy.includes(t) ? C(bp.todo.equal?.[t]) : 0, roundC: C(bp.round.equal?.[t]), restC: C(bp.rest.equal?.[t]),
+      pC: pxC(close(t)), minC: pxC(close(t)) == null ? null : cN(minPx(t)), tier: tierOf(t) ?? null, tierDate: tierDate ?? null, priceDate: priceDate ?? null, buyable: !!canBuy(t), newState: { kind: st?.kind ?? null, state: st?.state ?? null } };
+  });
+  const sp = bp.spy, pc = pxC(close(SPY_TICKER)) == null ? null : close(SPY_TICKER);
+  rows.push({ ticker: SPY_TICKER, kind: 'spy', order: stocks.length + 1, todoC: pc == null ? 0 : C(sp.todo), roundC: C(sp.start), restC: C(sp.pile) + C(sp.left),
+    pC: pxC(pc), minC: pc == null || !(sp.min > 0) ? null : C(sp.min), tier: null, tierDate: null, priceDate: priceDate ?? null, buyable: pc != null });
+  return rows;
+}
+// 승인 문서를 적기 전에 주문 프로그램의 검사(kt/approval.py load)를 같은 기준으로 미리 본다 — 한 줄이라도 걸리면 프로그램이 승인 전체를 받지 않으므로,
+// 집에서 실행할 때가 아니라 승인하는 순간에 알린다. 걸리면 사유, 괜찮으면 null. 프로그램의 검사를 대신하지 않는다(프로그램은 늘 다시 본다)
+export const APPROVAL_BUYABLE = ['초저평가', '저평가', '적정~저평가'];
+export function approvalCheck(doc) {
+  const int = (v) => Number.isInteger(v) && !Object.is(v, -0), str = (v) => typeof v === 'string' && v !== '';
+  if (!doc || doc.kind !== 'kiwoom-approval' || doc.v !== 1 || doc.rule !== APPROVAL_RULE || !Array.isArray(doc.items) || !doc.items.length || !Array.isArray(doc.excluded)) return '승인 문서 모양이 다릅니다.';
+  if (![doc.month, doc.etDate, doc.createdAt, doc.inputDigest, doc.roundDate, doc.engineVersion].every(str) || !(doc.roundDate >= NEWRULE_FIRST_ROUND)) return '승인 문서의 날짜·회차 값이 비었거나 새 기준 전 회차입니다.';
+  if (!int(doc.round) || !int(doc.rounds) || !(doc.round >= 1 && doc.round <= doc.rounds)) return '승인 문서의 회차가 이상합니다.';
+  for (const k of ['record', 'price', 'revised']) if (!str(doc[k]?.session) || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(doc[k]?.generatedAt || '')) return '기록 파일의 날짜·만든 시각을 읽지 못했습니다.';
+  if (doc.revised.session !== doc.record.session) return '회차 기록 날짜와 새 기준 파일 날짜가 다릅니다.';
+  const seen = new Set();
+  for (const it of doc.items) {
+    const t = it?.ticker;
+    if (!str(t) || seen.has(t)) return '종목 이름이 비었거나 겹칩니다.';
+    seen.add(t);
+    if (!['stock', 'spy'].includes(it.kind) || (it.kind === 'spy') !== (t === SPY_TICKER)) return `${t}: 줄 종류가 이상합니다.`;
+    for (const k of ['order', 'todoC', 'roundC', 'restC']) if (!int(it[k]) || it[k] < 0) return `${t}: ${k} 값이 이상합니다.`;
+    if (it.kind === 'spy' && (it.tier != null || it.tierDate != null || 'newState' in it)) return `${t}: SPY 줄에 판정·새 기준 값이 있습니다.`;
+    if (it.pC != null && (!int(it.pC) || it.pC <= 0)) return `${t}: 종가 값이 이상합니다.`;
+    if (it.todoC > it.restC) return `${t}: 이번 회차 금액이 남은 몫보다 큽니다.`;
+    if (!(it.todoC > 0)) continue;
+    if (it.buyable !== true || it.pC == null) return `${t}: 살 수 없는 줄이거나 가격이 없는데 금액이 있습니다.`;
+    if (it.priceDate !== doc.price.session) return `${t}: 가격 날짜가 가격 기록과 다릅니다.`;
+    if (it.todoC < Math.round(minOrderOf(it.pC / 100, doc.fee) * 100)) return `${t}: 이번 회차 금액이 최소 주문보다 작습니다.`;
+    if (it.kind === 'stock' && (!APPROVAL_BUYABLE.includes(it.tier) || it.tierDate !== doc.record.session)) return `${t}: 살 단계가 아니거나 판정 날짜가 회차 기록과 다릅니다.`;
+    if (it.kind === 'stock' && !(it.newState && Object.keys(it.newState).length === 2 && it.newState.kind === 'dcf' && it.newState.state === NEW_YES)) return `${t}: 새 기준 통과가 아닌데 금액이 있습니다.`;
+  }
+  const spy = doc.items.find((x) => x.kind === 'spy'), maxStock = Math.max(-1, ...doc.items.filter((x) => x.kind === 'stock').map((x) => x.order));
+  if (spy && spy.order <= maxStock) return 'SPY 순서가 개별 종목보다 앞입니다.';
+  if (new Set(doc.excluded).size !== doc.excluded.length || !doc.excluded.every((t) => seen.has(t))) return '뺀 종목 목록이 이상합니다.';
+  return null;
+}
+// 승인 칸(trades.approval)이 지금 화면에서 어떤 상태인가. 이 회차(달·회차·회차 날짜)의 승인이 아니면 'none'.
+// 'wait' = 승인함(집에서 실행 대기), 'sent' = 이 회차의 주문 기록(autoLog)이 있음, 'expired' = 승인한 뉴욕 날짜가 지났거나 그날 장이 끝남(정규장 6시간 30분 — 일찍 닫는 날은 프로그램이 막는다).
+// logs = 이 회차의 주문 기록 {종목: 기록}(시험 주문 제외). live = 승인이 아직 유효한가
+export const MARKET_MS = 6.5 * 3600e3;
+export function approvalView(ap, { month, round, roundDate, now, autoLog }) {
+  const logs = Object.fromEntries(Object.values(autoLog || {}).filter((v) => v && v.kind !== 'test' && v.month === month && v.round === round && typeof v.ticker === 'string').map((v) => [v.ticker, v]));
+  const mine = !!ap && ap.kind === 'kiwoom-approval' && ap.month === month && ap.round === round && ap.roundDate === roundDate && Array.isArray(ap.items) && Array.isArray(ap.excluded);
+  if (!mine) return { state: 'none', live: false, logs };
+  const live = ap.etDate === etDate(now) && now < openUtcMs(ap.etDate) + MARKET_MS;
+  return { state: Object.keys(logs).length ? 'sent' : live ? 'wait' : 'expired', live, logs };
+}
+// 주문 기록 상태의 화면 문구(kiwoom-trader sendflow.LABEL과 같은 뜻)
+export const AUTO_LABEL = { SENDING: '보내는 중', UNKNOWN: '결과 모름', ACCEPTED: '주문 나감', OPEN: '주문 나감 · 체결 기다림', PARTIAL: '일부 체결', CANCEL_REQUESTED: '취소 요청함', UNRESOLVED: '취소 확인 안 됨',
+  CLOSED: '끝남(확정 대기)', REJECTED: '거절됨', NOT_SENT: '안 나감', DONE: '체결 없이 끝남', RECORDED: '체결' };
+// 승인할 수 없는 까닭(없으면 null): 승인은 승인한 뉴욕 날짜의 정규장 안에서만 쓰이고, 프로그램은 가격 기록이 직전 거래일 것일 때만 보낸다
+export function approvalBlock({ now, sessions, priceDay }) {
+  const today = etDate(now), prev = [...sessions].reverse().find((d) => d < today) || null;
+  if (!sessions.includes(today)) return '오늘은 미국 장이 열리지 않는 날입니다. 승인은 승인한 날의 장 마감까지만 유효합니다.';
+  if (now >= openUtcMs(today) + MARKET_MS) return '오늘 미국 장이 끝났습니다. 다음 거래일에 승인하세요.';
+  if (!priceDay || !prev || priceDay < prev) return '직전 거래일의 종가 자료가 아직 올라오지 않았습니다. 자료가 올라온 뒤 새로 고치면 버튼이 켜집니다.';
+  if (priceDay > prev) return '가격 자료가 이미 오늘 것으로 넘어갔습니다. 다음 거래일에 승인하세요.';
+  return null;
+}
 export function buyPlan({ cands, picked, budget, spent = 0, bought = {}, boughtNow = {}, tiers = {}, caps = {}, rounds = 4, roundsLeft = rounds, weights = tierWeights('9999-12'), minOrder = 0, groupOf = null, order = null, earmark = null, minOf = null, unitOf = null }) {
   const sel = cands.filter((t) => picked.includes(t));
   const cents = toC(budget), left = Math.max(0, cents - toC(spent)), passed = Math.max(0, rounds - roundsLeft);
@@ -1274,6 +1346,7 @@ export function nextAction(mv) {
 
 // 나누는 방법: 원칙으로 정하기 전이라 이 탭에서만 기억한다(sessionStorage). 저장소가 막혀도 메모리 값으로 동작한다(dr r1)
 let buyMethod;
+let apUi = { key: '', excl: new Set(), edit: false, busy: false, changed: null };   // 승인 칸의 화면 상태(회차가 바뀌면 새로 만든다): 이번 주 뺀 종목, 고치는 중, 저장 중
 let pickSaving = false;   // 체크 저장 중이면 다시 그린 목록·방법 버튼도 잠근다(dr r2)
 // 종목 이름 → 그 종목 카드(사용자 결정 2026-11-03). 카드가 있는 종목만 링크, 새 탭으로 열어 이 화면(로그인)은 그대로 둔다
 let CARDS = {};
@@ -1992,6 +2065,8 @@ export function buyBox(args) {
   }
   pickHost.appendChild(list);
   let shownA = null;   // 세 묶음에 나온 종목
+  let buyA = [];   // 이번 회차에 살 종목(승인 문서의 금액 있는 줄)
+  const apSlots = new Map();   // 승인 칸이 줄마다 '빼기'·주문 상태를 그릴 자리 {종목: {slot, row}}
   if (modeA) {
     const E = method, live = bp && bp.by[E] && budget > 0 ? picked.filter((t) => canBuy(t)) : [];
     const sk = bp?.skip[E] || {}, sc = bp?.sched[E] || {}, td = bp?.todo[E] || {};
@@ -2009,7 +2084,7 @@ export function buyBox(args) {
     const done = live.filter((t) => nowBought[t] > 0), buy = live.filter((t) => !(nowBought[t] > 0) && td[t] > 0 && !sk[t]);
     const later = (t) => (sc[t] || []).findIndex((x, i) => i > 0 && x > 0);   // 1주 값이 모이는 뒤 회차(없으면 −1)
     const saving = live.filter((t) => sk[t] && minPx(t) != null && later(t) > 0), miss = live.filter((t) => sk[t] && minPx(t) != null && !(later(t) > 0));   // 가격 없는 종목은 아래 '해당 없음'으로
-    shownA = new Set([...done, ...buy, ...saving, ...miss]);
+    shownA = new Set([...done, ...buy, ...saving, ...miss]); buyA = buy;
     const listShown = !(month >= CASH_FROM);   // 회차 띠가 살 종목을 보여 주는 달(fillCells의 listOn과 같은 조건)
     // 1) 이번 회차에 살 종목
     // 2026-12-04 시안: 이번 회차에 이미 산 종목과 뒤 회차에 살 종목은 회차 띠가 보여 준다 — 이 묶음은 지금 살 것이 있거나 안내할 말이 있을 때만
@@ -2029,6 +2104,7 @@ export function buyBox(args) {
           const go = el('button', 'pf-btn pf-btn-quiet', '기록'); go.type = 'button'; go.title = '직접 산 경우 매수 기록 창을 엽니다(주문 프로그램으로 사면 체결이 자동으로 기록됩니다)';
           go.addEventListener('click', () => dlg.open(t, { qty: n, price: c })); act.appendChild(go);
         }
+        if (newRule) { const sl = el('span', 'pf-apslot'); act.appendChild(sl); apSlots.set(t, { slot: sl, row }); }
       }
       row.appendChild(act); s1.appendChild(row);
     }
@@ -2083,6 +2159,7 @@ export function buyBox(args) {
     row.appendChild(el('span', 'pf-note', sp.bought > 0 ? `이번 회차에 ${usd(sp.bought)} 삼` : sp.n > 0 ? `이번 회차에 ${sp.n}주 살 차례 · 약 ${usd0(sp.n * sp.unit)}`
       : !(sp.unit > 0) ? 'SPY 가격이 없어 살 차례를 정하지 못했습니다 — 가격이 들어오면 다시 계산'
       : li > 0 ? `${nextIdx + li}회차${left4[li] ? `(${md(left4[li].date)})` : ''}에 1주 값이 모입니다` : '이번 달에는 1주 값이 모이지 않습니다 — 모인 돈은 다음 달 SPY 적립으로 넘어갑니다'));
+    if (sp.n > 0 && !(sp.bought > 0)) { const sl = el('span', 'pf-apslot'); top.appendChild(sl); apSlots.set(SPY_TICKER, { slot: sl, row }); }
     x.appendChild(row); gA.appendChild(x);
   }
   box.appendChild(pickMsg);
@@ -2134,6 +2211,130 @@ export function buyBox(args) {
         eb.disabled = false;
       });
       exRow.appendChild(eb); box.appendChild(exRow); exMsg.classList.add('pf-exmsg'); box.appendChild(exMsg);
+    }
+
+    // 이번 주 주문 승인(kiwoom-trader DESIGN '승인 문서', 2026-12-13): 새 기준 회차의 주문을 trades.approval 한 칸에 적는다. 집의 주문 프로그램이 읽어 검사한 뒤 보낸다.
+    // 금액은 이 화면이 보여 주는 값 그대로 적는다(프로그램은 다시 계산하지 않는다). 종목을 빼면 그 종목만 이번 주에 보내지 않는다(금액은 그대로 적는다)
+    if (newRule && modeA && method === 'equal' && bp && bp.spy && bp.todo.equal && budget > 0) {   // 화면의 살 종목(bp.todo[method])과 문서의 금액(bp.todo.equal)이 같은 값일 때만(dr r2)
+      const rid = `${month}:${nextIdx}:${mv.next.date}`;
+      if (apUi.key !== rid) apUi = { key: rid, excl: new Set(model.approval?.month === month && model.approval?.round === nextIdx && model.approval?.roundDate === mv.next.date ? model.approval.excluded || [] : []), edit: false, busy: false, changed: null };   // changed = 자료가 바뀐 것으로 확인된 승인의 지문(그 승인에만 해당)
+      const priceRec = [...recsAll].reverse().find((r) => r.pipelineFull) || null;   // 종가를 읽는 기록(renderHome의 lastFull과 같은 식 — close(t)와 args.recDay가 여기서 나온다)
+      const items = approvalItems({ picked, buy: buyA, bp, close, minPx, canBuy, tierOf: (t) => rr?.cards?.[t]?.tier, stateOf: nsOf, tierDate: rr?.session, priceDate: priceRec?.session });
+      const logs0 = approvalView(null, { month, round: nextIdx, roundDate: mv.next.date, now: Date.now(), autoLog: model.autoLog }).logs;
+      // 이 회차에 주문 기록(상태와 상관없이)이 있는 종목은 프로그램이 다시 보내지 않는다(DESIGN E-2 6) — 승인할 건수·금액에서 뺀다(문서의 금액은 그대로 적는다)
+      const can = items.filter((x) => x.todoC > 0 && !logs0[x.ticker]);
+      // 버튼·상태 줄의 '약 $' = 어제 종가로 살 수 있는 주식 수 × 1주 예상 비용(위 '이번 주 살 것' 칸과 같은 셈). 실제 주문은 프로그램이 보내는 순간 가격으로 다시 센다
+      const estC = (x) => { const u = Math.round((minOrderOf((x.pC || 0) / 100, KIWOOM_FEE, 0) || 0) * 100); return u > 0 ? Math.floor(x.todoC / u) * u : 0; };
+      for (const t of [...apUi.excl]) if (!can.some((x) => x.ticker === t)) apUi.excl.delete(t);   // 살 줄이 아닌 종목은 뺄 것도 없다
+      const srcOf = () => ({ deposits: model.allDeposits, ledger: model.ledger, entries: model.trades, picks: model.picks?.[month] || [], unpicks: model.unpicks?.[month] || [], earmark: em.stored || em.patch || {} });
+      const docAt = (now, excluded) => approvalDoc({ now, month, round: nextIdx, rounds, roundDate: mv.next.date, fee: KIWOOM_FEE, engineVersion: ENGINE_VERSION, items, excluded, record: rr, price: priceRec, revised: rDay, source: srcOf() });
+      const base0 = () => { try { const s = srcOf(); return canon([s.deposits, s.ledger, s.entries]); } catch (_) { return null; } }, src0 = base0();   // 금액을 계산한 때(그릴 때)의 입금·장부·매매 기록. 적립은 승인 때 확정하므로 뺀다(dr r3)
+      const apBox = el('div', 'pf-approve'), apMsg = msgLine(); apMsg.classList.add('pf-exmsg');
+      const od = orderDay(mv.next.date);
+      const paint = () => {
+        const now = Date.now(), ap = model.approval || null, changed = !!ap && apUi.changed === ap.inputDigest + ap.createdAt, vw = approvalView(ap, { month, round: nextIdx, roundDate: mv.next.date, now, autoLog: model.autoLog });
+        const open = vw.state === 'none' || vw.state === 'expired' || apUi.edit || (changed && vw.state === 'wait');   // 종목을 빼고 승인할 수 있는 상태
+        const live = can.filter((x) => !apUi.excl.has(x.ticker)), sumC = live.reduce((a, x) => a + estC(x), 0);
+        // 줄마다: 승인 전에는 빼기·되돌리기, 승인 뒤에는 승인함·주문 상태
+        for (const [t, { slot, row }] of apSlots) {
+          slot.textContent = ''; const out = open ? apUi.excl.has(t) : (ap?.excluded || []).includes(t), lg = vw.logs[t];
+          row.classList.toggle('pf-apout', out && !lg);
+          if (lg) slot.appendChild(el('span', 'pf-chip ' + (lg.state === 'RECORDED' ? 'pf-t-low' : 'pf-t-none'), (AUTO_LABEL[lg.state] || '상태 모름') + (lg.state === 'RECORDED' && lg.filledQty ? ` ${lg.filledQty}주` : '')));
+          else if (open) {
+            if (out) slot.appendChild(el('span', 'pf-chip pf-t-none', '이번 주 뺌'));
+            const b = el('button', 'pf-btn pf-btn-quiet', out ? '되돌리기' : '빼기'); b.type = 'button'; b.disabled = apUi.busy; b.title = out ? '이번 주 주문에 다시 넣습니다' : '이번 주만 주문에서 뺍니다(금액은 그대로 남습니다)';
+            b.addEventListener('click', () => { if (out) apUi.excl.delete(t); else apUi.excl.add(t); paint(); }); slot.appendChild(b);
+          } else slot.appendChild(el('span', 'pf-chip ' + (out ? 'pf-t-none' : 'pf-t-low'), out ? '이번 주 뺌' : vw.live ? '승인함' : '승인 끝남'));
+        }
+        apBox.textContent = '';
+        const leftN = ap && vw.state !== 'none' ? ap.items.filter((x) => x.todoC > 0 && !ap.excluded.includes(x.ticker) && !vw.logs[x.ticker]).length : 0;   // 지금 승인으로 아직 나갈 수 있는 종목
+        const stateBox = (cls, title, text) => { const s = el('div', 'pf-apstate ' + cls); s.appendChild(el('strong', null, title)); if (text) s.appendChild(el('span', 'pf-note', text)); apBox.appendChild(s); };
+        const note = (text) => apBox.appendChild(el('p', 'pf-note', text));
+        const apN = ap && vw.state !== 'none' ? ap.items.filter((x) => x.todoC > 0 && !ap.excluded.includes(x.ticker)) : [];
+        const apSum = `${md(ap?.etDate || '')} ${ap ? new Date(ap.createdAt).toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit' }) + '(뉴욕)' : ''} 승인 · ${apN.length}건 · 약 ${usd0(apN.reduce((a, x) => a + estC(x), 0) / 100)}`;
+        if (vw.state === 'sent') {
+          const vs = Object.values(vw.logs), nRec = vs.filter((v) => v.state === 'RECORDED').length, nOpen = vs.filter((v) => !AUTO_DONE.includes(v.state)).length;
+          stateBox('', '주문 나감', `체결 ${nRec} · 끝나지 않음 ${nOpen} · 체결 없이 끝남 ${vs.length - nRec - nOpen}`);
+        } else if (vw.state === 'wait' && !changed) stateBox('pf-apok', '승인함 · 집에서 실행 대기', apSum);
+        else if (vw.state === 'wait') stateBox('pf-apwarn', '승인 뒤 자료가 바뀌었습니다', '지금 승인으로는 주문이 나가지 않습니다 — 다시 승인하세요');
+        else if (vw.state === 'expired') stateBox('pf-apwarn', '승인이 끝났습니다', apSum + ' · 주문 나간 것 없음');
+        const why = pickSaving ? '체크를 저장하는 중입니다.' : em.open.length ? '지난달 주문 정리 먼저' : (model.revisedMissing || []).length ? '새 기준 파일 일부를 받지 못했습니다. 새로 고친 뒤 승인하세요.'
+          : !rr || !rDay || !priceRec ? '이번 회차의 기록이 아직 없습니다(주문일 장이 열리기 전에 만들어진 기록만 씁니다).'
+          : args.recDay !== priceRec.session ? '화면의 가격 기록이 서로 다릅니다. 새로 고친 뒤 승인하세요.'
+          : rDay.session !== rr.session || !rr.generatedAt || !rDay.generatedAt || !priceRec.generatedAt ? '기록 파일의 날짜·만든 시각을 읽지 못했습니다. 새로 고친 뒤 승인하세요.' : approvalBlock({ now, sessions: cal().sessions, priceDay: priceRec.session });
+        if (open) {
+          const again = vw.state !== 'none', label = why ? '지금은 승인할 수 없습니다' : !live.length ? (can.length ? '승인할 종목이 없습니다(모두 뺌)' : '이번 회차에 낼 주문이 없습니다') : `${live.length}건 ${again ? '다시 승인' : '주문 승인'} · 약 ${usd0(sumC / 100)}`;
+          const ok = el('button', 'pf-btn pf-apbig', label); ok.type = 'button'; ok.disabled = !!why || !live.length || apUi.busy;
+          ok.addEventListener('click', async () => {
+            apUi.busy = true; paint(); apMsg.textContent = '승인을 적는 중…';
+            let saved = null;
+            try {
+              if (!handlers.approve || !handlers.earmark) throw new Error('이 화면에서는 승인을 적을 수 없습니다.');
+              if (pickSaving) throw new Error('체크를 저장하는 중입니다. 잠시 뒤 다시 누르세요.');
+              const t0 = model.now ?? Date.now();
+              if (etDate(Date.now()) !== etDate(t0)) throw new Error('화면을 불러온 뒤 날짜가 바뀌었습니다. 새로 고친 뒤 승인하세요.');
+              // 금액이 실리는 줄은 모두 화면에 '빼기' 자리가 있는 줄이어야 한다(보이지 않는 줄에 금액이 실리지 않게, dr r1)
+              const hid = items.filter((x) => x.todoC > 0 && !apSlots.has(x.ticker)).map((x) => x.ticker);
+              if (hid.length) throw new Error(`화면에 보이지 않는 종목에 금액이 있습니다(${hid.join(' · ')}). 새로 고친 뒤 확인하세요.`);
+              const picks0 = canon([model.picks?.[month] || [], model.unpicks?.[month] || []]);
+              if (!em.stored) {
+                // 적립을 먼저 적는다(주문 내보내기와 같은 순서, dr r15): 서버가 정한 값이 이 화면의 계산과 다르면 승인하지 않는다
+                const got = await handlers.earmark(month, em.patch);
+                if (!got) throw new Error('지난달 자동 주문이 끝나지 않아 적립을 정하지 못했습니다. 새로 고친 뒤 확인하세요.');
+                if (canon(em.amts(got)) !== canon(em.amts(em.patch))) throw new Error('적립이 다른 값으로 이미 확정돼 있습니다. 새로 고친 뒤 다시 승인하세요.');
+                em.stored = got;
+                if (pickSaving || canon([model.picks?.[month] || [], model.unpicks?.[month] || []]) !== picks0) throw new Error('체크가 바뀌었습니다. 화면을 확인하고 다시 승인하세요.');
+              }
+              const late = approvalBlock({ now: Date.now(), sessions: cal().sessions, priceDay: priceRec?.session });   // 화면을 그린 뒤 장이 끝났을 수 있다
+              if (late) throw new Error(late);
+              const doc = await docAt(Date.now(), [...apUi.excl]);
+              if (src0 == null || base0() !== src0) throw new Error('승인하는 사이 입금·매매 기록이 바뀌었습니다. 새로 고친 뒤 다시 승인하세요.');   // 금액은 그리던 때의 기록으로 계산한 것이다(dr r2)
+              if (pickSaving || canon([model.picks?.[month] || [], model.unpicks?.[month] || []]) !== picks0) throw new Error('체크가 바뀌었습니다. 화면을 확인하고 다시 승인하세요.');   // 이 화면의 금액은 그리던 때의 체크로 계산한 것이다
+              const bad = approvalCheck(doc);
+              if (bad) throw new Error(`승인 문서를 만들지 못했습니다 — ${bad} 새로 고친 뒤에도 같으면 주문 프로그램이 받지 않는 값입니다.`);
+              await handlers.approve(doc);
+              model.approval = doc; saved = { approval: doc };   // 이 화면이 받은 model은 복사본이다 — 다시 불러오기 전까지 이 칸이 볼 값
+              apUi.edit = false; apMsg.textContent = '';
+            } catch (e) { apMsg.textContent = e.message || '승인하지 못했습니다.'; }
+            apUi.busy = false; paint(); if (apUi.repaint) apUi.repaint(saved, apMsg.textContent); else check();
+          });
+          apBox.appendChild(ok);
+          if (why) note(why);
+          else if (live.length) note(`한도는 종목마다 모인 돈(합 ${usd0(live.reduce((a, x) => a + x.todoC, 0) / 100)})입니다. 주문 프로그램이 보내는 순간 가격으로 주식 수를 다시 세므로, 가격이 내리면 이 한도 안에서 더 살 수 있습니다. ` + '승인은 오늘 미국 장 마감까지 유효합니다. 집 컴퓨터의 주문 프로그램을 실행하면 가격과 잔고를 다시 확인한 뒤 주문합니다.' + (again && vw.live && !changed ? ' 다시 승인하면 앞 승인을 덮어씁니다.' : ''));
+          if (!why && od && etDate(now) !== od) note(`⚠ 오늘은 이 회차의 주문일(${md(od)})이 아닙니다.`);
+          if (apUi.excl.size) note('뺀 종목은 이번 주만 건너뜁니다.');
+        }
+        if (vw.state !== 'none' && !(vw.state === 'expired')) {
+          const two = el('div', 'pf-aptwo');
+          if (!open && vw.state === 'wait') note('오늘 미국 장 마감까지 유효합니다. 종목을 바꾸려면 고친 뒤 다시 승인하세요(앞 승인을 덮어씁니다).');
+          if (vw.state === 'sent') note(changed ? '승인 뒤 자료가 바뀌었습니다(체결 기록 등). 남은 종목은 다시 승인해야 주문이 나갑니다.' : !vw.live ? '승인이 끝났습니다. 남은 종목은 다시 승인해야 주문이 나갑니다.' : leftN ? `주문 기록이 생긴 종목은 이 회차에 다시 보내지 않습니다. 승인한 종목 가운데 기록이 없는 ${leftN}종목은 주문 프로그램을 다시 실행하면 보냅니다(체결이 기록된 뒤에는 다시 승인해야 합니다).` : '주문 기록이 생긴 종목은 이 회차에 다시 보내지 않습니다.');
+          if (vw.state === 'sent' && Object.values(vw.logs).some((v) => !AUTO_DONE.includes(v.state))) note('끝나지 않은 주문이 있습니다. 주문 프로그램의 sync를 먼저 돌려야 다음 주문을 보낼 수 있습니다.');
+          if (!open && (vw.state !== 'sent' || can.length)) { const eb = el('button', 'pf-btn pf-btn-quiet', vw.state === 'sent' ? '남은 종목 다시 승인' : '고치기'); eb.type = 'button'; eb.disabled = apUi.busy; eb.addEventListener('click', () => { apUi.edit = true; paint(); }); two.appendChild(eb); }
+          else if (apUi.edit) { const bk = el('button', 'pf-btn pf-btn-quiet', '고치기 그만'); bk.type = 'button'; bk.disabled = apUi.busy; bk.addEventListener('click', () => { apUi.edit = false; apUi.excl = new Set((ap?.excluded || []).filter((t) => can.some((x) => x.ticker === t))); paint(); }); two.appendChild(bk); }
+          if (vw.live) {
+            const cb = el('button', 'pf-btn pf-btn-quiet', '승인 취소'); cb.type = 'button'; cb.disabled = apUi.busy; cb.title = '승인을 지웁니다. 이미 나간 주문은 취소되지 않습니다';
+            cb.addEventListener('click', async () => {
+              apUi.busy = true; paint(); apMsg.textContent = '승인을 지우는 중…';
+              let saved = null;
+              try { if (!handlers.cancelApproval) throw new Error('이 화면에서는 승인을 지울 수 없습니다.'); await handlers.cancelApproval(ap); model.approval = null; saved = { approval: null }; apUi.edit = false; apMsg.textContent = vw.state === 'sent' ? '승인을 지웠습니다. 이미 나간 주문은 그대로입니다.' : '승인을 지웠습니다.'; }
+              catch (e) { apMsg.textContent = e.message || '승인을 지우지 못했습니다.'; }
+              apUi.busy = false; paint(); if (apUi.repaint) apUi.repaint(saved, apMsg.textContent);
+            });
+            two.appendChild(cb);
+          }
+          if (two.childNodes.length) apBox.appendChild(two);
+        }
+      };
+      // 승인 뒤 계산의 기초 자료가 바뀌었는지: 승인 시각·뺀 종목은 그대로 두고 지금 화면의 값으로 지문을 다시 만들어 본다(프로그램도 같은 지문을 다시 만든다)
+      const check = async () => {
+        const ap = model.approval || null, vw = approvalView(ap, { month, round: nextIdx, roundDate: mv.next.date, now: Date.now(), autoLog: model.autoLog });
+        if (!(vw.state === 'wait' || (vw.state === 'sent' && vw.live)) || !rr || !rDay || !priceRec) return;
+        try { const d = await docAt(Date.parse(ap.createdAt), ap.excluded); if (model.approval === ap && d.inputDigest !== ap.inputDigest) { apUi.changed = ap.inputDigest + ap.createdAt; paint(); } } catch (_) { /* 지문을 만들지 못하면 그대로 둔다 — 프로그램이 다시 본다 */ }
+      };
+      // 저장이 끝난 옛 화면이 지금 화면을 다시 그리게(저장 중 체크를 바꿔 화면이 새로 그려진 경우, dr r1). 저장에 성공했으면 새 승인 값도 지금 화면의 model 복사본에 넣는다(dr r2)
+      apUi.repaint = (set, msg) => { if (set) model.approval = set.approval; if (msg != null) apMsg.textContent = msg; paint(); check(); };   // 결과 글도 지금 화면에 옮긴다(dr r3)
+      paint(); check();
+      box.appendChild(apBox); box.appendChild(apMsg);
     }
   }
   // 무엇을 언제 사나(2026-12-04): 회차별 살 종목(예정)과 회차별로 실제 산 종목

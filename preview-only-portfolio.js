@@ -13,7 +13,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteField, serverTimestamp, runTransaction }
   from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { toEngineInput } from './preview-only-portfolio-strategy.js?v=27';
-import { renderTabs, etDate, autoOpen, prevMonth } from './preview-only-portfolio-home.js?v=104';
+import { renderTabs, etDate, autoOpen, prevMonth } from './preview-only-portfolio-home.js?v=105';
 import { parseCSV, importTable } from './preview-only-portfolio-import.js?v=1';
 import { replay, ENGINE_VERSION } from './preview-only-portfolio-engine.js?v=14';
 import { attachActual } from './preview-only-portfolio-actual.js?v=18';
@@ -310,7 +310,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
     let records = [], recordsError = false;
     try { records = await loadLedger(); } catch (_) { recordsError = true; }
     const capsP = loadCaps();
-    let n = 1, cur = null, closedCount = 0, trades = {}, tradesExist = false, picks = {}, unpicks = {}, promoted = {}, demoted = {}, ledger = {}, earmark = {}, autoLog = {};   // ledger: 한국 계좌 장부(2026-10-28)
+    let n = 1, cur = null, closedCount = 0, trades = {}, tradesExist = false, picks = {}, unpicks = {}, promoted = {}, demoted = {}, ledger = {}, earmark = {}, autoLog = {}, approval = null;   // ledger: 한국 계좌 장부(2026-10-28)
     const allDeposits = {}, pastBundles = [];   // pastBundles: 끝낸 묶음(시작 뒤 수익률을 10/01부터 잇는 데 씀, 10-25)
     try {
       for (; n < 100; n++) {
@@ -334,6 +334,7 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
         promoted = td.promoted || {};
         earmark = td.earmark || {};   // 종목별 적립(2026-11-29, 달 → 티커 → {amt, from, computedAt, engineVersion})
         autoLog = td.autoLog || {};   // 키움 주문 프로그램의 주문 기록(읽기만 — 쓰는 쪽은 프로그램)
+        approval = td.approval || null;   // 이번 주 주문 승인(2026-12-13, 마지막 승인만 — 쓰는 쪽은 이 화면, 읽는 쪽은 주문 프로그램)
         demoted = td.demoted || {};   // 구매 후보에서 ↓로 그달 내린 점검일 후보(2026-11-09)
         trades = Object.fromEntries(Object.entries(e).map(([k, v]) => [k, { ...v, recordedAt: iso(v.recordedAt) }]));
         ledger = Object.fromEntries(Object.entries(td.ledger || {}).map(([k, v]) => [k, { ...v, recordedAt: iso(v.recordedAt) }]));
@@ -442,9 +443,30 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authD
         (field === 'promoted' ? promoted : demoted)[month] = list;
         if (g === gen && auth.currentUser === user) draw();
       },
+      // 이번 주 주문 승인(kiwoom-trader DESIGN '승인 문서'): approval 칸 하나를 통째로 바꾼다(merge로 섞지 않는다 — 앞 승인의 칸이 남으면 안 된다). 다시 그리지 않는다(승인 칸이 스스로 그린다)
+      approve: async (d) => {
+        try { await setDoc(tref(user), { approval: d }, { mergeFields: ['approval'] }); } catch (e) { throw new Error(why(e)); }
+        tradesExist = true;
+        model.approval = d;
+      },
+      // 화면이 보던 그 승인만 지운다(다른 탭·기기에서 다시 승인했으면 지우지 않는다, dr r1)
+      cancelApproval: async (seen) => {
+        let gone = false;
+        try {
+          gone = await runTransaction(db, async (tx) => {
+            const d = await tx.get(tref(user)), cur = d.exists() ? d.data().approval : null;
+            if (!cur) return true;
+            if (!seen || cur.inputDigest !== seen.inputDigest || cur.createdAt !== seen.createdAt) return false;
+            tx.set(tref(user), { approval: deleteField() }, { mergeFields: ['approval'] });
+            return true;
+          });
+        } catch (e) { throw new Error(why(e)); }
+        if (!gone) throw new Error('다른 화면에서 승인이 바뀌었습니다. 새로 고친 뒤 확인하세요.');
+        model.approval = null;
+      },
       goto: (tab) => selectTab(tab),
     };
-    const model = { main, trades, result, bundle, byId, records, now: Date.now(), allDeposits, pastBundles, picks, unpicks, promoted, demoted, earmark, autoLog, caps: await capsP, ledger, fxHistory: await loadFx(), revised: await loadRevised(), revisedMissing };
+    const model = { main, trades, result, bundle, byId, records, now: Date.now(), allDeposits, pastBundles, picks, unpicks, promoted, demoted, earmark, autoLog, approval, caps: await capsP, ledger, fxHistory: await loadFx(), revised: await loadRevised(), revisedMissing };
     // 다시 불러오지 않고 다시 그리기(picks처럼 계산과 무관한 값만 바뀐 때)
     function draw() {
       renderTabs({ home: $('pf-home'), accounts: $('pf-accounts'), manage: $('pf-manage') }, model,

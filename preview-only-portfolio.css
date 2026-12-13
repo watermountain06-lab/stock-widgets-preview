@@ -710,3 +710,15 @@ details.pf-kapick .pf-buysechead{margin-bottom:0;align-items:center;padding-bott
 :root[data-theme="dark"] .pf-split-plan,:root[data-theme="dark"] .pf-striplist .pf-strip-plan .pf-stripbar{background:#8f7df0}
 :root[data-theme="dark"] .pf-striplist .pf-strip-none .pf-stripbar{background:none}
 :root[data-theme="dark"] .pf-striplist .pf-strip-none strong,:root[data-theme="dark"] .pf-striplist .pf-strip-none .pf-stripamt,:root[data-theme="dark"] .pf-striplist .pf-strip-missed strong{color:var(--text3,#a5a9bd)}
+/* 이번 주 주문 승인(2026-12-13) */
+.pf-approve{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pf-approve .pf-note{margin:0}
+.pf-apbig{justify-self:stretch;width:100%;min-height:46px;font-size:15px;font-weight:700}
+.pf-apbig:disabled,.pf-apslot .pf-btn:disabled,.pf-aptwo .pf-btn:disabled{opacity:.45;cursor:not-allowed}
+.pf-apstate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 14px;border:1px solid var(--line);border-radius:12px}
+.pf-apstate strong{font-size:15px}
+.pf-apstate.pf-apok{border-color:#1f9d6b}
+.pf-apstate.pf-apwarn{border-color:#b7892b}
+.pf-aptwo{display:flex;gap:8px}.pf-aptwo .pf-btn{flex:1;min-height:40px;justify-self:stretch}
+.pf-apslot{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
+.pf-apout .pf-buyname strong,.pf-apout .pf-buyamt,.pf-apout .pf-kapair{opacity:.45;text-decoration:line-through}

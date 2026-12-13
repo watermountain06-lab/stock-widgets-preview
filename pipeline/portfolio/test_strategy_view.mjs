@@ -1458,3 +1458,73 @@ test('approvalDoc: 승인 문서의 지문은 계산 입력과 종목별 금액�
   assert.equal(new Set(got).size, got.length);
   assert.deepEqual((await H.approvalDoc({ ...base, excluded: ['SPY', 'MU'] })).excluded, ['MU', 'SPY']);   // 뺀 종목은 정렬해 적는다
 });
+
+test('approvalItems: 승인 문서의 줄은 화면의 살 종목·SPY 줄과 같은 금액이고, 살 차례가 아닌 줄은 0이다', async () => {
+  const H = await import('../../preview-only-portfolio-home.js');
+  const px = { AAA: 100, BBB: 400, CCC: null, SPY: 300 }, close = (t) => px[t] ?? null;
+  const minOf = Object.fromEntries(['AAA', 'BBB', 'CCC'].map((t) => [t, H.minOrderOf(close(t), H.KIWOOM_FEE) ?? 1e12])), unitOf = Object.fromEntries(['AAA', 'BBB', 'CCC'].map((t) => [t, H.minOrderOf(close(t), H.KIWOOM_FEE, 0) ?? 0]));
+  const bp = H.poolPlan({ picked: ['AAA', 'BBB', 'CCC'], budget: 4000, rounds: NR, cur: 0, pass: [['AAA', 'BBB', 'CCC']], unitOf, minOf, spyUnit: H.minOrderOf(300, H.KIWOOM_FEE, 0), spyMin: H.minOrderOf(300, H.KIWOOM_FEE) });
+  const buy = ['AAA', 'BBB', 'CCC'].filter((t) => bp.todo.equal[t] > 0 && !bp.skip.equal[t]);
+  assert.deepEqual(buy, ['AAA']);   // BBB는 1주 값이 안 모였고 CCC는 가격이 없다
+  const st = { AAA: { kind: 'dcf', state: '해당', ratio: 0.9 }, BBB: { kind: 'dcf', state: '해당' } };
+  const args = { picked: ['AAA', 'BBB', 'CCC'], buy, bp, close, minPx: (t) => (minOf[t] < 1e12 ? minOf[t] : null), canBuy: (t) => t !== 'CCC', tierOf: (t) => ({ AAA: '저평가', BBB: '적정' })[t], stateOf: (t) => st[t] || null, tierDate: '2026-12-17', priceDate: '2026-12-17' };
+  const items = H.approvalItems(args);
+  assert.deepEqual(items.map((x) => [x.ticker, x.kind, x.order]), [['AAA', 'stock', 1], ['BBB', 'stock', 2], ['CCC', 'stock', 3], ['SPY', 'spy', 4]]);
+  const [a, b, c, s] = items;
+  assert.equal(a.todoC, Math.round(bp.todo.equal.AAA * 100)); assert.ok(a.todoC >= a.minC && a.todoC <= a.restC && a.roundC === a.todoC);
+  assert.deepEqual(a.newState, { kind: 'dcf', state: '해당' });   // 비율 같은 다른 칸은 싣지 않는다
+  assert.equal(b.todoC, 0); assert.ok(b.roundC > 0 && b.restC >= b.roundC && b.buyable === true);
+  assert.deepEqual([c.todoC, c.pC, c.minC, c.tier, c.buyable, c.newState], [0, null, null, null, false, { kind: null, state: null }]);
+  assert.equal(s.todoC, Math.round(bp.spy.todo * 100)); assert.ok(s.todoC >= s.minC && s.todoC <= s.restC);
+  assert.deepEqual([s.tier, s.tierDate, 'newState' in s, s.buyable, s.pC], [null, null, false, true, 30000]);
+  for (const x of items) for (const v of Object.values(x)) assert.notEqual(v, undefined);
+  // 이번 회차에 이미 산 종목(화면의 buy에 없음)은 금액을 싣지 않는다. SPY 가격이 없으면 SPY 줄도 0이다
+  assert.equal(H.approvalItems({ ...args, buy: [] })[0].todoC, 0);
+  const noSpy = H.approvalItems({ ...args, close: (t) => (t === 'SPY' ? null : close(t)) })[3];
+  assert.deepEqual([noSpy.todoC, noSpy.pC, noSpy.minC, noSpy.buyable], [0, null, null, false]);
+  assert.deepEqual(H.approvalItems({ ...args, picked: ['SPY', 'AAA'] }).map((x) => x.ticker), ['AAA', 'SPY']);   // SPY는 한 줄만
+  for (const bad of [0, -5, NaN, Infinity, 0.004, '100']) { const z = H.approvalItems({ ...args, close: (t) => (t === 'BBB' || t === 'SPY' ? bad : close(t)) }); assert.deepEqual([z[1].pC, z[1].minC, z[3].pC, z[3].minC, z[3].buyable], [null, null, null, null, false], String(bad)); }   // 0·음수·숫자 아닌 가격은 가격 없음(dr r1)
+});
+
+test('approvalView·approvalBlock: 승인 칸의 상태와 승인할 수 없는 날', async () => {
+  const H = await import('../../preview-only-portfolio-home.js');
+  const at = (h, m = 0, d = 18) => Date.UTC(2026, 11, d, h, m);   // 12월은 ET = UTC−5: 개장 14:30Z, 마감 21:00Z
+  const ap = { kind: 'kiwoom-approval', month: '2026-12', round: 3, roundDate: '2026-12-15', etDate: '2026-12-18', createdAt: new Date(at(13)).toISOString(), items: [{ ticker: 'MU', todoC: 1 }], excluded: [] };
+  const q = { month: '2026-12', round: 3, roundDate: '2026-12-15', autoLog: {} };
+  const v = (a, o) => H.approvalView(a, { ...q, ...o }).state;
+  assert.equal(v(null, { now: at(15) }), 'none');
+  assert.equal(v(ap, { now: at(13) }), 'wait'); assert.equal(v(ap, { now: at(20, 59) }), 'wait');
+  assert.equal(v(ap, { now: at(21) }), 'expired');   // 그날 장 마감
+  assert.equal(v(ap, { now: at(15, 0, 19) }), 'expired');   // 다음 날
+  for (const o of [{ round: 4 }, { month: '2027-01' }, { roundDate: '2026-12-22' }]) assert.equal(v(ap, { now: at(15), ...o }), 'none');   // 다른 회차의 승인
+  assert.equal(v({ ...ap, kind: 'x' }, { now: at(15) }), 'none'); assert.equal(v({ ...ap, items: null }, { now: at(15) }), 'none');
+  const log = { k1: { kind: 'order', month: '2026-12', round: 3, ticker: 'MU', state: 'OPEN' }, k2: { kind: 'test', month: '2026-12', round: 3, ticker: 'KO', state: 'DONE' }, k3: { kind: 'order', month: '2026-12', round: 2, ticker: 'HPQ', state: 'RECORDED' } };
+  const sent = H.approvalView(ap, { ...q, now: at(15), autoLog: log });
+  assert.equal(sent.state, 'sent'); assert.deepEqual(Object.keys(sent.logs), ['MU']); assert.equal(sent.live, true);   // 시험 주문·다른 회차 기록은 세지 않는다
+  assert.equal(H.approvalView(ap, { ...q, now: at(15, 0, 19), autoLog: log }).live, false);
+  assert.deepEqual(Object.keys(H.approvalView(null, { ...q, now: at(15), autoLog: log }).logs), ['MU']);   // 승인이 없어도 주문 기록은 보인다
+  const S = ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21'], bl = (now, priceDay) => H.approvalBlock({ now, sessions: S, priceDay });
+  assert.equal(bl(at(13), '2026-12-17'), null); assert.equal(bl(at(20, 59), '2026-12-17'), null);   // 개장 전·장중
+  assert.match(bl(at(21), '2026-12-17'), /장이 끝났습니다/);
+  assert.match(bl(at(15, 0, 19), '2026-12-18'), /열리지 않는 날/);   // 토요일
+  assert.match(bl(at(15), '2026-12-16'), /아직 올라오지/); assert.match(bl(at(15), null), /아직 올라오지/);
+  assert.match(bl(at(15), '2026-12-18'), /이미 오늘 것으로/);
+});
+
+test('approvalCheck: 주문 프로그램이 받지 않을 승인 문서는 적기 전에 막는다(kt/approval.py load와 같은 기준, dr r1)', async () => {
+  const H = await import('../../preview-only-portfolio-home.js');
+  const DAY = '2026-12-17', head = { session: DAY, generatedAt: '2026-12-18T03:55:32Z' };
+  const mu = { ticker: 'MU', kind: 'stock', order: 1, todoC: 70000, roundC: 70000, restC: 70000, pC: 64700, minC: 65187, tier: '저평가', tierDate: DAY, priceDate: DAY, buyable: true, newState: { kind: 'dcf', state: '해당' } };
+  const ko = { ticker: 'KO', kind: 'stock', order: 2, todoC: 0, roundC: 0, restC: 0, pC: null, minC: null, tier: null, tierDate: DAY, priceDate: DAY, buyable: false, newState: { kind: null, state: null } };
+  const spy = { ticker: 'SPY', kind: 'spy', order: 3, todoC: 71250, roundC: 71250, restC: 96250, pC: 70529, minC: 70882, tier: null, tierDate: null, priceDate: DAY, buyable: true };
+  const doc = await H.approvalDoc({ now: Date.UTC(2026, 11, 18, 15), month: '2026-12', round: 3, rounds: 4, roundDate: '2026-12-15', fee: H.KIWOOM_FEE, engineVersion: 'e1', items: [mu, ko, spy], excluded: ['MU'], record: head, price: head, revised: { ...head, cards: {} }, source: {} });
+  assert.equal(H.approvalCheck(doc), null);
+  const it = (i, o) => ({ ...doc, items: doc.items.map((x, k) => (k === i ? { ...x, ...o } : x)) });
+  const bad = [null, { ...doc, items: [] }, { ...doc, round: 5 }, { ...doc, roundDate: '2026-12-08' }, { ...doc, record: { ...head, generatedAt: null } }, { ...doc, revised: { ...head, session: '2026-12-16' } }, { ...doc, price: { session: DAY, generatedAt: '2026-12-18 03:55' } },
+    it(0, { todoC: 70001 }), it(0, { tier: '적정' }), it(0, { tierDate: '2026-12-16' }), it(0, { priceDate: '2026-12-16' }), it(0, { buyable: false }), it(0, { pC: null }), it(0, { newState: { kind: 'dcf', state: '비해당' } }),
+    it(0, { newState: { kind: 'dcf', state: '해당', ratio: 1 } }), it(0, { todoC: 700.5 }), it(1, { pC: 0 }), it(1, { todoC: -0 }), it(1, { ticker: 'MU' }), it(1, { kind: 'spy' }), it(2, { order: 1 }), it(2, { tier: '저평가' }), it(2, { newState: { kind: null, state: null } }),
+    { ...doc, excluded: ['XX'] }, { ...doc, excluded: ['MU', 'MU'] }];
+  bad.forEach((d, i) => assert.equal(typeof H.approvalCheck(d), 'string', `문서 ${i}`));
+  assert.equal(H.approvalCheck(it(0, { todoC: 65187 })), null); assert.equal(typeof H.approvalCheck(it(0, { todoC: 65186 })), 'string');   // 최소 주문과 같으면 받는다(프로그램 min_order_c와 같은 식)
+  assert.deepEqual(H.APPROVAL_BUYABLE, ['초저평가', '저평가', '적정~저평가']);
+});
