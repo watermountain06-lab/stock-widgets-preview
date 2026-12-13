@@ -3,7 +3,13 @@
 // 가운데: 선택 종목 — 카드 밸류에이션 세 줄(자기 이력 대비 · 동종업 대비 · 현금흐름), 예상밴드 백테스트, 종합 해석 한 줄.
 // 아래: 판정 성적표(판정일 종가 → 고른 날 종가 막대), 상세 표·변화 일지는 접어 둔다.
 const stocks=window.StockData.stocks;
-const T=window.TrackingData||{calls:[],journal:[],current:[],watch:[],detail:{},sessions:[],days:[],closes:{},judges:{}};
+// T와 LBL은 보기 전환(window.trackingUse, preview-only-tracking-new.js의 '저평가' 보기)에서 바꾼다(2026-12-13)
+let LBL='저평가 후보';
+// 판정 성적표 탭(2026-12-13 사용자 결정): T.also가 있으면(저평가 보기) 성적표 칸에서 [저평가] [저평가 후보]를 골라 본다.
+// 위쪽 목록·날짜는 T 그대로이고, 성적표·상세 표·변화 일지만 고른 쪽(SX) 자료로 그린다
+let scoreAlt=false,showOut=true;   // showOut: 성적표 막대에 그달 목록에서 나간 종목도 보일지(탭 줄 오른쪽 스위치, 2026-12-13 사용자 결정)
+const SX=()=>scoreAlt&&T.also?T.also.data:T,SL=()=>scoreAlt&&T.also?T.also.label:LBL;
+let T=window.TrackingData||{calls:[],journal:[],current:[],watch:[],detail:{},sessions:[],days:[],closes:{},judges:{}};
 let day=T.days.length-1,index=0,whyOpen=false,detailOpen=false;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=d=>d?Number(d.slice(5,7))+'/'+Number(d.slice(8,10)):'';
@@ -14,10 +20,10 @@ const name=t=>(stocks.find(s=>s.ticker===t)||{}).name||t;
 const rank=t=>{const f=stocks.find(x=>x.ticker===t);return f&&f.rank!=null?Number(f.rank):1e9;};
 const sign=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 // 일지 문구: 저평가 목록 ↔ 관찰 목록(적정) 이동은 build_tracking이 저평가 목록 줄 하나로 합치므로 옮겨 간 곳을 말한다(2026-10-24)
-const moveText=j=>j.list!=='list'?(j.move==='in'?'관찰 목록에 들어옴':'관찰 목록에서 나감')
- :j.move==='out'&&j.to==='적정'?'저평가 후보 목록에서 관찰 목록으로'
- :j.move==='in'&&j.from==='적정'?'관찰 목록에서 저평가 후보 목록으로'
- :j.move==='in'?'저평가 후보 목록에 들어옴':'저평가 후보 목록에서 나감';
+const moveText=(j,LBL=SL())=>j.list!=='list'?(j.move==='in'?'관찰 목록에 들어옴':'관찰 목록에서 나감')
+ :j.move==='out'&&j.to==='적정'?LBL+' 목록에서 관찰 목록으로'
+ :j.move==='in'&&j.from==='적정'?'관찰 목록에서 '+LBL+' 목록으로'
+ :j.move==='in'?LBL+' 목록에 들어옴':LBL+' 목록에서 나감';
 // 카드 주소는 이 사이트의 stock-data.js href에서 읽는다(preview는 루트, 라이브는 cards/) — 화면 코드에 경로를 박지 않는다(2026-10-17)
 const cardBase=(f=>f?f.href.slice(0,f.href.length-(f.ticker+'_full_widget.html').length):'')(stocks[0]);
 const card=t=>((stocks.find(s=>s.ticker===t)||{}).href)||cardBase+encodeURIComponent(t)+'_full_widget.html';
@@ -28,16 +34,16 @@ const tickers=()=>D()?D().list:[];
 const session=()=>D()?D().session:T.asOf;
 // 판정일부터 고른 날까지(그 전에 목록에서 나갔으면 나간 날까지)
 // 같은 분기 안에 나갔다 다시 들어온 건은 한 건(gaps: [나간 날, 다시 들어온 날]) — 나가 있던 날을 고르면 그날 기준 '나감'(2026-10-24)
-function callOn(c,s){
+function callOn(c,s,X=T){
  if(c.start>s)return null;
- const gap=(c.gaps||[]).find(g=>g[0]<=s&&s<g[1]),ended=gap?true:!!(c.end&&c.end<=s),at=gap?gap[0]:ended?c.end:s,close=(T.closes[c.ticker]||{})[at];
+ const gap=(c.gaps||[]).find(g=>g[0]<=s&&s<g[1]),ended=gap?true:!!(c.end&&c.end<=s),at=gap?gap[0]:ended?c.end:s,close=(X.closes[c.ticker]||{})[at];
  const back=(c.gaps||[]).filter(g=>g[1]<=s).map(g=>g[1]);
- return close==null?null:{...c,at,close,back,ret:close/c.startClose-1,open:!ended,days:T.sessions.indexOf(at)-T.sessions.indexOf(c.start)};
+ return close==null?null:{...c,at,close,back,ret:close/c.startClose-1,open:!ended,days:X.sessions.indexOf(at)-X.sessions.indexOf(c.start)};
 }
 
 function renderDays(){
  const d=D(),latest=day===T.days.length-1;
- document.getElementById('tk-title').textContent=latest?'지금 저평가 후보 목록':md(d.session)+' 저평가 후보 목록';
+ document.getElementById('tk-title').textContent=latest?'지금 '+LBL+' 목록':md(d.session)+' '+LBL+' 목록';
  document.getElementById('tk-meta').textContent=md(d.session)+' 종가 · '+d.list.length+'종목';
  document.getElementById('tk-days').innerHTML=T.days.map((x,i)=>`<button type="button" aria-pressed="${i===day}" data-day="${i}"><strong>${md(x.session)}</strong><span>${x.list.length}종목</span></button>`).join('');
  keepVisible('tk-days');
@@ -48,7 +54,7 @@ function renderDays(){
  // 점수 변화는 아래 변화 일지에만 둔다.
  if(day!==0&&rows.length){
   const badge=j=>`<span class="tk-mv ${j.move}">${j.move==='in'?'▲':'▼'} ${esc(j.ticker)}${j.list==='list'&&j.move==='in'&&j.from==='적정'?' <small>관찰에서</small>':j.list==='list'&&j.move==='out'&&j.to==='적정'?' <small>관찰로</small>':''}</span>`;
-  document.getElementById('tk-change').innerHTML=[['list','저평가 후보 목록'],['watch','관찰 목록']].map(([k,label])=>{
+  document.getElementById('tk-change').innerHTML=[['list',LBL+' 목록'],['watch','관찰 목록']].map(([k,label])=>{
    const g=rows.filter(j=>j.list===k);return g.length?`<span class="tk-mv-row"><b>${label}</b><span>${g.map(badge).join('')}</span></span>`:'';}).join('')
    +'<small class="tk-mv-key">▲ 들어옴 · ▼ 나감</small>';
  }
@@ -86,10 +92,10 @@ function renderStock(){
 // 이달 성적표(2026-11-03 사용자 결정): 고른 날이 속한 달의 첫 거래일에 목록에 있던 종목은 그날 종가에서 출발하고,
 // 달 중에 들어온 종목은 들어온 날 종가에서 출발한다. 같은 달 안에 나갔다 다시 들어오면 한 건(gaps).
 // 지난달 건은 그달 마지막 거래일 종가로 마감. 처음 판정일부터의 누적은 T.calls(callOn)로 따로 보여 준다.
-function monthRows(s){
- const m=s.slice(0,7),ms=T.days.filter(x=>x.session.slice(0,7)===m&&x.session<=s).map(x=>x.session);
- const on=(t,x)=>T.days.find(y=>y.session===x).list.includes(t);
- const seen=[...new Set(T.days.filter(x=>ms.includes(x.session)).flatMap(x=>x.list))];
+function monthRows(s,X=T){   // X: 다른 목록의 성적도 같은 식으로 낸다(저평가 보기 아래의 저평가 후보 성적)
+ const m=s.slice(0,7),ms=X.days.filter(x=>x.session.slice(0,7)===m&&x.session<=s).map(x=>x.session);
+ const on=(t,x)=>X.days.find(y=>y.session===x).list.includes(t);
+ const seen=[...new Set(X.days.filter(x=>ms.includes(x.session)).flatMap(x=>x.list))];
  const rows=[];
  for(const t of seen){
   let start=null,gaps=[],out=null;
@@ -97,49 +103,55 @@ function monthRows(s){
    if(on(t,x)){if(start===null)start=x;else if(out){gaps.push([out,x]);out=null;}}
    else if(start!==null&&!out)out=x;
   }
-  const cl=T.closes[t]||{},at=out||s;if(cl[start]==null||cl[at]==null)continue;
-  const call=T.calls.filter(c=>c.ticker===t&&c.start<=start).sort((a,b)=>a.start<b.start?1:-1)[0],cum=call?callOn(call,s):null;
+  const cl=X.closes[t]||{},at=out||s;if(cl[start]==null||cl[at]==null)continue;
+  const call=X.calls.filter(c=>c.ticker===t&&c.start<=start).sort((a,b)=>a.start<b.start?1:-1)[0],cum=call?callOn(call,s,X):null;
   rows.push({ticker:t,start,startClose:cl[start],at,close:cl[at],ret:cl[at]/cl[start]-1,open:!out,back:gaps.filter(g=>g[1]<=s).map(g=>g[1]),
-   days:T.sessions.indexOf(at)-T.sessions.indexOf(start),carried:start===ms[0]&&call&&call.start<start,first:call&&call.start,cum:cum&&cum.ret});
+   days:X.sessions.indexOf(at)-X.sessions.indexOf(start),carried:start===ms[0]&&call&&call.start<start,first:call&&call.start,cum:cum&&cum.ret});
  }
  // 시총 순위 순(2026-11-03 사용자) — 순위가 없는 종목은 맨 뒤
  return rows.sort((a,b)=>rank(a.ticker)-rank(b.ticker)||(a.ticker<b.ticker?-1:1));
 }
 const monthName=d=>Number(d.slice(5,7))+'월';
 function renderBars(){
- const s=session(),rows=monthRows(s),m=s.slice(0,7),first=T.sessions.find(x=>x.slice(0,7)===m);
- const prevLast=[...T.sessions].reverse().find(x=>x<first),prev=prevLast?monthRows(prevLast):[];
+ const X=SX(),s=session(),all=monthRows(s,X),outN=all.filter(r=>!r.open).length,rows=showOut?all:all.filter(r=>r.open),m=s.slice(0,7),first=X.sessions.find(x=>x.slice(0,7)===m);
+ const prevLast=[...X.sessions].reverse().find(x=>x<first),prev=prevLast?monthRows(prevLast,X):[];
+ const tabs=document.getElementById('tk-score-tabs');
+ if(tabs){tabs.hidden=false;tabs.innerHTML=(T.also?[[false,LBL],[true,T.also.label]].map(([v,l])=>`<button type="button" class="tk-chip" data-alt="${v?1:0}" aria-pressed="${v===scoreAlt}">${esc(l)}</button>`).join(''):'')
+  +`<label class="tk-out-toggle"><input type="checkbox" id="tk-show-out"${showOut?' checked':''}${outN?'':' disabled'}> 나간 종목 보기 <small>${outN}건</small></label>`;}
  const tally=r=>`오름 ${r.filter(x=>x.ret>0).length} · 내림 ${r.filter(x=>x.ret<=0).length}`;
- document.getElementById('tracking-note').textContent=`${monthName(s)} 성적 · ${first===s?md(s):md(first)+'~'+md(s)} ${T.sessions.indexOf(s)-T.sessions.indexOf(first)+1}거래일 · ${rows.length}건${rows.every(r=>r.open)?', 모두 진행 중':''} · 시총 순`
+ document.getElementById('tracking-note').textContent=`${monthName(s)} 성적 · ${first===s?md(s):md(first)+'~'+md(s)} ${X.sessions.indexOf(s)-X.sessions.indexOf(first)+1}거래일 · ${rows.length}건${rows.every(r=>r.open)?', 모두 진행 중':''} · 시총 순`
   +(prev.length?` · ${monthName(prevLast)} 마감(${md(prevLast)} 종가) ${tally(prev)}`:'')+'. 판정의 예측력은 확인되지 않았습니다.';
+ const bars=rows=>{
  const max=Math.max(0.08,...rows.map(r=>Math.abs(r.ret)));
  // 시총 구간(2026-11-05 사용자): 1~100위, 101~200위 … 구간이 바뀌는 곳에 머리줄(건수·오름/내림)
  const band=r=>{const k=rank(r.ticker);return k>=1e9?-1:Math.floor((k-1)/100);};
  const head=b=>{const g=rows.filter(r=>band(r)===b);return `<div class="tk-bar-sep"><b>${b<0?'순위 없음':(b*100+1)+'~'+(b*100+100)+'위'}</b><span>${g.length}건 · 오름 ${g.filter(r=>r.ret>0).length} · 내림 ${g.filter(r=>r.ret<=0).length}</span></div>`;};
- document.getElementById('tk-bars').innerHTML=rows.map((r,i)=>{
+ return rows.map((r,i)=>{
   const w=Math.abs(r.ret)/max*36,up=r.ret>=0;
   return (i===0||band(rows[i-1])!==band(r)?head(band(r)):'')+`<div class="tk-bar-row"><a href="${card(r.ticker)}"><strong>${esc(r.ticker)}</strong></a>`
    +`<div class="tk-bar"><i class="zero"></i><i class="fill ${up?'up':'down'}${r.open?' open':''}" style="${up?'left':'right'}:50%;width:${w}%"></i>`
    +`<span class="p0" style="${up?'right:50%':'left:50%'}">${r.carried?'월초':'판정'} ${money(r.startClose)}</span>`
    +`<span class="p1 ${cls(r.ret)}" style="${up?'left':'right'}:${50+w}%">${money(r.close)}</span></div>`
    +`<b class="${cls(r.ret)}">${pct(r.ret)}</b><small>${md(r.start)} · ${r.days}일${r.open?'':' · 나감'}${r.back.length?'<br>다시 들어옴 '+r.back.map(md).join('·'):''}${r.carried&&r.cum!=null?'<br><span title="처음 판정일부터 누적">'+md(r.first)+'부터 '+pct(r.cum)+'</span>':''}</small></div>`;
- }).join('')||'<p class="tk-note">이 날짜까지 기록된 판정이 없습니다.</p>';
+ }).join('')||'<p class="tk-note">이 날짜까지 기록된 판정이 없습니다.</p>';};
+ document.getElementById('tk-bars').innerHTML=bars(rows);
 }
 
 function renderTable(){
+ const X=SX();
  const result=c=>c.result==='open'?'<span class="tk-badge">진행 중</span>':c.result==='up'?'<span class="tk-badge up">오름</span>':'<span class="tk-badge down">내림</span>';
  document.getElementById('tracking-calls').innerHTML='<thead><tr><th>종목</th><th>판정</th><th>판정일 · 종가</th><th>나간 날 · 종가</th><th>목록에 있던 동안</th><th>판정일 → 오늘</th><th>결과</th></tr></thead><tbody>'
-  +T.calls.map(c=>`<tr><td><a href="${card(c.ticker)}"><strong>${esc(c.ticker)}</strong><small>${esc(c.name)}</small></a></td>`
+  +X.calls.map(c=>`<tr><td><a href="${card(c.ticker)}"><strong>${esc(c.ticker)}</strong><small>${esc(c.name)}</small></a></td>`
    +`<td>${esc(c.verdict)}</td><td>${md(c.start)} · ${money(c.startClose)}${c.fromStart?'<small title="v2 판정 기록이 시작된 날에 이미 목록에 있었다">기록 시작일</small>':''}</td>`
    +`<td>${c.end?md(c.end)+' · '+money(c.endClose)+'<small>'+esc(c.endVerdict||'')+'(으)로</small>':'<small>목록에 있음</small>'}${(c.gaps||[]).map(g=>`<small>${md(g[0])} 나갔다 ${md(g[1])} 다시 들어옴</small>`).join('')}</td>`
    +`<td class="num ${cls(c.onList)}">${pct(c.onList)}</td><td class="num ${cls(c.sinceStart)}">${pct(c.sinceStart)}</td><td>${result(c)}</td></tr>`).join('')
   +'</tbody>';
  // 변화 일지: 최근 10거래일, '더 보기'로 10거래일씩
- const days=[...new Set(T.journal.map(j=>j.session))];let shown=10;
+ const days=[...new Set(X.journal.map(j=>j.session))];let shown=10;
  const list=document.getElementById('tracking-journal');
  function draw(){
   const keep=new Set(days.slice(0,shown));let html='',last=null;
-  for(const j of T.journal.filter(j=>keep.has(j.session))){
+  for(const j of X.journal.filter(j=>keep.has(j.session))){
    if(j.session!==last){html+=`<li class="tk-day">${md(j.session)} 종가 기준</li>`;last=j.session;}
    const votes=j.votes.map(v=>`${esc(v[0])} ${sign(v[1])} → ${sign(v[2])}`).join(' · ');
    html+=`<li class="tk-row ${j.move}"><span class="tk-arrow">${j.move==='in'?'▲':'▼'}</span><a href="${card(j.ticker)}"><strong>${esc(j.ticker)}</strong> ${esc(j.name)}</a>`
@@ -147,7 +159,7 @@ function renderTable(){
   }
   list.innerHTML=(html||'<li class="tk-day">아직 목록을 드나든 기록이 없습니다.</li>')+(days.length>shown?'<li><button type="button" class="tk-more">이전 기록 더 보기</button></li>':'');
  }
- list.addEventListener('click',e=>{if(e.target.closest('.tk-more')){shown+=10;draw();}});
+ list.onclick=e=>{if(e.target.closest('.tk-more')){shown+=10;draw();}};   // 보기를 바꿔 다시 그려도 한 번만 걸리게
  draw();
 }
 
@@ -200,8 +212,19 @@ document.getElementById('tk-chips').addEventListener('click',e=>{const b=e.targe
 document.getElementById('summary-body').addEventListener('click',e=>{if(e.target.closest('#tk-why')){whyOpen=!whyOpen;renderStock();}});
 document.getElementById('tk-watch-toggle').addEventListener('click',e=>{const b=e.currentTarget,open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.lastElementChild.textContent=open?'▴':'▾';document.getElementById('tk-watch-list').hidden=!open;});
 
-if(!T.days.length){document.getElementById('tk-title').textContent='판정 기록이 없습니다';}
-else{
+function start(){
+ if(!document.getElementById('tk-score-tabs')){   // 성적표 설명 줄 바로 위
+  const box=Object.assign(document.createElement('div'),{id:'tk-score-tabs',className:'tk-score-tabs',hidden:true});box.setAttribute('role','group');box.setAttribute('aria-label','성적표 선택');
+  document.getElementById('tracking-note').before(box);
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(!b)return;scoreAlt=b.dataset.alt==='1';renderBars();renderTable();});
+  box.addEventListener('change',e=>{if(e.target.id==='tk-show-out'){showOut=e.target.checked;renderBars();}});
+ }
+ if(!T.also)scoreAlt=false;
+ document.querySelector('.tk-watch').hidden=!!T.noWatch;
+ if(!T.days.length){document.getElementById('tk-title').textContent='판정 기록이 없습니다';return;}
  const fromHash=tickers().indexOf(decodeURIComponent(location.hash.slice(1)));if(fromHash>=0)index=fromHash;
  renderDays();renderChips();renderStock();renderBars();renderTable();publish();
 }
+start();
+// 같은 화면을 다른 목록으로 다시 그린다: data는 TrackingData와 같은 모양, label은 목록 이름('저평가 후보', '저평가')
+window.trackingUse=(data,label)=>{T=data;LBL=label;day=T.days.length-1;index=0;start();};

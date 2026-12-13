@@ -159,3 +159,9 @@ main{--tk-up:#14804a;--tk-down:#c42b1c;--tk-soft:#efebfc;--tk-track:#f1eff6;--tk
 .tk-bar-sep{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:14px;padding:6px 0;border-bottom:2px solid var(--line);font-size:12px;color:var(--muted,var(--text2))}
 .tk-bar-sep:first-child{margin-top:0}
 .tk-bar-sep b{font-size:13px;color:var(--ink)}
+
+/* 판정 성적표 탭 줄(2026-12-13): [저평가] [저평가 후보] 탭과 오른쪽 끝 '나간 종목 보기' 스위치 */
+.tk-score-tabs{display:flex;align-items:center;gap:8px;margin:10px 0 8px;flex-wrap:wrap}
+.tk-score-tabs[hidden]{display:none}
+.tk-out-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.tk-out-toggle small{opacity:.7}
