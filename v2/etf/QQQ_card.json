@@ -4672,90 +4672,80 @@
  },
  "constituents": {
   "holdings": {
-   "S": "2026-12-10",
-   "held": false,
-   "reasonText": null,
-   "bar": {
-    "저평가": 0.0601795552473034,
-    "적정~저평가": 0.06208837782843856,
-    "적정": 0.02199574165853437,
-    "적정~고평가": 0.3319198191548561,
-    "고평가": 0.42255938379682945,
-    "카드 없음": 0.05529668868482142,
-    "판정 보류": 0.04596043362921659,
-    "그 밖 제외": 0.0,
-    "분류 안 됨": 0
-   },
+   "S": "2026-12-13",
+   "held": true,
+   "reasonText": "보유 파일 날짜",
+   "bar": null,
    "top10": [
     {
      "company": "AAPL",
      "name": "Apple Inc",
-     "weight": 0.08858033759492341,
+     "weight": 0.08674483862712987,
      "card": "AAPL",
      "verdict": "고평가"
     },
     {
      "company": "MSFT",
      "name": "Microsoft Corp",
-     "weight": 0.05829256815735728,
+     "weight": 0.057333025899867184,
      "card": "MSFT",
-     "verdict": "적정~고평가"
-    },
-    {
-     "company": "GOOGL",
-     "name": "Alphabet Inc",
-     "weight": 0.05478095040898526,
-     "card": "GOOGL",
      "verdict": "적정~고평가"
     },
     {
      "company": "NVDA",
      "name": "NVIDIA Corp",
-     "weight": 0.053903183695747224,
+     "weight": 0.05404860035084797,
      "card": "NVDA",
      "verdict": "저평가"
     },
     {
+     "company": "GOOGL",
+     "name": "Alphabet Inc",
+     "weight": 0.05342041116812066,
+     "card": "GOOGL",
+     "verdict": "적정~고평가"
+    },
+    {
      "company": "AMZN",
      "name": "Amazon.com Inc",
-     "weight": 0.047915691686109686,
+     "weight": 0.04778130289866226,
      "card": "AMZN",
      "verdict": "적정~고평가"
     },
     {
      "company": "MU",
      "name": "Micron Technology Inc",
-     "weight": 0.03934016310771364,
+     "weight": 0.04141215533948335,
      "card": "MU",
      "verdict": "적정~저평가"
     },
     {
      "company": "META",
      "name": "Meta Platforms Inc",
-     "weight": 0.034324650944398516,
+     "weight": 0.035872563279011706,
      "card": "META",
      "verdict": "적정~고평가"
     },
     {
      "company": "AMD",
      "name": "Advanced Micro Devices Inc",
-     "weight": 0.03264329809028296,
+     "weight": 0.033244153387663476,
      "card": "AMD",
      "verdict": "고평가"
     },
     {
      "company": "TSLA",
      "name": "Tesla Inc",
-     "weight": 0.032486493221216835,
+     "weight": 0.03219436005433195,
      "card": "TSLA",
      "verdict": "고평가"
     },
     {
-     "company": "WMT",
-     "name": "Walmart Inc",
-     "weight": 0.029743304469651927,
-     "card": "WMT",
-     "verdict": "고평가"
+     "company": "SPCX",
+     "name": "Space Exploration Technologies Corp",
+     "weight": 0.03009004549127817,
+     "card": "SPCX",
+     "verdict": "판정 보류"
     }
    ],
    "cards": [
@@ -4865,7 +4855,7 @@
     ],
     [
      "EXC",
-     "적정~고평가"
+     "적정"
     ],
     [
      "FANG",
@@ -4909,7 +4899,7 @@
     ],
     [
      "KLAC",
-     "적정~고평가"
+     "고평가"
     ],
     [
      "LIN",
@@ -4981,11 +4971,11 @@
     ],
     [
      "PAYX",
-     "적정~고평가"
+     "적정"
     ],
     [
      "PCAR",
-     "적정"
+     "적정~고평가"
     ],
     [
      "PEP",
@@ -5124,13 +5114,13 @@
    "peAsOf": "2026-11-30"
   },
   "dgs10": {
-   "date": "2026-12-10",
-   "value": 0.0493
+   "date": "2026-12-11",
+   "value": 0.0488
   }
  },
  "index": "QQQ",
  "name": "QQQ",
- "runId": "49091271088.1",
- "runAt": "2026-12-13T09:12:41Z",
+ "runId": "49430049593.1",
+ "runAt": "2026-12-15T00:33:22Z",
  "source": "Yahoo Finance QQQ 일봉 종가"
 }
