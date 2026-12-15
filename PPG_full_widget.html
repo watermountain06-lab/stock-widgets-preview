@@ -983,7 +983,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">화학·코팅 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (APD 적자) · 12/11 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">화학·코팅 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1288,14 +1288,15 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '화학·코팅 6곳 PER 비교 (점수는 S&P500 소재 기준) (APD 적자) · 12/11 종가',
-    unit: 'PER', max: 50, ppgValue: null,
+    title: '화학·코팅 6곳 PER 비교 (점수는 S&P500 소재 기준) · 12/11 종가',
+    unit: 'PER', max: 145, ppgValue: null,
     peers: [
-      { name:'SHW', value:32.5, status:'reference' },
-      { name:'ECL', value:40.7, status:'reference' },
+      { name:'SHW', value:32.4, status:'reference' },
+      { name:'ECL', value:41.2, status:'reference' },
       { name:'DD', value:28.5, status:'reference' },
-      { name:'AVY', value:19.9, status:'reference' },
-      { name:'LIN', value:32.5, status:'reference' }
+      { name:'AVY', value:19.7, status:'reference' },
+      { name:'LIN', value:33.5, status:'reference' },
+      { name:'APD', value:123.2, status:'reference' }
     ]
   },
   pbr: {

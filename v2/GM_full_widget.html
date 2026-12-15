@@ -986,7 +986,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">자동차·부품 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) (F 값 없음·BWA 값 없음·LKQ 값 없음·GPC 값 없음) · 12/11 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">자동차·부품 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) (F 값 없음·BWA 값 없음·LKQ 값 없음) · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1304,11 +1304,12 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '자동차·부품 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) (F 값 없음·BWA 값 없음·LKQ 값 없음·GPC 값 없음) · 12/11 종가',
-    unit: 'PER', max: 445, gmValue: null,
+    title: '자동차·부품 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) (F 값 없음·BWA 값 없음·LKQ 값 없음) · 12/11 종가',
+    unit: 'PER', max: 565, gmValue: null,
     peers: [
       { name:'TSLA', value:383.7, status:'reference' },
-      { name:'APTV', value:28.4, status:'reference' }
+      { name:'APTV', value:9.4, status:'reference' },
+      { name:'GPC', value:487.6, status:'reference' }
     ]
   },
   pbr: {

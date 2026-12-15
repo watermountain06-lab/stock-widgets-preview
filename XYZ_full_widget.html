@@ -979,7 +979,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">결제·핀테크 6곳 PER 비교 (점수는 결제·거래소 기준) (FISV 값 없음·COIN 값 없음) · 12/11 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">결제·핀테크 6곳 PER 비교 (점수는 결제·거래소 기준) (COIN 값 없음) · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1278,13 +1278,14 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '결제·핀테크 6곳 PER 비교 (점수는 결제·거래소 기준) (FISV 값 없음·COIN 값 없음) · 12/11 종가',
+    title: '결제·핀테크 6곳 PER 비교 (점수는 결제·거래소 기준) (COIN 값 없음) · 12/11 종가',
     unit: 'PER', max: 120, xyzValue: null,
     peers: [
-      { name:'PYPL', value:10.5, status:'reference' },
-      { name:'FIS', value:3.5, status:'reference' },
-      { name:'V', value:36.5, status:'reference' },
-      { name:'MA', value:36.4, status:'reference' }
+      { name:'PYPL', value:10.6, status:'reference' },
+      { name:'FIS', value:3.4, status:'reference' },
+      { name:'FISV', value:10.3, status:'reference' },
+      { name:'V', value:34.9, status:'reference' },
+      { name:'MA', value:34.6, status:'reference' }
     ]
   },
   pbr: {

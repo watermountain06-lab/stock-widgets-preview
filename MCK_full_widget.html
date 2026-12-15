@@ -1017,7 +1017,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">헬스케어 6곳 PER 비교 — 유통 3사(COR·CAH)와 CVS는 순이익률 2% 미만이라 PER 없음 (COR 값 없음·CAH 값 없음) · 12/11 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">헬스케어 6곳 PER 비교 — 유통 3사(COR·CAH)와 CVS는 순이익률 2% 미만이라 PER 없음 (CAH 값 없음) · 12/11 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1341,13 +1341,14 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '헬스케어 6곳 PER 비교 — 유통 3사(COR·CAH)와 CVS는 순이익률 2% 미만이라 PER 없음 (COR 값 없음·CAH 값 없음) · 12/11 종가',
+    title: '헬스케어 6곳 PER 비교 — 유통 3사(COR·CAH)와 CVS는 순이익률 2% 미만이라 PER 없음 (CAH 값 없음) · 12/11 종가',
     unit: 'PER', max: 35, mckValue: null,
     peers: [
-      { name:'CVS', value:12.0, status:'reference' },
+      { name:'COR', value:20.1, status:'reference' },
+      { name:'CVS', value:11.3, status:'reference' },
       { name:'CI', value:11.4, status:'reference' },
-      { name:'UNH', value:21.9, status:'reference' },
-      { name:'HSIC', value:25.3, status:'reference' }
+      { name:'UNH', value:19.5, status:'reference' },
+      { name:'HSIC', value:23.8, status:'reference' }
     ]
   },
   pbr: {
