@@ -1,73 +1,73 @@
 {
  "ticker": "FICO",
  "window": [
-  "2021-12-13",
-  "2026-12-11"
+  "2021-12-14",
+  "2026-12-14"
  ],
  "multiples": {
   "PER": {
    "days": 1255,
-   "current": 16.84,
-   "currentFull": 16.8389,
+   "current": 17.16,
+   "currentFull": 17.1613,
    "min": 16.84,
-   "p10": 28.44,
+   "p10": 28.42,
    "median": 52.73,
    "p90": 90.02,
    "max": 116.5,
-   "mean": 55.79,
-   "percentile": 0.0,
-   "score": 100.0,
+   "mean": 55.78,
+   "percentile": 0.2,
+   "score": 99.8,
    "eps": 36.32
   },
   "PSR": {
    "days": 1255,
-   "current": 5.16,
-   "currentFull": 5.1586,
+   "current": 5.26,
+   "currentFull": 5.2574,
    "min": 5.16,
-   "p10": 8.0,
+   "p10": 7.99,
    "median": 14.71,
    "p90": 26.08,
    "max": 33.77,
    "mean": 16.2,
-   "percentile": 0.0,
-   "score": 100.0
+   "percentile": 0.1,
+   "score": 99.9
   },
   "PCR": {
    "days": 1255,
-   "current": 12.22,
-   "currentFull": 12.2218,
+   "current": 12.46,
+   "currentFull": 12.4558,
    "min": 12.22,
-   "p10": 23.41,
+   "p10": 23.39,
    "median": 45.76,
    "p90": 75.62,
    "max": 92.95,
-   "mean": 46.55,
-   "percentile": 0.0,
-   "score": 100.0
+   "mean": 46.53,
+   "percentile": 0.1,
+   "score": 99.9
   },
   "EV/EBITDA": {
    "days": 1255,
-   "current": 14.13,
-   "currentFull": 14.128,
+   "current": 14.32,
+   "currentFull": 14.3232,
    "min": 14.13,
-   "p10": 21.23,
+   "p10": 21.1,
    "median": 36.75,
    "p90": 62.76,
    "max": 80.34,
    "mean": 39.53,
-   "percentile": 0.0,
-   "score": 100.0
+   "percentile": 0.1,
+   "score": 99.9
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 27.87,
-  "per_p75": 43.02,
-  "low": 1010,
-  "high": 1560,
+  "per_p25": 27.67,
+  "per_p75": 42.49,
+  "low": 1000,
+  "high": 1540,
   "unit": 10,
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-14",
   "basis": "diluted"
  }
 }
