@@ -3467,17 +3467,17 @@
  },
  "constituents": {
   "holdings": {
-   "S": "2026-12-11",
+   "S": "2026-12-14",
    "held": false,
    "reasonText": null,
    "bar": {
-    "저평가": 0.01547106700031446,
-    "적정~저평가": 0.004144053167122921,
-    "적정": 0.061413568390430065,
-    "적정~고평가": 0.540486441724058,
-    "고평가": 0.30479440774058075,
-    "카드 없음": 0.027630285684671158,
-    "판정 보류": 0.046060176292822545,
+    "저평가": 0.015151221828826012,
+    "적정~저평가": 0.004230873708354639,
+    "적정": 0.06181088833660474,
+    "적정~고평가": 0.6040668660711068,
+    "고평가": 0.24131152773981307,
+    "카드 없음": 0.027474913493465435,
+    "판정 보류": 0.04595370882182935,
     "그 밖 제외": 0.0,
     "분류 안 됨": 0
    },
@@ -3485,70 +3485,70 @@
     {
      "company": "GS",
      "name": "GOLDMAN SACHS GROUP INC",
-     "weight": 0.09614430497677928,
+     "weight": 0.09539310376909281,
      "card": "GS",
      "verdict": "적정~고평가"
     },
     {
      "company": "CAT",
      "name": "CATERPILLAR INC",
-     "weight": 0.06429596696562047,
+     "weight": 0.065227939687016,
      "card": "CAT",
      "verdict": "적정~고평가"
     },
     {
      "company": "AMGN",
      "name": "AMGEN INC",
-     "weight": 0.057298625702688774,
+     "weight": 0.05819651451438516,
      "card": "AMGN",
+     "verdict": "고평가"
+    },
+    {
+     "company": "V",
+     "name": "VISA INC CLASS A SHARES",
+     "weight": 0.052541464211541475,
+     "card": "V",
      "verdict": "고평가"
     },
     {
      "company": "MSFT",
      "name": "MICROSOFT CORP",
-     "weight": 0.05336686652053286,
+     "weight": 0.05248017814964917,
      "card": "MSFT",
      "verdict": "적정~고평가"
     },
     {
-     "company": "V",
-     "name": "VISA INC CLASS A SHARES",
-     "weight": 0.05209185960128066,
-     "card": "V",
-     "verdict": "고평가"
-    },
-    {
      "company": "TRV",
      "name": "TRAVELERS COS INC/THE",
-     "weight": 0.046060176292822545,
+     "weight": 0.04595370882182935,
      "card": "TRV",
      "verdict": "판정 보류"
     },
     {
      "company": "SHW",
      "name": "SHERWIN WILLIAMS CO/THE",
-     "weight": 0.042697374613677175,
+     "weight": 0.04209543391769972,
      "card": "SHW",
-     "verdict": "고평가"
-    },
-    {
-     "company": "HD",
-     "name": "HOME DEPOT INC",
-     "weight": 0.04197676995774469,
-     "card": "HD",
      "verdict": "적정~고평가"
     },
     {
      "company": "UNH",
      "name": "UNITEDHEALTH GROUP INC",
-     "weight": 0.041451488198076356,
+     "weight": 0.04164929785452164,
      "card": "UNH",
      "verdict": "적정"
     },
     {
+     "company": "HD",
+     "name": "HOME DEPOT INC",
+     "weight": 0.04162601857500031,
+     "card": "HD",
+     "verdict": "적정~고평가"
+    },
+    {
      "company": "AAPL",
      "name": "APPLE INC",
-     "weight": 0.04108269531362381,
+     "weight": 0.04077297634561529,
      "card": "AAPL",
      "verdict": "고평가"
     }
@@ -3628,7 +3628,7 @@
     ],
     [
      "MMM",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "MRK",
@@ -3652,7 +3652,7 @@
     ],
     [
      "SHW",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "TRV",
@@ -3673,39 +3673,39 @@
    ]
   },
   "sectors": {
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-14",
    "rows": [
     [
      "Financials",
-     26.75
+     26.67
     ],
     [
      "Information Technology",
-     17.75
+     17.63
     ],
     [
      "Health Care",
-     14.7
+     14.87
     ],
     [
      "Industrials",
-     13.4
+     13.35
     ],
     [
      "Consumer Discretionary",
-     11.12
+     11.21
     ],
     [
      "Communication Services",
-     4.86
+     4.89
     ],
     [
      "Consumer Staples",
-     4.75
+     4.76
     ],
     [
      "Materials",
-     4.27
+     4.21
     ],
     [
      "Energy",
@@ -3714,8 +3714,8 @@
    ]
   },
   "chars": {
-   "pe": 19.25,
-   "peAsOf": "2026-12-11"
+   "pe": 19.06,
+   "peAsOf": "2026-12-14"
   },
   "dgs10": {
    "date": "2026-12-11",
@@ -3724,7 +3724,7 @@
  },
  "index": "DIA",
  "name": "DIA",
- "runId": "49532244177.1",
- "runAt": "2026-12-15T11:44:48Z",
+ "runId": "49586626813.1",
+ "runAt": "2026-12-15T16:15:26Z",
  "source": "Yahoo Finance DIA 일봉 종가"
 }
