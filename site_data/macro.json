@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:22:12Z",
+  "generatedAt": "2026-12-16T09:52:31Z",
   "priceSession": "2026-12-15",
   "indicators": {
     "sp500": {
@@ -13,8 +13,9 @@
       "value": 25.4,
       "changePct": 3.21,
       "asOf": "2026-12-15",
-      "status": "fresh",
-      "source": "Yahoo ^VIX daily close"
+      "status": "stale",
+      "source": "Yahoo ^VIX daily close",
+      "statusReason": "fetch-failed: no completed bar dated 2026-12-15"
     },
     "usdkrw": {
       "value": 1340.76,
