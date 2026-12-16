@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:52:31Z",
+  "generatedAt": "2026-12-16T19:31:17Z",
   "priceSession": "2026-12-15",
   "indicators": {
     "sp500": {
@@ -13,9 +13,8 @@
       "value": 25.4,
       "changePct": 3.21,
       "asOf": "2026-12-15",
-      "status": "stale",
-      "source": "Yahoo ^VIX daily close",
-      "statusReason": "fetch-failed: no completed bar dated 2026-12-15"
+      "status": "fresh",
+      "source": "Yahoo ^VIX daily close"
     },
     "usdkrw": {
       "value": 1340.76,
@@ -27,7 +26,7 @@
     "fedTarget": {
       "lower": 4.0,
       "upper": 4.25,
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "status": "fresh",
       "source": "FRED API DFEDTARL/DFEDTARU"
     },
@@ -318,7 +317,7 @@
     ],
     "fedTarget": [
       [
-        "2024-12-15",
+        "2024-12-16",
         4.5,
         4.75
       ],
