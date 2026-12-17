@@ -621,3 +621,6 @@
 {"P": "2026-12-15", "S": "2026-12-15", "at": "2026-12-16T22:24:46Z", "attempt": "1", "etf": "SPY", "eval": "ok", "file_sha12": "18f4cd4566aa", "holds": [], "kept": null, "pending": null, "run_id": "49920284904"}
 {"P": "2026-12-15", "S": "2026-12-15", "at": "2026-12-16T22:24:48Z", "attempt": "1", "etf": "QQQ", "eval": "ok", "file_sha12": "231dbade4fc1", "holds": [], "kept": null, "pending": null, "run_id": "49920284904"}
 {"P": "2026-12-15", "S": "2026-12-15", "at": "2026-12-16T22:24:51Z", "attempt": "1", "etf": "DIA", "eval": "ok", "file_sha12": "a9fa7c3e0cc1", "holds": [], "kept": null, "pending": null, "run_id": "49920284904"}
+{"P": "2026-12-16", "S": "2026-12-15", "at": "2026-12-17T04:33:46Z", "attempt": "1", "etf": "SPY", "eval": "held", "file_sha12": "18f4cd4566aa", "holds": ["file_date"], "kept": "2026-12-15", "pending": "issuer_lag", "run_id": "49976604595"}
+{"P": "2026-12-16", "S": "2026-12-15", "at": "2026-12-17T04:33:49Z", "attempt": "1", "etf": "QQQ", "eval": "held", "file_sha12": "231dbade4fc1", "holds": ["file_date"], "kept": "2026-12-15", "pending": "issuer_lag", "run_id": "49976604595"}
+{"P": "2026-12-16", "S": "2026-12-15", "at": "2026-12-17T04:33:52Z", "attempt": "1", "etf": "DIA", "eval": "held", "file_sha12": "a9fa7c3e0cc1", "holds": ["file_date"], "kept": "2026-12-15", "pending": "issuer_lag", "run_id": "49976604595"}
