@@ -57,8 +57,8 @@ NEWS = [
 POST = [r'''
 h = h.replace('<span class="meta-label">적정주가 (배수 기준)</span>', '<span class="meta-label">과거 PER 적용 참고범위</span>', 1)
 ''']
-ANALYST = {'rating': 'Buy', 'n': 21, 'nt': 17, 'mean': 407.82, 'median': 416, 'low': 262, 'high': 600, 'sb': 11, 'b': 6, 'h': 4, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-12-13'
+ANALYST = {'rating': 'Buy', 'n': 22, 'nt': 18, 'mean': 404.61, 'median': 416, 'low': 262, 'high': 600, 'sb': 12, 'b': 6, 'h': 4, 's': 0, 'ss': 0}
+ANALYST_ASOF = '2026-12-19'
 
 
 # ── 자동 카드 — 부문 4개(수동 지도). 원문 대조: Q3 FY26 1,355.7/193.6/98.7/23.2(2026-10-23) ──

@@ -7,7 +7,7 @@ CUR, YO, QO = '2026-07-31', '2025-08-01', '2026-05-01'
 QLABEL, YL, QQL = 'Q2 FY26', 'Q2 FY25', 'Q1 FY26'
 L8 = ['Q3 FY24', 'Q4 FY24', 'Q1 FY25', 'Q2 FY25', 'Q3 FY25', 'Q4 FY25', 'Q1 FY26', 'Q2 FY26']
 FY_ENDS, FY_LABEL = ('2026-01-30', '2025-01-31'), 'FY2025'
-VOTES, VERDICT = (0, 1, -2), '적정~고평가'
+VOTES, VERDICT = (0, 0, -2), '적정~고평가'
 CO = 'Dollar General'
 S_ = 'https://www.sec.gov/Archives/edgar/data/29534/'
 SEC = S_
@@ -49,8 +49,8 @@ NEWS = [
     ('green', '2025년 12월 4일 — Q3 FY25 실적', '2025-12-04',
      '매출 $10.65B · 순이익 $283M · 희석 EPS $1.28(1년 전 $0.89) — 발표 당일 주가 +14%', 'q3', 'Dollar General 실적 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Buy', 'n': 32, 'nt': 25, 'mean': 146.2, 'median': 145, 'low': 110, 'high': 178, 'sb': 10, 'b': 4, 'h': 17, 's': 0, 'ss': 1}
-ANALYST_ASOF = '2026-12-13'
+ANALYST = {'rating': 'Buy', 'n': 32, 'nt': 25, 'mean': 147.68, 'median': 145, 'low': 110, 'high': 178, 'sb': 11, 'b': 4, 'h': 16, 's': 0, 'ss': 1}
+ANALYST_ASOF = '2026-12-19'
 
 
 # ── 자동 카드 — 품목 4개(수동 지도). 원문 대조: Q2 FY26 9,263.0/1,187.7/536.6/303.1(2026-10-25) ──

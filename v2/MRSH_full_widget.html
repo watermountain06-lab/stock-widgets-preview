@@ -910,7 +910,7 @@ Chart.overrides.doughnut.animation = false;
       <div class="vs-name" title="회사가 앞으로 벌어들일 현금만으로 계산한 주당 가치(기본 시나리오).">현금흐름 (내재가치)</div><div class="vs-val" data-vs="dcf">$104</div><div class="vs-note">현재가 <span data-vs="price">$207.49</span> 대비 <strong data-vs="upside">−49.9%</strong> · 기본 시나리오</div><div class="vs-pill-wrap"><div class="vs-pill high" data-vs-pill="dcf" title="현재가 ÷ 기본 내재가치 = 2.00
 시나리오 범위: 2.00 ~ 2.62(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 보험 중개사와 결제·거래소·금융 데이터 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">52.6</div><div class="sc-tile lost" data-vc="peer" data-m="per">52</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">33</div><div class="sc-tile" data-vc="peer" data-m="psr">73</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">48</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">57</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
+      <div class="vs-name" title="S&amp;P500 보험 중개사와 결제·거래소·금융 데이터 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">52.6</div><div class="sc-tile lost" data-vc="peer" data-m="per">57</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">33</div><div class="sc-tile" data-vc="peer" data-m="psr">73</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">48</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">52</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
     </div></div>
     <div class="vs-premise">PER 24.8배(5년 중앙값 26.2배)로 자기 이력 73.1점(싸다), 동종업 52.6점(중간)이다. <strong>현금흐름 내재가치(기본 $103.87)는 현재가의 50%다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 +1 · 동종업 0 · 현금흐름 −2, 합계 −1 “적정~고평가”이다. 현금흐름 내재가치(기본 $103.87)는 현재가의 50%다. 현재가를 정당화하려면 매출이 5년간 연 22.3% 커야 한다. 내재가치에서 차입금 $20.5B를 빼고 현금·단기투자 $1.8B를 더한다.</div>
@@ -982,7 +982,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/11 종가(MRSH 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1095,8 +1095,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 39.1%; background: var(--green);"></div><div data-an-bar="hold" style="width: 52.2%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 8.7%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$213.41</span> <span class="op-sub op-up" data-an="upside">+2.9%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$214.41</span> <span class="op-sub op-up" data-an="upside">+3.3%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1300,62 +1300,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/11 종가(MRSH 막대는 12/18)',
+    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/18 종가',
     unit: 'PER', max: 50, mrshValue: null,
     peers: [
-      { name:'AON', value:23.3, status:'reference' },
-      { name:'AJG', value:42.2, status:'reference' },
-      { name:'BRO', value:23.1, status:'reference' },
-      { name:'WTW', value:21.4, status:'reference' },
-      { name:'SPGI', value:27.0, status:'reference' },
-      { name:'MCO', value:28.9, status:'reference' }
+      { name:'AON', value:23.2, status:'reference' },
+      { name:'AJG', value:42.9, status:'reference' },
+      { name:'BRO', value:23.0, status:'reference' },
+      { name:'WTW', value:21.1, status:'reference' },
+      { name:'SPGI', value:27.1, status:'reference' },
+      { name:'MCO', value:28.7, status:'reference' }
     ]
   },
   pbr: {
-    title: '보험 중개·금융 데이터 PBR 비교 · 12/11 종가(MRSH 막대는 12/18)',
+    title: '보험 중개·금융 데이터 PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 30, mrshValue: null,
     peers: [
-      { name:'AON', value:6.8, status:'reference' },
+      { name:'AON', value:6.7, status:'reference' },
       { name:'AJG', value:3.0, status:'reference' },
       { name:'BRO', value:1.9, status:'reference' },
-      { name:'WTW', value:4.2, status:'reference' },
+      { name:'WTW', value:4.1, status:'reference' },
       { name:'SPGI', value:6.8, status:'reference' },
-      { name:'MCO', value:25.1, status:'reference' }
+      { name:'MCO', value:24.9, status:'reference' }
     ]
   },
   psr: {
-    title: '보험 중개·금융 데이터 PSR 비교 · 12/11 종가(MRSH 막대는 12/18)',
+    title: '보험 중개·금융 데이터 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 15, mrshValue: null,
     peers: [
-      { name:'AON', value:3.9, status:'reference' },
-      { name:'AJG', value:4.3, status:'reference' },
+      { name:'AON', value:3.8, status:'reference' },
+      { name:'AJG', value:4.4, status:'reference' },
       { name:'BRO', value:3.5, status:'reference' },
       { name:'WTW', value:3.1, status:'reference' },
       { name:'SPGI', value:8.4, status:'reference' },
-      { name:'MCO', value:10.0, status:'reference' }
+      { name:'MCO', value:9.9, status:'reference' }
     ]
   },
   pcr: {
-    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 12/11 종가(MRSH 막대는 12/18)',
+    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 35, mrshValue: null,
     peers: [
-      { name:'AON', value:20.9, status:'reference' },
-      { name:'AJG', value:24.5, status:'reference' },
-      { name:'BRO', value:16.3, status:'reference' },
-      { name:'WTW', value:18.5, status:'reference' },
-      { name:'SPGI', value:25.3, status:'reference' },
-      { name:'MCO', value:27.5, status:'reference' }
+      { name:'AON', value:20.8, status:'reference' },
+      { name:'AJG', value:24.9, status:'reference' },
+      { name:'BRO', value:16.2, status:'reference' },
+      { name:'WTW', value:18.3, status:'reference' },
+      { name:'SPGI', value:25.4, status:'reference' },
+      { name:'MCO', value:27.3, status:'reference' }
     ]
   },
   evebitda: {
-    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 12/11 종가(MRSH 막대는 12/18)',
+    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 12/18 종가',
     unit: 'EV/EBITDA', max: 25, mrshValue: null,
     peers: [
-      { name:'AON', value:14.7, status:'reference' },
-      { name:'AJG', value:19.6, status:'reference' },
+      { name:'AON', value:14.6, status:'reference' },
+      { name:'AJG', value:19.8, status:'reference' },
       { name:'BRO', value:13.2, status:'reference' },
-      { name:'WTW', value:13.7, status:'reference' },
-      { name:'MCO', value:21.1, status:'reference' }
+      { name:'WTW', value:13.5, status:'reference' },
+      { name:'MCO', value:20.9, status:'reference' }
     ]
   }
 };
@@ -1808,7 +1808,7 @@ const MRSH_FUNDAMENTAL = {"ticker": "MRSH", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py MRSH --self v2/MRSH_multiples.json --card
 /* VALUATION:BEGIN */
-const MRSH_VALUATION = {"peer": {"score": 52.6, "sector": "Financials (S&P500 24종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 52.4, "rank": 11, "peers": 21}, {"metric": "pbr", "score": 33.3, "rank": 15, "peers": 21}, {"metric": "psr", "score": 72.7, "rank": 7, "peers": 22}, {"metric": "pcr", "score": 47.6, "rank": 12, "peers": 21}, {"metric": "evebitda", "score": 57.1, "rank": 10, "peers": 21}]}, "self": {"score": 73.1, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 65.8, "percentile": 34.2, "current": 24.8194, "min": 19.66, "median": 26.19, "max": 32.93, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 72.7, "percentile": 27.3, "current": 6.7233, "min": 5.2, "median": 7.84, "max": 9.11, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 79.4, "percentile": 20.6, "current": 3.4669, "min": 2.75, "median": 4.13, "max": 4.91, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 72.9, "percentile": 27.1, "current": 23.7517, "min": 15.38, "median": 26.81, "max": 32.46, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 74.6, "percentile": 25.4, "current": 16.7986, "min": 13.81, "median": 18.18, "max": 20.98, "days": 1255, "currentNote": null}]}};
+const MRSH_VALUATION = {"peer": {"score": 52.6, "sector": "Financials (S&P500 24종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 57.1, "rank": 10, "peers": 21}, {"metric": "pbr", "score": 33.3, "rank": 15, "peers": 21}, {"metric": "psr", "score": 72.7, "rank": 7, "peers": 22}, {"metric": "pcr", "score": 47.6, "rank": 12, "peers": 21}, {"metric": "evebitda", "score": 52.4, "rank": 11, "peers": 21}]}, "self": {"score": 73.1, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 65.8, "percentile": 34.2, "current": 24.8194, "min": 19.66, "median": 26.19, "max": 32.93, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 72.7, "percentile": 27.3, "current": 6.7233, "min": 5.2, "median": 7.84, "max": 9.11, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 79.4, "percentile": 20.6, "current": 3.4669, "min": 2.75, "median": 4.13, "max": 4.91, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 72.9, "percentile": 27.1, "current": 23.7517, "min": 15.38, "median": 26.81, "max": 32.46, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 74.6, "percentile": 25.4, "current": 16.7986, "min": 13.81, "median": 18.18, "max": 20.98, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2096,7 +2096,7 @@ const MRSH_ACTIVITY = {"ticker": "MRSH", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/mrsh/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const MRSH_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 23, nTargets: 17, mean: 213.41, median: 218,
+const MRSH_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 23, nTargets: 17, mean: 214.41, median: 218,
   low: 180, high: 247, strongBuy: 7, buy: 2, hold: 12, sell: 2, strongSell: 0 };
 (function(){
   const A = MRSH_ANALYST, last = (typeof MRSH_DAILY !== 'undefined' && MRSH_DAILY.length) ? MRSH_DAILY[MRSH_DAILY.length - 1] : null;

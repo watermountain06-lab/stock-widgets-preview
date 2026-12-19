@@ -979,7 +979,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">포장재 5곳 PER 비교 (점수는 S&amp;P500 소재 기준) (SW 값 없음) · 12/11 종가(IP 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">포장재 5곳 PER 비교 (점수는 S&amp;P500 소재 기준) (SW 값 없음) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1080,13 +1080,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">12명 · 목표가 11</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">9</span> · 유지 <span data-an="hold">3</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 75%; background: var(--green);"></div><div data-an-bar="hold" style="width: 25%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">13명 · 목표가 11</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">10</span> · 유지 <span data-an="hold">3</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 76.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 23.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$41.09</span> <span class="op-sub op-up" data-an="upside">+41.0%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$40.09</span> <span class="op-sub op-up" data-an="upside">+37.5%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1290,57 +1290,57 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '포장재 5곳 PER 비교 (점수는 S&P500 소재 기준) (SW 값 없음) · 12/11 종가(IP 막대는 12/18)',
-    unit: 'PER', max: 40, ipValue: null,
+    title: '포장재 5곳 PER 비교 (점수는 S&P500 소재 기준) (SW 값 없음) · 12/18 종가',
+    unit: 'PER', max: 35, ipValue: null,
     peers: [
       { name:'PKG', value:29.6, status:'reference' },
-      { name:'AMCR', value:18.3, status:'reference' },
-      { name:'BALL', value:32.7, status:'reference' },
-      { name:'AVY', value:19.7, status:'reference' }
+      { name:'AMCR', value:17.4, status:'reference' },
+      { name:'BALL', value:17.8, status:'reference' },
+      { name:'AVY', value:19.0, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/11 종가(IP 막대는 12/18)',
+    title: 'PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 10, ipValue: null,
     peers: [
-      { name:'PKG', value:4.5, status:'reference' },
+      { name:'PKG', value:4.2, status:'reference' },
       { name:'SW', value:1.1, status:'reference' },
-      { name:'AMCR', value:1.7, status:'reference' },
-      { name:'BALL', value:3.0, status:'reference' },
-      { name:'AVY', value:5.7, status:'reference' }
+      { name:'AMCR', value:1.6, status:'reference' },
+      { name:'BALL', value:2.8, status:'reference' },
+      { name:'AVY', value:5.5, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/11 종가(IP 막대는 12/18)',
+    title: 'PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 5, ipValue: null,
     peers: [
-      { name:'PKG', value:2.2, status:'reference' },
-      { name:'SW', value:0.7, status:'reference' },
+      { name:'PKG', value:2.1, status:'reference' },
+      { name:'SW', value:0.6, status:'reference' },
       { name:'AMCR', value:0.8, status:'reference' },
       { name:'BALL', value:1.1, status:'reference' },
-      { name:'AVY', value:1.5, status:'reference' }
+      { name:'AVY', value:1.4, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 12/11 종가(IP 막대는 12/18)',
+    title: 'PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 240, ipValue: null,
     peers: [
-      { name:'PKG', value:31.3, status:'reference' },
-      { name:'SW', value:24.3, status:'reference' },
-      { name:'AMCR', value:25.6, status:'reference' },
-      { name:'BALL', value:28.0, status:'reference' },
-      { name:'AVY', value:13.2, status:'reference' }
+      { name:'PKG', value:29.7, status:'reference' },
+      { name:'SW', value:23.5, status:'reference' },
+      { name:'AMCR', value:24.3, status:'reference' },
+      { name:'BALL', value:26.9, status:'reference' },
+      { name:'AVY', value:12.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 12/11 종가(IP 막대는 12/18)',
+    title: 'EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 20, ipValue: null,
     peers: [
-      { name:'PKG', value:13.1, status:'reference' },
-      { name:'SW', value:7.9, status:'reference' },
-      { name:'AMCR', value:10.1, status:'reference' },
-      { name:'BALL', value:15.0, status:'reference' },
-      { name:'AVY', value:12.1, status:'reference' }
+      { name:'PKG', value:12.5, status:'reference' },
+      { name:'SW', value:7.8, status:'reference' },
+      { name:'AMCR', value:9.8, status:'reference' },
+      { name:'BALL', value:14.6, status:'reference' },
+      { name:'AVY', value:11.6, status:'reference' }
     ]
   }
 };
@@ -1796,7 +1796,7 @@ const IP_FUNDAMENTAL = {"ticker": "IP", "basis": "quarter", "asOf": "2026-09-30"
 //
 // 갱신: python3 v2/build_peer_score.py IP --self v2/IP_multiples.json --card
 /* VALUATION:BEGIN */
-const IP_VALUATION = {"peer": {"score": 42.7, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 87.5, "rank": 4, "peers": 24}, {"metric": "pcr", "score": 0.0, "rank": 24, "peers": 23}, {"metric": "evebitda", "score": 0.0, "rank": 24, "peers": 23}]}, "self": {"score": 44.8, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 5.85, "median": 15.77, "max": 93.74, "days": 974, "currentNote": "per_na"}, {"metric": "pbr", "score": 96.2, "percentile": 3.8, "current": 1.1743, "min": 1.03, "median": 1.45, "max": 3.63, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 79.9, "percentile": 20.1, "current": 0.6385, "min": 0.48, "median": 0.83, "max": 1.87, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 3.1, "percentile": 96.9, "current": 205.8389, "min": 7.32, "median": 16.5, "max": 251.74, "days": 1006, "currentNote": null}, {"metric": "evebitda", "score": 0.0, "percentile": 100.0, "current": null, "min": 5.66, "median": 10.04, "max": 23.25, "days": 1050, "currentNote": "negative"}]}, "perNA": {"netMargin": -0.1405, "rule": "최근 4분기 순이익률(중단영업을 뺀 값) < 2% 또는 적자"}};
+const IP_VALUATION = {"peer": {"score": 42.7, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 83.3, "rank": 5, "peers": 24}, {"metric": "psr", "score": 87.5, "rank": 4, "peers": 24}, {"metric": "pcr", "score": 0.0, "rank": 24, "peers": 23}, {"metric": "evebitda", "score": 0.0, "rank": 24, "peers": 23}]}, "self": {"score": 44.8, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 5.85, "median": 15.77, "max": 93.74, "days": 974, "currentNote": "per_na"}, {"metric": "pbr", "score": 96.2, "percentile": 3.8, "current": 1.1743, "min": 1.03, "median": 1.45, "max": 3.63, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 79.9, "percentile": 20.1, "current": 0.6385, "min": 0.48, "median": 0.83, "max": 1.87, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 3.1, "percentile": 96.9, "current": 205.8389, "min": 7.32, "median": 16.5, "max": 251.74, "days": 1006, "currentNote": null}, {"metric": "evebitda", "score": 0.0, "percentile": 100.0, "current": null, "min": 5.66, "median": 10.04, "max": 23.25, "days": 1050, "currentNote": "negative"}]}, "perNA": {"netMargin": -0.1405, "rule": "최근 4분기 순이익률(중단영업을 뺀 값) < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2084,8 +2084,8 @@ const IP_ACTIVITY = {"ticker": "IP", "status": "N/A", "reason": "5년 비교 이
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ip/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const IP_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 12, nTargets: 11, mean: 41.09, median: 39,
-  low: 35, high: 50, strongBuy: 7, buy: 2, hold: 3, sell: 0, strongSell: 0 };
+const IP_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 13, nTargets: 11, mean: 40.09, median: 39,
+  low: 30, high: 50, strongBuy: 7, buy: 3, hold: 3, sell: 0, strongSell: 0 };
 (function(){
   const A = IP_ANALYST, last = (typeof IP_DAILY !== 'undefined' && IP_DAILY.length) ? IP_DAILY[IP_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

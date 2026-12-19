@@ -1016,7 +1016,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">담배·음료·생활용품 PER 비교 (필수소비재 34종목 중 6곳) · 12/11 종가(PM 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">담배·음료·생활용품 PER 비교 (필수소비재 34종목 중 6곳) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1137,13 +1137,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">17명 · 목표가 13</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">17명 · 목표가 12</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">12</span> · 유지 <span data-an="hold">5</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 70.6%; background: var(--green);"></div><div data-an-bar="hold" style="width: 29.4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$210.85</span> <span class="op-sub op-up" data-an="upside">+16.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$210.50</span> <span class="op-sub op-up" data-an="upside">+16.3%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1347,33 +1347,33 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '담배·음료·생활용품 PER 비교 (필수소비재 34종목 중 6곳) · 12/11 종가(PM 막대는 12/18)',
+    title: '담배·음료·생활용품 PER 비교 (필수소비재 34종목 중 6곳) · 12/18 종가',
     unit: 'PER', max: 35, pmValue: null,
     peers: [
-      { name:'MO', value:15.6, status:'reference' },
-      { name:'KO', value:27.7, status:'reference' },
-      { name:'PEP', value:16.8, status:'reference' },
-      { name:'PG', value:26.1, status:'reference' },
-      { name:'MDLZ', value:20.4, status:'reference' },
-      { name:'KMB', value:20.0, status:'reference' }
+      { name:'MO', value:15.8, status:'reference' },
+      { name:'KO', value:27.5, status:'reference' },
+      { name:'PEP', value:17.5, status:'reference' },
+      { name:'PG', value:26.2, status:'reference' },
+      { name:'MDLZ', value:19.9, status:'reference' },
+      { name:'KMB', value:19.6, status:'reference' }
     ]
   },
   pbr: {
-    title: '담배·음료·생활용품 PBR 비교 (PM 자본 음수) (MO 값 없음) · 12/11 종가(PM 막대는 12/18)',
+    title: '담배·음료·생활용품 PBR 비교 (PM 자본 음수) (MO 값 없음) · 12/18 종가',
     unit: 'PBR', max: 15, pmValue: null,
     peers: [
       { name:'KO', value:10.8, status:'reference' },
-      { name:'PEP', value:8.2, status:'reference' },
+      { name:'PEP', value:8.5, status:'reference' },
       { name:'PG', value:7.4, status:'reference' },
-      { name:'MDLZ', value:3.1, status:'reference' },
-      { name:'KMB', value:11.9, status:'reference' }
+      { name:'MDLZ', value:3.0, status:'reference' },
+      { name:'KMB', value:11.7, status:'reference' }
     ]
   },
   psr: {
-    title: '담배·음료·생활용품 PSR 비교 · 12/11 종가(PM 막대는 12/18)',
+    title: '담배·음료·생활용품 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 10, pmValue: null,
     peers: [
-      { name:'MO', value:5.3, status:'reference' },
+      { name:'MO', value:5.4, status:'reference' },
       { name:'KO', value:7.9, status:'reference' },
       { name:'PEP', value:1.9, status:'reference' },
       { name:'PG', value:4.6, status:'reference' },
@@ -1382,27 +1382,27 @@ const MULTIPLE_DATA = {
     ]
   },
   pcr: {
-    title: '담배·음료·생활용품 PCR(FCF) 비교 · 12/11 종가(PM 막대는 12/18)',
+    title: '담배·음료·생활용품 PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 35, pmValue: null,
     peers: [
-      { name:'MO', value:13.8, status:'reference' },
-      { name:'KO', value:28.4, status:'reference' },
-      { name:'PEP', value:17.4, status:'reference' },
-      { name:'PG', value:26.1, status:'reference' },
-      { name:'MDLZ', value:22.4, status:'reference' },
-      { name:'KMB', value:17.9, status:'reference' }
+      { name:'MO', value:14.0, status:'reference' },
+      { name:'KO', value:28.1, status:'reference' },
+      { name:'PEP', value:18.1, status:'reference' },
+      { name:'PG', value:26.3, status:'reference' },
+      { name:'MDLZ', value:21.8, status:'reference' },
+      { name:'KMB', value:17.6, status:'reference' }
     ]
   },
   evebitda: {
-    title: '담배·음료·생활용품 EV/EBITDA 비교 · 12/11 종가(PM 막대는 12/18)',
+    title: '담배·음료·생활용품 EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 35, pmValue: null,
     peers: [
-      { name:'MO', value:13.0, status:'reference' },
-      { name:'KO', value:26.4, status:'reference' },
-      { name:'PEP', value:11.9, status:'reference' },
-      { name:'PG', value:17.7, status:'reference' },
-      { name:'MDLZ', value:14.9, status:'reference' },
-      { name:'KMB', value:12.4, status:'reference' }
+      { name:'MO', value:13.2, status:'reference' },
+      { name:'KO', value:26.2, status:'reference' },
+      { name:'PEP', value:12.3, status:'reference' },
+      { name:'PG', value:17.9, status:'reference' },
+      { name:'MDLZ', value:14.6, status:'reference' },
+      { name:'KMB', value:12.2, status:'reference' }
     ]
   }
 };
@@ -1858,7 +1858,7 @@ const PM_FUNDAMENTAL = {"ticker": "PM", "basis": "quarter", "asOf": "2026-09-30"
 //
 // 갱신: python3 v2/build_peer_score.py PM --self v2/PM_multiples.json --card
 /* VALUATION:BEGIN */
-const PM_VALUATION = {"peer": {"score": 29.6, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 37.0, "rank": 18, "peers": 27}, {"metric": "psr", "score": 6.7, "rank": 29, "peers": 30}, {"metric": "pcr", "score": 37.9, "rank": 19, "peers": 29}, {"metric": "evebitda", "score": 37.0, "rank": 18, "peers": 27}]}, "self": {"score": 31.9, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 28.7, "percentile": 71.3, "current": 26.4532, "min": 14.26, "median": 19.54, "max": 38.06, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 22.5, "percentile": 77.5, "current": 6.5377, "min": 3.91, "median": 5.08, "max": 7.63, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 37.2, "percentile": 62.8, "current": 20.7446, "min": 11.07, "median": 19.31, "max": 30.22, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 39.2, "percentile": 60.8, "current": 17.3582, "min": 11.11, "median": 14.17, "max": 20.35, "days": 628, "currentNote": null}]}};
+const PM_VALUATION = {"peer": {"score": 29.6, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 37.0, "rank": 18, "peers": 27}, {"metric": "psr", "score": 6.7, "rank": 29, "peers": 30}, {"metric": "pcr", "score": 37.9, "rank": 19, "peers": 29}, {"metric": "evebitda", "score": 37.0, "rank": 18, "peers": 27}]}, "self": {"score": 31.9, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 28.7, "percentile": 71.3, "current": 26.4532, "min": 14.26, "median": 19.54, "max": 38.06, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 22.5, "percentile": 77.5, "current": 6.5377, "min": 3.91, "median": 5.08, "max": 7.63, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 37.2, "percentile": 62.8, "current": 20.7446, "min": 11.07, "median": 19.31, "max": 30.22, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 39.2, "percentile": 60.8, "current": 17.3582, "min": 11.11, "median": 14.17, "max": 20.35, "days": 628, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2157,7 +2157,7 @@ const PM_ACTIVITY = {"ticker": "PM", "status": "ok", "asOf": "2026-09-30", "prev
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/pm/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const PM_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 17, nTargets: 13, mean: 210.85, median: 215,
+const PM_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 17, nTargets: 12, mean: 210.5, median: 218,
   low: 175, high: 232, strongBuy: 9, buy: 3, hold: 5, sell: 0, strongSell: 0 };
 (function(){
   const A = PM_ANALYST, last = (typeof PM_DAILY !== 'undefined' && PM_DAILY.length) ? PM_DAILY[PM_DAILY.length - 1] : null;

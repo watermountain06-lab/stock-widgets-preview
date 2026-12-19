@@ -984,7 +984,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 12/11 종가(KIM 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1092,8 +1092,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 37.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 62.5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$27.15</span> <span class="op-sub op-up" data-an="upside">+10.0%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$27.30</span> <span class="op-sub op-up" data-an="upside">+10.6%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1297,19 +1297,19 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 12/11 종가(KIM 막대는 12/18)',
+    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 12/18 종가',
     unit: 'PER', max: 130, kimValue: null,
     peers: [
-      { name:'O', value:40.5, status:'reference' },
-      { name:'REG', value:26.5, status:'reference' },
-      { name:'FRT', value:21.9, status:'reference' },
-      { name:'PLD', value:27.8, status:'reference' },
-      { name:'WELL', value:109.3, status:'reference' },
-      { name:'PSA', value:34.6, status:'reference' }
+      { name:'O', value:40.1, status:'reference' },
+      { name:'REG', value:26.1, status:'reference' },
+      { name:'FRT', value:21.8, status:'reference' },
+      { name:'PLD', value:28.6, status:'reference' },
+      { name:'WELL', value:110.2, status:'reference' },
+      { name:'PSA', value:34.0, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/11 종가(KIM 막대는 12/18)',
+    title: 'PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 10, kimValue: null,
     peers: [
       { name:'O', value:1.4, status:'reference' },
@@ -1317,40 +1317,40 @@ const MULTIPLE_DATA = {
       { name:'FRT', value:3.0, status:'reference' },
       { name:'PLD', value:2.2, status:'reference' },
       { name:'WELL', value:3.8, status:'reference' },
-      { name:'PSA', value:6.3, status:'reference' }
+      { name:'PSA', value:6.2, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/11 종가(KIM 막대는 12/18)',
+    title: 'PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 20, kimValue: null,
     peers: [
-      { name:'O', value:9.0, status:'reference' },
-      { name:'REG', value:8.2, status:'reference' },
-      { name:'FRT', value:7.0, status:'reference' },
-      { name:'PLD', value:12.7, status:'reference' },
-      { name:'WELL', value:13.4, status:'reference' },
-      { name:'PSA', value:12.3, status:'reference' }
+      { name:'O', value:8.9, status:'reference' },
+      { name:'REG', value:8.1, status:'reference' },
+      { name:'FRT', value:6.9, status:'reference' },
+      { name:'PLD', value:13.1, status:'reference' },
+      { name:'WELL', value:13.5, status:'reference' },
+      { name:'PSA', value:12.0, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (PLD 값 없음·PSA 값 없음) · 12/11 종가(KIM 막대는 12/18)',
+    title: 'PCR(FCF) 비교 (PLD 값 없음·PSA 값 없음) · 12/18 종가',
     unit: 'PCR(FCF)', max: 105, kimValue: null,
     peers: [
-      { name:'O', value:14.1, status:'reference' },
-      { name:'REG', value:32.8, status:'reference' },
-      { name:'FRT', value:17.8, status:'reference' },
-      { name:'WELL', value:88.6, status:'reference' }
+      { name:'O', value:13.9, status:'reference' },
+      { name:'REG', value:32.3, status:'reference' },
+      { name:'FRT', value:17.6, status:'reference' },
+      { name:'WELL', value:89.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (PSA 값 없음) · 12/11 종가(KIM 막대는 12/18)',
+    title: 'EV/EBITDA 비교 (PSA 값 없음) · 12/18 종가',
     unit: 'EV/EBITDA', max: 75, kimValue: null,
     peers: [
-      { name:'O', value:17.8, status:'reference' },
-      { name:'REG', value:17.9, status:'reference' },
-      { name:'FRT', value:17.1, status:'reference' },
-      { name:'PLD', value:20.1, status:'reference' },
-      { name:'WELL', value:63.6, status:'reference' }
+      { name:'O', value:17.7, status:'reference' },
+      { name:'REG', value:17.7, status:'reference' },
+      { name:'FRT', value:17.0, status:'reference' },
+      { name:'PLD', value:20.5, status:'reference' },
+      { name:'WELL', value:64.1, status:'reference' }
     ]
   }
 };
@@ -1813,7 +1813,7 @@ const KIM_FUNDAMENTAL = {"ticker": "KIM", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py KIM --self v2/KIM_multiples.json --card
 /* VALUATION:BEGIN */
-const KIM_VALUATION = {"peer": {"score": 60.2, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 70.4, "rank": 9, "peers": 27}, {"metric": "pbr", "score": 80.0, "rank": 6, "peers": 25}, {"metric": "psr", "score": 42.9, "rank": 17, "peers": 28}, {"metric": "pcr", "score": 47.6, "rank": 12, "peers": 21}, {"metric": "evebitda", "score": 60.0, "rank": 11, "peers": 25}]}, "self": {"score": 51.2, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 78.6, "percentile": 21.4, "current": 23.0748, "min": 11.3, "median": 28.21, "max": 137.73, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 6.9, "percentile": 93.1, "current": 1.6959, "min": 1.11, "median": 1.45, "max": 1.81, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 41.4, "percentile": 58.6, "current": 7.4661, "min": 5.77, "median": 7.3, "max": 12.86, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 60.9, "percentile": 39.1, "current": 19.3787, "min": 12.76, "median": 20.02, "max": 41.86, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 68.3, "percentile": 31.7, "current": 18.2187, "min": 16.42, "median": 18.79, "max": 34.17, "days": 1255, "currentNote": null}]}};
+const KIM_VALUATION = {"peer": {"score": 60.2, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 70.4, "rank": 9, "peers": 27}, {"metric": "pbr", "score": 80.0, "rank": 6, "peers": 25}, {"metric": "psr", "score": 42.9, "rank": 17, "peers": 28}, {"metric": "pcr", "score": 47.6, "rank": 12, "peers": 21}, {"metric": "evebitda", "score": 60.0, "rank": 11, "peers": 25}]}, "self": {"score": 51.2, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 78.6, "percentile": 21.4, "current": 23.0748, "min": 11.3, "median": 28.21, "max": 137.73, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 6.9, "percentile": 93.1, "current": 1.6959, "min": 1.11, "median": 1.45, "max": 1.81, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 41.4, "percentile": 58.6, "current": 7.4661, "min": 5.77, "median": 7.3, "max": 12.86, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 60.9, "percentile": 39.1, "current": 19.3787, "min": 12.76, "median": 20.02, "max": 41.86, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 68.3, "percentile": 31.7, "current": 18.2187, "min": 16.42, "median": 18.79, "max": 34.17, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2102,8 +2102,8 @@ const KIM_ACTIVITY = {"ticker": "KIM", "status": "N/A", "reason": "리츠라 재
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/kim/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const KIM_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 21, mean: 27.15, median: 27,
-  low: 23, high: 31, strongBuy: 5, buy: 4, hold: 15, sell: 0, strongSell: 0 };
+const KIM_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 21, mean: 27.3, median: 27,
+  low: 25, high: 31, strongBuy: 5, buy: 4, hold: 15, sell: 0, strongSell: 0 };
 (function(){
   const A = KIM_ANALYST, last = (typeof KIM_DAILY !== 'undefined' && KIM_DAILY.length) ? KIM_DAILY[KIM_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

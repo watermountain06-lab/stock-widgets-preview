@@ -98,8 +98,8 @@ BULL = [('수주', 'Electrical Americas 12개월 평균 수주 +41%, Electrical 
 BEAR = [('GAAP 이익', '인수 비용으로 2분기 EPS −16%, 연간 GAAP 가이던스 두 번 하향.'),
         ('부채', '차입금 $20.6B(연초 $9.9B), 이자비용 분기 $201M.'),
         ('밸류에이션', 'PER {SM[\'PER\'][\'current\']:.1f}배로 5년 중 가장 비싼 쪽.')]
-ANALYST = {'rating': 'Buy', 'n': 28, 'nt': 17, 'mean': 468.88, 'median': 485, 'low': 370, 'high': 539, 'sb': 16, 'b': 5, 'h': 7, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-12-13'
+ANALYST = {'rating': 'Buy', 'n': 28, 'nt': 17, 'mean': 459.41, 'median': 480, 'low': 365, 'high': 539, 'sb': 15, 'b': 5, 'h': 8, 's': 0, 'ss': 0}
+ANALYST_ASOF = '2026-12-19'
 
 
 # ── 자동 카드(설계 D, 2026-10-10) — 분기마다 고치던 칸을 auto_card.py가 채운다. 부문 지도는 seg_map_propose.py 제안(손 표와 숫자 일치) ──

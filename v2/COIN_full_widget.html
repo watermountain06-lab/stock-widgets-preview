@@ -978,7 +978,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">거래소·증권 6곳 PER 비교 (점수는 결제·거래소 기준) (HOOD 값 없음·SCHW 값 없음) · 12/11 종가(COIN 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">거래소·증권 6곳 PER 비교 (점수는 결제·거래소 기준) (HOOD 값 없음·SCHW 값 없음) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1078,8 +1078,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 69.2%; background: var(--green);"></div><div data-an-bar="hold" style="width: 25.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 5.1%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$181.41</span> <span class="op-sub op-up" data-an="upside">+93.7%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$179.28</span> <span class="op-sub op-up" data-an="upside">+91.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1283,53 +1283,53 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '거래소·증권 6곳 PER 비교 (점수는 결제·거래소 기준) (HOOD 값 없음·SCHW 값 없음) · 12/11 종가(COIN 막대는 12/18)',
-    unit: 'PER', max: 35, coinValue: null,
+    title: '거래소·증권 6곳 PER 비교 (점수는 결제·거래소 기준) (HOOD 값 없음·SCHW 값 없음) · 12/18 종가',
+    unit: 'PER', max: 40, coinValue: null,
     peers: [
-      { name:'CME', value:25.8, status:'reference' },
-      { name:'ICE', value:24.6, status:'reference' },
-      { name:'NDAQ', value:30.4, status:'reference' },
-      { name:'CBOE', value:29.2, status:'reference' }
+      { name:'CME', value:26.5, status:'reference' },
+      { name:'ICE', value:24.9, status:'reference' },
+      { name:'NDAQ', value:30.7, status:'reference' },
+      { name:'CBOE', value:28.9, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (HOOD 값 없음·SCHW 값 없음) · 12/11 종가(COIN 막대는 12/18)',
+    title: 'PBR 비교 (HOOD 값 없음·SCHW 값 없음) · 12/18 종가',
     unit: 'PBR', max: 10, coinValue: null,
     peers: [
-      { name:'CME', value:4.3, status:'reference' },
-      { name:'ICE', value:3.4, status:'reference' },
+      { name:'CME', value:4.2, status:'reference' },
+      { name:'ICE', value:3.3, status:'reference' },
       { name:'NDAQ', value:5.2, status:'reference' },
-      { name:'CBOE', value:7.0, status:'reference' }
+      { name:'CBOE', value:6.9, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 (HOOD 값 없음·SCHW 값 없음) · 12/11 종가(COIN 막대는 12/18)',
+    title: 'PSR 비교 (HOOD 값 없음·SCHW 값 없음) · 12/18 종가',
     unit: 'PSR(TTM)', max: 20, coinValue: null,
     peers: [
-      { name:'CME', value:16.2, status:'reference' },
-      { name:'ICE', value:7.2, status:'reference' },
-      { name:'NDAQ', value:6.7, status:'reference' },
+      { name:'CME', value:16.1, status:'reference' },
+      { name:'ICE', value:7.0, status:'reference' },
+      { name:'NDAQ', value:6.8, status:'reference' },
       { name:'CBOE', value:7.7, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (HOOD 값 없음·SCHW 값 없음) · 12/11 종가(COIN 막대는 12/18)',
+    title: 'PCR(FCF) 비교 (HOOD 값 없음·SCHW 값 없음) · 12/18 종가',
     unit: 'PCR(FCF)', max: 50, coinValue: null,
     peers: [
-      { name:'CME', value:26.1, status:'reference' },
-      { name:'ICE', value:19.1, status:'reference' },
-      { name:'NDAQ', value:27.4, status:'reference' },
-      { name:'CBOE', value:40.8, status:'reference' }
+      { name:'CME', value:25.9, status:'reference' },
+      { name:'ICE', value:18.7, status:'reference' },
+      { name:'NDAQ', value:27.6, status:'reference' },
+      { name:'CBOE', value:40.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (HOOD 값 없음·SCHW 값 없음) · 12/11 종가(COIN 막대는 12/18)',
+    title: 'EV/EBITDA 비교 (HOOD 값 없음·SCHW 값 없음) · 12/18 종가',
     unit: 'EV/EBITDA', max: 60, coinValue: null,
     peers: [
-      { name:'CME', value:23.3, status:'reference' },
-      { name:'ICE', value:16.9, status:'reference' },
-      { name:'NDAQ', value:20.7, status:'reference' },
-      { name:'CBOE', value:20.4, status:'reference' }
+      { name:'CME', value:23.1, status:'reference' },
+      { name:'ICE', value:16.6, status:'reference' },
+      { name:'NDAQ', value:20.8, status:'reference' },
+      { name:'CBOE', value:20.1, status:'reference' }
     ]
   }
 };
@@ -2069,7 +2069,7 @@ const COIN_ACTIVITY = {"ticker": "COIN", "status": "N/A", "reason": "거래소�
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/coin/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const COIN_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 39, nTargets: 32, mean: 181.41, median: 185,
+const COIN_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 39, nTargets: 32, mean: 179.28, median: 185,
   low: 85, high: 330, strongBuy: 22, buy: 5, hold: 10, sell: 1, strongSell: 1 };
 (function(){
   const A = COIN_ANALYST, last = (typeof COIN_DAILY !== 'undefined' && COIN_DAILY.length) ? COIN_DAILY[COIN_DAILY.length - 1] : null;

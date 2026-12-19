@@ -984,7 +984,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 12/11 종가(EQIX 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1112,12 +1112,12 @@ Chart.overrides.doughnut.animation = false;
     <div class="op-strip">
       <div class="op-cell">
         <span class="op-label">애널리스트 <span data-an="n">33명 · 목표가 29</span>명</span>
-        <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">28</span> · 유지 <span data-an="hold">5</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 84.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 15.2%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">29</span> · 유지 <span data-an="hold">4</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 87.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 12.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$1243.76</span> <span class="op-sub op-up" data-an="upside">+18.0%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$1244.76</span> <span class="op-sub op-up" data-an="upside">+18.1%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1321,58 +1321,58 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 12/11 종가(EQIX 막대는 12/18)',
-    unit: 'PER', max: 130, eqixValue: null,
+    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 12/18 종가',
+    unit: 'PER', max: 135, eqixValue: null,
     peers: [
-      { name:'DLR', value:68.0, status:'reference' },
-      { name:'AMT', value:26.7, status:'reference' },
-      { name:'PLD', value:27.8, status:'reference' },
-      { name:'CCI', value:34.5, status:'reference' },
-      { name:'WELL', value:109.3, status:'reference' },
-      { name:'PSA', value:34.6, status:'reference' }
+      { name:'DLR', value:84.7, status:'reference' },
+      { name:'AMT', value:27.2, status:'reference' },
+      { name:'PLD', value:28.6, status:'reference' },
+      { name:'CCI', value:36.3, status:'reference' },
+      { name:'WELL', value:116.8, status:'reference' },
+      { name:'PSA', value:34.0, status:'reference' }
     ]
   },
   pbr: {
-    title: '리츠 PBR 비교 (CCI 값 없음) · 12/11 종가(EQIX 막대는 12/18)',
-    unit: 'PBR', max: 30, eqixValue: null,
+    title: '리츠 PBR 비교 (CCI 값 없음) · 12/18 종가',
+    unit: 'PBR', max: 35, eqixValue: null,
     peers: [
-      { name:'DLR', value:2.2, status:'reference' },
-      { name:'AMT', value:24.9, status:'reference' },
+      { name:'DLR', value:2.4, status:'reference' },
+      { name:'AMT', value:26.1, status:'reference' },
       { name:'PLD', value:2.2, status:'reference' },
       { name:'WELL', value:3.8, status:'reference' },
-      { name:'PSA', value:6.3, status:'reference' }
+      { name:'PSA', value:6.2, status:'reference' }
     ]
   },
   psr: {
-    title: '리츠 PSR 비교 · 12/11 종가(EQIX 막대는 12/18)',
+    title: '리츠 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 20, eqixValue: null,
     peers: [
-      { name:'DLR', value:8.7, status:'reference' },
-      { name:'AMT', value:8.0, status:'reference' },
-      { name:'PLD', value:12.7, status:'reference' },
-      { name:'CCI', value:8.9, status:'reference' },
-      { name:'WELL', value:13.4, status:'reference' },
-      { name:'PSA', value:12.3, status:'reference' }
+      { name:'DLR', value:9.2, status:'reference' },
+      { name:'AMT', value:8.3, status:'reference' },
+      { name:'PLD', value:13.1, status:'reference' },
+      { name:'CCI', value:9.4, status:'reference' },
+      { name:'WELL', value:13.5, status:'reference' },
+      { name:'PSA', value:12.0, status:'reference' }
     ]
   },
   pcr: {
-    title: '리츠 PCR(FCF) 비교 (DLR 값 없음·PLD 값 없음·PSA 값 없음) · 12/11 종가(EQIX 막대는 12/18)',
+    title: '리츠 PCR(FCF) 비교 (DLR 값 없음·PLD 값 없음·PSA 값 없음) · 12/18 종가',
     unit: 'PCR(FCF)', max: 105, eqixValue: null,
     peers: [
-      { name:'AMT', value:22.1, status:'reference' },
-      { name:'CCI', value:27.4, status:'reference' },
-      { name:'WELL', value:88.6, status:'reference' }
+      { name:'AMT', value:23.2, status:'reference' },
+      { name:'CCI', value:28.8, status:'reference' },
+      { name:'WELL', value:89.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: '리츠 EV/EBITDA 비교 (PSA 값 없음) · 12/11 종가(EQIX 막대는 12/18)',
+    title: '리츠 EV/EBITDA 비교 (PSA 값 없음) · 12/18 종가',
     unit: 'EV/EBITDA', max: 75, eqixValue: null,
     peers: [
-      { name:'DLR', value:26.1, status:'reference' },
-      { name:'AMT', value:18.5, status:'reference' },
-      { name:'PLD', value:20.1, status:'reference' },
-      { name:'CCI', value:19.8, status:'reference' },
-      { name:'WELL', value:63.6, status:'reference' }
+      { name:'DLR', value:27.3, status:'reference' },
+      { name:'AMT', value:19.1, status:'reference' },
+      { name:'PLD', value:20.5, status:'reference' },
+      { name:'CCI', value:20.5, status:'reference' },
+      { name:'WELL', value:64.1, status:'reference' }
     ]
   }
 };
@@ -1833,7 +1833,7 @@ const EQIX_FUNDAMENTAL = {"ticker": "EQIX", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py EQIX --self v2/EQIX_multiples.json --card
 /* VALUATION:BEGIN */
-const EQIX_VALUATION = {"peer": {"score": 9.0, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 18.5, "rank": 23, "peers": 27}, {"metric": "pbr", "score": 8.0, "rank": 24, "peers": 25}, {"metric": "psr", "score": 14.3, "rank": 25, "peers": 28}, {"metric": "pcr", "score": 0.0, "rank": 22, "peers": 22}, {"metric": "evebitda", "score": 4.0, "rank": 25, "peers": 25}]}, "self": {"score": 29.7, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 97.0, "percentile": 3.0, "current": 63.3219, "min": 58.15, "median": 83.29, "max": 179.2, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 6.6, "percentile": 93.4, "current": 7.1792, "min": 4.33, "median": 6.03, "max": 7.74, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 15.9, "percentile": 84.1, "current": 10.3742, "min": 6.64, "median": 9.37, "max": 11.89, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 66.67, "median": 213.45, "max": 1963.73, "days": 878, "currentNote": "negative"}, {"metric": "evebitda", "score": 28.8, "percentile": 71.2, "current": 28.3601, "min": 20.9, "median": 27.31, "max": 32.9, "days": 1255, "currentNote": null}]}};
+const EQIX_VALUATION = {"peer": {"score": 9.0, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 18.5, "rank": 23, "peers": 27}, {"metric": "pbr", "score": 8.0, "rank": 24, "peers": 25}, {"metric": "psr", "score": 14.3, "rank": 25, "peers": 28}, {"metric": "pcr", "score": 0.0, "rank": 22, "peers": 22}, {"metric": "evebitda", "score": 4.0, "rank": 25, "peers": 25}]}, "self": {"score": 29.7, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 97.0, "percentile": 3.0, "current": 63.3219, "min": 58.15, "median": 83.29, "max": 179.2, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 6.6, "percentile": 93.4, "current": 7.1792, "min": 4.33, "median": 6.03, "max": 7.74, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 15.9, "percentile": 84.1, "current": 10.3742, "min": 6.64, "median": 9.37, "max": 11.89, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 66.67, "median": 213.45, "max": 1963.73, "days": 878, "currentNote": "negative"}, {"metric": "evebitda", "score": 28.8, "percentile": 71.2, "current": 28.3601, "min": 20.9, "median": 27.31, "max": 32.9, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2122,8 +2122,8 @@ const EQIX_ACTIVITY = {"ticker": "EQIX", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/eqix/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const EQIX_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 33, nTargets: 29, mean: 1243.76, median: 1250,
-  low: 1110, high: 1400, strongBuy: 22, buy: 6, hold: 5, sell: 0, strongSell: 0 };
+const EQIX_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 33, nTargets: 29, mean: 1244.76, median: 1250,
+  low: 1110, high: 1400, strongBuy: 22, buy: 7, hold: 4, sell: 0, strongSell: 0 };
 (function(){
   const A = EQIX_ANALYST, last = (typeof EQIX_DAILY !== 'undefined' && EQIX_DAILY.length) ? EQIX_DAILY[EQIX_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

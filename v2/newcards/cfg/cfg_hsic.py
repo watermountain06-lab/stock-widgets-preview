@@ -13,7 +13,7 @@ CUR, YO, QO = '2026-09-26', '2025-09-27', '2026-06-27'
 QLABEL, YL, QQL = 'Q3 2026', 'Q3 2025', 'Q2 2026'
 L8 = ['Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026']
 FY_ENDS, FY_LABEL = ('2025-12-27', '2024-12-28'), 'FY2025'
-VOTES, VERDICT = (0, 0, -2), '적정~고평가'
+VOTES, VERDICT = (0, 1, -2), '적정~고평가'
 CO = 'Henry Schein'
 S_ = 'https://www.sec.gov/Archives/edgar/data/1000228/'
 SEC = S_
@@ -73,8 +73,8 @@ NEWS = [
     ('neutral', '2026년 1월 12일 장 전 — 새 CEO 선임', '2026-01-12',
      'Thermo Fisher 출신 Fred Lowery를 3월 2일부터 CEO로 — Stanley Bergman 후임 — 그날 주가 −1.9%', 'ceo', 'Henry Schein 공시 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Buy', 'n': 16, 'nt': 16, 'mean': 97.75, 'median': 102, 'low': 68, 'high': 112, 'sb': 4, 'b': 4, 'h': 7, 's': 0, 'ss': 1}
-ANALYST_ASOF = '2026-12-13'
+ANALYST = {'rating': 'Buy', 'n': 16, 'nt': 16, 'mean': 98.13, 'median': 102, 'low': 68, 'high': 112, 'sb': 4, 'b': 4, 'h': 7, 's': 0, 'ss': 1}
+ANALYST_ASOF = '2026-12-19'
 
 
 # ── 자동 카드 — 부문 지도(seg_map_propose 뒤 원문 대조). 원문: Q3 2026 보도자료 1,806 + 1,138 + 391 + 181 − 45 = 3,471 ──

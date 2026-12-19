@@ -980,7 +980,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">제약 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) (GILD 값 없음) · 12/11 종가(VTRS 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">제약 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) (GILD 값 없음) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1092,8 +1092,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 61.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 30.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 7.7%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$21.55</span> <span class="op-sub op-up" data-an="upside">+9.2%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$21.82</span> <span class="op-sub op-up" data-an="upside">+10.5%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1297,61 +1297,61 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '제약 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) (GILD 값 없음) · 12/11 종가(VTRS 막대는 12/18)',
-    unit: 'PER', max: 170, vtrsValue: null,
+    title: '제약 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) (GILD 값 없음) · 12/18 종가',
+    unit: 'PER', max: 130, vtrsValue: null,
     peers: [
-      { name:'PFE', value:39.7, status:'reference' },
-      { name:'BMY', value:13.2, status:'reference' },
-      { name:'MRK', value:143.5, status:'reference' },
-      { name:'AMGN', value:27.4, status:'reference' },
-      { name:'JNJ', value:27.2, status:'reference' }
+      { name:'PFE', value:33.9, status:'reference' },
+      { name:'BMY', value:12.1, status:'reference' },
+      { name:'MRK', value:108.8, status:'reference' },
+      { name:'AMGN', value:29.6, status:'reference' },
+      { name:'JNJ', value:29.5, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/11 종가(VTRS 막대는 12/18)',
+    title: 'PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 25, vtrsValue: null,
     peers: [
-      { name:'PFE', value:1.8, status:'reference' },
-      { name:'BMY', value:5.2, status:'reference' },
-      { name:'MRK', value:7.6, status:'reference' },
-      { name:'GILD', value:15.8, status:'reference' },
-      { name:'AMGN', value:17.8, status:'reference' },
-      { name:'JNJ', value:7.6, status:'reference' }
+      { name:'PFE', value:1.6, status:'reference' },
+      { name:'BMY', value:4.8, status:'reference' },
+      { name:'MRK', value:7.5, status:'reference' },
+      { name:'GILD', value:14.9, status:'reference' },
+      { name:'AMGN', value:17.9, status:'reference' },
+      { name:'JNJ', value:7.5, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/11 종가(VTRS 막대는 12/18)',
+    title: 'PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 10, vtrsValue: null,
     peers: [
-      { name:'PFE', value:2.5, status:'reference' },
-      { name:'BMY', value:2.5, status:'reference' },
-      { name:'MRK', value:5.1, status:'reference' },
-      { name:'GILD', value:6.7, status:'reference' },
+      { name:'PFE', value:2.3, status:'reference' },
+      { name:'BMY', value:2.2, status:'reference' },
+      { name:'MRK', value:5.0, status:'reference' },
+      { name:'GILD', value:6.3, status:'reference' },
       { name:'AMGN', value:6.6, status:'reference' },
-      { name:'JNJ', value:6.3, status:'reference' }
+      { name:'JNJ', value:6.2, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 12/11 종가(VTRS 막대는 12/18)',
+    title: 'PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 35, vtrsValue: null,
     peers: [
-      { name:'PFE', value:13.4, status:'reference' },
-      { name:'BMY', value:13.2, status:'reference' },
-      { name:'MRK', value:23.3, status:'reference' },
-      { name:'GILD', value:15.0, status:'reference' },
-      { name:'AMGN', value:26.7, status:'reference' },
-      { name:'JNJ', value:30.2, status:'reference' }
+      { name:'PFE', value:12.5, status:'reference' },
+      { name:'BMY', value:12.1, status:'reference' },
+      { name:'MRK', value:22.7, status:'reference' },
+      { name:'GILD', value:14.1, status:'reference' },
+      { name:'AMGN', value:26.9, status:'reference' },
+      { name:'JNJ', value:29.7, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (GILD 적자) · 12/11 종가(VTRS 막대는 12/18)',
+    title: 'EV/EBITDA 비교 (GILD 적자) · 12/18 종가',
     unit: 'EV/EBITDA', max: 35, vtrsValue: null,
     peers: [
-      { name:'PFE', value:10.3, status:'reference' },
-      { name:'BMY', value:10.6, status:'reference' },
-      { name:'MRK', value:30.2, status:'reference' },
-      { name:'AMGN', value:17.3, status:'reference' },
-      { name:'JNJ', value:19.8, status:'reference' }
+      { name:'PFE', value:9.7, status:'reference' },
+      { name:'BMY', value:9.9, status:'reference' },
+      { name:'MRK', value:29.6, status:'reference' },
+      { name:'AMGN', value:17.4, status:'reference' },
+      { name:'JNJ', value:19.5, status:'reference' }
     ]
   }
 };
@@ -1807,7 +1807,7 @@ const VTRS_FUNDAMENTAL = {"ticker": "VTRS", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py VTRS --self v2/VTRS_multiples.json --card
 /* VALUATION:BEGIN */
-const VTRS_VALUATION = {"peer": {"score": 83.1, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 88.5, "rank": 7, "peers": 52}, {"metric": "psr", "score": 75.4, "rank": 15, "peers": 57}, {"metric": "pcr", "score": 92.7, "rank": 5, "peers": 55}, {"metric": "evebitda", "score": 75.9, "rank": 14, "peers": 54}]}, "self": {"score": 7.1, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 5.27, "median": 8.96, "max": 314.75, "days": 503, "currentNote": "per_na"}, {"metric": "pbr", "score": 1.7, "percentile": 98.3, "current": 1.6536, "min": 0.47, "median": 0.69, "max": 1.76, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 1.7, "percentile": 98.3, "current": 1.5367, "min": 0.59, "median": 0.85, "max": 1.64, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 6.0, "percentile": 94.0, "current": 10.7236, "min": 3.34, "median": 6.12, "max": 11.6, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 18.9, "percentile": 81.1, "current": 12.165, "min": 6.21, "median": 8.95, "max": 251.31, "days": 1193, "currentNote": null}]}, "perNA": {"netMargin": -0.0413, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const VTRS_VALUATION = {"peer": {"score": 83.1, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 88.5, "rank": 7, "peers": 52}, {"metric": "psr", "score": 75.4, "rank": 15, "peers": 57}, {"metric": "pcr", "score": 92.7, "rank": 5, "peers": 55}, {"metric": "evebitda", "score": 75.9, "rank": 14, "peers": 54}]}, "self": {"score": 7.1, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 5.27, "median": 8.96, "max": 314.75, "days": 503, "currentNote": "per_na"}, {"metric": "pbr", "score": 1.7, "percentile": 98.3, "current": 1.6536, "min": 0.47, "median": 0.69, "max": 1.76, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 1.7, "percentile": 98.3, "current": 1.5367, "min": 0.59, "median": 0.85, "max": 1.64, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 6.0, "percentile": 94.0, "current": 10.7236, "min": 3.34, "median": 6.12, "max": 11.6, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 18.9, "percentile": 81.1, "current": 12.165, "min": 6.21, "median": 8.95, "max": 251.31, "days": 1193, "currentNote": null}]}, "perNA": {"netMargin": -0.0413, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2095,7 +2095,7 @@ const VTRS_ACTIVITY = {"ticker": "VTRS", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/vtrs/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const VTRS_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 13, nTargets: 11, mean: 21.55, median: 21,
+const VTRS_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 13, nTargets: 11, mean: 21.82, median: 21,
   low: 14, high: 28, strongBuy: 6, buy: 2, hold: 4, sell: 1, strongSell: 0 };
 (function(){
   const A = VTRS_ANALYST, last = (typeof VTRS_DAILY !== 'undefined' && VTRS_DAILY.length) ? VTRS_DAILY[VTRS_DAILY.length - 1] : null;

@@ -1014,7 +1014,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 12/11 종가(NEM 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (APD 적자) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1126,7 +1126,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 86.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 6.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 6.7%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
         <span class="op-val"><span data-an="mean">$138.54</span> <span class="op-sub op-up" data-an="upside">+30.6%</span></span>
       </div>
       <div class="op-cell">
@@ -1331,63 +1331,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '소재 6곳 PER 비교 (점수는 S&P500 소재 기준) · 12/11 종가(NEM 막대는 12/18)',
-    unit: 'PER', max: 145, nemValue: null,
+    title: '소재 6곳 PER 비교 (점수는 S&P500 소재 기준) (APD 적자) · 12/18 종가',
+    unit: 'PER', max: 50, nemValue: null,
     peers: [
-      { name:'FCX', value:21.4, status:'reference' },
-      { name:'NUE', value:16.0, status:'reference' },
-      { name:'LIN', value:33.5, status:'reference' },
-      { name:'APD', value:123.2, status:'reference' },
-      { name:'SHW', value:32.4, status:'reference' },
-      { name:'ECL', value:41.2, status:'reference' }
+      { name:'FCX', value:22.3, status:'reference' },
+      { name:'NUE', value:21.3, status:'reference' },
+      { name:'LIN', value:31.9, status:'reference' },
+      { name:'SHW', value:31.4, status:'reference' },
+      { name:'ECL', value:40.5, status:'reference' }
     ]
   },
   pbr: {
-    title: '소재 PBR 비교 · 12/11 종가(NEM 막대는 12/18)',
+    title: '소재 PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 25, nemValue: null,
     peers: [
       { name:'FCX', value:3.5, status:'reference' },
-      { name:'NUE', value:2.5, status:'reference' },
-      { name:'LIN', value:5.9, status:'reference' },
-      { name:'APD', value:4.6, status:'reference' },
-      { name:'SHW', value:21.4, status:'reference' },
-      { name:'ECL', value:8.2, status:'reference' }
+      { name:'NUE', value:2.6, status:'reference' },
+      { name:'LIN', value:5.8, status:'reference' },
+      { name:'APD', value:4.5, status:'reference' },
+      { name:'SHW', value:20.7, status:'reference' },
+      { name:'ECL', value:8.1, status:'reference' }
     ]
   },
   psr: {
-    title: '소재 PSR 비교 · 12/11 종가(NEM 막대는 12/18)',
+    title: '소재 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 10, nemValue: null,
     peers: [
       { name:'FCX', value:2.8, status:'reference' },
       { name:'NUE', value:1.5, status:'reference' },
-      { name:'LIN', value:6.4, status:'reference' },
+      { name:'LIN', value:6.3, status:'reference' },
       { name:'APD', value:5.0, status:'reference' },
-      { name:'SHW', value:3.4, status:'reference' },
+      { name:'SHW', value:3.3, status:'reference' },
       { name:'ECL', value:4.9, status:'reference' }
     ]
   },
   pcr: {
-    title: '소재 PCR(FCF) 비교 · 12/11 종가(NEM 막대는 12/18)',
+    title: '소재 PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 160, nemValue: null,
     peers: [
-      { name:'FCX', value:37.1, status:'reference' },
-      { name:'NUE', value:21.3, status:'reference' },
-      { name:'LIN', value:45.6, status:'reference' },
-      { name:'APD', value:137.5, status:'reference' },
-      { name:'SHW', value:27.6, status:'reference' },
-      { name:'ECL', value:47.4, status:'reference' }
+      { name:'FCX', value:37.0, status:'reference' },
+      { name:'NUE', value:22.6, status:'reference' },
+      { name:'LIN', value:44.7, status:'reference' },
+      { name:'APD', value:135.1, status:'reference' },
+      { name:'SHW', value:26.8, status:'reference' },
+      { name:'ECL', value:47.2, status:'reference' }
     ]
   },
   evebitda: {
-    title: '소재 EV/EBITDA 비교 · 12/11 종가(NEM 막대는 12/18)',
+    title: '소재 EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 65, nemValue: null,
     peers: [
       { name:'FCX', value:9.7, status:'reference' },
-      { name:'NUE', value:9.2, status:'reference' },
-      { name:'LIN', value:19.7, status:'reference' },
-      { name:'APD', value:54.9, status:'reference' },
-      { name:'SHW', value:20.3, status:'reference' },
-      { name:'ECL', value:24.5, status:'reference' }
+      { name:'NUE', value:9.7, status:'reference' },
+      { name:'LIN', value:19.3, status:'reference' },
+      { name:'APD', value:54.2, status:'reference' },
+      { name:'SHW', value:19.7, status:'reference' },
+      { name:'ECL', value:24.4, status:'reference' }
     ]
   }
 };
@@ -1843,7 +1842,7 @@ const NEM_FUNDAMENTAL = {"ticker": "NEM", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py NEM --self v2/NEM_multiples.json --card
 /* VALUATION:BEGIN */
-const NEM_VALUATION = {"peer": {"score": 64.4, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 90.0, "rank": 3, "peers": 20}, {"metric": "pbr", "score": 37.5, "rank": 16, "peers": 24}, {"metric": "psr", "score": 20.8, "rank": 20, "peers": 24}, {"metric": "pcr", "score": 82.6, "rank": 5, "peers": 23}, {"metric": "evebitda", "score": 90.9, "rank": 3, "peers": 22}]}, "self": {"score": 66.7, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 93.4, "percentile": 6.6, "current": 11.6615, "min": 10.4, "median": 16.48, "max": 61.45, "days": 755, "currentNote": null}, {"metric": "pbr", "score": 17.1, "percentile": 82.9, "current": 3.0912, "min": 1.24, "median": 1.96, "max": 4.33, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 30.8, "percentile": 69.2, "current": 4.1449, "min": 2.15, "median": 3.56, "max": 6.7, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 97.5, "percentile": 2.5, "current": 10.9469, "min": 9.77, "median": 22.25, "max": 944.4, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 94.9, "percentile": 5.1, "current": 6.5669, "min": 5.84, "median": 13.31, "max": 138.78, "days": 1037, "currentNote": null}]}};
+const NEM_VALUATION = {"peer": {"score": 64.4, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 90.0, "rank": 3, "peers": 20}, {"metric": "pbr", "score": 37.5, "rank": 16, "peers": 24}, {"metric": "psr", "score": 20.8, "rank": 20, "peers": 24}, {"metric": "pcr", "score": 82.6, "rank": 5, "peers": 23}, {"metric": "evebitda", "score": 90.9, "rank": 3, "peers": 22}]}, "self": {"score": 66.7, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 93.4, "percentile": 6.6, "current": 11.6615, "min": 10.4, "median": 16.48, "max": 61.45, "days": 755, "currentNote": null}, {"metric": "pbr", "score": 17.1, "percentile": 82.9, "current": 3.0912, "min": 1.24, "median": 1.96, "max": 4.33, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 30.8, "percentile": 69.2, "current": 4.1449, "min": 2.15, "median": 3.56, "max": 6.7, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 97.5, "percentile": 2.5, "current": 10.9469, "min": 9.77, "median": 22.25, "max": 944.4, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 94.9, "percentile": 5.1, "current": 6.5669, "min": 5.84, "median": 13.31, "max": 138.78, "days": 1037, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2132,8 +2131,8 @@ const NEM_ACTIVITY = {"ticker": "NEM", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/nem/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const NEM_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 15, nTargets: 18, mean: 138.54, median: 140,
-  low: 115, high: 165, strongBuy: 9, buy: 4, hold: 1, sell: 0, strongSell: 1 };
+const NEM_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 15, nTargets: 18, mean: 138.54, median: 140,
+  low: 115, high: 165, strongBuy: 9, buy: 4, hold: 1, sell: 1, strongSell: 0 };
 (function(){
   const A = NEM_ANALYST, last = (typeof NEM_DAILY !== 'undefined' && NEM_DAILY.length) ? NEM_DAILY[NEM_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

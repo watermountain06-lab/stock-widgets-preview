@@ -98,7 +98,7 @@ BEAR = [('밸류', 'PER {SM[\'PER\'][\'current\']:.0f}배 — 5년 중앙값 {SM
         ('부채', '차입금 $42.5B로 연초보다 $3B 넘게 늘었다.'),
         ('세율', '최근 4분기 실효세율 7.8% — 회사는 2026년 GAAP 세율 9~11%를 예상한다(10-Q).')]
 ANALYST = {'rating': 'Strong Buy', 'n': 29, 'nt': 24, 'mean': 737.67, 'median': 775, 'low': 535, 'high': 850, 'sb': 21, 'b': 3, 'h': 4, 's': 1, 'ss': 0}
-ANALYST_ASOF = '2026-12-13'
+ANALYST_ASOF = '2026-12-19'
 
 REQ_MULT_EXACT = False   # 옛 카드는 틀 문구("3배를 넘는다") 그대로
 POST = []

@@ -1013,7 +1013,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">인터넷 상거래·플랫폼 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/11 종가(EBAY 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">인터넷 상거래·플랫폼 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1114,7 +1114,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 37.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 56.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 6.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
         <span class="op-val"><span data-an="mean">$126.68</span> <span class="op-sub op-up" data-an="upside">+25.3%</span></span>
       </div>
       <div class="op-cell">
@@ -1319,59 +1319,59 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '인터넷 상거래·플랫폼 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/11 종가(EBAY 막대는 12/18)',
+    title: '인터넷 상거래·플랫폼 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/18 종가',
     unit: 'PER', max: 85, ebayValue: null,
     peers: [
-      { name:'AMZN', value:33.6, status:'reference' },
-      { name:'ABNB', value:35.4, status:'reference' },
-      { name:'BKNG', value:16.8, status:'reference' },
-      { name:'EXPE', value:14.9, status:'reference' },
-      { name:'DASH', value:71.2, status:'reference' },
-      { name:'CVNA', value:39.1, status:'reference' }
+      { name:'AMZN', value:35.2, status:'reference' },
+      { name:'ABNB', value:34.5, status:'reference' },
+      { name:'BKNG', value:16.6, status:'reference' },
+      { name:'EXPE', value:13.7, status:'reference' },
+      { name:'DASH', value:70.9, status:'reference' },
+      { name:'CVNA', value:40.0, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (BKNG 값 없음) · 12/11 종가(EBAY 막대는 12/18)',
-    unit: 'PBR', max: 25, ebayValue: null,
+    title: 'PBR 비교 (BKNG 값 없음) · 12/18 종가',
+    unit: 'PBR', max: 20, ebayValue: null,
     peers: [
-      { name:'AMZN', value:4.5, status:'reference' },
-      { name:'ABNB', value:12.0, status:'reference' },
-      { name:'EXPE', value:18.4, status:'reference' },
+      { name:'AMZN', value:4.7, status:'reference' },
+      { name:'ABNB', value:11.6, status:'reference' },
+      { name:'EXPE', value:16.9, status:'reference' },
       { name:'DASH', value:7.0, status:'reference' },
-      { name:'CVNA', value:13.3, status:'reference' }
+      { name:'CVNA', value:13.5, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/11 종가(EBAY 막대는 12/18)',
+    title: 'PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 10, ebayValue: null,
     peers: [
-      { name:'AMZN', value:3.4, status:'reference' },
-      { name:'ABNB', value:8.0, status:'reference' },
-      { name:'BKNG', value:4.1, status:'reference' },
-      { name:'EXPE', value:1.9, status:'reference' },
+      { name:'AMZN', value:3.6, status:'reference' },
+      { name:'ABNB', value:7.8, status:'reference' },
+      { name:'BKNG', value:4.0, status:'reference' },
+      { name:'EXPE', value:1.7, status:'reference' },
       { name:'DASH', value:4.4, status:'reference' },
       { name:'CVNA', value:2.1, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (AMZN 적자·ABNB 값 없음) · 12/11 종가(EBAY 막대는 12/18)',
-    unit: 'PCR(FCF)', max: 60, ebayValue: null,
+    title: 'PCR(FCF) 비교 (AMZN 적자·ABNB 값 없음) · 12/18 종가',
+    unit: 'PCR(FCF)', max: 65, ebayValue: null,
     peers: [
-      { name:'BKNG', value:12.5, status:'reference' },
-      { name:'EXPE', value:8.1, status:'reference' },
-      { name:'DASH', value:27.9, status:'reference' },
-      { name:'CVNA', value:51.8, status:'reference' }
+      { name:'BKNG', value:12.3, status:'reference' },
+      { name:'EXPE', value:7.4, status:'reference' },
+      { name:'DASH', value:27.8, status:'reference' },
+      { name:'CVNA', value:53.0, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (ABNB 값 없음) · 12/11 종가(EBAY 막대는 12/18)',
+    title: 'EV/EBITDA 비교 (ABNB 값 없음) · 12/18 종가',
     unit: 'EV/EBITDA', max: 45, ebayValue: null,
     peers: [
-      { name:'AMZN', value:15.2, status:'reference' },
-      { name:'BKNG', value:12.2, status:'reference' },
-      { name:'EXPE', value:8.5, status:'reference' },
-      { name:'DASH', value:35.3, status:'reference' },
-      { name:'CVNA', value:24.4, status:'reference' }
+      { name:'AMZN', value:15.9, status:'reference' },
+      { name:'BKNG', value:12.0, status:'reference' },
+      { name:'EXPE', value:7.8, status:'reference' },
+      { name:'DASH', value:35.1, status:'reference' },
+      { name:'CVNA', value:24.9, status:'reference' }
     ]
   }
 };
@@ -1832,7 +1832,7 @@ const EBAY_FUNDAMENTAL = {"ticker": "EBAY", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py EBAY --self v2/EBAY_multiples.json --card
 /* VALUATION:BEGIN */
-const EBAY_VALUATION = {"peer": {"score": 35.8, "sector": "Consumer Discretionary (S&P500 47종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 44.4, "rank": 26, "peers": 45}, {"metric": "pbr", "score": 33.3, "rank": 23, "peers": 33}, {"metric": "psr", "score": 27.3, "rank": 33, "peers": 44}, {"metric": "pcr", "score": 52.4, "rank": 21, "peers": 42}, {"metric": "evebitda", "score": 21.4, "rank": 34, "peers": 42}]}, "self": {"score": 26.2, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 29.6, "percentile": 70.4, "current": 22.1182, "min": 7.65, "median": 18.4, "max": 286.71, "days": 1010, "currentNote": null}, {"metric": "pbr", "score": 11.8, "percentile": 88.2, "current": 10.0576, "min": 3.01, "median": 5.08, "max": 12.45, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 26.6, "percentile": 73.4, "current": 3.5803, "min": 2.0, "median": 2.95, "max": 4.55, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 38.2, "percentile": 61.8, "current": 18.1045, "min": 8.01, "median": 15.26, "max": 32.68, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 24.9, "percentile": 75.1, "current": 16.1513, "min": 8.19, "median": 12.49, "max": 20.34, "days": 1255, "currentNote": null}]}};
+const EBAY_VALUATION = {"peer": {"score": 35.8, "sector": "Consumer Discretionary (S&P500 47종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 44.4, "rank": 26, "peers": 45}, {"metric": "pbr", "score": 33.3, "rank": 23, "peers": 33}, {"metric": "psr", "score": 27.3, "rank": 33, "peers": 44}, {"metric": "pcr", "score": 52.4, "rank": 21, "peers": 42}, {"metric": "evebitda", "score": 21.4, "rank": 34, "peers": 42}]}, "self": {"score": 26.2, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 29.6, "percentile": 70.4, "current": 22.1182, "min": 7.65, "median": 18.4, "max": 286.71, "days": 1010, "currentNote": null}, {"metric": "pbr", "score": 11.8, "percentile": 88.2, "current": 10.0576, "min": 3.01, "median": 5.08, "max": 12.45, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 26.6, "percentile": 73.4, "current": 3.5803, "min": 2.0, "median": 2.95, "max": 4.55, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 38.2, "percentile": 61.8, "current": 18.1045, "min": 8.01, "median": 15.26, "max": 32.68, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 24.9, "percentile": 75.1, "current": 16.1513, "min": 8.19, "median": 12.49, "max": 20.34, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2121,7 +2121,7 @@ const EBAY_ACTIVITY = {"ticker": "EBAY", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ebay/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const EBAY_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 32, nTargets: 25, mean: 126.68, median: 133,
+const EBAY_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 32, nTargets: 25, mean: 126.68, median: 133,
   low: 75, high: 153, strongBuy: 8, buy: 4, hold: 18, sell: 1, strongSell: 1 };
 (function(){
   const A = EBAY_ANALYST, last = (typeof EBAY_DAILY !== 'undefined' && EBAY_DAILY.length) ? EBAY_DAILY[EBAY_DAILY.length - 1] : null;

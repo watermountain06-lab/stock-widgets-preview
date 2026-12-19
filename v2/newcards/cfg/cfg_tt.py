@@ -53,8 +53,8 @@ NEWS = [
      '매출 $5.74B(+6%) · 희석 EPS $3.78(1년 전 $3.39)', 'q3', 'Trane Technologies 실적 보도자료 (SEC 8-K)'),
 ]
 # fetch_analyst.py가 채운다(한 줄 dict, 줄 뒤 주석 금지)
-ANALYST = {'rating': 'Buy', 'n': 26, 'nt': 18, 'mean': 516.61, 'median': 520, 'low': 440, 'high': 565, 'sb': 14, 'b': 3, 'h': 9, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-12-13'
+ANALYST = {'rating': 'Buy', 'n': 26, 'nt': 18, 'mean': 500.83, 'median': 500, 'low': 440, 'high': 555, 'sb': 13, 'b': 3, 'h': 10, 's': 0, 'ss': 0}
+ANALYST_ASOF = '2026-12-19'
 
 
 # ── 자동 카드 — 부문 지도는 seg_map_propose.py 1판(손 표와 일치). 지역 축(StatementGeographicalAxis)이지만 값이 부문 주석과 같다:

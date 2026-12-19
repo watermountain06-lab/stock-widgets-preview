@@ -1098,13 +1098,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">55명 · 목표가 46</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">44</span> · 유지 <span data-an="hold">9</span> · 매도 <span data-an="sell">2</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 80%; background: var(--green);"></div><div data-an-bar="hold" style="width: 16.4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.6%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">57명 · 목표가 46</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">45</span> · 유지 <span data-an="hold">10</span> · 매도 <span data-an="sell">2</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 78.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 17.5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.5%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$424.17</span> <span class="op-sub op-down" data-an="upside">−13.0%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$429.78</span> <span class="op-sub op-down" data-an="upside">−11.8%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -2110,8 +2110,8 @@ const PANW_ACTIVITY = {"ticker": "PANW", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/panw/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const PANW_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 55, nTargets: 46, mean: 424.17, median: 425,
-  low: 185, high: 550, strongBuy: 34, buy: 10, hold: 9, sell: 1, strongSell: 1 };
+const PANW_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 57, nTargets: 46, mean: 429.78, median: 430,
+  low: 185, high: 550, strongBuy: 35, buy: 10, hold: 10, sell: 1, strongSell: 1 };
 (function(){
   const A = PANW_ANALYST, last = (typeof PANW_DAILY !== 'undefined' && PANW_DAILY.length) ? PANW_DAILY[PANW_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

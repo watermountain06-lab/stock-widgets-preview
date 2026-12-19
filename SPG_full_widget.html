@@ -980,7 +980,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 12/11 종가(SPG 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1094,8 +1094,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 28.6%; background: var(--green);"></div><div data-an-bar="hold" style="width: 71.4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$240.82</span> <span class="op-sub op-up" data-an="upside">+8.6%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$241.92</span> <span class="op-sub op-up" data-an="upside">+9.1%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1299,59 +1299,59 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 12/11 종가(SPG 막대는 12/18)',
-    unit: 'PER', max: 130, spgValue: null,
+    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 12/18 종가',
+    unit: 'PER', max: 135, spgValue: null,
     peers: [
-      { name:'PLD', value:27.8, status:'reference' },
-      { name:'WELL', value:109.3, status:'reference' },
-      { name:'EQIX', value:59.2, status:'reference' },
-      { name:'O', value:40.5, status:'reference' },
-      { name:'AMT', value:26.7, status:'reference' },
-      { name:'PSA', value:34.6, status:'reference' }
+      { name:'PLD', value:28.6, status:'reference' },
+      { name:'WELL', value:116.8, status:'reference' },
+      { name:'EQIX', value:67.8, status:'reference' },
+      { name:'O', value:40.1, status:'reference' },
+      { name:'AMT', value:27.2, status:'reference' },
+      { name:'PSA', value:34.0, status:'reference' }
     ]
   },
   pbr: {
-    title: '리츠 PBR 비교 · 12/11 종가(SPG 막대는 12/18)',
-    unit: 'PBR', max: 30, spgValue: null,
+    title: '리츠 PBR 비교 · 12/18 종가',
+    unit: 'PBR', max: 35, spgValue: null,
     peers: [
       { name:'PLD', value:2.2, status:'reference' },
       { name:'WELL', value:3.8, status:'reference' },
-      { name:'EQIX', value:6.7, status:'reference' },
+      { name:'EQIX', value:7.2, status:'reference' },
       { name:'O', value:1.4, status:'reference' },
-      { name:'AMT', value:24.9, status:'reference' },
-      { name:'PSA', value:6.3, status:'reference' }
+      { name:'AMT', value:26.1, status:'reference' },
+      { name:'PSA', value:6.2, status:'reference' }
     ]
   },
   psr: {
-    title: '리츠 PSR 비교 · 12/11 종가(SPG 막대는 12/18)',
+    title: '리츠 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 20, spgValue: null,
     peers: [
-      { name:'PLD', value:12.7, status:'reference' },
-      { name:'WELL', value:13.4, status:'reference' },
-      { name:'EQIX', value:9.7, status:'reference' },
-      { name:'O', value:9.0, status:'reference' },
-      { name:'AMT', value:8.0, status:'reference' },
-      { name:'PSA', value:12.3, status:'reference' }
+      { name:'PLD', value:13.1, status:'reference' },
+      { name:'WELL', value:13.5, status:'reference' },
+      { name:'EQIX', value:10.4, status:'reference' },
+      { name:'O', value:8.9, status:'reference' },
+      { name:'AMT', value:8.3, status:'reference' },
+      { name:'PSA', value:12.0, status:'reference' }
     ]
   },
   pcr: {
-    title: '리츠 PCR(FCF) 비교 (PLD 값 없음·EQIX 값 없음·PSA 값 없음) · 12/11 종가(SPG 막대는 12/18)',
+    title: '리츠 PCR(FCF) 비교 (PLD 값 없음·EQIX 값 없음·PSA 값 없음) · 12/18 종가',
     unit: 'PCR(FCF)', max: 105, spgValue: null,
     peers: [
-      { name:'WELL', value:88.6, status:'reference' },
-      { name:'O', value:14.1, status:'reference' },
-      { name:'AMT', value:22.1, status:'reference' }
+      { name:'WELL', value:89.4, status:'reference' },
+      { name:'O', value:13.9, status:'reference' },
+      { name:'AMT', value:23.2, status:'reference' }
     ]
   },
   evebitda: {
-    title: '리츠 EV/EBITDA 비교 (PSA 값 없음) · 12/11 종가(SPG 막대는 12/18)',
+    title: '리츠 EV/EBITDA 비교 (PSA 값 없음) · 12/18 종가',
     unit: 'EV/EBITDA', max: 75, spgValue: null,
     peers: [
-      { name:'PLD', value:20.1, status:'reference' },
-      { name:'WELL', value:63.6, status:'reference' },
-      { name:'EQIX', value:26.8, status:'reference' },
-      { name:'O', value:17.8, status:'reference' },
-      { name:'AMT', value:18.5, status:'reference' }
+      { name:'PLD', value:20.5, status:'reference' },
+      { name:'WELL', value:64.1, status:'reference' },
+      { name:'EQIX', value:28.4, status:'reference' },
+      { name:'O', value:17.7, status:'reference' },
+      { name:'AMT', value:19.1, status:'reference' }
     ]
   }
 };
@@ -1807,7 +1807,7 @@ const SPG_FUNDAMENTAL = {"ticker": "SPG", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py SPG --self v2/SPG_multiples.json --card
 /* VALUATION:BEGIN */
-const SPG_VALUATION = {"peer": {"score": 31.3, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 92.6, "rank": 3, "peers": 27}, {"metric": "pbr", "score": 4.0, "rank": 25, "peers": 25}, {"metric": "psr", "score": 10.7, "rank": 26, "peers": 28}, {"metric": "pcr", "score": 33.3, "rank": 15, "peers": 21}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 29.5, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 78.9, "percentile": 21.1, "current": 15.9921, "min": 12.57, "median": 19.93, "max": 36.42, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 31.3, "percentile": 68.7, "current": 17.6703, "min": 9.44, "median": 15.38, "max": 28.56, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 13.6, "percentile": 86.4, "current": 11.7189, "min": 6.3, "median": 10.06, "max": 13.54, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 7.3, "percentile": 92.7, "current": 24.9915, "min": 10.75, "median": 18.45, "max": 27.87, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 16.5, "percentile": 83.5, "current": 21.8942, "min": 15.64, "median": 19.73, "max": 24.84, "days": 1255, "currentNote": null}]}};
+const SPG_VALUATION = {"peer": {"score": 31.3, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 92.6, "rank": 3, "peers": 27}, {"metric": "pbr", "score": 4.0, "rank": 25, "peers": 25}, {"metric": "psr", "score": 10.7, "rank": 26, "peers": 28}, {"metric": "pcr", "score": 33.3, "rank": 15, "peers": 21}, {"metric": "evebitda", "score": 16.0, "rank": 22, "peers": 25}]}, "self": {"score": 29.5, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 78.9, "percentile": 21.1, "current": 15.9921, "min": 12.57, "median": 19.93, "max": 36.42, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 31.3, "percentile": 68.7, "current": 17.6703, "min": 9.44, "median": 15.38, "max": 28.56, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 13.6, "percentile": 86.4, "current": 11.7189, "min": 6.3, "median": 10.06, "max": 13.54, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 7.3, "percentile": 92.7, "current": 24.9915, "min": 10.75, "median": 18.45, "max": 27.87, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 16.5, "percentile": 83.5, "current": 21.8942, "min": 15.64, "median": 19.73, "max": 24.84, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2095,8 +2095,8 @@ const SPG_ACTIVITY = {"ticker": "SPG", "status": "N/A", "reason": "리츠라 재
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/spg/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const SPG_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 19, mean: 240.82, median: 239,
-  low: 210, high: 275, strongBuy: 5, buy: 1, hold: 15, sell: 0, strongSell: 0 };
+const SPG_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 21, nTargets: 19, mean: 241.92, median: 237,
+  low: 216.5, high: 275, strongBuy: 5, buy: 1, hold: 15, sell: 0, strongSell: 0 };
 (function(){
   const A = SPG_ANALYST, last = (typeof SPG_DAILY !== 'undefined' && SPG_DAILY.length) ? SPG_DAILY[SPG_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

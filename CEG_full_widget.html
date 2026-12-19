@@ -987,7 +987,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">발전·유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 12/11 종가(CEG 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">발전·유틸리티 6곳 PER 비교 (점수는 S&amp;P500 유틸리티 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1120,13 +1120,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">25명 · 목표가 21</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">19</span> · 유지 <span data-an="hold">6</span> · 매도 <span data-an="sell">0</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 76%; background: var(--green);"></div><div data-an-bar="hold" style="width: 24%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">26명 · 목표가 22</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">19</span> · 유지 <span data-an="hold">7</span> · 매도 <span data-an="sell">0</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 73.1%; background: var(--green);"></div><div data-an-bar="hold" style="width: 26.9%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$346.57</span> <span class="op-sub op-up" data-an="upside">+26.6%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$341.95</span> <span class="op-sub op-up" data-an="upside">+24.9%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1330,59 +1330,59 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '발전·유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 12/11 종가(CEG 막대는 12/18)',
+    title: '발전·유틸리티 6곳 PER 비교 (점수는 S&P500 유틸리티 기준) · 12/18 종가',
     unit: 'PER', max: 35, cegValue: null,
     peers: [
-      { name:'VST', value:16.9, status:'reference' },
-      { name:'NRG', value:16.8, status:'reference' },
-      { name:'NEE', value:17.9, status:'reference' },
-      { name:'DUK', value:19.5, status:'reference' },
-      { name:'SO', value:23.6, status:'reference' },
-      { name:'AEP', value:19.8, status:'reference' }
+      { name:'VST', value:18.9, status:'reference' },
+      { name:'NRG', value:18.6, status:'reference' },
+      { name:'NEE', value:18.4, status:'reference' },
+      { name:'DUK', value:19.3, status:'reference' },
+      { name:'SO', value:23.5, status:'reference' },
+      { name:'AEP', value:21.5, status:'reference' }
     ]
   },
   pbr: {
-    title: '발전·유틸리티 PBR 비교 · 12/11 종가(CEG 막대는 12/18)',
+    title: '발전·유틸리티 PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 15, cegValue: null,
     peers: [
-      { name:'VST', value:11.1, status:'reference' },
-      { name:'NRG', value:4.4, status:'reference' },
-      { name:'NEE', value:2.9, status:'reference' },
-      { name:'DUK', value:1.9, status:'reference' },
+      { name:'VST', value:12.4, status:'reference' },
+      { name:'NRG', value:4.9, status:'reference' },
+      { name:'NEE', value:3.0, status:'reference' },
+      { name:'DUK', value:1.8, status:'reference' },
       { name:'SO', value:2.8, status:'reference' },
-      { name:'AEP', value:2.0, status:'reference' }
+      { name:'AEP', value:2.1, status:'reference' }
     ]
   },
   psr: {
-    title: '발전·유틸리티 PSR 비교 · 12/11 종가(CEG 막대는 12/18)',
+    title: '발전·유틸리티 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 10, cegValue: null,
     peers: [
-      { name:'VST', value:2.0, status:'reference' },
-      { name:'NRG', value:0.6, status:'reference' },
-      { name:'NEE', value:5.8, status:'reference' },
+      { name:'VST', value:2.2, status:'reference' },
+      { name:'NRG', value:0.7, status:'reference' },
+      { name:'NEE', value:6.0, status:'reference' },
       { name:'DUK', value:3.0, status:'reference' },
-      { name:'SO', value:3.5, status:'reference' },
-      { name:'AEP', value:2.8, status:'reference' }
+      { name:'SO', value:3.4, status:'reference' },
+      { name:'AEP', value:2.9, status:'reference' }
     ]
   },
   pcr: {
-    title: '발전·유틸리티 PCR(FCF) 비교 (NEE 값 없음·DUK 값 없음·SO 값 없음·AEP 값 없음) (CEG는 2022~2024년 매출채권 유동화 대금 회수를 투자활동으로 분류해 영업현금흐름이 음수 — 자기 이력 PCR은 2025년 뒤뿐) · 12/11 종가(CEG 막대는 12/18)',
+    title: '발전·유틸리티 PCR(FCF) 비교 (NEE 값 없음·DUK 값 없음·SO 값 없음·AEP 값 없음) (CEG는 2022~2024년 매출채권 유동화 대금 회수를 투자활동으로 분류해 영업현금흐름이 음수 — 자기 이력 PCR은 2025년 뒤뿐) · 12/18 종가',
     unit: 'PCR(FCF)', max: 365, cegValue: null,
     peers: [
-      { name:'VST', value:16.3, status:'reference' },
-      { name:'NRG', value:29.5, status:'reference' }
+      { name:'VST', value:18.2, status:'reference' },
+      { name:'NRG', value:32.7, status:'reference' }
     ]
   },
   evebitda: {
-    title: '발전·유틸리티 EV/EBITDA 비교 · 12/11 종가(CEG 막대는 12/18)',
+    title: '발전·유틸리티 EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 25, cegValue: null,
     peers: [
-      { name:'VST', value:9.6, status:'reference' },
-      { name:'NRG', value:9.7, status:'reference' },
-      { name:'NEE', value:18.5, status:'reference' },
+      { name:'VST', value:10.4, status:'reference' },
+      { name:'NRG', value:10.2, status:'reference' },
+      { name:'NEE', value:18.8, status:'reference' },
       { name:'DUK', value:11.2, status:'reference' },
       { name:'SO', value:13.4, status:'reference' },
-      { name:'AEP', value:13.2, status:'reference' }
+      { name:'AEP', value:13.3, status:'reference' }
     ]
   }
 };
@@ -1843,7 +1843,7 @@ const CEG_FUNDAMENTAL = {"ticker": "CEG", "basis": "quarter", "asOf": "2026-06-3
 //
 // 갱신: python3 v2/build_peer_score.py CEG --self v2/CEG_multiples.json --card
 /* VALUATION:BEGIN */
-const CEG_VALUATION = {"peer": {"score": 12.9, "sector": "Utilities (S&P500 30종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 3.4, "rank": 29, "peers": 29}, {"metric": "pbr", "score": 6.9, "rank": 28, "peers": 29}, {"metric": "psr", "score": 34.5, "rank": 20, "peers": 29}, {"metric": "evebitda", "score": 6.9, "rank": 28, "peers": 29}]}, "self": {"score": 46.9, "window": ["2022-01-19", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 62.0, "percentile": 38.0, "current": 26.6735, "min": 14.38, "median": 29.81, "max": 49.24, "days": 849, "currentNote": null}, {"metric": "pbr", "score": 62.0, "percentile": 38.0, "current": 3.0323, "min": 1.57, "median": 3.35, "max": 9.39, "days": 1156, "currentNote": null}, {"metric": "psr", "score": 43.6, "percentile": 56.4, "current": 3.1008, "min": 0.97, "median": 2.97, "max": 5.08, "days": 964, "currentNote": null}, {"metric": "pcr", "score": 15.9, "percentile": 84.1, "current": 313.7971, "min": 75.13, "median": 91.49, "max": 344.45, "days": 208, "currentNote": null}, {"metric": "evebitda", "score": 51.2, "percentile": 48.8, "current": 17.4674, "min": 9.32, "median": 17.52, "max": 25.06, "days": 964, "currentNote": null}]}};
+const CEG_VALUATION = {"peer": {"score": 12.9, "sector": "Utilities (S&P500 30종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 3.4, "rank": 29, "peers": 29}, {"metric": "pbr", "score": 6.9, "rank": 28, "peers": 29}, {"metric": "psr", "score": 34.5, "rank": 20, "peers": 29}, {"metric": "evebitda", "score": 6.9, "rank": 28, "peers": 29}]}, "self": {"score": 46.9, "window": ["2022-01-19", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 62.0, "percentile": 38.0, "current": 26.6735, "min": 14.38, "median": 29.81, "max": 49.24, "days": 849, "currentNote": null}, {"metric": "pbr", "score": 62.0, "percentile": 38.0, "current": 3.0323, "min": 1.57, "median": 3.35, "max": 9.39, "days": 1156, "currentNote": null}, {"metric": "psr", "score": 43.6, "percentile": 56.4, "current": 3.1008, "min": 0.97, "median": 2.97, "max": 5.08, "days": 964, "currentNote": null}, {"metric": "pcr", "score": 15.9, "percentile": 84.1, "current": 313.7971, "min": 75.13, "median": 91.49, "max": 344.45, "days": 208, "currentNote": null}, {"metric": "evebitda", "score": 51.2, "percentile": 48.8, "current": 17.4674, "min": 9.32, "median": 17.52, "max": 25.06, "days": 964, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2132,8 +2132,8 @@ const CEG_ACTIVITY = {"ticker": "CEG", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ceg/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CEG_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 25, nTargets: 21, mean: 346.57, median: 350,
-  low: 290, high: 393, strongBuy: 13, buy: 6, hold: 6, sell: 0, strongSell: 0 };
+const CEG_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 26, nTargets: 22, mean: 341.95, median: 350,
+  low: 238, high: 400, strongBuy: 13, buy: 6, hold: 7, sell: 0, strongSell: 0 };
 (function(){
   const A = CEG_ANALYST, last = (typeof CEG_DAILY !== 'undefined' && CEG_DAILY.length) ? CEG_DAILY[CEG_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

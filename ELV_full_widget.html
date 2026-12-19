@@ -981,7 +981,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">건강보험·의료 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) (HUM 값 없음) · 12/11 종가(ELV 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">건강보험·의료 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) (HUM 값 없음) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1094,7 +1094,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 72.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 27.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
         <span class="op-val"><span data-an="mean">$472.10</span> <span class="op-sub op-up" data-an="upside">+27.3%</span></span>
       </div>
       <div class="op-cell">
@@ -1299,29 +1299,29 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '건강보험·의료 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) (HUM 값 없음) · 12/11 종가(ELV 막대는 12/18)',
+    title: '건강보험·의료 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) (HUM 값 없음) · 12/18 종가',
     unit: 'PER', max: 25, elvValue: null,
     peers: [
-      { name:'UNH', value:19.5, status:'reference' },
-      { name:'CVS', value:11.3, status:'reference' },
-      { name:'CI', value:11.4, status:'reference' },
-      { name:'CNC', value:20.9, status:'reference' },
-      { name:'HCA', value:15.9, status:'reference' }
+      { name:'UNH', value:19.8, status:'reference' },
+      { name:'CVS', value:11.2, status:'reference' },
+      { name:'CI', value:11.2, status:'reference' },
+      { name:'CNC', value:21.4, status:'reference' },
+      { name:'HCA', value:16.2, status:'reference' }
     ]
   },
   pbr: {
-    title: '건강보험·의료 PBR 비교 (HCA 값 없음) · 12/11 종가(ELV 막대는 12/18)',
+    title: '건강보험·의료 PBR 비교 (HCA 값 없음) · 12/18 종가',
     unit: 'PBR', max: 5, elvValue: null,
     peers: [
-      { name:'UNH', value:3.1, status:'reference' },
+      { name:'UNH', value:3.2, status:'reference' },
       { name:'CVS', value:1.3, status:'reference' },
       { name:'CI', value:1.6, status:'reference' },
-      { name:'HUM', value:2.6, status:'reference' },
+      { name:'HUM', value:2.8, status:'reference' },
       { name:'CNC', value:1.4, status:'reference' }
     ]
   },
   psr: {
-    title: '건강보험·의료 PSR 비교 · 12/11 종가(ELV 막대는 12/18)',
+    title: '건강보험·의료 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 5, elvValue: null,
     peers: [
       { name:'UNH', value:0.7, status:'reference' },
@@ -1333,26 +1333,26 @@ const MULTIPLE_DATA = {
     ]
   },
   pcr: {
-    title: '건강보험·의료 PCR(FCF) 비교 (CI 값 없음) · 12/11 종가(ELV 막대는 12/18)',
+    title: '건강보험·의료 PCR(FCF) 비교 (CI 값 없음) · 12/18 종가',
     unit: 'PCR(FCF)', max: 20, elvValue: null,
     peers: [
-      { name:'UNH', value:13.4, status:'reference' },
-      { name:'CVS', value:6.6, status:'reference' },
-      { name:'HUM', value:15.9, status:'reference' },
-      { name:'CNC', value:7.7, status:'reference' },
-      { name:'HCA', value:16.8, status:'reference' }
+      { name:'UNH', value:13.6, status:'reference' },
+      { name:'CVS', value:6.5, status:'reference' },
+      { name:'HUM', value:16.5, status:'reference' },
+      { name:'CNC', value:7.8, status:'reference' },
+      { name:'HCA', value:17.1, status:'reference' }
     ]
   },
   evebitda: {
-    title: '건강보험·의료 EV/EBITDA 비교 · 12/11 종가(ELV 막대는 12/18)',
+    title: '건강보험·의료 EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 15, elvValue: null,
     peers: [
-      { name:'UNH', value:12.7, status:'reference' },
-      { name:'CVS', value:7.6, status:'reference' },
-      { name:'CI', value:7.2, status:'reference' },
-      { name:'HUM', value:12.0, status:'reference' },
-      { name:'CNC', value:9.9, status:'reference' },
-      { name:'HCA', value:9.6, status:'reference' }
+      { name:'UNH', value:12.9, status:'reference' },
+      { name:'CVS', value:7.5, status:'reference' },
+      { name:'CI', value:7.1, status:'reference' },
+      { name:'HUM', value:12.7, status:'reference' },
+      { name:'CNC', value:10.2, status:'reference' },
+      { name:'HCA', value:9.8, status:'reference' }
     ]
   }
 };
@@ -1813,7 +1813,7 @@ const ELV_FUNDAMENTAL = {"ticker": "ELV", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py ELV --self v2/ELV_multiples.json --card
 /* VALUATION:BEGIN */
-const ELV_VALUATION = {"peer": {"score": 86.7, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 87.8, "rank": 7, "peers": 49}, {"metric": "pbr", "score": 84.6, "rank": 9, "peers": 52}, {"metric": "psr", "score": 87.7, "rank": 8, "peers": 57}]}, "self": {"score": 82.0, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 72.8, "percentile": 27.2, "current": 15.8119, "min": 11.18, "median": 17.82, "max": 21.45, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 86.3, "percentile": 13.7, "current": 1.793, "min": 1.41, "median": 2.81, "max": 3.63, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 86.9, "percentile": 13.1, "current": 0.3969, "min": 0.31, "median": 0.65, "max": 0.91, "days": 1255, "currentNote": null}]}};
+const ELV_VALUATION = {"peer": {"score": 86.7, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 87.8, "rank": 7, "peers": 49}, {"metric": "pbr", "score": 84.6, "rank": 9, "peers": 52}, {"metric": "psr", "score": 87.7, "rank": 8, "peers": 57}]}, "self": {"score": 82.0, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 72.8, "percentile": 27.2, "current": 15.8119, "min": 11.18, "median": 17.82, "max": 21.45, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 86.3, "percentile": 13.7, "current": 1.793, "min": 1.41, "median": 2.81, "max": 3.63, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 86.9, "percentile": 13.1, "current": 0.3969, "min": 0.31, "median": 0.65, "max": 0.91, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2115,7 +2115,7 @@ const ELV_ACTIVITY = {"ticker": "ELV", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/elv/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ELV_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 22, nTargets: 20, mean: 472.1, median: 485,
+const ELV_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 22, nTargets: 20, mean: 472.1, median: 485,
   low: 395, high: 523, strongBuy: 13, buy: 3, hold: 6, sell: 0, strongSell: 0 };
 (function(){
   const A = ELV_ANALYST, last = (typeof ELV_DAILY !== 'undefined' && ELV_DAILY.length) ? ELV_DAILY[ELV_DAILY.length - 1] : null;

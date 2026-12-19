@@ -942,7 +942,7 @@ Chart.overrides.doughnut.animation = false;
 시나리오 범위: 2.19 ~ 2.48(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다
 이 칸은 보수적으로 잡혀 있다(할인율 10%, 5년 뒤 영구성장 2.5%). S&amp;P500 비금융 종목의 83~91%가 매달 '매우 비싸다'에 들어간다(2024-10~2026-09). 다른 종목과 견주려면 위 비율 숫자를 함께 볼 것.">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 산업재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">31.0</div><div class="sc-tile lost" data-vc="peer" data-m="per">32</div><div class="sc-tile none" data-vc="peer" data-m="pbr">—</div><div class="sc-tile low" data-vc="peer" data-m="psr">3</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">47</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">42</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
+      <div class="vs-name" title="S&amp;P500 산업재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">31.0</div><div class="sc-tile lost" data-vc="peer" data-m="per">32</div><div class="sc-tile none" data-vc="peer" data-m="pbr">—</div><div class="sc-tile low" data-vc="peer" data-m="psr">3</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">49</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">41</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
     </div></div>
     <div class="vs-premise">PER 31.4배(3.8년 중앙값 43.1배)로 자기 이력 78.8점(싸다), 동종업 31.0점(중간)이다. <strong>현금흐름 내재가치(기본 $94.30)는 현재가의 46%다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 +1 · 동종업 0 · 현금흐름 −2, 합계 −1 “적정~고평가”이다. 현금흐름 내재가치(기본 $94.30)는 현재가의 46%다. 현재가를 정당화하려면 영업이익률이 81.0%까지 올라야 한다(최근 4분기 43.9%, 3.7년 중앙값 43.8%). 내재가치에서 차입금 $4.5B를 빼고 현금·단기투자 $557M를 더한다. 2025-12 AccuLynx 인수($2.35B 현금) 계약을 해지했는데 상대가 소송을 냈고, 10/23 델라웨어 대법원이 1심 판결을 유지했다 — 인수를 마쳐야 할 수 있다(FTC 검토 등 조건 남음, 판결 내용 미공시). 인수하면 차입이 늘고 카드 숫자에는 없다. 자사주를 크게 사서(2026 상반기 $1.57B) 자기자본이 음수(−$1.2B)라 PBR은 뜻이 없다. 동종업 점수는 S&P500 산업재 기준이다.</div>
@@ -1014,7 +1014,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">데이터·업무 서비스 6곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 12/11 종가(VRSK 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">데이터·업무 서비스 6곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1120,7 +1120,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 60%; background: var(--green);"></div><div data-an-bar="hold" style="width: 40%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
         <span class="op-val"><span data-an="mean">$236.07</span> <span class="op-sub op-up" data-an="upside">+14.1%</span></span>
       </div>
       <div class="op-cell">
@@ -1325,63 +1325,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '데이터·업무 서비스 6곳 PER 비교 (점수는 S&P500 산업재 기준) · 12/11 종가(VRSK 막대는 12/18)',
+    title: '데이터·업무 서비스 6곳 PER 비교 (점수는 S&P500 산업재 기준) · 12/18 종가',
     unit: 'PER', max: 55, vrskValue: null,
     peers: [
-      { name:'EFX', value:28.4, status:'reference' },
-      { name:'BR', value:21.8, status:'reference' },
+      { name:'EFX', value:27.1, status:'reference' },
+      { name:'BR', value:21.2, status:'reference' },
       { name:'ADP', value:27.6, status:'reference' },
-      { name:'PAYX', value:21.9, status:'reference' },
-      { name:'CTAS', value:44.0, status:'reference' },
-      { name:'CPRT', value:21.5, status:'reference' }
+      { name:'PAYX', value:21.8, status:'reference' },
+      { name:'CTAS', value:44.3, status:'reference' },
+      { name:'CPRT', value:21.7, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/11 종가(VRSK 막대는 12/18)',
+    title: 'PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 30, vrskValue: null,
     peers: [
-      { name:'EFX', value:4.6, status:'reference' },
-      { name:'BR', value:8.5, status:'reference' },
+      { name:'EFX', value:4.4, status:'reference' },
+      { name:'BR', value:8.3, status:'reference' },
       { name:'ADP', value:24.1, status:'reference' },
       { name:'PAYX', value:10.6, status:'reference' },
-      { name:'CTAS', value:17.0, status:'reference' },
+      { name:'CTAS', value:17.1, status:'reference' },
       { name:'CPRT', value:3.2, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/11 종가(VRSK 막대는 12/18)',
+    title: 'PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 10, vrskValue: null,
     peers: [
-      { name:'EFX', value:3.1, status:'reference' },
-      { name:'BR', value:3.0, status:'reference' },
+      { name:'EFX', value:3.0, status:'reference' },
+      { name:'BR', value:2.9, status:'reference' },
       { name:'ADP', value:5.5, status:'reference' },
-      { name:'PAYX', value:6.0, status:'reference' },
+      { name:'PAYX', value:5.9, status:'reference' },
       { name:'CTAS', value:7.7, status:'reference' },
-      { name:'CPRT', value:5.9, status:'reference' }
+      { name:'CPRT', value:6.0, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 12/11 종가(VRSK 막대는 12/18)',
+    title: 'PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 55, vrskValue: null,
     peers: [
-      { name:'EFX', value:18.6, status:'reference' },
-      { name:'BR', value:16.8, status:'reference' },
+      { name:'EFX', value:17.8, status:'reference' },
+      { name:'BR', value:16.3, status:'reference' },
       { name:'ADP', value:23.4, status:'reference' },
-      { name:'PAYX', value:19.5, status:'reference' },
-      { name:'CTAS', value:43.6, status:'reference' },
-      { name:'CPRT', value:23.7, status:'reference' }
+      { name:'PAYX', value:19.4, status:'reference' },
+      { name:'CTAS', value:43.8, status:'reference' },
+      { name:'CPRT', value:23.9, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 12/11 종가(VRSK 막대는 12/18)',
+    title: 'EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 35, vrskValue: null,
     peers: [
-      { name:'EFX', value:12.9, status:'reference' },
-      { name:'BR', value:17.8, status:'reference' },
+      { name:'EFX', value:12.4, status:'reference' },
+      { name:'BR', value:17.3, status:'reference' },
       { name:'ADP', value:19.2, status:'reference' },
-      { name:'PAYX', value:14.2, status:'reference' },
-      { name:'CTAS', value:28.2, status:'reference' },
-      { name:'CPRT', value:14.9, status:'reference' }
+      { name:'PAYX', value:14.1, status:'reference' },
+      { name:'CTAS', value:28.4, status:'reference' },
+      { name:'CPRT', value:15.0, status:'reference' }
     ]
   }
 };
@@ -1842,7 +1842,7 @@ const VRSK_FUNDAMENTAL = {"ticker": "VRSK", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py VRSK --self v2/VRSK_multiples.json --card
 /* VALUATION:BEGIN */
-const VRSK_VALUATION = {"peer": {"score": 31.0, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 32.0, "rank": 52, "peers": 75}, {"metric": "psr", "score": 2.6, "rank": 77, "peers": 78}, {"metric": "pcr", "score": 47.4, "rank": 41, "peers": 76}, {"metric": "evebitda", "score": 42.1, "rank": 45, "peers": 76}]}, "self": {"score": 78.8, "window": ["2023-02-28", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 74.5, "percentile": 25.5, "current": 31.35, "min": 23.87, "median": 43.15, "max": 52.28, "days": 957, "currentNote": null}, {"metric": "pbr", "score": null, "percentile": 100.0, "current": null, "min": 15.13, "median": 113.84, "max": 501.71, "days": 794, "currentNote": "pbr_na"}, {"metric": "psr", "score": 81.5, "percentile": 18.5, "current": 8.3558, "min": 6.62, "median": 12.83, "max": 15.34, "days": 957, "currentNote": null}, {"metric": "pcr", "score": 78.6, "percentile": 21.4, "current": 24.1219, "min": 17.19, "median": 41.5, "max": 48.37, "days": 957, "currentNote": null}, {"metric": "evebitda", "score": 80.8, "percentile": 19.2, "current": 17.6965, "min": 14.47, "median": 25.92, "max": 30.09, "days": 957, "currentNote": null}]}};
+const VRSK_VALUATION = {"peer": {"score": 31.0, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 32.0, "rank": 52, "peers": 75}, {"metric": "psr", "score": 2.6, "rank": 77, "peers": 78}, {"metric": "pcr", "score": 48.7, "rank": 40, "peers": 76}, {"metric": "evebitda", "score": 40.8, "rank": 46, "peers": 76}]}, "self": {"score": 78.8, "window": ["2023-02-28", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 74.5, "percentile": 25.5, "current": 31.35, "min": 23.87, "median": 43.15, "max": 52.28, "days": 957, "currentNote": null}, {"metric": "pbr", "score": null, "percentile": 100.0, "current": null, "min": 15.13, "median": 113.84, "max": 501.71, "days": 794, "currentNote": "pbr_na"}, {"metric": "psr", "score": 81.5, "percentile": 18.5, "current": 8.3558, "min": 6.62, "median": 12.83, "max": 15.34, "days": 957, "currentNote": null}, {"metric": "pcr", "score": 78.6, "percentile": 21.4, "current": 24.1219, "min": 17.19, "median": 41.5, "max": 48.37, "days": 957, "currentNote": null}, {"metric": "evebitda", "score": 80.8, "percentile": 19.2, "current": 17.6965, "min": 14.47, "median": 25.92, "max": 30.09, "days": 957, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2140,7 +2140,7 @@ const VRSK_ACTIVITY = {"ticker": "VRSK", "status": "ok", "asOf": "2026-09-30", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/vrsk/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const VRSK_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 20, nTargets: 15, mean: 236.07, median: 235,
+const VRSK_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 20, nTargets: 15, mean: 236.07, median: 235,
   low: 185, high: 265, strongBuy: 7, buy: 5, hold: 8, sell: 0, strongSell: 0 };
 (function(){
   const A = VRSK_ANALYST, last = (typeof VRSK_DAILY !== 'undefined' && VRSK_DAILY.length) ? VRSK_DAILY[VRSK_DAILY.length - 1] : null;

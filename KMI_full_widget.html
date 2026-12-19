@@ -987,7 +987,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">가스관·석유 6곳 PER 비교 (점수는 S&amp;P500 에너지 기준) · 12/11 종가(KMI 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">가스관·석유 6곳 PER 비교 (점수는 S&amp;P500 에너지 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1078,13 +1078,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">25명 · 목표가 18</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">25명 · 목표가 19</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">13</span> · 유지 <span data-an="hold">12</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 52%; background: var(--green);"></div><div data-an-bar="hold" style="width: 48%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$37.44</span> <span class="op-sub op-up" data-an="upside">+15.1%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$37.37</span> <span class="op-sub op-up" data-an="upside">+14.9%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1288,60 +1288,60 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '가스관·석유 6곳 PER 비교 (점수는 S&P500 에너지 기준) · 12/11 종가(KMI 막대는 12/18)',
+    title: '가스관·석유 6곳 PER 비교 (점수는 S&P500 에너지 기준) · 12/18 종가',
     unit: 'PER', max: 35, kmiValue: null,
     peers: [
-      { name:'WMB', value:27.4, status:'reference' },
-      { name:'OKE', value:13.5, status:'reference' },
-      { name:'TRGP', value:25.7, status:'reference' },
-      { name:'XOM', value:15.7, status:'reference' },
-      { name:'CVX', value:14.6, status:'reference' },
-      { name:'COP', value:13.5, status:'reference' }
+      { name:'WMB', value:28.7, status:'reference' },
+      { name:'OKE', value:13.9, status:'reference' },
+      { name:'TRGP', value:27.1, status:'reference' },
+      { name:'XOM', value:15.8, status:'reference' },
+      { name:'CVX', value:14.7, status:'reference' },
+      { name:'COP', value:13.6, status:'reference' }
     ]
   },
   pbr: {
-    title: '가스관·석유 PBR 비교 · 12/11 종가(KMI 막대는 12/18)',
+    title: '가스관·석유 PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 20, kmiValue: null,
     peers: [
-      { name:'WMB', value:6.4, status:'reference' },
+      { name:'WMB', value:6.7, status:'reference' },
       { name:'OKE', value:2.4, status:'reference' },
-      { name:'TRGP', value:16.4, status:'reference' },
-      { name:'XOM', value:2.3, status:'reference' },
+      { name:'TRGP', value:17.2, status:'reference' },
+      { name:'XOM', value:2.4, status:'reference' },
       { name:'CVX', value:2.0, status:'reference' },
       { name:'COP', value:2.3, status:'reference' }
     ]
   },
   psr: {
-    title: '가스관·석유 PSR 비교 · 12/11 종가(KMI 막대는 12/18)',
+    title: '가스관·석유 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 10, kmiValue: null,
     peers: [
-      { name:'WMB', value:6.9, status:'reference' },
+      { name:'WMB', value:7.2, status:'reference' },
       { name:'OKE', value:1.3, status:'reference' },
-      { name:'TRGP', value:3.4, status:'reference' },
+      { name:'TRGP', value:3.6, status:'reference' },
       { name:'XOM', value:1.6, status:'reference' },
       { name:'CVX', value:1.7, status:'reference' },
-      { name:'COP', value:2.2, status:'reference' }
+      { name:'COP', value:2.3, status:'reference' }
     ]
   },
   pcr: {
-    title: '가스관·석유 PCR(FCF) 비교 (WMB 적자) · 12/11 종가(KMI 막대는 12/18)',
-    unit: 'PCR(FCF)', max: 80, kmiValue: null,
+    title: '가스관·석유 PCR(FCF) 비교 (WMB 적자) · 12/18 종가',
+    unit: 'PCR(FCF)', max: 85, kmiValue: null,
     peers: [
-      { name:'OKE', value:21.8, status:'reference' },
-      { name:'TRGP', value:66.8, status:'reference' },
-      { name:'XOM', value:14.5, status:'reference' },
-      { name:'CVX', value:11.4, status:'reference' },
-      { name:'COP', value:13.7, status:'reference' }
+      { name:'OKE', value:22.4, status:'reference' },
+      { name:'TRGP', value:70.2, status:'reference' },
+      { name:'XOM', value:14.7, status:'reference' },
+      { name:'CVX', value:11.6, status:'reference' },
+      { name:'COP', value:13.8, status:'reference' }
     ]
   },
   evebitda: {
-    title: '가스관·석유 EV/EBITDA 비교 · 12/11 종가(KMI 막대는 12/18)',
+    title: '가스관·석유 EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 20, kmiValue: null,
     peers: [
-      { name:'WMB', value:16.7, status:'reference' },
-      { name:'OKE', value:12.1, status:'reference' },
-      { name:'TRGP', value:14.1, status:'reference' },
-      { name:'XOM', value:7.5, status:'reference' },
+      { name:'WMB', value:17.3, status:'reference' },
+      { name:'OKE', value:12.3, status:'reference' },
+      { name:'TRGP', value:14.7, status:'reference' },
+      { name:'XOM', value:7.6, status:'reference' },
       { name:'CVX', value:6.5, status:'reference' },
       { name:'COP', value:5.5, status:'reference' }
     ]
@@ -1804,7 +1804,7 @@ const KMI_FUNDAMENTAL = {"ticker": "KMI", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py KMI --self v2/KMI_multiples.json --card
 /* VALUATION:BEGIN */
-const KMI_VALUATION = {"peer": {"score": 23.9, "sector": "Energy (S&P500 21종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 26.3, "rank": 15, "peers": 19}, {"metric": "pbr", "score": 55.0, "rank": 10, "peers": 20}, {"metric": "psr", "score": 10.5, "rank": 18, "peers": 19}, {"metric": "pcr", "score": 11.1, "rank": 17, "peers": 18}, {"metric": "evebitda", "score": 16.7, "rank": 16, "peers": 18}]}, "self": {"score": 27.1, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 52.8, "percentile": 47.2, "current": 20.0802, "min": 14.26, "median": 20.5, "max": 44.76, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 7.5, "percentile": 92.5, "current": 2.2936, "min": 1.13, "median": 1.46, "max": 2.44, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 21.8, "percentile": 78.2, "current": 3.9505, "min": 1.91, "median": 2.87, "max": 4.58, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 7.3, "percentile": 92.7, "current": 23.5132, "min": 7.75, "median": 12.34, "max": 26.22, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 46.0, "percentile": 54.0, "current": 13.5485, "min": 10.47, "median": 13.38, "max": 18.81, "days": 1255, "currentNote": null}]}};
+const KMI_VALUATION = {"peer": {"score": 23.9, "sector": "Energy (S&P500 21종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 26.3, "rank": 15, "peers": 19}, {"metric": "pbr", "score": 55.0, "rank": 10, "peers": 20}, {"metric": "psr", "score": 10.5, "rank": 18, "peers": 19}, {"metric": "pcr", "score": 11.1, "rank": 17, "peers": 18}, {"metric": "evebitda", "score": 16.7, "rank": 16, "peers": 18}]}, "self": {"score": 27.1, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 52.8, "percentile": 47.2, "current": 20.0802, "min": 14.26, "median": 20.5, "max": 44.76, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 7.5, "percentile": 92.5, "current": 2.2936, "min": 1.13, "median": 1.46, "max": 2.44, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 21.8, "percentile": 78.2, "current": 3.9505, "min": 1.91, "median": 2.87, "max": 4.58, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 7.3, "percentile": 92.7, "current": 23.5132, "min": 7.75, "median": 12.34, "max": 26.22, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 46.0, "percentile": 54.0, "current": 13.5485, "min": 10.47, "median": 13.38, "max": 18.81, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2093,7 +2093,7 @@ const KMI_ACTIVITY = {"ticker": "KMI", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/kmi/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const KMI_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 25, nTargets: 18, mean: 37.44, median: 38,
+const KMI_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 25, nTargets: 19, mean: 37.37, median: 37,
   low: 34, high: 43, strongBuy: 11, buy: 2, hold: 12, sell: 0, strongSell: 0 };
 (function(){
   const A = KMI_ANALYST, last = (typeof KMI_DAILY !== 'undefined' && KMI_DAILY.length) ? KMI_DAILY[KMI_DAILY.length - 1] : null;

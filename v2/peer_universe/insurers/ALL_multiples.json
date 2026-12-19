@@ -1,73 +1,73 @@
 {
  "ticker": "ALL",
  "window": [
-  "2025-12-12",
-  "2026-12-11"
+  "2025-12-19",
+  "2026-12-18"
  ],
  "multiples": {
   "PER": {
    "days": 251,
-   "current": 5.03,
-   "currentFull": 5.0258,
+   "current": 5.13,
+   "currentFull": 5.1299,
    "min": 4.44,
    "p10": 4.73,
-   "median": 5.35,
-   "p90": 6.63,
+   "median": 5.34,
+   "p90": 6.51,
    "max": 6.97,
-   "mean": 5.46,
-   "percentile": 24.3,
-   "score": 75.7,
+   "mean": 5.42,
+   "percentile": 33.5,
+   "score": 66.5,
    "eps": 49.95
   },
   "PSR": {
    "days": 251,
-   "current": 0.88,
-   "currentFull": 0.8845,
+   "current": 0.9,
+   "currentFull": 0.9028,
    "min": 0.75,
    "p10": 0.79,
    "median": 0.83,
    "p90": 0.95,
    "max": 1.04,
    "mean": 0.86,
-   "percentile": 60.6,
-   "score": 39.4
+   "percentile": 63.7,
+   "score": 36.3
   },
   "PBR": {
    "days": 251,
-   "current": 2.05,
-   "currentFull": 2.0495,
+   "current": 2.09,
+   "currentFull": 2.0919,
    "min": 1.77,
    "p10": 1.85,
    "median": 2.02,
    "p90": 2.18,
    "max": 2.39,
    "mean": 2.02,
-   "percentile": 55.0,
-   "score": 45.0
+   "percentile": 69.3,
+   "score": 30.7
   },
   "PCR": {
    "days": 251,
-   "current": 4.88,
-   "currentFull": 4.8783,
+   "current": 4.98,
+   "currentFull": 4.9793,
    "min": 4.58,
    "p10": 4.77,
-   "median": 5.38,
-   "p90": 6.21,
+   "median": 5.36,
+   "p90": 6.11,
    "max": 6.52,
-   "mean": 5.41,
-   "percentile": 15.9,
-   "score": 84.1
+   "mean": 5.39,
+   "percentile": 23.5,
+   "score": 76.5
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 5.03,
-  "per_p75": 5.64,
+  "per_p25": 5.01,
+  "per_p75": 5.63,
   "low": 250,
   "high": 280,
   "unit": 5,
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-18",
   "basis": "diluted"
  }
 }

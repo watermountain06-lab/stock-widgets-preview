@@ -977,7 +977,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">손해보험 6곳 PER 비교 (점수는 S&amp;P500 보험사 기준) · 12/11 종가(ALL 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">손해보험 6곳 PER 비교 (점수는 S&amp;P500 보험사 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1089,8 +1089,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 44%; background: var(--green);"></div><div data-an-bar="hold" style="width: 40%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 16%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$275.56</span> <span class="op-sub op-up" data-an="upside">+7.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$275.11</span> <span class="op-sub op-up" data-an="upside">+7.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1294,19 +1294,19 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '손해보험 6곳 PER 비교 (점수는 S&P500 보험사 기준) · 12/11 종가(ALL 막대는 12/18)',
+    title: '손해보험 6곳 PER 비교 (점수는 S&P500 보험사 기준) · 12/18 종가',
     unit: 'PER', max: 20, allValue: null,
     peers: [
-      { name:'PGR', value:11.2, status:'reference' },
+      { name:'PGR', value:11.3, status:'reference' },
       { name:'TRV', value:10.0, status:'reference' },
-      { name:'CB', value:12.5, status:'reference' },
+      { name:'CB', value:12.6, status:'reference' },
       { name:'AIG', value:12.1, status:'reference' },
-      { name:'HIG', value:8.3, status:'reference' },
-      { name:'WRB', value:15.5, status:'reference' }
+      { name:'HIG', value:8.2, status:'reference' },
+      { name:'WRB', value:15.3, status:'reference' }
     ]
   },
   pbr: {
-    title: '손해보험 PBR 비교 · 12/11 종가(ALL 막대는 12/18)',
+    title: '손해보험 PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 5, allValue: null,
     peers: [
       { name:'PGR', value:3.8, status:'reference' },
@@ -1318,7 +1318,7 @@ const MULTIPLE_DATA = {
     ]
   },
   psr: {
-    title: '손해보험 PSR 비교 (HIG 값 없음) · 12/11 종가(ALL 막대는 12/18)',
+    title: '손해보험 PSR 비교 (HIG 값 없음) · 12/18 종가',
     unit: 'PSR(TTM)', max: 5, allValue: null,
     peers: [
       { name:'PGR', value:1.4, status:'reference' },
@@ -1329,15 +1329,15 @@ const MULTIPLE_DATA = {
     ]
   },
   pcr: {
-    title: '손해보험 PCR(FCF) 비교 (TRV 값 없음·CB 값 없음·AIG 값 없음·WRB 값 없음) · 12/11 종가(ALL 막대는 12/18)',
+    title: '손해보험 PCR(FCF) 비교 (TRV 값 없음·CB 값 없음·AIG 값 없음·WRB 값 없음) · 12/18 종가',
     unit: 'PCR(FCF)', max: 10, allValue: null,
     peers: [
-      { name:'PGR', value:8.5, status:'reference' },
+      { name:'PGR', value:8.6, status:'reference' },
       { name:'HIG', value:5.7, status:'reference' }
     ]
   },
   evebitda: {
-    title: '손해보험 EV/EBITDA 비교 (PGR 값 없음·TRV 값 없음·CB 값 없음·AIG 값 없음·HIG 값 없음·WRB 값 없음) · 12/11 종가(ALL 막대는 12/18)',
+    title: '손해보험 EV/EBITDA 비교 (PGR 값 없음·TRV 값 없음·CB 값 없음·AIG 값 없음·HIG 값 없음·WRB 값 없음) · 12/18 종가',
     unit: 'EV/EBITDA', max: 5, allValue: null,
     peers: [
 
@@ -2091,8 +2091,8 @@ const ALL_ACTIVITY = {"ticker": "ALL", "status": "N/A", "reason": "보험사라 
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/all/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ALL_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 25, nTargets: 18, mean: 275.56, median: 283,
-  low: 221, high: 315, strongBuy: 9, buy: 2, hold: 10, sell: 2, strongSell: 2 };
+const ALL_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 25, nTargets: 18, mean: 275.11, median: 283,
+  low: 221, high: 315, strongBuy: 9, buy: 2, hold: 10, sell: 3, strongSell: 1 };
 (function(){
   const A = ALL_ANALYST, last = (typeof ALL_DAILY !== 'undefined' && ALL_DAILY.length) ? ALL_DAILY[ALL_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

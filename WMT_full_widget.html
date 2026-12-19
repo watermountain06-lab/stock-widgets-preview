@@ -1015,7 +1015,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">대형 유통 PER 비교 · 12/11 종가(WMT 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">대형 유통 PER 비교 · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1127,7 +1127,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 86.4%; background: var(--green);"></div><div data-an-bar="hold" style="width: 11.4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 2.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
         <span class="op-val"><span data-an="mean">$138.82</span> <span class="op-sub op-up" data-an="upside">+14.0%</span></span>
       </div>
       <div class="op-cell">
@@ -1332,31 +1332,31 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '대형 유통 PER 비교 · 12/11 종가(WMT 막대는 12/18)',
-    unit: 'PER', max: 60, wmtValue: null,
+    title: '대형 유통 PER 비교 · 12/18 종가',
+    unit: 'PER', max: 55, wmtValue: null,
     peers: [
-      { name:'COST', value:50.5, status:'reference' },
-      { name:'TGT', value:15.3, status:'reference' },
-      { name:'DG', value:17.5, status:'reference' },
-      { name:'DLTR', value:17.9, status:'reference' },
-      { name:'KR', value:13.4, status:'reference' },
-      { name:'SYY', value:20.8, status:'reference' }
+      { name:'COST', value:47.5, status:'reference' },
+      { name:'TGT', value:15.5, status:'reference' },
+      { name:'DG', value:17.9, status:'reference' },
+      { name:'DLTR', value:18.3, status:'reference' },
+      { name:'KR', value:13.8, status:'reference' },
+      { name:'SYY', value:20.9, status:'reference' }
     ]
   },
   pbr: {
-    title: '대형 유통 PBR 비교 · 12/11 종가(WMT 막대는 12/18)',
-    unit: 'PBR', max: 15, wmtValue: null,
+    title: '대형 유통 PBR 비교 · 12/18 종가',
+    unit: 'PBR', max: 25, wmtValue: null,
     peers: [
-      { name:'COST', value:13.0, status:'reference' },
-      { name:'TGT', value:4.0, status:'reference' },
-      { name:'DG', value:3.3, status:'reference' },
-      { name:'DLTR', value:7.9, status:'reference' },
-      { name:'KR', value:7.1, status:'reference' },
-      { name:'SYY', value:9.5, status:'reference' }
+      { name:'COST', value:19.4, status:'reference' },
+      { name:'TGT', value:4.1, status:'reference' },
+      { name:'DG', value:3.4, status:'reference' },
+      { name:'DLTR', value:8.1, status:'reference' },
+      { name:'KR', value:7.3, status:'reference' },
+      { name:'SYY', value:9.6, status:'reference' }
     ]
   },
   psr: {
-    title: '대형 유통 PSR 비교 (KR 값 없음) · 12/11 종가(WMT 막대는 12/18)',
+    title: '대형 유통 PSR 비교 (KR 값 없음) · 12/18 종가',
     unit: 'PSR(TTM)', max: 5, wmtValue: null,
     peers: [
       { name:'COST', value:1.5, status:'reference' },
@@ -1367,25 +1367,25 @@ const MULTIPLE_DATA = {
     ]
   },
   pcr: {
-    title: '대형 유통 PCR(FCF) 비교 (KR 값 없음) · 12/11 종가(WMT 막대는 12/18)',
+    title: '대형 유통 PCR(FCF) 비교 (KR 값 없음) · 12/18 종가',
     unit: 'PCR(FCF)', max: 90, wmtValue: null,
     peers: [
-      { name:'COST', value:49.5, status:'reference' },
-      { name:'TGT', value:17.9, status:'reference' },
-      { name:'DG', value:18.3, status:'reference' },
-      { name:'DLTR', value:12.8, status:'reference' },
-      { name:'SYY', value:17.5, status:'reference' }
+      { name:'COST', value:48.8, status:'reference' },
+      { name:'TGT', value:18.2, status:'reference' },
+      { name:'DG', value:18.7, status:'reference' },
+      { name:'DLTR', value:13.0, status:'reference' },
+      { name:'SYY', value:17.7, status:'reference' }
     ]
   },
   evebitda: {
-    title: '대형 유통 EV/EBITDA 비교 (KR 값 없음) · 12/11 종가(WMT 막대는 12/18)',
-    unit: 'EV/EBITDA', max: 40, wmtValue: null,
+    title: '대형 유통 EV/EBITDA 비교 (KR 값 없음) · 12/18 종가',
+    unit: 'EV/EBITDA', max: 35, wmtValue: null,
     peers: [
-      { name:'COST', value:31.3, status:'reference' },
-      { name:'TGT', value:8.6, status:'reference' },
-      { name:'DG', value:9.2, status:'reference' },
-      { name:'DLTR', value:10.2, status:'reference' },
-      { name:'SYY', value:12.0, status:'reference' }
+      { name:'COST', value:29.9, status:'reference' },
+      { name:'TGT', value:8.7, status:'reference' },
+      { name:'DG', value:9.4, status:'reference' },
+      { name:'DLTR', value:10.4, status:'reference' },
+      { name:'SYY', value:12.1, status:'reference' }
     ]
   }
 };
@@ -1846,7 +1846,7 @@ const WMT_FUNDAMENTAL = {"ticker": "WMT", "basis": "quarter", "asOf": "2026-10-3
 //
 // 갱신: python3 v2/build_peer_score.py WMT --self v2/WMT_multiples.json --card
 /* VALUATION:BEGIN */
-const WMT_VALUATION = {"peer": {"score": 25.0, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 14.8, "rank": 24, "peers": 27}, {"metric": "pbr", "score": 17.9, "rank": 24, "peers": 28}, {"metric": "psr", "score": 66.7, "rank": 11, "peers": 30}, {"metric": "pcr", "score": 3.4, "rank": 29, "peers": 29}, {"metric": "evebitda", "score": 22.2, "rank": 22, "peers": 27}]}, "self": {"score": 12.4, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 9.0, "percentile": 91.0, "current": 46.659, "min": 24.45, "median": 38.51, "max": 50.61, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 13.7, "percentile": 86.3, "current": 9.6217, "min": 3.94, "median": 6.67, "max": 11.11, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 12.3, "percentile": 87.7, "current": 1.3076, "min": 0.57, "median": 0.83, "max": 1.53, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 8.4, "percentile": 91.6, "current": 74.6776, "min": 20.57, "median": 54.94, "max": 122.04, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 18.6, "percentile": 81.4, "current": 20.766, "min": 9.83, "median": 14.72, "max": 25.9, "days": 1255, "currentNote": null}]}};
+const WMT_VALUATION = {"peer": {"score": 25.0, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 14.8, "rank": 24, "peers": 27}, {"metric": "pbr", "score": 17.9, "rank": 24, "peers": 28}, {"metric": "psr", "score": 66.7, "rank": 11, "peers": 30}, {"metric": "pcr", "score": 3.4, "rank": 29, "peers": 29}, {"metric": "evebitda", "score": 22.2, "rank": 22, "peers": 27}]}, "self": {"score": 12.4, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 9.0, "percentile": 91.0, "current": 46.659, "min": 24.45, "median": 38.51, "max": 50.61, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 13.7, "percentile": 86.3, "current": 9.6217, "min": 3.94, "median": 6.67, "max": 11.11, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 12.3, "percentile": 87.7, "current": 1.3076, "min": 0.57, "median": 0.83, "max": 1.53, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 8.4, "percentile": 91.6, "current": 74.6776, "min": 20.57, "median": 54.94, "max": 122.04, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 18.6, "percentile": 81.4, "current": 20.766, "min": 9.83, "median": 14.72, "max": 25.9, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2135,7 +2135,7 @@ const WMT_ACTIVITY = {"ticker": "WMT", "status": "ok", "asOf": "2026-10-31", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/wmt/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const WMT_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 44, nTargets: 33, mean: 138.82, median: 140,
+const WMT_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 44, nTargets: 33, mean: 138.82, median: 140,
   low: 110, high: 160, strongBuy: 28, buy: 10, hold: 5, sell: 0, strongSell: 1 };
 (function(){
   const A = WMT_ANALYST, last = (typeof WMT_DAILY !== 'undefined' && WMT_DAILY.length) ? WMT_DAILY[WMT_DAILY.length - 1] : null;

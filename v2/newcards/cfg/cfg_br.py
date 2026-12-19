@@ -56,7 +56,7 @@ NEWS = [
      '반복 매출 +9% · GAAP 희석 EPS $2.42(디지털 자산 평가이익 주당 약 $1.59 포함) · 조정 EPS $1.59(+2%) · 조정 EPS 전망 상향 — 그날 주가 −6.2%', 'q2', 'Broadridge 실적 보도자료 (SEC 8-K)'),
 ]
 ANALYST = {'rating': 'Buy', 'n': 11, 'nt': 9, 'mean': 216.89, 'median': 214, 'low': 180, 'high': 257, 'sb': 2, 'b': 4, 'h': 5, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-12-13'
+ANALYST_ASOF = '2026-12-19'
 
 
 POST = [r"""

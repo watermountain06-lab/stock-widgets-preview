@@ -1013,7 +1013,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">포장 식품 5곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (GIS 값 없음) · 12/11 종가(KHC 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">포장 식품 5곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (GIS 값 없음) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1114,13 +1114,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">19명 · 목표가 18</span>명</span>
-        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">2</span> · 유지 <span data-an="hold">13</span> · 매도 <span data-an="sell">4</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 10.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 68.4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 21.1%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">20명 · 목표가 19</span>명</span>
+        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">2</span> · 유지 <span data-an="hold">14</span> · 매도 <span data-an="sell">4</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 10%; background: var(--green);"></div><div data-an-bar="hold" style="width: 70%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 20%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$23.83</span> <span class="op-sub op-up" data-an="upside">+1.4%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$23.89</span> <span class="op-sub op-up" data-an="upside">+1.7%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1324,57 +1324,57 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '포장 식품 5곳 PER 비교 (점수는 S&P500 필수소비재 기준) (GIS 값 없음) · 12/11 종가(KHC 막대는 12/18)',
+    title: '포장 식품 5곳 PER 비교 (점수는 S&P500 필수소비재 기준) (GIS 값 없음) · 12/18 종가',
     unit: 'PER', max: 70, khcValue: null,
     peers: [
-      { name:'SJM', value:59.2, status:'reference' },
-      { name:'HSY', value:20.3, status:'reference' },
-      { name:'MKC', value:8.8, status:'reference' },
-      { name:'HRL', value:20.2, status:'reference' }
+      { name:'SJM', value:58.6, status:'reference' },
+      { name:'HSY', value:19.1, status:'reference' },
+      { name:'MKC', value:8.5, status:'reference' },
+      { name:'HRL', value:29.1, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/11 종가(KHC 막대는 12/18)',
+    title: 'PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 10, khcValue: null,
     peers: [
-      { name:'GIS', value:2.3, status:'reference' },
-      { name:'SJM', value:2.4, status:'reference' },
-      { name:'HSY', value:7.5, status:'reference' },
-      { name:'MKC', value:1.9, status:'reference' },
+      { name:'GIS', value:1.9, status:'reference' },
+      { name:'SJM', value:2.3, status:'reference' },
+      { name:'HSY', value:7.0, status:'reference' },
+      { name:'MKC', value:1.8, status:'reference' },
       { name:'HRL', value:1.3, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/11 종가(KHC 막대는 12/18)',
+    title: 'PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 5, khcValue: null,
     peers: [
       { name:'GIS', value:0.9, status:'reference' },
       { name:'SJM', value:1.5, status:'reference' },
-      { name:'HSY', value:3.0, status:'reference' },
-      { name:'MKC', value:1.7, status:'reference' },
+      { name:'HSY', value:2.8, status:'reference' },
+      { name:'MKC', value:1.6, status:'reference' },
       { name:'HRL', value:0.8, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 12/11 종가(KHC 막대는 12/18)',
+    title: 'PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 20, khcValue: null,
     peers: [
-      { name:'GIS', value:10.9, status:'reference' },
-      { name:'SJM', value:9.2, status:'reference' },
-      { name:'HSY', value:17.2, status:'reference' },
-      { name:'MKC', value:14.1, status:'reference' },
-      { name:'HRL', value:12.6, status:'reference' }
+      { name:'GIS', value:12.2, status:'reference' },
+      { name:'SJM', value:8.9, status:'reference' },
+      { name:'HSY', value:16.1, status:'reference' },
+      { name:'MKC', value:13.7, status:'reference' },
+      { name:'HRL', value:12.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 12/11 종가(KHC 막대는 12/18)',
-    unit: 'EV/EBITDA', max: 100, khcValue: null,
+    title: 'EV/EBITDA 비교 · 12/18 종가',
+    unit: 'EV/EBITDA', max: 170, khcValue: null,
     peers: [
-      { name:'GIS', value:85.9, status:'reference' },
-      { name:'SJM', value:15.1, status:'reference' },
-      { name:'HSY', value:13.3, status:'reference' },
-      { name:'MKC', value:14.0, status:'reference' },
-      { name:'HRL', value:11.9, status:'reference' }
+      { name:'GIS', value:145.8, status:'reference' },
+      { name:'SJM', value:14.8, status:'reference' },
+      { name:'HSY', value:12.5, status:'reference' },
+      { name:'MKC', value:13.8, status:'reference' },
+      { name:'HRL', value:11.7, status:'reference' }
     ]
   }
 };
@@ -1830,7 +1830,7 @@ const KHC_FUNDAMENTAL = {"ticker": "KHC", "basis": "quarter", "asOf": "2026-09-2
 //
 // 갱신: python3 v2/build_peer_score.py KHC --self v2/KHC_multiples.json --card
 /* VALUATION:BEGIN */
-const KHC_VALUATION = {"peer": {"score": 65.8, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 96.4, "rank": 2, "peers": 28}, {"metric": "psr", "score": 70.0, "rank": 10, "peers": 30}, {"metric": "pcr", "score": 96.6, "rank": 2, "peers": 29}, {"metric": "evebitda", "score": 0.0, "rank": 29, "peers": 28}]}, "self": {"score": 61.4, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 11.69, "median": 19.86, "max": 53.66, "days": 904, "currentNote": "per_na"}, {"metric": "pbr", "score": 68.0, "percentile": 32.0, "current": 0.773, "min": 0.6, "median": 0.84, "max": 1.09, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 92.0, "percentile": 8.0, "current": 1.1223, "min": 1.01, "median": 1.54, "max": 2.11, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 85.7, "percentile": 14.3, "current": 7.8732, "min": 6.62, "median": 12.21, "max": 33.78, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.0, "percentile": 100.0, "current": null, "min": 10.31, "median": 14.27, "max": 21.73, "days": 904, "currentNote": "negative"}]}, "perNA": {"netMargin": -0.1399, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const KHC_VALUATION = {"peer": {"score": 65.8, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 96.4, "rank": 2, "peers": 28}, {"metric": "psr", "score": 70.0, "rank": 10, "peers": 30}, {"metric": "pcr", "score": 96.6, "rank": 2, "peers": 29}, {"metric": "evebitda", "score": 0.0, "rank": 29, "peers": 28}]}, "self": {"score": 61.4, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 11.69, "median": 19.86, "max": 53.66, "days": 904, "currentNote": "per_na"}, {"metric": "pbr", "score": 68.0, "percentile": 32.0, "current": 0.773, "min": 0.6, "median": 0.84, "max": 1.09, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 92.0, "percentile": 8.0, "current": 1.1223, "min": 1.01, "median": 1.54, "max": 2.11, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 85.7, "percentile": 14.3, "current": 7.8732, "min": 6.62, "median": 12.21, "max": 33.78, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.0, "percentile": 100.0, "current": null, "min": 10.31, "median": 14.27, "max": 21.73, "days": 904, "currentNote": "negative"}]}, "perNA": {"netMargin": -0.1399, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2118,8 +2118,8 @@ const KHC_ACTIVITY = {"ticker": "KHC", "status": "ok", "asOf": "2026-09-26", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/khc/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const KHC_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 19, nTargets: 18, mean: 23.83, median: 24,
-  low: 18, high: 32, strongBuy: 1, buy: 1, hold: 13, sell: 4, strongSell: 0 };
+const KHC_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 20, nTargets: 19, mean: 23.89, median: 24,
+  low: 18, high: 32, strongBuy: 1, buy: 1, hold: 14, sell: 4, strongSell: 0 };
 (function(){
   const A = KHC_ANALYST, last = (typeof KHC_DAILY !== 'undefined' && KHC_DAILY.length) ? KHC_DAILY[KHC_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

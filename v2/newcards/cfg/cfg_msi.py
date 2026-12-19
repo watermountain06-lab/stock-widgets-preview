@@ -61,8 +61,8 @@ NEWS = [
     ('neutral', '2025년 10월 30일 장 마감 뒤 — Q3 2025 실적', '2025-10-31',
      '매출 $3.01B(+8%) · 희석 EPS $3.33(1년 전 $3.29) · 8월 Silvus Technologies 인수 완료 분기', 'q3', 'Motorola Solutions 실적 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Buy', 'n': 14, 'nt': 9, 'mean': 554.11, 'median': 565, 'low': 476, 'high': 625, 'sb': 5, 'b': 5, 'h': 3, 's': 1, 'ss': 0}
-ANALYST_ASOF = '2026-12-13'
+ANALYST = {'rating': 'Buy', 'n': 14, 'nt': 9, 'mean': 565.22, 'median': 565, 'low': 476, 'high': 670, 'sb': 5, 'b': 5, 'h': 3, 's': 1, 'ss': 0}
+ANALYST_ASOF = '2026-12-19'
 
 
 # ── 자동 카드 — 부문 지도는 seg_map_propose.py 1판(부문 2개). 원문 대조: Q2 2026 1,908/1,225, 1년 전 1,653/1,112(2026-10-21) ──

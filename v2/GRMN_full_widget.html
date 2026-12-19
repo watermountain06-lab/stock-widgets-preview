@@ -581,7 +581,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="logic-box logic-negative" id="grmnPeerBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="grmnPeerVerdict">비싼 편</span></div>
-      <div class="logic-score" id="grmnPeerScore">24.0<span class="logic-denom">/100</span></div>
+      <div class="logic-score" id="grmnPeerScore">23.5<span class="logic-denom">/100</span></div>
     </div>
     <div class="logic-box logic-negative" id="grmnSelfBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="grmnSelfVerdict">비싼 편</span></div>
@@ -945,9 +945,9 @@ Chart.overrides.doughnut.animation = false;
 시나리오 범위: 1.60 ~ 2.22(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다
 이 칸은 보수적으로 잡혀 있다(할인율 10%, 5년 뒤 영구성장 2.5%). S&amp;P500 비금융 종목의 83~91%가 매달 '매우 비싸다'에 들어간다(2024-10~2026-09). 다른 종목과 견주려면 위 비율 숫자를 함께 볼 것.">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 경기소비재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">24.0</div><div class="sc-tile low" data-vc="peer" data-m="per">24</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">58</div><div class="sc-tile low" data-vc="peer" data-m="psr">7</div><div class="sc-tile low" data-vc="peer" data-m="pcr">14</div><div class="sc-tile low" data-vc="peer" data-m="evebitda">17</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
+      <div class="vs-name" title="S&amp;P500 경기소비재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">23.5</div><div class="sc-tile low" data-vc="peer" data-m="per">24</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">58</div><div class="sc-tile low" data-vc="peer" data-m="psr">7</div><div class="sc-tile low" data-vc="peer" data-m="pcr">14</div><div class="sc-tile low" data-vc="peer" data-m="evebitda">14</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
     </div></div>
-    <div class="vs-premise">PER 26.4배(5년 중앙값 23.3배)로 자기 이력 25.7점(비싸다), 동종업 24.0점(비싸다)이다. <strong>현금흐름 내재가치(기본 $142.84)는 현재가의 52%다</strong>.</div>
+    <div class="vs-premise">PER 26.4배(5년 중앙값 23.3배)로 자기 이력 25.7점(비싸다), 동종업 23.5점(비싸다)이다. <strong>현금흐름 내재가치(기본 $142.84)는 현재가의 52%다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 −1 · 동종업 −1 · 현금흐름 −2, 합계 −4 “고평가”이다. 현금흐름 내재가치(기본 $142.84)는 현재가의 52%다. 현재가를 정당화하려면 영업이익률이 50.6%까지 올라야 한다(최근 4분기 28.8%, 5년 중앙값 23.8%). 내재가치에서 차입금 $0M를 빼고 현금·단기투자 $2.3B를 더한다. 차입금이 없고 현금·시장성 증권이 약 $4.1B다. 2026년 2·3분기에 미국 관세(IEEPA) 환급 약 $54M이 매출원가를 낮춰 이익률을 끌어올렸다(회사는 조정하지 않는다) — 빼도 자기 이력 표는 그대로(−1)다. 회계연도가 52/53주라 분기 끝이 토요일이고, 2022년 4분기는 14주였다.</div>
   </div>
 
@@ -1017,7 +1017,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">소비재 브랜드·전자 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/11 종가(GRMN 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">소비재 브랜드·전자 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1109,11 +1109,11 @@ Chart.overrides.doughnut.animation = false;
     <div class="op-strip">
       <div class="op-cell">
         <span class="op-label">애널리스트 <span data-an="n">9명 · 목표가 6</span>명</span>
-        <span class="op-val"><span data-an="rating">Hold</span> <span class="op-sub">매수 <span data-an="buy">3</span> · 유지 <span data-an="hold">4</span> · 매도 <span data-an="sell">2</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 33.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 44.4%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 22.2%; background: var(--red);"></div></div>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">3</span> · 유지 <span data-an="hold">5</span> · 매도 <span data-an="sell">1</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 33.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 55.6%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 11.1%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
         <span class="op-val"><span data-an="mean">$305.17</span> <span class="op-sub op-up" data-an="upside">+11.2%</span></span>
       </div>
       <div class="op-cell">
@@ -1318,63 +1318,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '소비재 브랜드·전자 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/11 종가(GRMN 막대는 12/18)',
-    unit: 'PER', max: 445, grmnValue: null,
+    title: '소비재 브랜드·전자 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/18 종가',
+    unit: 'PER', max: 500, grmnValue: null,
     peers: [
       { name:'DECK', value:10.0, status:'reference' },
-      { name:'LULU', value:8.4, status:'reference' },
-      { name:'NKE', value:16.4, status:'reference' },
-      { name:'HAS', value:17.8, status:'reference' },
-      { name:'BBY', value:13.9, status:'reference' },
-      { name:'TSLA', value:383.7, status:'reference' }
+      { name:'LULU', value:8.0, status:'reference' },
+      { name:'NKE', value:15.3, status:'reference' },
+      { name:'HAS', value:16.8, status:'reference' },
+      { name:'BBY', value:13.7, status:'reference' },
+      { name:'TSLA', value:432.2, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/11 종가(GRMN 막대는 12/18)',
-    unit: 'PBR', max: 25, grmnValue: null,
+    title: 'PBR 비교 · 12/18 종가',
+    unit: 'PBR', max: 20, grmnValue: null,
     peers: [
       { name:'DECK', value:4.3, status:'reference' },
-      { name:'LULU', value:2.1, status:'reference' },
-      { name:'NKE', value:3.3, status:'reference' },
-      { name:'HAS', value:18.2, status:'reference' },
-      { name:'BBY', value:6.3, status:'reference' },
-      { name:'TSLA', value:13.8, status:'reference' }
+      { name:'LULU', value:2.0, status:'reference' },
+      { name:'NKE', value:3.1, status:'reference' },
+      { name:'HAS', value:17.2, status:'reference' },
+      { name:'BBY', value:6.2, status:'reference' },
+      { name:'TSLA', value:15.6, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/11 종가(GRMN 막대는 12/18)',
-    unit: 'PSR(TTM)', max: 15, grmnValue: null,
+    title: 'PSR 비교 · 12/18 종가',
+    unit: 'PSR(TTM)', max: 20, grmnValue: null,
     peers: [
       { name:'DECK', value:1.8, status:'reference' },
       { name:'LULU', value:0.9, status:'reference' },
-      { name:'NKE', value:1.1, status:'reference' },
-      { name:'HAS', value:3.2, status:'reference' },
+      { name:'NKE', value:1.0, status:'reference' },
+      { name:'HAS', value:3.0, status:'reference' },
       { name:'BBY', value:0.5, status:'reference' },
-      { name:'TSLA', value:11.9, status:'reference' }
+      { name:'TSLA', value:13.4, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 12/11 종가(GRMN 막대는 12/18)',
-    unit: 'PCR(FCF)', max: 430, grmnValue: null,
+    title: 'PCR(FCF) 비교 · 12/18 종가',
+    unit: 'PCR(FCF)', max: 485, grmnValue: null,
     peers: [
       { name:'DECK', value:9.6, status:'reference' },
-      { name:'LULU', value:7.5, status:'reference' },
-      { name:'NKE', value:24.1, status:'reference' },
-      { name:'HAS', value:13.6, status:'reference' },
-      { name:'BBY', value:9.6, status:'reference' },
-      { name:'TSLA', value:373.1, status:'reference' }
+      { name:'LULU', value:7.1, status:'reference' },
+      { name:'NKE', value:22.4, status:'reference' },
+      { name:'HAS', value:12.8, status:'reference' },
+      { name:'BBY', value:9.4, status:'reference' },
+      { name:'TSLA', value:420.2, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 12/11 종가(GRMN 막대는 12/18)',
-    unit: 'EV/EBITDA', max: 155, grmnValue: null,
+    title: 'EV/EBITDA 비교 · 12/18 종가',
+    unit: 'EV/EBITDA', max: 175, grmnValue: null,
     peers: [
       { name:'DECK', value:6.4, status:'reference' },
-      { name:'LULU', value:3.7, status:'reference' },
-      { name:'NKE', value:11.2, status:'reference' },
-      { name:'HAS', value:12.8, status:'reference' },
-      { name:'BBY', value:7.1, status:'reference' },
-      { name:'TSLA', value:131.0, status:'reference' }
+      { name:'LULU', value:3.5, status:'reference' },
+      { name:'NKE', value:10.4, status:'reference' },
+      { name:'HAS', value:12.2, status:'reference' },
+      { name:'BBY', value:7.0, status:'reference' },
+      { name:'TSLA', value:148.0, status:'reference' }
     ]
   }
 };
@@ -1504,7 +1504,7 @@ const DCF_SKEW_NOTE = "이 칸은 보수적으로 잡혀 있다(할인율 10%, 5
 //       python3 v2/build_fundamental_score.py GRMN
 const GRMN_SCORES = {
   fundamental: 85.8,   // 재무건전성 + 성장·수익성 (밸류에이션 축 제외)
-  peer: 24.0,          // S&P500 경기소비재 대비 배수 순위 (v2/peer_universe/consumer_discretionary.json)
+  peer: 23.5,          // S&P500 경기소비재 대비 배수 순위 (v2/peer_universe/consumer_discretionary.json)
   selfHistory: 25.7,   // 자기 5년 배수 분포 백분위 (2021-12-20 ~ 2026-12-18)
   asOf: "2026-12-18",
   fundamentalAsOf: "2026-09-26",   // Q3 2026 10-Q
@@ -1835,7 +1835,7 @@ const GRMN_FUNDAMENTAL = {"ticker": "GRMN", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py GRMN --self v2/GRMN_multiples.json --card
 /* VALUATION:BEGIN */
-const GRMN_VALUATION = {"peer": {"score": 24.0, "sector": "Consumer Discretionary (S&P500 47종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 24.4, "rank": 35, "peers": 45}, {"metric": "pbr", "score": 57.6, "rank": 15, "peers": 33}, {"metric": "psr", "score": 6.8, "rank": 42, "peers": 44}, {"metric": "pcr", "score": 14.3, "rank": 37, "peers": 42}, {"metric": "evebitda", "score": 16.7, "rank": 36, "peers": 42}]}, "self": {"score": 25.7, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 32.3, "percentile": 67.7, "current": 26.3727, "min": 14.95, "median": 23.26, "max": 33.14, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 13.5, "percentile": 86.5, "current": 5.5398, "min": 2.58, "median": 4.38, "max": 6.69, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 18.5, "percentile": 81.5, "current": 6.7079, "min": 3.03, "median": 5.59, "max": 7.87, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 26.1, "percentile": 73.9, "current": 36.0365, "min": 20.21, "median": 31.95, "max": 69.51, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 38.1, "percentile": 61.9, "current": 20.4838, "min": 10.54, "median": 19.22, "max": 25.03, "days": 1255, "currentNote": null}]}};
+const GRMN_VALUATION = {"peer": {"score": 23.5, "sector": "Consumer Discretionary (S&P500 47종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 24.4, "rank": 35, "peers": 45}, {"metric": "pbr", "score": 57.6, "rank": 15, "peers": 33}, {"metric": "psr", "score": 6.8, "rank": 42, "peers": 44}, {"metric": "pcr", "score": 14.3, "rank": 37, "peers": 42}, {"metric": "evebitda", "score": 14.3, "rank": 37, "peers": 42}]}, "self": {"score": 25.7, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 32.3, "percentile": 67.7, "current": 26.3727, "min": 14.95, "median": 23.26, "max": 33.14, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 13.5, "percentile": 86.5, "current": 5.5398, "min": 2.58, "median": 4.38, "max": 6.69, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 18.5, "percentile": 81.5, "current": 6.7079, "min": 3.03, "median": 5.59, "max": 7.87, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 26.1, "percentile": 73.9, "current": 36.0365, "min": 20.21, "median": 31.95, "max": 69.51, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 38.1, "percentile": 61.9, "current": 20.4838, "min": 10.54, "median": 19.22, "max": 25.03, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2124,8 +2124,8 @@ const GRMN_ACTIVITY = {"ticker": "GRMN", "status": "ok", "asOf": "2026-09-26", "
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/grmn/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const GRMN_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 9, nTargets: 6, mean: 305.17, median: 310,
-  low: 230, high: 370, strongBuy: 3, buy: 0, hold: 4, sell: 2, strongSell: 0 };
+const GRMN_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 9, nTargets: 6, mean: 305.17, median: 310,
+  low: 230, high: 370, strongBuy: 3, buy: 0, hold: 5, sell: 1, strongSell: 0 };
 (function(){
   const A = GRMN_ANALYST, last = (typeof GRMN_DAILY !== 'undefined' && GRMN_DAILY.length) ? GRMN_DAILY[GRMN_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

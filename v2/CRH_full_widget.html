@@ -547,7 +547,7 @@ Chart.overrides.doughnut.animation = false;
   <div class="header-meta" style="grid-template-columns:repeat(4,1fr);">
     <div class="meta-item">
       <span class="meta-label">종합 평가 (밸류에이션)</span>
-      <span class="meta-value" data-verdict style="font-size:22px;color:var(--gold);">적정~고평가</span>
+      <span class="meta-value" data-verdict style="font-size:22px;color:var(--gold);">적정</span>
     </div>
     <div class="meta-item">
       <span class="meta-label">현재가 요구 성장 (이력 약 2.5년 · 실제 연 4.0%)</span>
@@ -579,9 +579,9 @@ Chart.overrides.doughnut.animation = false;
       <div class="logic-head"><span class="logic-tag">기본적 분석 <span class="logic-denom">재무제표</span></span><span class="logic-verdict" id="crhFundVerdict">보통</span></div>
       <div class="logic-score" id="crhFundScore">51.6<span class="logic-denom">/100</span></div>
     </div>
-    <div class="logic-box logic-neutral" id="crhPeerBox">
-      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="crhPeerVerdict">중간</span></div>
-      <div class="logic-score" id="crhPeerScore">66.7<span class="logic-denom">/100</span></div>
+    <div class="logic-box logic-positive" id="crhPeerBox">
+      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="crhPeerVerdict">싼 편</span></div>
+      <div class="logic-score" id="crhPeerScore">70.4<span class="logic-denom">/100</span></div>
     </div>
     <div class="logic-box logic-positive" id="crhSelfBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="crhSelfVerdict">싼 편</span></div>
@@ -902,7 +902,7 @@ Chart.overrides.doughnut.animation = false;
   <div class="section-title">밸류에이션 (Valuation Multiples) — 현재가 <span data-vs="price">$85.83</span></div>
 
   <div class="card val-summary">
-    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>적정~고평가</span><span class="vs-asof"><span data-vs="asof">2026.12.18</span> 종가 기준</span></div>
+    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>적정</span><span class="vs-asof"><span data-vs="asof">2026.12.18</span> 종가 기준</span></div>
     <div class="vs-table-wrap"><div class="vs-table" id="valComp">
       <div></div><div></div><div class="vc-head">PER</div><div class="vc-head">PBR</div><div class="vc-head">PSR</div><div class="vc-head">PCR</div><div class="vc-head">EV/EBITDA</div><div></div>
       <div class="vs-name" title="지난 약 2.5년 CRH 자신의 배수보다 지금이 얼마나 낮은가. 높을수록 싸다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">95.3</div><div class="sc-tile" data-vc="self" data-m="per">93</div><div class="sc-tile" data-vc="self" data-m="pbr">98</div><div class="sc-tile" data-vc="self" data-m="psr">96</div><div class="sc-tile" data-vc="self" data-m="pcr">90</div><div class="sc-tile" data-vc="self" data-m="evebitda">99</div><div class="vs-pill" data-vs-pill="self">싸다</div>
@@ -912,10 +912,10 @@ Chart.overrides.doughnut.animation = false;
 시나리오 범위: 2.07 ~ 2.98(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다
 이 칸은 보수적으로 잡혀 있다(할인율 10%, 5년 뒤 영구성장 2.5%). S&amp;P500 비금융 종목의 83~91%가 매달 '매우 비싸다'에 들어간다(2024-10~2026-09). 다른 종목과 견주려면 위 비율 숫자를 함께 볼 것.">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 소재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">66.7</div><div class="sc-tile" data-vc="peer" data-m="per">75</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">58</div><div class="sc-tile lost" data-vc="peer" data-m="psr">63</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">65</div><div class="sc-tile" data-vc="peer" data-m="evebitda">73</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
+      <div class="vs-name" title="S&amp;P500 소재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">70.4</div><div class="sc-tile" data-vc="peer" data-m="per">80</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">58</div><div class="sc-tile lost" data-vc="peer" data-m="psr">63</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">70</div><div class="sc-tile" data-vc="peer" data-m="evebitda">82</div><div class="vs-pill" data-vs-pill="peer">싸다</div>
     </div></div>
-    <div class="vs-premise">PER 16.1배(2.8년 중앙값 19.3배)로 자기 이력 95.3점(싸다), 동종업 66.7점(중간)이다. <strong>현금흐름 내재가치(기본 $39.52)는 현재가의 46%다</strong>.</div>
-    <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 +1 · 동종업 0 · 현금흐름 −2, 합계 −1 “적정~고평가”이다. 현금흐름 내재가치(기본 $39.52)는 현재가의 46%다. 현재가를 정당화하려면 영업이익률이 21.2%까지 올라야 한다(최근 4분기 13.7%, 3년 중앙값 13.8%). 내재가치에서 차입금·금융리스 $20.3B를 빼고 현금·단기투자 $5.1B를 더한다. 2023년 9월 주 상장을 런던에서 뉴욕으로 옮겨 2024년부터 미국 회계 분기 보고서를 냈다 — 자료가 짧아 자기 이력은 약 2~2.5년 분포라 다른 카드의 5년보다 표본이 작고, 현금흐름 모델의 과거 성장·이익률도 짧은 이력에서 나온다. 건설 자재라 겨울이 낀 1분기는 계절적으로 적자에 가깝다. 최근 4분기 이익에는 비핵심 사업 매각 이익과 자산 처분 이익이 들어 있다. Arcosa 인수(10월 완료)로 차입금이 Q4부터 크게 늘고 매출 구성도 바뀐다 — 이 카드의 재무는 인수 전이다. 자기 이력이 매우 싸게 나오는 것은 짧은 이력 안에서 지금 배수가 바닥 근처라는 뜻이고(주가가 1년 새 크게 내림), 현금흐름 모델은 최근 인수 대금을 재투자로 넣고 할인율이 자본수익률과 비슷해 낮은 값을 낸다 — 두 판정은 같은 질문이 아니다.</div>
+    <div class="vs-premise">PER 16.1배(2.8년 중앙값 19.3배)로 자기 이력 95.3점(싸다), 동종업 70.4점(싸다)이다. <strong>현금흐름 내재가치(기본 $39.52)는 현재가의 46%다</strong>.</div>
+    <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 +1 · 동종업 +1 · 현금흐름 −2, 합계 0 “적정”이다. 현금흐름 내재가치(기본 $39.52)는 현재가의 46%다. 현재가를 정당화하려면 영업이익률이 21.2%까지 올라야 한다(최근 4분기 13.7%, 3년 중앙값 13.8%). 내재가치에서 차입금·금융리스 $20.3B를 빼고 현금·단기투자 $5.1B를 더한다. 2023년 9월 주 상장을 런던에서 뉴욕으로 옮겨 2024년부터 미국 회계 분기 보고서를 냈다 — 자료가 짧아 자기 이력은 약 2~2.5년 분포라 다른 카드의 5년보다 표본이 작고, 현금흐름 모델의 과거 성장·이익률도 짧은 이력에서 나온다. 건설 자재라 겨울이 낀 1분기는 계절적으로 적자에 가깝다. 최근 4분기 이익에는 비핵심 사업 매각 이익과 자산 처분 이익이 들어 있다. Arcosa 인수(10월 완료)로 차입금이 Q4부터 크게 늘고 매출 구성도 바뀐다 — 이 카드의 재무는 인수 전이다. 자기 이력이 매우 싸게 나오는 것은 짧은 이력 안에서 지금 배수가 바닥 근처라는 뜻이고(주가가 1년 새 크게 내림), 현금흐름 모델은 최근 인수 대금을 재투자로 넣고 할인율이 자본수익률과 비슷해 낮은 값을 낸다 — 두 판정은 같은 질문이 아니다.</div>
   </div>
 
   <div class="grid-2">
@@ -984,7 +984,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 12/11 종가(CRH 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (APD 적자) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -999,7 +999,7 @@ Chart.overrides.doughnut.animation = false;
   <div class="card">
     <div class="card-title">종합 해석</div>
     <div class="verdict-summary-head">지배적 내러티브 · Q3 2026 매출 $11.4B(+3.0%), 영업이익률 16.6%(1년 전 18.8%). 주가는 1년 새 −30%<span class="tag">배수 2.8년 최저권·매출 성장 느려짐</span></div>
-    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 +1 · 동종업 0 · 현금흐름 −2, 합계 −1 “적정~고평가”이다. 현금흐름 내재가치(기본 $39.52)는 현재가의 46%다.</div>
+    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 +1 · 동종업 +1 · 현금흐름 −2, 합계 0 “적정”이다. 현금흐름 내재가치(기본 $39.52)는 현재가의 46%다.</div>
     <div class="verdict-summary-next">🔍 다음 확인 포인트 · 2027년 2월 17일 무렵 (예상) Q4 2026 실적 공시.</div>
   </div>
 
@@ -1092,13 +1092,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">23명 · 목표가 18</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">23명 · 목표가 17</span>명</span>
         <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">21</span> · 유지 <span data-an="hold">2</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 91.3%; background: var(--green);"></div><div data-an-bar="hold" style="width: 8.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$120.94</span> <span class="op-sub op-up" data-an="upside">+40.9%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$121.76</span> <span class="op-sub op-up" data-an="upside">+41.9%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1302,63 +1302,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '소재 6곳 PER 비교 (점수는 S&P500 소재 기준) · 12/11 종가(CRH 막대는 12/18)',
-    unit: 'PER', max: 145, crhValue: null,
+    title: '소재 6곳 PER 비교 (점수는 S&P500 소재 기준) (APD 적자) · 12/18 종가',
+    unit: 'PER', max: 50, crhValue: null,
     peers: [
-      { name:'VMC', value:34.1, status:'reference' },
-      { name:'MLM', value:42.0, status:'reference' },
-      { name:'LIN', value:33.5, status:'reference' },
-      { name:'SHW', value:32.4, status:'reference' },
-      { name:'ECL', value:41.2, status:'reference' },
-      { name:'APD', value:123.2, status:'reference' }
+      { name:'VMC', value:32.6, status:'reference' },
+      { name:'MLM', value:35.5, status:'reference' },
+      { name:'LIN', value:31.9, status:'reference' },
+      { name:'SHW', value:31.4, status:'reference' },
+      { name:'ECL', value:40.5, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/11 종가(CRH 막대는 12/18)',
+    title: 'PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 25, crhValue: null,
     peers: [
-      { name:'VMC', value:4.4, status:'reference' },
-      { name:'MLM', value:2.3, status:'reference' },
-      { name:'LIN', value:5.9, status:'reference' },
-      { name:'SHW', value:21.4, status:'reference' },
-      { name:'ECL', value:8.2, status:'reference' },
-      { name:'APD', value:4.6, status:'reference' }
+      { name:'VMC', value:4.2, status:'reference' },
+      { name:'MLM', value:2.2, status:'reference' },
+      { name:'LIN', value:5.8, status:'reference' },
+      { name:'SHW', value:20.7, status:'reference' },
+      { name:'ECL', value:8.1, status:'reference' },
+      { name:'APD', value:4.5, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/11 종가(CRH 막대는 12/18)',
+    title: 'PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 10, crhValue: null,
     peers: [
-      { name:'VMC', value:4.6, status:'reference' },
-      { name:'MLM', value:5.5, status:'reference' },
-      { name:'LIN', value:6.4, status:'reference' },
-      { name:'SHW', value:3.4, status:'reference' },
+      { name:'VMC', value:4.4, status:'reference' },
+      { name:'MLM', value:5.4, status:'reference' },
+      { name:'LIN', value:6.3, status:'reference' },
+      { name:'SHW', value:3.3, status:'reference' },
       { name:'ECL', value:4.9, status:'reference' },
       { name:'APD', value:5.0, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 12/11 종가(CRH 막대는 12/18)',
+    title: 'PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 160, crhValue: null,
     peers: [
-      { name:'VMC', value:47.3, status:'reference' },
-      { name:'MLM', value:45.6, status:'reference' },
-      { name:'LIN', value:45.6, status:'reference' },
-      { name:'SHW', value:27.6, status:'reference' },
-      { name:'ECL', value:47.4, status:'reference' },
-      { name:'APD', value:137.5, status:'reference' }
+      { name:'VMC', value:45.4, status:'reference' },
+      { name:'MLM', value:44.3, status:'reference' },
+      { name:'LIN', value:44.7, status:'reference' },
+      { name:'SHW', value:26.8, status:'reference' },
+      { name:'ECL', value:47.2, status:'reference' },
+      { name:'APD', value:135.1, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 12/11 종가(CRH 막대는 12/18)',
+    title: 'EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 65, crhValue: null,
     peers: [
-      { name:'VMC', value:17.8, status:'reference' },
-      { name:'MLM', value:25.2, status:'reference' },
-      { name:'LIN', value:19.7, status:'reference' },
-      { name:'SHW', value:20.3, status:'reference' },
-      { name:'ECL', value:24.5, status:'reference' },
-      { name:'APD', value:54.9, status:'reference' }
+      { name:'VMC', value:17.1, status:'reference' },
+      { name:'MLM', value:24.7, status:'reference' },
+      { name:'LIN', value:19.3, status:'reference' },
+      { name:'SHW', value:19.7, status:'reference' },
+      { name:'ECL', value:24.4, status:'reference' },
+      { name:'APD', value:54.2, status:'reference' }
     ]
   }
 };
@@ -1488,7 +1487,7 @@ const DCF_SKEW_NOTE = "이 칸은 보수적으로 잡혀 있다(할인율 10%, 5
 //       python3 v2/build_fundamental_score.py CRH
 const CRH_SCORES = {
   fundamental: 51.6,   // 재무건전성 + 성장·수익성 (밸류에이션 축 제외)
-  peer: 66.7,          // S&P500 소재 대비 배수 순위 (v2/peer_universe/materials.json)
+  peer: 70.4,          // S&P500 소재 대비 배수 순위 (v2/peer_universe/materials.json)
   selfHistory: 95.3,   // 자기 5년 배수 분포 백분위 (2021-12-20 ~ 2026-12-18)
   asOf: "2026-12-18",
   fundamentalAsOf: "2026-09-30",   // Q3 2026 10-Q
@@ -1819,7 +1818,7 @@ const CRH_FUNDAMENTAL = {"ticker": "CRH", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py CRH --self v2/CRH_multiples.json --card
 /* VALUATION:BEGIN */
-const CRH_VALUATION = {"peer": {"score": 66.7, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 75.0, "rank": 6, "peers": 20}, {"metric": "pbr", "score": 58.3, "rank": 11, "peers": 24}, {"metric": "psr", "score": 62.5, "rank": 10, "peers": 24}, {"metric": "pcr", "score": 65.2, "rank": 9, "peers": 23}, {"metric": "evebitda", "score": 72.7, "rank": 7, "peers": 22}]}, "self": {"score": 95.3, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 93.3, "percentile": 6.7, "current": 16.1335, "min": 13.97, "median": 19.34, "max": 26.17, "days": 705, "currentNote": null}, {"metric": "pbr", "score": 98.3, "percentile": 1.7, "current": 2.2842, "min": 2.19, "median": 2.97, "max": 3.78, "days": 705, "currentNote": null}, {"metric": "psr", "score": 95.8, "percentile": 4.2, "current": 1.4656, "min": 1.36, "median": 1.87, "max": 2.39, "days": 530, "currentNote": null}, {"metric": "pcr", "score": 89.8, "percentile": 10.2, "current": 22.479, "min": 19.05, "median": 26.93, "max": 37.26, "days": 530, "currentNote": null}, {"metric": "evebitda", "score": 99.3, "percentile": 0.7, "current": 9.5955, "min": 9.46, "median": 12.52, "max": 14.83, "days": 404, "currentNote": null}]}};
+const CRH_VALUATION = {"peer": {"score": 70.4, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 80.0, "rank": 5, "peers": 20}, {"metric": "pbr", "score": 58.3, "rank": 11, "peers": 24}, {"metric": "psr", "score": 62.5, "rank": 10, "peers": 24}, {"metric": "pcr", "score": 69.6, "rank": 8, "peers": 23}, {"metric": "evebitda", "score": 81.8, "rank": 5, "peers": 22}]}, "self": {"score": 95.3, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 93.3, "percentile": 6.7, "current": 16.1335, "min": 13.97, "median": 19.34, "max": 26.17, "days": 705, "currentNote": null}, {"metric": "pbr", "score": 98.3, "percentile": 1.7, "current": 2.2842, "min": 2.19, "median": 2.97, "max": 3.78, "days": 705, "currentNote": null}, {"metric": "psr", "score": 95.8, "percentile": 4.2, "current": 1.4656, "min": 1.36, "median": 1.87, "max": 2.39, "days": 530, "currentNote": null}, {"metric": "pcr", "score": 89.8, "percentile": 10.2, "current": 22.479, "min": 19.05, "median": 26.93, "max": 37.26, "days": 530, "currentNote": null}, {"metric": "evebitda", "score": 99.3, "percentile": 0.7, "current": 9.5955, "min": 9.46, "median": 12.52, "max": 14.83, "days": 404, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2108,7 +2107,7 @@ const CRH_ACTIVITY = {"ticker": "CRH", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/crh/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CRH_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 23, nTargets: 18, mean: 120.94, median: 120,
+const CRH_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 23, nTargets: 17, mean: 121.76, median: 120,
   low: 107, high: 150, strongBuy: 16, buy: 5, hold: 2, sell: 0, strongSell: 0 };
 (function(){
   const A = CRH_ANALYST, last = (typeof CRH_DAILY !== 'undefined' && CRH_DAILY.length) ? CRH_DAILY[CRH_DAILY.length - 1] : null;

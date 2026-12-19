@@ -981,7 +981,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/11 종가(AJG 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1083,13 +1083,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">24명 · 목표가 20</span>명</span>
-        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">13</span> · 유지 <span data-an="hold">10</span> · 매도 <span data-an="sell">1</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 54.2%; background: var(--green);"></div><div data-an-bar="hold" style="width: 41.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 4.2%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">24명 · 목표가 19</span>명</span>
+        <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">12</span> · 유지 <span data-an="hold">11</span> · 매도 <span data-an="sell">1</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 50%; background: var(--green);"></div><div data-an-bar="hold" style="width: 45.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 4.2%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$304.40</span> <span class="op-sub op-up" data-an="upside">+8.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$307.16</span> <span class="op-sub op-up" data-an="upside">+9.5%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1293,62 +1293,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/11 종가(AJG 막대는 12/18)',
+    title: '보험 중개·금융 데이터 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) · 12/18 종가',
     unit: 'PER', max: 50, ajgValue: null,
     peers: [
-      { name:'MRSH', value:25.2, status:'reference' },
-      { name:'AON', value:23.3, status:'reference' },
-      { name:'BRO', value:23.1, status:'reference' },
+      { name:'MRSH', value:24.8, status:'reference' },
+      { name:'AON', value:23.5, status:'reference' },
+      { name:'BRO', value:23.2, status:'reference' },
       { name:'WTW', value:21.4, status:'reference' },
-      { name:'SPGI', value:27.0, status:'reference' },
-      { name:'MCO', value:28.9, status:'reference' }
+      { name:'SPGI', value:27.1, status:'reference' },
+      { name:'MCO', value:29.9, status:'reference' }
     ]
   },
   pbr: {
-    title: '보험 중개·금융 데이터 PBR 비교 · 12/11 종가(AJG 막대는 12/18)',
+    title: '보험 중개·금융 데이터 PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 30, ajgValue: null,
     peers: [
-      { name:'MRSH', value:6.8, status:'reference' },
-      { name:'AON', value:6.8, status:'reference' },
+      { name:'MRSH', value:6.7, status:'reference' },
+      { name:'AON', value:6.7, status:'reference' },
       { name:'BRO', value:1.9, status:'reference' },
-      { name:'WTW', value:4.2, status:'reference' },
+      { name:'WTW', value:4.1, status:'reference' },
       { name:'SPGI', value:6.8, status:'reference' },
-      { name:'MCO', value:25.1, status:'reference' }
+      { name:'MCO', value:24.9, status:'reference' }
     ]
   },
   psr: {
-    title: '보험 중개·금융 데이터 PSR 비교 · 12/11 종가(AJG 막대는 12/18)',
+    title: '보험 중개·금융 데이터 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 15, ajgValue: null,
     peers: [
       { name:'MRSH', value:3.5, status:'reference' },
-      { name:'AON', value:3.9, status:'reference' },
+      { name:'AON', value:3.8, status:'reference' },
       { name:'BRO', value:3.5, status:'reference' },
       { name:'WTW', value:3.1, status:'reference' },
       { name:'SPGI', value:8.4, status:'reference' },
-      { name:'MCO', value:10.0, status:'reference' }
+      { name:'MCO', value:9.9, status:'reference' }
     ]
   },
   pcr: {
-    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 12/11 종가(AJG 막대는 12/18)',
+    title: '보험 중개·금융 데이터 PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 35, ajgValue: null,
     peers: [
-      { name:'MRSH', value:24.1, status:'reference' },
-      { name:'AON', value:20.9, status:'reference' },
-      { name:'BRO', value:16.3, status:'reference' },
-      { name:'WTW', value:18.5, status:'reference' },
-      { name:'SPGI', value:25.3, status:'reference' },
-      { name:'MCO', value:27.5, status:'reference' }
+      { name:'MRSH', value:23.8, status:'reference' },
+      { name:'AON', value:20.8, status:'reference' },
+      { name:'BRO', value:16.2, status:'reference' },
+      { name:'WTW', value:18.3, status:'reference' },
+      { name:'SPGI', value:25.4, status:'reference' },
+      { name:'MCO', value:27.3, status:'reference' }
     ]
   },
   evebitda: {
-    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 12/11 종가(AJG 막대는 12/18)',
+    title: '보험 중개·금융 데이터 EV/EBITDA 비교 (SPGI 값 없음) · 12/18 종가',
     unit: 'EV/EBITDA', max: 25, ajgValue: null,
     peers: [
-      { name:'MRSH', value:17.0, status:'reference' },
-      { name:'AON', value:14.7, status:'reference' },
+      { name:'MRSH', value:16.8, status:'reference' },
+      { name:'AON', value:14.6, status:'reference' },
       { name:'BRO', value:13.2, status:'reference' },
-      { name:'WTW', value:13.7, status:'reference' },
-      { name:'MCO', value:21.1, status:'reference' }
+      { name:'WTW', value:13.5, status:'reference' },
+      { name:'MCO', value:20.9, status:'reference' }
     ]
   }
 };
@@ -2089,8 +2089,8 @@ const AJG_ACTIVITY = {"ticker": "AJG", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ajg/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const AJG_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 20, mean: 304.4, median: 297,
-  low: 275, high: 388, strongBuy: 9, buy: 4, hold: 10, sell: 1, strongSell: 0 };
+const AJG_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 19, mean: 307.16, median: 304,
+  low: 275, high: 388, strongBuy: 8, buy: 4, hold: 11, sell: 1, strongSell: 0 };
 (function(){
   const A = AJG_ANALYST, last = (typeof AJG_DAILY !== 'undefined' && AJG_DAILY.length) ? AJG_DAILY[AJG_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

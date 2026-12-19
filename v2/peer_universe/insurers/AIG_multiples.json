@@ -1,60 +1,60 @@
 {
  "ticker": "AIG",
  "window": [
-  "2025-12-12",
-  "2026-12-11"
+  "2025-12-19",
+  "2026-12-18"
  ],
  "multiples": {
   "PER": {
    "days": 251,
    "current": 12.11,
-   "currentFull": 12.1138,
-   "min": 12.11,
-   "p10": 13.16,
-   "median": 13.92,
-   "p90": 15.13,
+   "currentFull": 12.1106,
+   "min": 11.84,
+   "p10": 13.1,
+   "median": 13.89,
+   "p90": 14.97,
    "max": 17.49,
-   "mean": 14.16,
-   "percentile": 0.0,
-   "score": 100.0,
+   "mean": 14.05,
+   "percentile": 1.6,
+   "score": 98.4,
    "eps": 6.15
   },
   "PSR": {
    "days": 251,
    "current": 1.39,
-   "currentFull": 1.3929,
-   "min": 1.39,
+   "currentFull": 1.3926,
+   "min": 1.36,
    "p10": 1.46,
    "median": 1.52,
-   "p90": 1.61,
+   "p90": 1.6,
    "max": 1.71,
    "mean": 1.53,
-   "percentile": 0.0,
-   "score": 100.0
+   "percentile": 1.6,
+   "score": 98.4
   },
   "PBR": {
    "days": 251,
    "current": 0.99,
-   "currentFull": 0.9933,
+   "currentFull": 0.9931,
    "min": 0.94,
    "p10": 0.97,
    "median": 1.01,
-   "p90": 1.08,
+   "p90": 1.07,
    "max": 1.15,
    "mean": 1.02,
-   "percentile": 35.5,
-   "score": 64.5
+   "percentile": 37.1,
+   "score": 62.9
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 13.55,
-  "per_p75": 14.57,
+  "per_p25": 13.47,
+  "per_p75": 14.49,
   "low": 85,
   "high": 90,
   "unit": 5,
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-18",
   "basis": "diluted"
  }
 }

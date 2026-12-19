@@ -581,7 +581,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="logic-box logic-neutral" id="tmoPeerBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="tmoPeerVerdict">중간</span></div>
-      <div class="logic-score" id="tmoPeerScore">31.5<span class="logic-denom">/100</span></div>
+      <div class="logic-score" id="tmoPeerScore">31.1<span class="logic-denom">/100</span></div>
     </div>
     <div class="logic-box logic-negative" id="tmoSelfBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="tmoSelfVerdict">비싼 편</span></div>
@@ -915,9 +915,9 @@ Chart.overrides.doughnut.animation = false;
 시나리오 범위: 9.47 ~ 11.79(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다
 이 칸은 보수적으로 잡혀 있다(할인율 10%, 5년 뒤 영구성장 2.5%). S&amp;P500 비금융 종목의 83~91%가 매달 '매우 비싸다'에 들어간다(2024-10~2026-09). 다른 종목과 견주려면 위 비율 숫자를 함께 볼 것.">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 헬스케어 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">31.5</div><div class="sc-tile low" data-vc="peer" data-m="per">29</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">44</div><div class="sc-tile lost" data-vc="peer" data-m="psr">35</div><div class="sc-tile low" data-vc="peer" data-m="pcr">22</div><div class="sc-tile low" data-vc="peer" data-m="evebitda">28</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
+      <div class="vs-name" title="S&amp;P500 헬스케어 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">31.1</div><div class="sc-tile low" data-vc="peer" data-m="per">29</div><div class="sc-tile lost" data-vc="peer" data-m="pbr">40</div><div class="sc-tile lost" data-vc="peer" data-m="psr">35</div><div class="sc-tile low" data-vc="peer" data-m="pcr">24</div><div class="sc-tile low" data-vc="peer" data-m="evebitda">28</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
     </div></div>
-    <div class="vs-premise">PER 37.6배(5년 중앙값 32.1배)로 자기 이력 13.7점(비싸다), 동종업 31.5점(중간)이다. <strong>현금흐름 내재가치(기본 $63.64)는 현재가의 8.9%다</strong>.</div>
+    <div class="vs-premise">PER 37.6배(5년 중앙값 32.1배)로 자기 이력 13.7점(비싸다), 동종업 31.1점(중간)이다. <strong>현금흐름 내재가치(기본 $63.64)는 현재가의 8.9%다</strong>.</div>
     <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 −1 · 동종업 0 · 현금흐름 −2, 합계 −3 “고평가”이다. 현금흐름 내재가치(기본 $63.64)는 현재가의 8.9%다. 현재가를 정당화하려면 영업이익률이 61.6%까지 올라야 한다(최근 4분기 17.9%, 5년 중앙값 17.3%). 내재가치에서 차입금 $41.4B를 빼고 현금·단기투자 $6.1B를 더한다.</div>
   </div>
 
@@ -987,7 +987,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">생명과학 도구·진단 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) · 12/11 종가(TMO 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">생명과학 도구·진단 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1107,7 +1107,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 82.8%; background: var(--green);"></div><div data-an-bar="hold" style="width: 13.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.4%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
         <span class="op-val"><span data-an="mean">$737.67</span> <span class="op-sub op-up" data-an="upside">+3.5%</span></span>
       </div>
       <div class="op-cell">
@@ -1312,63 +1312,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '생명과학 도구·진단 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) · 12/11 종가(TMO 막대는 12/18)',
-    unit: 'PER', max: 80, tmoValue: null,
+    title: '생명과학 도구·진단 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) · 12/18 종가',
+    unit: 'PER', max: 85, tmoValue: null,
     peers: [
-      { name:'DHR', value:36.8, status:'reference' },
-      { name:'A', value:34.7, status:'reference' },
-      { name:'IQV', value:31.1, status:'reference' },
-      { name:'ABT', value:38.8, status:'reference' },
-      { name:'BDX', value:41.0, status:'reference' },
-      { name:'RVTY', value:65.9, status:'reference' }
+      { name:'DHR', value:38.5, status:'reference' },
+      { name:'A', value:36.3, status:'reference' },
+      { name:'IQV', value:32.7, status:'reference' },
+      { name:'ABT', value:39.1, status:'reference' },
+      { name:'BDX', value:40.6, status:'reference' },
+      { name:'RVTY', value:70.6, status:'reference' }
     ]
   },
   pbr: {
-    title: '생명과학 도구 PBR 비교 · 12/11 종가(TMO 막대는 12/18)',
+    title: '생명과학 도구 PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 10, tmoValue: null,
     peers: [
-      { name:'DHR', value:2.9, status:'reference' },
-      { name:'A', value:6.7, status:'reference' },
-      { name:'IQV', value:6.3, status:'reference' },
-      { name:'ABT', value:3.5, status:'reference' },
+      { name:'DHR', value:3.1, status:'reference' },
+      { name:'A', value:7.1, status:'reference' },
+      { name:'IQV', value:6.7, status:'reference' },
+      { name:'ABT', value:3.6, status:'reference' },
       { name:'BDX', value:2.3, status:'reference' },
-      { name:'RVTY', value:2.3, status:'reference' }
+      { name:'RVTY', value:2.4, status:'reference' }
     ]
   },
   psr: {
-    title: '생명과학 도구 PSR 비교 · 12/11 종가(TMO 막대는 12/18)',
+    title: '생명과학 도구 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 10, tmoValue: null,
     peers: [
-      { name:'DHR', value:6.1, status:'reference' },
-      { name:'A', value:6.7, status:'reference' },
-      { name:'IQV', value:2.4, status:'reference' },
-      { name:'ABT', value:3.7, status:'reference' },
+      { name:'DHR', value:6.4, status:'reference' },
+      { name:'A', value:7.1, status:'reference' },
+      { name:'IQV', value:2.6, status:'reference' },
+      { name:'ABT', value:3.8, status:'reference' },
       { name:'BDX', value:2.9, status:'reference' },
-      { name:'RVTY', value:5.6, status:'reference' }
+      { name:'RVTY', value:6.0, status:'reference' }
     ]
   },
   pcr: {
-    title: '생명과학 도구 PCR(FCF) 비교 · 12/11 종가(TMO 막대는 12/18)',
+    title: '생명과학 도구 PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 50, tmoValue: null,
     peers: [
-      { name:'DHR', value:27.3, status:'reference' },
-      { name:'A', value:39.2, status:'reference' },
-      { name:'IQV', value:20.3, status:'reference' },
-      { name:'ABT', value:26.7, status:'reference' },
-      { name:'BDX', value:19.4, status:'reference' },
-      { name:'RVTY', value:27.4, status:'reference' }
+      { name:'DHR', value:28.6, status:'reference' },
+      { name:'A', value:41.1, status:'reference' },
+      { name:'IQV', value:21.3, status:'reference' },
+      { name:'ABT', value:26.9, status:'reference' },
+      { name:'BDX', value:19.2, status:'reference' },
+      { name:'RVTY', value:29.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: '생명과학 도구 EV/EBITDA 비교 · 12/11 종가(TMO 막대는 12/18)',
+    title: '생명과학 도구 EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 35, tmoValue: null,
     peers: [
-      { name:'DHR', value:22.6, status:'reference' },
-      { name:'A', value:27.1, status:'reference' },
-      { name:'IQV', value:16.3, status:'reference' },
-      { name:'ABT', value:19.7, status:'reference' },
-      { name:'BDX', value:16.1, status:'reference' },
-      { name:'RVTY', value:23.6, status:'reference' }
+      { name:'DHR', value:23.6, status:'reference' },
+      { name:'A', value:28.4, status:'reference' },
+      { name:'IQV', value:16.9, status:'reference' },
+      { name:'ABT', value:19.8, status:'reference' },
+      { name:'BDX', value:16.0, status:'reference' },
+      { name:'RVTY', value:25.1, status:'reference' }
     ]
   }
 };
@@ -1498,7 +1498,7 @@ const DCF_SKEW_NOTE = "이 칸은 보수적으로 잡혀 있다(할인율 10%, 5
 //       python3 v2/build_fundamental_score.py TMO
 const TMO_SCORES = {
   fundamental: 45.9,   // 재무건전성 + 성장·수익성 (밸류에이션 축 제외)
-  peer: 31.5,          // S&P500 헬스케어 대비 배수 순위 (v2/peer_universe/health_care.json)
+  peer: 31.1,          // S&P500 헬스케어 대비 배수 순위 (v2/peer_universe/health_care.json)
   selfHistory: 13.7,   // 자기 5년 배수 분포 백분위 (2021-12-20 ~ 2026-12-18)
   asOf: "2026-12-18",
   fundamentalAsOf: "2026-09-26",   // Q3 2026 10-Q
@@ -1829,7 +1829,7 @@ const TMO_FUNDAMENTAL = {"ticker": "TMO", "basis": "quarter", "asOf": "2026-09-2
 //
 // 갱신: python3 v2/build_peer_score.py TMO --self v2/TMO_multiples.json --card
 /* VALUATION:BEGIN */
-const TMO_VALUATION = {"peer": {"score": 31.5, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-11", "2026-12-11"], "priceSession": null, "metrics": [{"metric": "per", "score": 28.6, "rank": 36, "peers": 49}, {"metric": "pbr", "score": 44.2, "rank": 30, "peers": 52}, {"metric": "psr", "score": 35.1, "rank": 38, "peers": 57}, {"metric": "pcr", "score": 21.8, "rank": 44, "peers": 55}, {"metric": "evebitda", "score": 27.8, "rank": 40, "peers": 54}]}, "self": {"score": 13.7, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 5.9, "percentile": 94.1, "current": 37.5733, "min": 22.89, "median": 32.1, "max": 39.88, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 33.1, "percentile": 66.9, "current": 4.8201, "min": 2.98, "median": 4.65, "max": 6.79, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 7.1, "percentile": 92.9, "current": 5.5744, "min": 3.43, "median": 4.87, "max": 6.73, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 19.9, "percentile": 80.1, "current": 34.7488, "min": 21.77, "median": 30.96, "max": 42.36, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 2.3, "percentile": 97.7, "current": 25.8591, "min": 16.67, "median": 21.66, "max": 27.12, "days": 1255, "currentNote": null}]}};
+const TMO_VALUATION = {"peer": {"score": 31.1, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 28.6, "rank": 36, "peers": 49}, {"metric": "pbr", "score": 40.4, "rank": 32, "peers": 52}, {"metric": "psr", "score": 35.1, "rank": 38, "peers": 57}, {"metric": "pcr", "score": 23.6, "rank": 43, "peers": 55}, {"metric": "evebitda", "score": 27.8, "rank": 40, "peers": 54}]}, "self": {"score": 13.7, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 5.9, "percentile": 94.1, "current": 37.5733, "min": 22.89, "median": 32.1, "max": 39.88, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 33.1, "percentile": 66.9, "current": 4.8201, "min": 2.98, "median": 4.65, "max": 6.79, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 7.1, "percentile": 92.9, "current": 5.5744, "min": 3.43, "median": 4.87, "max": 6.73, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 19.9, "percentile": 80.1, "current": 34.7488, "min": 21.77, "median": 30.96, "max": 42.36, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 2.3, "percentile": 97.7, "current": 25.8591, "min": 16.67, "median": 21.66, "max": 27.12, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2118,7 +2118,7 @@ const TMO_ACTIVITY = {"ticker": "TMO", "status": "N/A", "reason": "매출원가 
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/tmo/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const TMO_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 29, nTargets: 24, mean: 737.67, median: 775,
+const TMO_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 29, nTargets: 24, mean: 737.67, median: 775,
   low: 535, high: 850, strongBuy: 21, buy: 3, hold: 4, sell: 1, strongSell: 0 };
 (function(){
   const A = TMO_ANALYST, last = (typeof TMO_DAILY !== 'undefined' && TMO_DAILY.length) ? TMO_DAILY[TMO_DAILY.length - 1] : null;

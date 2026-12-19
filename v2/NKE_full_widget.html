@@ -1017,7 +1017,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">의류·신발 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/11 종가(NKE 막대는 12/18)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">의류·신발 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1142,8 +1142,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 22.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 56.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 20.5%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-13</span></span>
-        <span class="op-val"><span data-an="mean">$37.69</span> <span class="op-sub op-up" data-an="upside">+18.7%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-val"><span data-an="mean">$37.28</span> <span class="op-sub op-up" data-an="upside">+17.4%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1347,63 +1347,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '의류·신발 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/11 종가(NKE 막대는 12/18)',
+    title: '의류·신발 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/18 종가',
     unit: 'PER', max: 30, nkeValue: null,
     peers: [
-      { name:'LULU', value:8.4, status:'reference' },
+      { name:'LULU', value:7.5, status:'reference' },
       { name:'DECK', value:10.0, status:'reference' },
-      { name:'TPR', value:15.6, status:'reference' },
-      { name:'RL', value:22.4, status:'reference' },
-      { name:'TJX', value:24.5, status:'reference' },
-      { name:'ROST', value:23.0, status:'reference' }
+      { name:'TPR', value:16.7, status:'reference' },
+      { name:'RL', value:24.7, status:'reference' },
+      { name:'TJX', value:25.9, status:'reference' },
+      { name:'ROST', value:24.1, status:'reference' }
     ]
   },
   pbr: {
-    title: '의류·신발 PBR 비교 · 12/11 종가(NKE 막대는 12/18)',
+    title: '의류·신발 PBR 비교 · 12/18 종가',
     unit: 'PBR', max: 80, nkeValue: null,
     peers: [
-      { name:'LULU', value:2.1, status:'reference' },
+      { name:'LULU', value:2.0, status:'reference' },
       { name:'DECK', value:4.3, status:'reference' },
-      { name:'TPR', value:69.1, status:'reference' },
+      { name:'TPR', value:69.2, status:'reference' },
       { name:'RL', value:8.5, status:'reference' },
-      { name:'TJX', value:13.8, status:'reference' },
-      { name:'ROST', value:9.0, status:'reference' }
+      { name:'TJX', value:14.3, status:'reference' },
+      { name:'ROST', value:9.4, status:'reference' }
     ]
   },
   psr: {
-    title: '의류·신발 PSR 비교 · 12/11 종가(NKE 막대는 12/18)',
+    title: '의류·신발 PSR 비교 · 12/18 종가',
     unit: 'PSR(TTM)', max: 5, nkeValue: null,
     peers: [
       { name:'LULU', value:0.9, status:'reference' },
       { name:'DECK', value:1.8, status:'reference' },
       { name:'TPR', value:2.9, status:'reference' },
       { name:'RL', value:2.7, status:'reference' },
-      { name:'TJX', value:2.3, status:'reference' },
-      { name:'ROST', value:2.5, status:'reference' }
+      { name:'TJX', value:2.4, status:'reference' },
+      { name:'ROST', value:2.6, status:'reference' }
     ]
   },
   pcr: {
-    title: '의류·신발 PCR(FCF) 비교 · 12/11 종가(NKE 막대는 12/18)',
+    title: '의류·신발 PCR(FCF) 비교 · 12/18 종가',
     unit: 'PCR(FCF)', max: 30, nkeValue: null,
     peers: [
-      { name:'LULU', value:7.5, status:'reference' },
+      { name:'LULU', value:7.1, status:'reference' },
       { name:'DECK', value:9.6, status:'reference' },
-      { name:'TPR', value:12.6, status:'reference' },
-      { name:'RL', value:17.7, status:'reference' },
-      { name:'TJX', value:24.6, status:'reference' },
-      { name:'ROST', value:21.8, status:'reference' }
+      { name:'TPR', value:12.7, status:'reference' },
+      { name:'RL', value:17.8, status:'reference' },
+      { name:'TJX', value:25.5, status:'reference' },
+      { name:'ROST', value:22.8, status:'reference' }
     ]
   },
   evebitda: {
-    title: '의류·신발 EV/EBITDA 비교 · 12/11 종가(NKE 막대는 12/18)',
+    title: '의류·신발 EV/EBITDA 비교 · 12/18 종가',
     unit: 'EV/EBITDA', max: 20, nkeValue: null,
     peers: [
-      { name:'LULU', value:3.7, status:'reference' },
+      { name:'LULU', value:3.5, status:'reference' },
       { name:'DECK', value:6.4, status:'reference' },
       { name:'TPR', value:11.7, status:'reference' },
       { name:'RL', value:14.0, status:'reference' },
-      { name:'TJX', value:15.4, status:'reference' },
-      { name:'ROST', value:14.7, status:'reference' }
+      { name:'TJX', value:16.0, status:'reference' },
+      { name:'ROST', value:15.4, status:'reference' }
     ]
   }
 };
@@ -2153,7 +2153,7 @@ const NKE_ACTIVITY = {"ticker": "NKE", "status": "ok", "asOf": "2026-08-31", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/nke/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const NKE_ANALYST = { asOf: '2026-12-13', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 44, nTargets: 32, mean: 37.69, median: 35,
+const NKE_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 44, nTargets: 32, mean: 37.28, median: 35,
   low: 19, high: 71, strongBuy: 8, buy: 2, hold: 25, sell: 3, strongSell: 6 };
 (function(){
   const A = NKE_ANALYST, last = (typeof NKE_DAILY !== 'undefined' && NKE_DAILY.length) ? NKE_DAILY[NKE_DAILY.length - 1] : null;

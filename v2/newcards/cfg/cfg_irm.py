@@ -55,8 +55,8 @@ NEWS = [
     ('red', '2025년 11월 5일 장 시작 전 — Q3 2025 실적', '2025-11-05',
      '희석 EPS $0.28 · 조정 EPS $0.54 · AFFO 주당 $1.32 — 그날 주가 −2.8%', 'q3old', 'Iron Mountain 실적 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Buy', 'n': 14, 'nt': 10, 'mean': 139.1, 'median': 140, 'low': 124, 'high': 155, 'sb': 8, 'b': 4, 'h': 1, 's': 0, 'ss': 1}
-ANALYST_ASOF = '2026-12-13'
+ANALYST = {'rating': 'Buy', 'n': 14, 'nt': 10, 'mean': 139.2, 'median': 140, 'low': 124, 'high': 155, 'sb': 8, 'b': 4, 'h': 1, 's': 0, 'ss': 1}
+ANALYST_ASOF = '2026-12-19'
 
 POST = [r"""
 h = h.replace('Q3 2026 10-Q 부문 표 (SEC)', 'Q3 2026 10-Q 부문 주석 (SEC)')
