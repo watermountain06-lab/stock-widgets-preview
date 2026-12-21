@@ -61,7 +61,7 @@ ANALYST_ASOF = '2026-12-19'
 # ── 자동 카드 — 부문 2개(수동 지도). 원문 대조: Q3 FY26 1,345/501(2026-10-23) ──
 AUTO = True
 SEG_MAP = {
- "concepts": ["us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"],
+ "concepts": ["us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax", "us-gaap:Revenues"],   # 10-K는 부문 매출을 us-gaap:Revenues로만 부문 축 하나에 낸다(FY2026 10-K: CSG 5,196 + EISG 1,961 = 7,157, 2026-12-20) — 10-Q는 앞 태그
  "axis": "us-gaap:StatementBusinessSegmentsAxis",
  "extra": {},
  "members": {"keys:CommunicationsSolutionsGroupMember": ["통신 솔루션(CSG)", "#e90029"], "keys:ElectronicIndustrialSolutionsGroupMember": ["전자 산업 솔루션(EISG)", "#f2667f"]},
