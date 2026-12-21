@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T01:19:18Z",
+  "generatedAt": "2026-12-21T22:28:38Z",
   "priceSession": "2026-12-18",
   "scoreVersion": "v2",
   "tickers": [
@@ -17518,7 +17518,8 @@
         "prevClose": 140.51,
         "session": "2026-12-18",
         "prevSession": "2026-12-17",
-        "status": "fresh"
+        "status": "stale",
+        "statusReason": "provider withdrew 2026-12-18: its latest completed bar is now 2026-12-17 - keeping the 2026-12-18 close"
       },
       "shares": {
         "usEquivalent": 600199736,
