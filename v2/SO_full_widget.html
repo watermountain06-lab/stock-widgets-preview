@@ -548,19 +548,19 @@ Chart.overrides.doughnut.animation = false;
   <div class="header-meta" style="grid-template-columns:repeat(4,1fr);">
     <div class="meta-item">
       <span class="meta-label">종합 평가 (밸류에이션)</span>
-      <span class="meta-value" data-verdict style="font-size:22px;color:var(--red);">고평가</span>
+      <span class="meta-value" data-verdict style="font-size:22px;color:var(--gold);">적정~고평가</span>
     </div>
     <div class="meta-item">
-      <span class="meta-label">현재가 요구 성장 (5년 · 실제 4.5년 연 6.8%)</span>
+      <span class="meta-label">현재가 요구 성장 (5년 · 실제 5년 연 6.8%)</span>
       <span class="meta-value" id="soDcfReq" style="font-size: 22px; color: var(--text3);">해석 부적합</span>
     </div>
     <div class="meta-item">
-      <span class="meta-label" id="soConfidenceLabel">밴드 적중률 (724/1076일, 상단우세)</span>
-      <span class="meta-value" id="soConfidence" style="font-size:22px;color:var(--gold);">67.3%</span>
+      <span class="meta-label" id="soConfidenceLabel">밴드 적중률 (819/1205일, 상단우세)</span>
+      <span class="meta-value" id="soConfidence" style="font-size:22px;color:var(--gold);">68.0%</span>
     </div>
     <div class="meta-item">
       <span class="meta-label">적정주가 (배수 기준)</span>
-      <span class="meta-value" id="soFairBand" title="최근 1년 PER 25~75% 구간(22.6~24.3배) × 최근 4분기 희석 EPS $3.91(5달러 단위 반올림). PER만으로 낸 범위라 판정과 따로 읽는다." style="font-size:22px;color:var(--green);">$90 ~ $95</span>
+      <span class="meta-value" id="soFairBand" title="최근 1년 PER 25~75% 구간(21.6~24.2배) × 최근 4분기 희석 EPS $4.37(5달러 단위 반올림). PER만으로 낸 범위라 판정과 따로 읽는다." style="font-size:22px;color:var(--green);">$95 ~ $105</span>
     </div>
   </div>
   </div>
@@ -578,15 +578,15 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="logic-box logic-neutral" id="soFundBox">
       <div class="logic-head"><span class="logic-tag">기본적 분석 <span class="logic-denom">재무제표</span></span><span class="logic-verdict" id="soFundVerdict">보통</span></div>
-      <div class="logic-score" id="soFundScore">46.2<span class="logic-denom">/100</span></div>
+      <div class="logic-score" id="soFundScore">48.7<span class="logic-denom">/100</span></div>
     </div>
-    <div class="logic-box logic-negative" id="soPeerBox">
-      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="soPeerVerdict">비싼 편</span></div>
-      <div class="logic-score" id="soPeerScore">24.1<span class="logic-denom">/100</span></div>
+    <div class="logic-box logic-neutral" id="soPeerBox">
+      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="soPeerVerdict">중간</span></div>
+      <div class="logic-score" id="soPeerScore">31.9<span class="logic-denom">/100</span></div>
     </div>
     <div class="logic-box logic-neutral" id="soSelfBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="soSelfVerdict">중간</span></div>
-      <div class="logic-score" id="soSelfScore">41.1<span class="logic-denom">/100</span></div>
+      <div class="logic-score" id="soSelfScore">55.3<span class="logic-denom">/100</span></div>
     </div>
   </div>
 
@@ -692,21 +692,21 @@ Chart.overrides.doughnut.animation = false;
         <tr>
           <td class="scn-name scn-low">보수</td>
           <td class="big scn-low" data-dcf-value="low">0 이하</td><td style="color: var(--red);" data-dcf-upside="low">—</td>
-          <td class="story">매출이 4.5년 성장률의 절반(연 3.4%)로 시작해 2.5%로 식고, 영업이익률이 4.5년 중앙값 23.1%로 간다.</td>
+          <td class="story">매출이 5년 성장률의 절반(연 3.4%)로 시작해 2.5%로 식고, 영업이익률이 5년 중앙값 24.2%로 간다.</td>
         </tr>
         <tr>
           <td class="scn-name scn-base">기본</td>
           <td class="big scn-base" data-dcf-value="base">0 이하</td><td style="color: var(--green);" data-dcf-upside="base">—</td>
-          <td class="story">매출이 4.5년 성장률(연 6.8%)로 시작해 2.5%로 식고, 영업이익률이 최근 2년 중앙값 26.1%로 간다.</td>
+          <td class="story">매출이 5년 성장률(연 6.8%)로 시작해 2.5%로 식고, 영업이익률이 최근 2년 중앙값 25.1%로 간다.</td>
         </tr>
         <tr>
           <td class="scn-name scn-high">낙관</td>
           <td class="big scn-high" data-dcf-value="high">0 이하</td><td style="color: var(--green);" data-dcf-upside="high">—</td>
-          <td class="story">3년 성장률(연 1.2%)이 영구성장률 2.5%보다 낮아 5년 내내 2.5%로 두고, 영업이익률이 최근 4분기 24.2%로 간다.</td>
+          <td class="story">매출이 3년 성장률(연 5.9%)로 시작해 2.5%로 식고, 영업이익률이 최근 4분기 24.7%로 간다.</td>
         </tr>
       </tbody>
     </table></div>
-    <div class="note">세 값은 확률이 아니라, 과거 실적에서 서로 다른 가정을 뽑아 계산한 결과다. 세 시나리오 중 3개는 이 가정에서 0 이하로 나온다. 영업이익률은 최근 4분기 24.2%, 2년 중앙값 26.1%, 4.5년 중앙값 23.1%를 쓴다. 시나리오 순서가 이름과 다르다 — 가정이 서로 엇갈린다: 보수(성장 연 3.4%·이익률 23.1%), 기본(6.8%·26.1%), 낙관(2.5%·24.2%). SEC 요약 자료에서 최근 분기가 빠져 있어, 이 카드의 재무는 요약 자료에 실린 마지막 분기 기준이다 — 최신 10-Q는 나왔지만 숫자는 그보다 한두 분기 이전일 수 있다(자료가 돌아오면 자동으로 바뀐다; 실적 뉴스는 발표 기준). 분기 자본·비지배지분은 연말에만 나눠 공시해 그 값을 쓴다. GAAP 이익에는 풍력 발전 설비 교체에 따른 가속상각(영업이익 안)과 부채 조기 상환 손실 같은 회사 제외 항목이 거의 매 분기 들어 있어, 최근 4분기 합으로 회사 기준 이익보다 낮다. 송배전·발전 설비투자가 영업현금흐름보다 커서 큰 차입금을 뺀 현금흐름 모델의 주당 지분가치가 세 시나리오 모두 0 이하다 — 규제 유틸리티는 그 투자가 요금 기준 자산이 되어 이익으로 돌아오는 구조라 현금흐름 모델과 PCR은 의미가 약하다. 판정의 현금흐름 표는 0 이하 값에 대한 현행 규칙(−2)이다. 지분 단위(2028년 주식 매입 계약)·전환사채·선도 매각 주식으로 주식 수가 늘 예정이다. 동종업 점수가 판정 문턱 근처라 새 분기가 반영되면 판정이 바뀔 수 있다.</div>
+    <div class="note">세 값은 확률이 아니라, 과거 실적에서 서로 다른 가정을 뽑아 계산한 결과다. 세 시나리오 중 3개는 이 가정에서 0 이하로 나온다. 영업이익률은 최근 4분기 24.7%, 2년 중앙값 25.1%, 5년 중앙값 24.2%를 쓴다. 시나리오 순서가 이름과 다르다 — 가정이 서로 엇갈린다: 보수(성장 연 3.4%·이익률 24.2%), 기본(6.8%·25.1%), 낙관(5.9%·24.7%). SEC 요약 자료에서 최근 분기가 빠져 있어, 이 카드의 재무는 요약 자료에 실린 마지막 분기 기준이다 — 최신 10-Q는 나왔지만 숫자는 그보다 한두 분기 이전일 수 있다(자료가 돌아오면 자동으로 바뀐다; 실적 뉴스는 발표 기준). 분기 자본·비지배지분은 연말에만 나눠 공시해 그 값을 쓴다. GAAP 이익에는 풍력 발전 설비 교체에 따른 가속상각(영업이익 안)과 부채 조기 상환 손실 같은 회사 제외 항목이 거의 매 분기 들어 있어, 최근 4분기 합으로 회사 기준 이익보다 낮다. 송배전·발전 설비투자가 영업현금흐름보다 커서 큰 차입금을 뺀 현금흐름 모델의 주당 지분가치가 세 시나리오 모두 0 이하다 — 규제 유틸리티는 그 투자가 요금 기준 자산이 되어 이익으로 돌아오는 구조라 현금흐름 모델과 PCR은 의미가 약하다. 판정의 현금흐름 표는 0 이하 값에 대한 현행 규칙(−2)이다. 지분 단위(2028년 주식 매입 계약)·전환사채·선도 매각 주식으로 주식 수가 늘 예정이다. 동종업 점수가 판정 문턱 근처라 새 분기가 반영되면 판정이 바뀔 수 있다.</div>
     <div class="note" data-dcf-nonop hidden></div>
     <div class="reverse">—</div>
   </div>
@@ -729,14 +729,14 @@ Chart.overrides.doughnut.animation = false;
 
   <!-- ══════════ 0. 점수 구성 — 요약 격자의 기본적 분석 점수가 어디서 나오나 ══════════ -->
   <div class="card score-comp" id="fundComp">
-    <div class="sc-total"><span class="sc-total-l">기본적 분석</span><span class="sc-total-v" id="fundCompTotal">46.2</span></div>
+    <div class="sc-total"><span class="sc-total-l">기본적 분석</span><span class="sc-total-v" id="fundCompTotal">48.7</span></div>
     <div class="sc-group" data-axis="health"><div class="sc-group-l">재무건전성 <span data-axis-pts="">10.6</span>/33</div><div class="sc-tiles" data-axis-items=""><div class="sc-item"><div class="sc-tile lost">1</div><div class="sc-name">유동비율</div></div><div class="sc-item"><div class="sc-tile lost">2</div><div class="sc-name">당좌비율</div></div><div class="sc-item"><div class="sc-tile lost">2</div><div class="sc-name">차입금의존도</div></div><div class="sc-item"><div class="sc-tile lost">2</div><div class="sc-name">이자보상배율</div></div><div class="sc-item"><div class="sc-tile lost">1</div><div class="sc-name">부채비율</div></div></div></div>
-    <div class="sc-group" data-axis="growthProfit"><div class="sc-group-l">성장·수익성 <span data-axis-pts="">20.4</span>/34</div><div class="sc-tiles" data-axis-items=""><div class="sc-item"><div class="sc-tile lost">2</div><div class="sc-name">매출 성장</div></div><div class="sc-item"><div class="sc-tile lost">3</div><div class="sc-name">이익 성장</div></div><div class="sc-item"><div class="sc-tile lost">3</div><div class="sc-name">영업이익률</div></div><div class="sc-item"><div class="sc-tile lost">4</div><div class="sc-name">순이익률</div></div></div></div>
+    <div class="sc-group" data-axis="growthProfit"><div class="sc-group-l">성장·수익성 <span data-axis-pts="">22.1</span>/34</div><div class="sc-tiles" data-axis-items=""><div class="sc-item"><div class="sc-tile lost">2</div><div class="sc-name">매출 성장</div></div><div class="sc-item"><div class="sc-tile lost">3</div><div class="sc-name">이익 성장</div></div><div class="sc-item"><div class="sc-tile lost">4</div><div class="sc-name">영업이익률</div></div><div class="sc-item"><div class="sc-tile lost">4</div><div class="sc-name">순이익률</div></div></div></div>
   </div>
 
   <!-- ══════════ 1. 분기 매출/순이익/영업이익률 차트 ══════════ -->
   <div class="card">
-    <div class="card-title">분기 매출 / 순이익 / 영업이익률 (Q2 2024~Q1 2026)</div>
+    <div class="card-title">분기 매출 / 순이익 / 영업이익률 (Q4 2024~Q3 2026)</div>
     <div class="chart-wrap" style="height:260px;">
       <canvas id="soRevChart"></canvas>
     </div>
@@ -745,30 +745,30 @@ Chart.overrides.doughnut.animation = false;
   <!-- ══════════ 2. FCF / Capex / R&D / 다음실적 ══════════ -->
   <div class="grid-4">
     <div class="stat-box">
-      <div class="stat-label">FCF (Q1 2026)</div>
-      <div class="stat-value">$-1.72B</div>
+      <div class="stat-label">FCF (Q3 2026)</div>
+      <div class="stat-value">$0.04B</div>
       <div class="stat-sub">영업현금흐름 − 설비투자</div>
     </div>
     <div class="stat-box">
-      <div class="stat-label">Capex (Q1 2026)</div>
-      <div class="stat-value">$2.94B</div>
+      <div class="stat-label">Capex (Q3 2026)</div>
+      <div class="stat-value">$3.56B</div>
       <div class="stat-sub">설비투자(현금흐름표)</div>
     </div>
     <div class="stat-box">
-      <div class="stat-label">희석 EPS (Q1 2026)</div>
-      <div class="stat-value">$1.20</div>
-      <div class="stat-sub">GAAP · 1년 전 $1.21 (−0.8%)</div>
+      <div class="stat-label">희석 EPS (Q3 2026)</div>
+      <div class="stat-value">$1.76</div>
+      <div class="stat-sub">GAAP · 1년 전 $1.54 (+14.3%)</div>
     </div>
     <div class="stat-box">
       <div class="stat-label">다음 실적</div>
-      <div class="stat-value">7월 30일 발표됨</div>
-      <div class="stat-sub">일정 · Q2 2026 실적·10-Q는 나왔고 카드는 SEC 요약 자료에 실린 뒤 반영(다음은 Q3, 10월 말 예상)</div>
+      <div class="stat-value">2월 18일 무렵 예상</div>
+      <div class="stat-sub">일정 · Q4 2026 (작년 2/19 공시, 같은 요일로 추정)</div>
     </div>
   </div>
 
   <!-- ══════════ 3. 재무 건전성 (구조 유지) ══════════ -->
   <div class="card" style="margin-top:16px;">
-    <div class="card-title"><span>재무 건전성 — 안정성·활동성 (Q1 2026 · 2026.03.31 기준)</span></div>
+    <div class="card-title"><span>재무 건전성 — 안정성·활동성 (Q3 2026 · 2026.09.30 기준)</span></div>
 
     <div class="section-label"><span class="dot"></span>안정성 — 단기 지급능력·차입 의존도 (<span id="fundHealthAxis">10.6/33</span>)</div>
     <div class="diag-summary watch" id="fundHealthSummary">
@@ -786,31 +786,31 @@ Chart.overrides.doughnut.animation = false;
 
     <div class="diag-list">
       <div class="diag-row" data-fund-metric="currentRatio">
-        <div class="diag-left"><span class="diag-label">유동비율</span><span class="diag-value">65.0%</span></div>
+        <div class="diag-left"><span class="diag-label">유동비율</span><span class="diag-value">83.9%</span></div>
       <div class="diag-badge alert" title="구성표 배점 1/5점">⚠️ 주의</div></div>
       <div class="diag-row" data-fund-metric="quickRatio">
-        <div class="diag-left"><span class="diag-label">당좌비율</span><span class="diag-value">65.0%</span></div>
+        <div class="diag-left"><span class="diag-label">당좌비율</span><span class="diag-value">83.9%</span></div>
       <div class="diag-badge alert" title="구성표 배점 2/5점">⚠️ 주의</div></div>
       <div class="diag-row" data-fund-metric="debtDependency">
-        <div class="diag-left"><span class="diag-label">차입금의존도</span><span class="diag-value">47.5%</span></div>
+        <div class="diag-left"><span class="diag-label">차입금의존도</span><span class="diag-value">45.1%</span></div>
       <div class="diag-badge alert" title="구성표 배점 2/5점">⚠️ 주의</div></div>
       <div class="diag-row" data-fund-metric="interestCoverage">
-        <div class="diag-left"><span class="diag-label">이자보상배율</span><span class="diag-value">3x</span></div>
+        <div class="diag-left"><span class="diag-label">이자보상배율</span><span class="diag-value">4x</span></div>
       <div class="diag-badge alert" title="구성표 배점 2/5점">⚠️ 주의</div></div>
       <div class="diag-row" data-fund-metric="debtToEquity">
-        <div class="diag-left"><span class="diag-label">부채비율</span><span class="diag-value">293.4%</span></div>
+        <div class="diag-left"><span class="diag-label">부채비율</span><span class="diag-value">266.5%</span></div>
       <div class="diag-badge alert" title="구성표 배점 1/5점">⚠️ 주의</div></div>
       <div class="diag-row">
         <div class="diag-left"><span class="diag-label">총자산증가율</span><span class="diag-value">+7.3%</span><span class="diag-note">FY2025 말 $155.7B(전년 $145.2B) · 연간 지표</span></div>
         <div class="diag-badge info">ℹ️ 참고</div>
       </div>
       <div class="diag-row">
-        <div class="diag-left"><span class="diag-label">Net Cash/주</span><span class="diag-value" id="fundNetCashPs">−$66.55</span><span class="diag-note" id="fundNetCashNote">순현금 −$75.0B ÷ 1.13B주 · 현금·단기투자 $1.0B − 차입금·리스 $76.0B</span></div>
+        <div class="diag-left"><span class="diag-label">Net Cash/주</span><span class="diag-value" id="fundNetCashPs">−$63.35</span><span class="diag-note" id="fundNetCashNote">순현금 −$73.8B ÷ 1.16B주 · 현금·단기투자 $1.7B − 차입금·리스 $75.5B</span></div>
         <div class="diag-badge info">ℹ️ 참고</div>
       </div>
     </div>
 
-    <div style="margin-top:14px;font-size:11.5px;color:var(--text2);line-height:1.6;">차입금 $74.5B, 현금·단기투자 $981M, 자본 $36.0B. 유동비율 65%, 이자보상배율 2.6배. 설비투자 자금을 사채·후순위채·전환사채·신주로 조달하는 구조라 차입금 비중이 높게 나온다 — 규제 유틸리티에서는 흔한 모습이다. <a href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000034/so-20260331.htm" target="_blank" rel="noopener">Q1 2026 10-Q (SEC) →</a></div>
+    <div style="margin-top:14px;font-size:11.5px;color:var(--text2);line-height:1.6;">차입금 $74.0B, 현금·단기투자 $1.7B, 자본 $42.0B. 유동비율 84%, 이자보상배율 3.6배. 설비투자 자금을 사채·후순위채·전환사채·신주로 조달하는 구조라 차입금 비중이 높게 나온다 — 규제 유틸리티에서는 흔한 모습이다. <a href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000069/so-20260930.htm" target="_blank" rel="noopener">Q3 2026 10-Q (SEC) →</a></div>
     </div>
 
     <div class="section-label" style="margin-top:14px;"><span class="dot" style="background:var(--blue);"></span>활동성 — 회수·재고소진·지급 속도 (<span id="actPeriod">TTM 기준</span>)</div>
@@ -834,7 +834,7 @@ Chart.overrides.doughnut.animation = false;
 
   <!-- ══════════ 4. 최신 분기 핵심 재무 (YoY/QoQ) ══════════ -->
   <div class="card">
-    <div class="card-title">최신 분기 핵심 재무 — <span id="fundPeriodTitle">YoY (Q1 2026 vs Q1 2025)</span></div>
+    <div class="card-title">최신 분기 핵심 재무 — <span id="fundPeriodTitle">YoY (Q3 2026 vs Q3 2025)</span></div>
     <div style="display:flex;gap:8px;margin-bottom:14px;">
       <button class="range-btn range-btn-lg active" data-period="yoy" onclick="selectFundPeriod('yoy')" style="background:var(--accent3);color:var(--accent2);border:1px solid var(--accent);font-size:13px;padding:9px 22px;border-radius:10px;cursor:pointer;">YoY · 전년동기</button>
       <button class="range-btn range-btn-lg" data-period="qoq" onclick="selectFundPeriod('qoq')" style="background:var(--bg3);color:var(--text3);border:1px solid var(--border);font-size:13px;padding:9px 22px;border-radius:10px;cursor:pointer;">QoQ · 전분기</button>
@@ -848,24 +848,24 @@ Chart.overrides.doughnut.animation = false;
   <!-- ══════════ 5. 매출 구성 + 자본배분·주주환원 (side by side) ══════════ -->
   <div class="grid-2">
     <div class="card" style="margin-bottom:0;">
-      <div class="card-title">매출 구성 — 부문별 (Q1 2026 · 2026.03.31 기준)</div>
+      <div class="card-title">매출 구성 — 부문별 (Q3 2026 · 2026.09.30 기준)</div>
 
       <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
         <div class="chart-wrap" style="height:170px;width:170px;flex-shrink:0;">
           <canvas id="segmentPieChart"></canvas>
         </div>
         <div style="display:flex;flex-direction:column;gap:9px;">
-          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#1f4e9c;display:inline-block;flex-shrink:0;"></span>규제 전력 회사 <strong style="color:var(--text);">$5.48B · 65.6%</strong></div>
-          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#7aa3e0;display:inline-block;flex-shrink:0;"></span>서던 컴퍼니 가스 <strong style="color:var(--text);">$2.19B · 26.2%</strong></div>
-          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#7c6ad6;display:inline-block;flex-shrink:0;"></span>서던 파워(발전) <strong style="color:var(--text);">$0.68B · 8.2%</strong></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#1f4e9c;display:inline-block;flex-shrink:0;"></span>규제 전력 회사 <strong style="color:var(--text);">$7.31B · 83.2%</strong></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#7aa3e0;display:inline-block;flex-shrink:0;"></span>서던 컴퍼니 가스 <strong style="color:var(--text);">$0.77B · 8.8%</strong></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#7c6ad6;display:inline-block;flex-shrink:0;"></span>서던 파워(발전) <strong style="color:var(--text);">$0.70B · 8.0%</strong></div>
         </div>
       </div>
 
-      <div class="yoy-footnote" style="margin-top:14px;">1년 전 같은 분기보다 규제 전력 회사 +3.2%, 서던 컴퍼니 가스 +19.1%, 서던 파워(발전) +20.1% · 출처: <a href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000034/so-20260331.htm" target="_blank" rel="noopener">Q1 2026 10-Q 부문 표 (SEC) →</a></div>
+      <div class="yoy-footnote" style="margin-top:14px;">1년 전 같은 분기보다 규제 전력 회사 +13.6%, 서던 컴퍼니 가스 +5.3%, 서던 파워(발전) +14.0% · 출처: <a href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000069/so-20260930.htm" target="_blank" rel="noopener">Q3 2026 10-Q 부문 표 (SEC) →</a></div>
     </div>
 
     <div class="card" style="margin-bottom:0;">
-      <div class="card-title">자본배분 · 주주환원 (Q1 2026 · 2026.03.31 기준)</div>
+      <div class="card-title">자본배분 · 주주환원 (Q3 2026 · 2026.09.30 기준)</div>
       <div class="zone-list">
         <div class="zone-item">
           <span class="zone-label">자사주 매입</span>
@@ -874,14 +874,14 @@ Chart.overrides.doughnut.animation = false;
           </div>
         </div>
         <div class="zone-item">
-          <span class="zone-label">배당 지급 (연초~3/31, 13주)</span>
-          <span class="zone-val">$776M</span>
+          <span class="zone-label">배당 지급 (연초~9/30, 39주)</span>
+          <span class="zone-val">$2.4B</span>
         </div>
         <div class="zone-item">
-          <span class="zone-label">최근 분기 주당 배당 (지급 기준, 3/31 분기)</span>
+          <span class="zone-label">최근 분기 주당 배당 (지급 기준, 9/30 분기)</span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="zone-tag" style="background:rgba(212,160,23,0.18);color:var(--gold);">1년 전 $0.72 · +2.8%</span>
-            <span class="zone-val">$0.74</span>
+            <span class="zone-tag" style="background:rgba(212,160,23,0.18);color:var(--gold);">1년 전 $0.74 · +2.7%</span>
+            <span class="zone-val">$0.76</span>
           </div>
         </div>
       </div>
@@ -890,12 +890,12 @@ Chart.overrides.doughnut.animation = false;
 
   <!-- ══════════ 6. 다음 실적 체크포인트 ══════════ -->
   <div class="card" style="margin-top:16px;">
-    <div class="card-title">다음 실적 체크포인트 <span style="color:var(--gold);font-weight:600;">Q2 2026 · 실적 7/30 발표·10-Q 접수, SEC 요약 자료 반영 대기</span></div>
+    <div class="card-title">다음 실적 체크포인트 <span style="color:var(--gold);font-weight:600;">2027년 2월 18일 무렵 (예상) · Q4 2026</span></div>
     <div style="font-size:12px;color:var(--text2);line-height:1.8;">
-      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">①</strong> 매출 증가율(1년 전 대비)이 최근 흐름(+7.5% → +10.1% → +8.0%)보다 낮아지지 않는지</div>
-      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">②</strong> Q2 2026 GAAP 영업이익률이 1년 전 같은 분기(Q2 2025 25.3%)보다 높은지(직전 Q1 2026 24.0%)</div>
-      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">③</strong> FCF(최근 4분기 −$3.5B)가 배당 지급(연 환산 약 $3.1B)을 넘는지</div>
-      <div><strong style="color:var(--accent2);">④</strong> 차입금 $74.5B이 줄어드는지</div>
+      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">①</strong> 매출 증가율(1년 전 대비)이 최근 흐름(+8.0% → +0.1% → +13.0%)보다 낮아지지 않는지</div>
+      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">②</strong> Q4 2026 GAAP 영업이익률이 1년 전 같은 분기(Q4 2025 13.1%)보다 높은지(직전 Q3 2026 33.9%)</div>
+      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">③</strong> FCF(최근 4분기 −$4.0B)가 배당 지급(연 환산 약 $3.2B)을 넘는지</div>
+      <div><strong style="color:var(--accent2);">④</strong> 차입금 $74.0B이 줄어드는지</div>
     </div>
   </div>
 </div>
@@ -904,19 +904,19 @@ Chart.overrides.doughnut.animation = false;
   <div class="section-title">밸류에이션 (Valuation Multiples) — 현재가 <span data-vs="price">$91.78</span></div>
 
   <div class="card val-summary">
-    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>고평가</span><span class="vs-asof"><span data-vs="asof">2026.12.18</span> 종가 기준</span></div>
+    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>적정~고평가</span><span class="vs-asof"><span data-vs="asof">2026.12.18</span> 종가 기준</span></div>
     <div class="vs-table-wrap"><div class="vs-table" id="valComp">
       <div></div><div></div><div class="vc-head">PER</div><div class="vc-head">PBR</div><div class="vc-head">PSR</div><div class="vc-head">PCR</div><div class="vc-head">EV/EBITDA</div><div></div>
-      <div class="vs-name" title="지난 5년 SO 자신의 배수보다 지금이 얼마나 낮은가. 높을수록 싸다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">41.1</div><div class="sc-tile lost" data-vc="self" data-m="per">45</div><div class="sc-tile lost" data-vc="self" data-m="pbr">45</div><div class="sc-tile lost" data-vc="self" data-m="psr">41</div><div class="sc-tile low" data-vc="self" data-m="pcr">0</div><div class="sc-tile" data-vc="self" data-m="evebitda">76</div><div class="vs-pill mid" data-vs-pill="self">중간</div>
-      <div class="vs-name" title="회사가 앞으로 벌어들일 현금만으로 계산한 주당 가치(기본 시나리오).">현금흐름 (내재가치)</div><div class="vs-val" data-vs="dcf">0 이하</div><div class="vs-note">현재가 <span data-vs="price">$91.78</span> 대비 <strong data-vs="upside">—</strong> · 기본 시나리오</div><div class="vs-pill-wrap"><span class="vs-hard" title="· 자본수익률 5.7% &lt; 할인율 10% — 평균 투하자본 기준이라, 추가 투자의 수익률이 할인율보다 높지 않으면 성장이 가치를 만들지 못한다
+      <div class="vs-name" title="지난 5년 SO 자신의 배수보다 지금이 얼마나 낮은가. 높을수록 싸다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">55.3</div><div class="sc-tile" data-vc="self" data-m="per">78</div><div class="sc-tile lost" data-vc="self" data-m="pbr">66</div><div class="sc-tile lost" data-vc="self" data-m="psr">41</div><div class="sc-tile low" data-vc="self" data-m="pcr">0</div><div class="sc-tile" data-vc="self" data-m="evebitda">91</div><div class="vs-pill mid" data-vs-pill="self">중간</div>
+      <div class="vs-name" title="회사가 앞으로 벌어들일 현금만으로 계산한 주당 가치(기본 시나리오).">현금흐름 (내재가치)</div><div class="vs-val" data-vs="dcf">0 이하</div><div class="vs-note">현재가 <span data-vs="price">$91.78</span> 대비 <strong data-vs="upside">—</strong> · 기본 시나리오</div><div class="vs-pill-wrap"><span class="vs-hard" title="· 자본수익률 5.4% &lt; 할인율 10% — 평균 투하자본 기준이라, 추가 투자의 수익률이 할인율보다 높지 않으면 성장이 가치를 만들지 못한다
 · 어떤 일정 성장률로도 현재가에 닿지 않는다
 · 잔존가치 비중 — 내재가치가 0 이하라 의미 없음
 판정은 그대로 두고, 이 값을 해석할 때 주의할 점만 보여 준다.">⚠ 계산 어려움 2/5</span><div class="vs-pill high" data-vs-pill="dcf" title="기본 내재가치가 0 이하다
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 유틸리티 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">24.1</div><div class="sc-tile low" data-vc="peer" data-m="per">10</div><div class="sc-tile low" data-vc="peer" data-m="pbr">14</div><div class="sc-tile low" data-vc="peer" data-m="psr">24</div><div class="sc-tile none" data-vc="peer" data-m="pcr">—</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">48</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
+      <div class="vs-name" title="S&amp;P500 유틸리티 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">31.9</div><div class="sc-tile low" data-vc="peer" data-m="per">28</div><div class="sc-tile low" data-vc="peer" data-m="pbr">21</div><div class="sc-tile low" data-vc="peer" data-m="psr">24</div><div class="sc-tile none" data-vc="peer" data-m="pcr">—</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">55</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
     </div></div>
-    <div class="vs-premise">PER 23.5배(5년 중앙값 22.9배)로 자기 이력 41.1점(중간), 동종업 24.1점(비싸다)이다. <strong>현금흐름 내재가치(기본)는 이 가정에서 0 이하로 나와 현재가 대비 비율을 내지 않는다</strong>.</div>
-    <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 0 · 동종업 −1 · 현금흐름 −2, 합계 −3 “고평가”이다. 현금흐름 내재가치(기본)는 이 가정에서 0 이하로 나와 현재가 대비 비율을 내지 않는다. 현금흐름 값이 0 이하라 현재가 요구 영업이익률은 해석할 수 없다. 내재가치에서 차입금 $74.5B를 빼고 현금·단기투자 $981M를 더한다. SEC 요약 자료에서 최근 분기가 빠져 있어, 이 카드의 재무는 요약 자료에 실린 마지막 분기 기준이다 — 최신 10-Q는 나왔지만 숫자는 그보다 한두 분기 이전일 수 있다(자료가 돌아오면 자동으로 바뀐다; 실적 뉴스는 발표 기준). 분기 자본·비지배지분은 연말에만 나눠 공시해 그 값을 쓴다. GAAP 이익에는 풍력 발전 설비 교체에 따른 가속상각(영업이익 안)과 부채 조기 상환 손실 같은 회사 제외 항목이 거의 매 분기 들어 있어, 최근 4분기 합으로 회사 기준 이익보다 낮다. 송배전·발전 설비투자가 영업현금흐름보다 커서 큰 차입금을 뺀 현금흐름 모델의 주당 지분가치가 세 시나리오 모두 0 이하다 — 규제 유틸리티는 그 투자가 요금 기준 자산이 되어 이익으로 돌아오는 구조라 현금흐름 모델과 PCR은 의미가 약하다. 판정의 현금흐름 표는 0 이하 값에 대한 현행 규칙(−2)이다. 지분 단위(2028년 주식 매입 계약)·전환사채·선도 매각 주식으로 주식 수가 늘 예정이다. 동종업 점수가 판정 문턱 근처라 새 분기가 반영되면 판정이 바뀔 수 있다.</div>
+    <div class="vs-premise">PER 21.0배(5년 중앙값 22.7배)로 자기 이력 55.3점(중간), 동종업 31.9점(중간)이다. <strong>현금흐름 내재가치(기본)는 이 가정에서 0 이하로 나와 현재가 대비 비율을 내지 않는다</strong>.</div>
+    <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 0 · 동종업 0 · 현금흐름 −2, 합계 −2 “적정~고평가”이다. 현금흐름 내재가치(기본)는 이 가정에서 0 이하로 나와 현재가 대비 비율을 내지 않는다. 현금흐름 값이 0 이하라 현재가 요구 영업이익률은 해석할 수 없다. 내재가치에서 차입금 $74.0B를 빼고 현금·단기투자 $1.7B를 더한다. SEC 요약 자료에서 최근 분기가 빠져 있어, 이 카드의 재무는 요약 자료에 실린 마지막 분기 기준이다 — 최신 10-Q는 나왔지만 숫자는 그보다 한두 분기 이전일 수 있다(자료가 돌아오면 자동으로 바뀐다; 실적 뉴스는 발표 기준). 분기 자본·비지배지분은 연말에만 나눠 공시해 그 값을 쓴다. GAAP 이익에는 풍력 발전 설비 교체에 따른 가속상각(영업이익 안)과 부채 조기 상환 손실 같은 회사 제외 항목이 거의 매 분기 들어 있어, 최근 4분기 합으로 회사 기준 이익보다 낮다. 송배전·발전 설비투자가 영업현금흐름보다 커서 큰 차입금을 뺀 현금흐름 모델의 주당 지분가치가 세 시나리오 모두 0 이하다 — 규제 유틸리티는 그 투자가 요금 기준 자산이 되어 이익으로 돌아오는 구조라 현금흐름 모델과 PCR은 의미가 약하다. 판정의 현금흐름 표는 0 이하 값에 대한 현행 규칙(−2)이다. 지분 단위(2028년 주식 매입 계약)·전환사채·선도 매각 주식으로 주식 수가 늘 예정이다. 동종업 점수가 판정 문턱 근처라 새 분기가 반영되면 판정이 바뀔 수 있다.</div>
   </div>
 
   <div class="grid-2">
@@ -927,24 +927,24 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">PER (TTM) <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">23.5x</span>
-            <span class="hist-badge mid" data-hist="badge">5년 중 상위 45%</span>
+            <span class="val-number" data-hist="cur">21.0x</span>
+            <span class="hist-badge good" data-hist="badge">5년 중 하위 22%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill mid" data-hist="fill" style="width: 55.5%;"></div></div>
-        <div class="hist-labels"><span data-hist="min">최저 18.3x</span><span data-hist="median">중앙 22.9x</span><span data-hist="max">최고 35.4x</span></div>
+        <div class="val-track"><div class="val-fill hist-fill good" data-hist="fill" style="width: 21.8%;"></div></div>
+        <div class="hist-labels"><span data-hist="min">최저 18.3x</span><span data-hist="median">중앙 22.7x</span><span data-hist="max">최고 35.4x</span></div>
       </div>
 
       <div class="val-item" data-metric="pbr" onclick="selectMultiple('pbr')">
         <div class="val-header">
           <span class="val-name">PBR <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">2.8x</span>
-            <span class="hist-badge mid" data-hist="badge">5년 중 상위 45%</span>
+            <span class="val-number" data-hist="cur">2.5x</span>
+            <span class="hist-badge mid" data-hist="badge">5년 중 하위 34%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill mid" data-hist="fill" style="width: 55.5%;"></div></div>
-        <div class="hist-labels"><span data-hist="min">최저 2.2x</span><span data-hist="median">중앙 2.8x</span><span data-hist="max">최고 3.2x</span></div>
+        <div class="val-track"><div class="val-fill hist-fill mid" data-hist="fill" style="width: 33.6%;"></div></div>
+        <div class="hist-labels"><span data-hist="min">최저 2.2x</span><span data-hist="median">중앙 2.7x</span><span data-hist="max">최고 3.2x</span></div>
       </div>
 
       <div class="val-item" data-metric="psr" onclick="selectMultiple('psr')">
@@ -955,7 +955,7 @@ Chart.overrides.doughnut.animation = false;
             <span class="hist-badge mid" data-hist="badge">5년 중 상위 41%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill mid" data-hist="fill" style="width: 59.4%;"></div></div>
+        <div class="val-track"><div class="val-fill hist-fill mid" data-hist="fill" style="width: 58.7%;"></div></div>
         <div class="hist-labels"><span data-hist="min">최저 2.3x</span><span data-hist="median">중앙 3.3x</span><span data-hist="max">최고 3.9x</span></div>
       </div>
 
@@ -975,11 +975,11 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">EV/EBITDA <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">13.4x</span>
-            <span class="hist-badge good" data-hist="badge">5년 중 하위 24%</span>
+            <span class="val-number" data-hist="cur">12.9x</span>
+            <span class="hist-badge good" data-hist="badge">5년 중 하위 9%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill good" data-hist="fill" style="width: 24.1%;"></div></div>
+        <div class="val-track"><div class="val-fill hist-fill good" data-hist="fill" style="width: 9.2%;"></div></div>
         <div class="hist-labels"><span data-hist="min">최저 12.5x</span><span data-hist="median">중앙 13.8x</span><span data-hist="max">최고 18.5x</span></div>
       </div>
     </div>
@@ -999,9 +999,9 @@ Chart.overrides.doughnut.animation = false;
 
   <div class="card">
     <div class="card-title">종합 해석</div>
-    <div class="verdict-summary-head">지배적 내러티브 · Q1 2026 매출 $8.4B(+8.0%), 영업이익률 24.0%(1년 전 25.9%). 주가는 1년 새 +5%<span class="tag">배수 비싼 쪽·매출 성장 비슷</span></div>
-    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 0 · 동종업 −1 · 현금흐름 −2, 합계 −3 “고평가”이다. 현금흐름 내재가치(기본)는 이 가정에서 0 이하로 나와 현재가 대비 비율을 내지 않는다.</div>
-    <div class="verdict-summary-next">🔍 다음 확인 포인트 · SEC 요약 자료의 Q2 반영(나오면 카드가 자동으로 바뀐다)과 Q3 2026 실적.</div>
+    <div class="verdict-summary-head">지배적 내러티브 · Q3 2026 매출 $8.8B(+13.0%), 영업이익률 33.9%(1년 전 33.2%). 주가는 1년 새 +5%<span class="tag">배수 중간·매출 성장 비슷</span></div>
+    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 0 · 동종업 0 · 현금흐름 −2, 합계 −2 “적정~고평가”이다. 현금흐름 내재가치(기본)는 이 가정에서 0 이하로 나와 현재가 대비 비율을 내지 않는다.</div>
+    <div class="verdict-summary-next">🔍 다음 확인 포인트 · 2027년 2월 18일 무렵 (예상) Q4 2026 실적 공시.</div>
   </div>
 
   <!-- TODAY_NEWS_ANCHOR: 정적 스크립트가 "오늘의 뉴스" 카드를 여기에 삽입. 종합 해석 카드 바로 뒤, 타임라인 카드 바로 앞. 삽입 시 이 주석 앵커를 유일한 시작 마커로, 다음 줄의 legend 시작(<div style="display:flex;gap:14px)을 끝 마커로 사용해 그 사이만 교체할 것 — 카드 내부에 </div>가 여러 번 나올 수 있으므로 비탐욕 정규식으로 카드 자체를 통째로 지우거나 자르지 말 것. -->
@@ -1018,7 +1018,7 @@ Chart.overrides.doughnut.animation = false;
       <div class="tl-item">
         <div class="tl-dot neutral"></div>
         <div class="tl-date">2026년 11월 5일 — 실적 발표<span class="tl-reaction flat" data-react="2026-11-05">+0.2%</span></div>
-        <div class="tl-title">실적 보도자료 공시(8-K 2.02항) — 매출·이익 숫자는 분기 보고서를 확인한 뒤 이 카드에 반영한다</div>
+        <div class="tl-title">Q3 2026 매출 $8.8B(+13.0%), GAAP 영업이익 $3.0B, 희석 EPS $1.76(1년 전 $1.54) · SEC 10-Q 기준</div>
         <a class="tl-source" href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000071/ex99-pressreleaseq32026.htm" target="_blank" rel="noopener">Southern Company 실적 보도자료 (SEC 8-K) →</a>
       </div>
       <div class="tl-item">
@@ -1066,14 +1066,13 @@ Chart.overrides.doughnut.animation = false;
   <div class="bull-bear">
     <div class="bb-box">
       <div class="bb-title bb-bull">🐂 Bull 요인</div>
-      <div class="bb-row bull"><span class="bb-icon">▲</span><span class="bb-head">매출</span><span class="bb-text">Q1 2026 매출 +8.0%(보고 기준, 3년 연평균 1.2%).</span></div>
-      <div class="bb-row bull"><span class="bb-icon">▲</span><span class="bb-head">마진</span><span class="bb-text">최근 4분기 영업이익률 24.2%(4.5년 중앙값 23.1%).</span></div>
+      <div class="bb-row bull"><span class="bb-icon">▲</span><span class="bb-head">매출</span><span class="bb-text">Q3 2026 매출 +13.0%(보고 기준, 3년 연평균 5.9%).</span></div>
     </div>
     <div class="bb-box">
       <div class="bb-title bb-bear">🐻 Bear 요인</div>
       <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">내재가치</span><span class="bb-text">현금흐름 내재가치(기본)가 지금 이익률·성장 가정에서 0 이하로 나온다.</span></div>
-      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">투자</span><span class="bb-text">Q1 2026 FCF −$1.7B(설비투자 $2.9B).</span></div>
-      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">현금</span><span class="bb-text">최근 4분기 FCF −$3.5B, 매출의 −11.5%.</span></div>
+      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">현금</span><span class="bb-text">최근 4분기 FCF −$4.0B, 매출의 −12.8%.</span></div>
+      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">부채</span><span class="bb-text">순차입금(리스 포함) $73.8B, 최근 4분기 영업이익의 9.6배.</span></div>
     </div>
   </div>
 
@@ -1091,7 +1090,7 @@ Chart.overrides.doughnut.animation = false;
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
-        <span class="op-val">7월 30일 발표됨 <span class="op-sub">Q2 2026 · 요약 자료 반영 대기</span></span>
+        <span class="op-val">2월 18일 무렵 <span class="op-sub">Q4 2026 예상</span></span>
       </div>
     </div>
   </div>
@@ -1136,13 +1135,13 @@ function toggleCollapsible(header) {
 function renderFundChart() {
   const ctx = document.getElementById('soRevChart');
   if (!ctx) return;
-  const revenue=[6.46,7.27,6.34,7.78,6.97,7.82,6.98,8.4];
-  const netIncome=[1.2,1.54,0.53,1.33,0.88,1.71,0.42,1.36];
-  const opm=[30.0,32.6,16.7,25.9,25.3,33.2,13.1,24.0];
+  const revenue=[6.34,7.78,6.97,7.82,6.98,8.4,6.98,8.84];
+  const netIncome=[0.53,1.33,0.88,1.71,0.42,1.36,1.17,2.05];
+  const opm=[16.7,25.9,25.3,33.2,13.1,24.0,25.5,33.9];
   const y2min=0, y2max=35;
   new Chart(ctx,{
     data:{
-      labels:['Q2 2024','Q3 2024','Q4 2024','Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026'],
+      labels:['Q4 2024','Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026','Q2 2026','Q3 2026'],
       datasets:[
         {type:'bar',label:'매출($B)',data:revenue,backgroundColor:'rgba(124,106,214,0.55)',borderColor:'#7c6ad6',borderWidth:1,borderRadius:4,yAxisID:'y'},
         {type:'bar',label:'순이익($B)',data:netIncome,backgroundColor:'rgba(59,130,246,0.5)',borderColor:'#3b82f6',borderWidth:1,borderRadius:4,yAxisID:'y'},
@@ -1168,18 +1167,18 @@ function renderFundChart() {
 // 영업이익 QoQ가 +19.1%로 나오지만 원자료는 +19.05%라 +19.0%다.
 const FUND_COMPARE = {
   yoy: {
-    curLabel: 'Q1 2026', cmpLabel: 'Q1 2025',
-    titleSuffix: 'YoY (Q1 2026 vs Q1 2025)',
-    chart: { cur: [8.4, 2.02, 1.36, -1.72], cmp: [7.78, 2.01, 1.33, -1.19] },
-    deltas: ['+8.0%', '+0.4%', '+1.6%', '적자 지속'],
-    footnote: '기준일: 2026.03.31(Q1 2026) vs 2025.03.31(Q1 2025) · GAAP 기준 · FCF는 영업현금흐름 − 설비투자 · <a href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000036/ex99-pressreleaseq12026.htm" target="_blank" rel="noopener">Southern Company Q1 2026 실적 보도자료 (SEC 8-K) →</a>'
+    curLabel: 'Q3 2026', cmpLabel: 'Q3 2025',
+    titleSuffix: 'YoY (Q3 2026 vs Q3 2025)',
+    chart: { cur: [8.84, 3.0, 2.05, 0.04], cmp: [7.82, 2.59, 1.71, 0.56] },
+    deltas: ['+13.0%', '+15.7%', '+19.6%', '-93.0%'],
+    footnote: '기준일: 2026.09.30(Q3 2026) vs 2025.09.30(Q3 2025) · GAAP 기준 · FCF는 영업현금흐름 − 설비투자 · <a href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000071/ex99-pressreleaseq32026.htm" target="_blank" rel="noopener">Southern Company Q3 2026 실적 보도자료 (SEC 8-K) →</a>'
   },
   qoq: {
-    curLabel: 'Q1 2026', cmpLabel: 'Q4 2025',
-    titleSuffix: 'QoQ (Q1 2026 vs Q4 2025)',
-    chart: { cur: [8.4, 2.02, 1.36, -1.72], cmp: [6.98, 0.92, 0.42, -1.69] },
-    deltas: ['+20.3%', '+120.1%', '+226.0%', '적자 지속'],
-    footnote: '기준일: 2026.03.31(Q1 2026) vs 2025.12.31(Q4 2025) · GAAP 기준 · FCF는 영업현금흐름 − 설비투자 · <a href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000036/ex99-pressreleaseq12026.htm" target="_blank" rel="noopener">Southern Company Q1 2026 실적 보도자료 (SEC 8-K) →</a>'
+    curLabel: 'Q3 2026', cmpLabel: 'Q2 2026',
+    titleSuffix: 'QoQ (Q3 2026 vs Q2 2026)',
+    chart: { cur: [8.84, 3.0, 2.05, 0.04], cmp: [6.98, 1.78, 1.17, -0.64] },
+    deltas: ['+26.7%', '+68.9%', '+74.3%', '흑자 전환'],
+    footnote: '기준일: 2026.09.30(Q3 2026) vs 2026.06.30(Q2 2026) · GAAP 기준 · FCF는 영업현금흐름 − 설비투자 · <a href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000071/ex99-pressreleaseq32026.htm" target="_blank" rel="noopener">Southern Company Q3 2026 실적 보도자료 (SEC 8-K) →</a>'
   }
 };
 
@@ -1258,17 +1257,17 @@ function selectFundPeriod(period) {
   }
 }
 
-// ─── 매출 구성 도넛 차트 (Q1 2026, 백만 달러) ───
+// ─── 매출 구성 도넛 차트 (Q3 2026, 백만 달러) ───
 function renderSegmentChart() {
   const ctx = document.getElementById('segmentPieChart');
   if (!ctx) return;
-  const total = 8354.0;
+  const total = 8784.0;
   new Chart(ctx,{
     type:'doughnut',
     data:{
       labels:["규제 전력 회사", "서던 컴퍼니 가스", "서던 파워(발전)"],
       datasets:[{
-        data:[5482.0, 2191.0, 681.0],
+        data:[7312.0, 773.0, 699.0],
         backgroundColor:["#1f4e9c", "#7aa3e0", "#7c6ad6"],
         borderColor:'#8a8d9e',
         borderWidth:2
@@ -1420,7 +1419,7 @@ const SO_MA120 = [63.844,63.885,63.928,63.969,64.013,64.064,64.119,64.174,64.234
 // 종합 평가는 시스템이 정한다 — 아래 VALUATION 블록 뒤의 자동 판정이 채운다(2026-09-25).
 let SO_VERDICT = '계산 중';
 
-const SO_DCF = {"low": -34.51, "base": -29.01, "high": -30.2, "requiredGrowth": null, "baseEquivGrowth": 0.0467, "reqMode": "margin", "requiredMargin": 0.629, "marginNow": 0.241698, "growth5y": 0.0678, "nonopPerShare": 0.63, "s2cFallback": false, "s2cReason": "measured", "asOf": "2026-12-18", "hard": ["roic", "nosol"], "hardDetail": {"roic": 0.0571, "tax": 0.1547, "nonopShare": null}, "tvShare": 0.9067};   // build_dcf_block.py
+const SO_DCF = {"low": -30.39, "base": -31.55, "high": -30.34, "requiredGrowth": null, "baseEquivGrowth": 0.048, "reqMode": "margin", "requiredMargin": 0.6257, "marginNow": 0.247163, "growth5y": 0.0679, "nonopPerShare": 0.59, "s2cFallback": false, "s2cReason": "measured", "asOf": "2026-12-18", "hard": ["roic", "nosol"], "hardDetail": {"roic": 0.0544, "tax": 0.1306, "nonopShare": null}, "tvShare": 0.9878};   // build_dcf_block.py
 // 현금흐름 판정 5단계 — 헤더 색·요약 칸·밸류에이션 알약이 모두 이 함수 하나를 쓴다(2026-09-25).
 // 현재가 ÷ 기본 내재가치: ≤0.7 매우 싸다 · ≤0.9 싸다 · ≤1.1 적정 · ≤1.5 비싸다 · 초과 매우 비싸다.
 // 보수~낙관이 현재가를 사이에 두면 '시나리오별 갈림'을 붙인다(Fable: NVDA 0.38~1.46).
@@ -1472,11 +1471,11 @@ const DCF_SKEW_NOTE = "이 칸은 보수적으로 잡혀 있다(할인율 10%, 5
 // 갱신: python3 v2/build_peer_score.py SO --self v2/SO_multiples.json
 //       python3 v2/build_fundamental_score.py SO
 const SO_SCORES = {
-  fundamental: 46.2,   // 재무건전성 + 성장·수익성 (밸류에이션 축 제외)
-  peer: 24.1,          // S&P500 유틸리티 대비 배수 순위 (v2/peer_universe/utilities.json)
-  selfHistory: 41.1,   // 자기 5년 배수 분포 백분위 (2021-12-20 ~ 2026-12-18)
+  fundamental: 48.7,   // 재무건전성 + 성장·수익성 (밸류에이션 축 제외)
+  peer: 31.9,          // S&P500 유틸리티 대비 배수 순위 (v2/peer_universe/utilities.json)
+  selfHistory: 55.3,   // 자기 5년 배수 분포 백분위 (2021-12-20 ~ 2026-12-18)
   asOf: "2026-12-18",
-  fundamentalAsOf: "2026-03-31",   // Q1 2026 10-Q
+  fundamentalAsOf: "2026-09-30",   // Q3 2026 10-Q
 };
 // 헤더와 근거 박스를 위 상수에서 다시 그린다. HTML에 적힌 값은 스크립트가
 // 꺼졌을 때를 위한 대비용일 뿐이고, 진짜 출처는 SO_DCF 하나다.
@@ -1575,7 +1574,7 @@ const SO_SCORES = {
 //
 // 갱신: python3 v2/build_dcf_grid.py SO
 /* DCF_GRID:BEGIN */
-const SO_DCF_GRID = {"waccs": [0.08, 0.09, 0.1, 0.11, 0.12], "terms": [0.015, 0.02, 0.025, 0.03, 0.035], "default": [0.1, 0.025], "values": {"보수": [[-13.78, -21.32, -27.09, -31.65, -35.33], [-17.46, -24.95, -30.57, -34.95, -38.45], [-21.8, -29.13, -34.51, -38.63, -41.89], [-27.02, -34.01, -39.02, -42.78, -45.71], [-33.56, -39.97, -44.42, -47.69, -50.19]], "기본": [[-5.16, -14.81, -22.18, -27.99, -32.69], [-8.19, -18.01, -25.38, -31.1, -35.67], [-11.77, -21.72, -29.01, -34.58, -38.97], [-16.09, -26.05, -33.17, -38.51, -42.65], [-21.38, -31.19, -37.98, -42.96, -46.77]], "낙관": [[-8.39, -16.09, -21.99, -26.65, -30.42], [-12.14, -19.96, -25.84, -30.41, -34.07], [-16.58, -24.43, -30.2, -34.61, -38.1], [-21.9, -29.65, -35.18, -39.34, -42.59], [-28.42, -35.81, -40.94, -44.71, -47.6]]}};
+const SO_DCF_GRID = {"waccs": [0.08, 0.09, 0.1, 0.11, 0.12], "terms": [0.015, 0.02, 0.025, 0.03, 0.035], "default": [0.1, 0.025], "values": {"보수": [[-8.45, -16.3, -22.3, -27.05, -30.89], [-12.5, -20.27, -26.09, -30.63, -34.26], [-17.3, -24.85, -30.39, -34.63, -37.99], [-23.05, -30.19, -35.3, -39.14, -42.13], [-30.26, -36.7, -41.17, -44.45, -46.97]], "기본": [[-7.92, -17.04, -24.01, -29.5, -33.94], [-11.45, -20.65, -27.54, -32.9, -37.18], [-15.61, -24.81, -31.55, -36.7, -40.76], [-20.59, -29.65, -36.12, -40.96, -44.73], [-26.68, -35.37, -41.39, -45.8, -49.17]], "낙관": [[-7.4, -16.18, -22.89, -28.19, -32.47], [-10.93, -19.76, -26.39, -31.54, -35.65], [-15.09, -23.89, -30.34, -35.28, -39.17], [-20.08, -28.71, -34.87, -39.49, -43.08], [-26.19, -34.4, -40.09, -44.26, -47.45]]}};
 /* DCF_GRID:END */
 (function(){
   const D = SO_DCF, G = (typeof SO_DCF_GRID !== 'undefined') ? SO_DCF_GRID : null;
@@ -1686,7 +1685,7 @@ const SO_DCF_GRID = {"waccs": [0.08, 0.09, 0.1, 0.11, 0.12], "terms": [0.015, 0.
 //
 // 갱신: python3 v2/build_fundamental_score.py SO --card
 /* FUNDAMENTAL:BEGIN */
-const SO_FUNDAMENTAL = {"ticker": "SO", "basis": "quarter", "asOf": "2026-03-31", "filedAt": "2026-04-30", "periodSource": "10-Q", "score": 46.2, "grade": "보통", "qualityFlags": [], "axes": {"health": {"rows": [{"metric": "currentRatio", "value": 65.02807154981069, "points": 1, "note": null, "label": "유동비율", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 100, "points": 1}, {"upper_exclusive": 150, "points": 2}, {"upper_exclusive": 200, "points": 3}, {"upper_exclusive": 300, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "quickRatio", "value": 65.02807154981069, "points": 2, "note": null, "label": "당좌비율", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 50, "points": 1}, {"upper_exclusive": 100, "points": 2}, {"upper_exclusive": 150, "points": 3}, {"upper_exclusive": 250, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "debtDependency", "value": 47.45687157312887, "points": 2, "note": null, "label": "차입금의존도", "unit": "%", "higherIsBetter": false, "buckets": [{"upper_exclusive": 5, "points": 5}, {"upper_exclusive": 15, "points": 4}, {"upper_exclusive": 30, "points": 3}, {"upper_exclusive": 50, "points": 2}, {"upper_exclusive": null, "points": 1}]}, {"metric": "interestCoverage", "value": 2.5938303341902316, "points": 2, "note": null, "label": "이자보상배율", "unit": "x", "higherIsBetter": true, "buckets": [{"upper_exclusive": 1, "points": 1}, {"upper_exclusive": 4, "points": 2}, {"upper_exclusive": 10, "points": 3}, {"upper_exclusive": 30, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "debtToEquity", "value": 293.4430747644819, "points": 1, "note": null, "label": "부채비율", "unit": "%", "higherIsBetter": false, "buckets": [{"upper_exclusive": 25, "points": 5}, {"upper_exclusive": 50, "points": 4}, {"upper_exclusive": 100, "points": 3}, {"upper_exclusive": 200, "points": 2}, {"upper_exclusive": null, "points": 1}]}], "used": 5, "pointsRaw": 10.56, "points": 10.6, "max": 33}, "growthProfit": {"rows": [{"metric": "revenueCagr", "value": 0.3109023462051219, "points": 2, "note": null, "label": "매출 CAGR", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 0, "points": 1}, {"upper_exclusive": 5, "points": 2}, {"upper_exclusive": 12, "points": 3}, {"upper_exclusive": 25, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "opIncomeCagr", "value": 10.698487153399272, "points": 3, "note": null, "label": "영업이익 CAGR", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 0, "points": 1}, {"upper_exclusive": 8, "points": 2}, {"upper_exclusive": 18, "points": 3}, {"upper_exclusive": 35, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "opMargin", "value": 24.0323925211385, "points": 3, "note": null, "label": "영업이익률(OPM)", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 5, "points": 1}, {"upper_exclusive": 15, "points": 2}, {"upper_exclusive": 25, "points": 3}, {"upper_exclusive": 35, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "netMargin", "value": 16.148624508753127, "points": 4, "note": null, "label": "순이익률", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 3, "points": 1}, {"upper_exclusive": 8, "points": 2}, {"upper_exclusive": 15, "points": 3}, {"upper_exclusive": 25, "points": 4}, {"upper_exclusive": null, "points": 5}]}], "used": 4, "pointsRaw": 20.4, "points": 20.4, "max": 34}}, "axisMaxTotal": 67, "note": "밸류에이션 축은 제외한다 — 이 점수는 재무제표에서 나온 것만 본다", "configVersion": "1.0.1", "netCash": {"cash": 981000000.0, "sti": 0.0, "lt_marketable": 0.0, "debt": 74522000000.0, "lease": 1483000000.0, "shares": 1127301098, "net": -75024000000.0, "perShare": -66.55187343745494}};
+const SO_FUNDAMENTAL = {"ticker": "SO", "basis": "quarter", "asOf": "2026-09-30", "filedAt": "2026-11-05", "periodSource": "10-Q", "score": 48.7, "grade": "보통", "qualityFlags": [], "axes": {"health": {"rows": [{"metric": "currentRatio", "value": 83.85453516343568, "points": 1, "note": null, "label": "유동비율", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 100, "points": 1}, {"upper_exclusive": 150, "points": 2}, {"upper_exclusive": 200, "points": 3}, {"upper_exclusive": 300, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "quickRatio", "value": 83.85453516343568, "points": 2, "note": null, "label": "당좌비율", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 50, "points": 1}, {"upper_exclusive": 100, "points": 2}, {"upper_exclusive": 150, "points": 3}, {"upper_exclusive": 250, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "debtDependency", "value": 45.06650264305377, "points": 2, "note": null, "label": "차입금의존도", "unit": "%", "higherIsBetter": false, "buckets": [{"upper_exclusive": 5, "points": 5}, {"upper_exclusive": 15, "points": 4}, {"upper_exclusive": 30, "points": 3}, {"upper_exclusive": 50, "points": 2}, {"upper_exclusive": null, "points": 1}]}, {"metric": "interestCoverage", "value": 3.5629453681710213, "points": 2, "note": null, "label": "이자보상배율", "unit": "x", "higherIsBetter": true, "buckets": [{"upper_exclusive": 1, "points": 1}, {"upper_exclusive": 4, "points": 2}, {"upper_exclusive": 10, "points": 3}, {"upper_exclusive": 30, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "debtToEquity", "value": 266.4777038789448, "points": 1, "note": null, "label": "부채비율", "unit": "%", "higherIsBetter": false, "buckets": [{"upper_exclusive": 25, "points": 5}, {"upper_exclusive": 50, "points": 4}, {"upper_exclusive": 100, "points": 3}, {"upper_exclusive": 200, "points": 2}, {"upper_exclusive": null, "points": 1}]}], "used": 5, "pointsRaw": 10.56, "points": 10.6, "max": 33}, "growthProfit": {"rows": [{"metric": "revenueCagr", "value": 0.3109023462051219, "points": 2, "note": null, "label": "매출 CAGR", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 0, "points": 1}, {"upper_exclusive": 5, "points": 2}, {"upper_exclusive": 12, "points": 3}, {"upper_exclusive": 25, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "opIncomeCagr", "value": 10.698487153399272, "points": 3, "note": null, "label": "영업이익 CAGR", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 0, "points": 1}, {"upper_exclusive": 8, "points": 2}, {"upper_exclusive": 18, "points": 3}, {"upper_exclusive": 35, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "opMargin", "value": 33.92513852764899, "points": 4, "note": null, "label": "영업이익률(OPM)", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 5, "points": 1}, {"upper_exclusive": 15, "points": 2}, {"upper_exclusive": 25, "points": 3}, {"upper_exclusive": 35, "points": 4}, {"upper_exclusive": null, "points": 5}]}, {"metric": "netMargin", "value": 23.13694447585661, "points": 4, "note": null, "label": "순이익률", "unit": "%", "higherIsBetter": true, "buckets": [{"upper_exclusive": 3, "points": 1}, {"upper_exclusive": 8, "points": 2}, {"upper_exclusive": 15, "points": 3}, {"upper_exclusive": 25, "points": 4}, {"upper_exclusive": null, "points": 5}]}], "used": 4, "pointsRaw": 22.1, "points": 22.1, "max": 34}}, "axisMaxTotal": 67, "note": "밸류에이션 축은 제외한다 — 이 점수는 재무제표에서 나온 것만 본다", "configVersion": "1.0.1", "netCash": {"cash": 1740000000.0, "sti": 0.0, "lt_marketable": 0.0, "debt": 74001000000.0, "lease": 1494000000.0, "shares": 1164261029.0, "net": -73755000000.0, "perShare": -63.349195895828615}};
 /* FUNDAMENTAL:END */
 (function(){
   const F = (typeof SO_FUNDAMENTAL !== 'undefined') ? SO_FUNDAMENTAL : null;
@@ -1806,7 +1805,7 @@ const SO_FUNDAMENTAL = {"ticker": "SO", "basis": "quarter", "asOf": "2026-03-31"
 //
 // 갱신: python3 v2/build_peer_score.py SO --self v2/SO_multiples.json --card
 /* VALUATION:BEGIN */
-const SO_VALUATION = {"peer": {"score": 24.1, "sector": "Utilities (S&P500 30종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 10.3, "rank": 27, "peers": 29}, {"metric": "pbr", "score": 13.8, "rank": 26, "peers": 29}, {"metric": "psr", "score": 24.1, "rank": 23, "peers": 29}, {"metric": "evebitda", "score": 48.3, "rank": 16, "peers": 29}]}, "self": {"score": 41.1, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 44.5, "percentile": 55.5, "current": 23.4731, "min": 18.3, "median": 22.94, "max": 35.38, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 44.5, "percentile": 55.5, "current": 2.7917, "min": 2.22, "median": 2.75, "max": 3.24, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 40.6, "percentile": 59.4, "current": 3.4289, "min": 2.32, "median": 3.33, "max": 3.94, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 114.37, "median": 136.72, "max": 1003.28, "days": 185, "currentNote": "negative"}, {"metric": "evebitda", "score": 75.9, "percentile": 24.1, "current": 13.383, "min": 12.54, "median": 13.76, "max": 18.5, "days": 1255, "currentNote": null}]}};
+const SO_VALUATION = {"peer": {"score": 31.9, "sector": "Utilities (S&P500 30종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 27.6, "rank": 22, "peers": 29}, {"metric": "pbr", "score": 20.7, "rank": 24, "peers": 29}, {"metric": "psr", "score": 24.1, "rank": 23, "peers": 29}, {"metric": "evebitda", "score": 55.2, "rank": 14, "peers": 29}]}, "self": {"score": 55.3, "window": ["2021-12-20", "2026-12-18"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 78.2, "percentile": 21.8, "current": 21.0023, "min": 18.3, "median": 22.66, "max": 35.38, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 66.4, "percentile": 33.6, "current": 2.5469, "min": 2.22, "median": 2.71, "max": 3.24, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 41.3, "percentile": 58.7, "current": 3.4251, "min": 2.32, "median": 3.34, "max": 3.94, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 114.37, "median": 136.72, "max": 1003.28, "days": 185, "currentNote": "negative"}, {"metric": "evebitda", "score": 90.8, "percentile": 9.2, "current": 12.9328, "min": 12.52, "median": 13.76, "max": 18.5, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2137,8 +2136,8 @@ const SO_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 �
   };
   put('soFundBox', 'soFundScore', 'soFundVerdict', S.fundamental, WORDS.fund,
       `재무건전성과 성장·수익성만 본 점수다(밸류에이션 축 제외).`
-      + `\n대차대조표와 마진은 ${S.fundamentalAsOf} 분기(Q1 2026, 10-Q), 성장률은 연간 시계열(FY2025까지)을 쓴다.`
-      + `\n점수는 Q1 2026 10-Q 기준 재무로 계산했다.`);
+      + `\n대차대조표와 마진은 ${S.fundamentalAsOf} 분기(Q3 2026, 10-Q), 성장률은 연간 시계열(FY2025까지)을 쓴다.`
+      + `\n점수는 Q3 2026 10-Q 기준 재무로 계산했다.`);
   // 단어는 동결 설정의 등급(우수 80 · 양호 60 · 보통 40 · 미흡)에서 가져온다. 색은 카드
   // 공통 30/70 그대로다. 예전엔 70 이상을 "우수"라 불러 70~79점이 격자에선 우수,
   // 등급으론 양호가 됐다. 음수 자본·추정 영업이익·항목 부족·최신 분기 없음이면
@@ -2160,7 +2159,7 @@ const SO_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 �
       + `\n규제 전력·가스, 독립 발전사, 수도가 섞여 있다. 차트에는 유틸리티 6곳만 보인다.`);
   put('soSelfBox', 'soSelfScore', 'soSelfVerdict', S.selfHistory, WORDS.val,
       `이 종목 자신의 5년 배수 분포에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
-      + `\nPER 23.5배는 5년 분포의 하위 55.5%다(중앙값 22.9배).`
+      + `\nPER 21.0배는 5년 분포의 하위 21.8%다(중앙값 22.7배).`
       + ``);
   // 두 밸류에이션 점수가 크게 갈리면 그 사실 자체가 정보다.
   const gap = (S.peer == null || S.selfHistory == null) ? 0 : Math.abs(S.peer - S.selfHistory);
@@ -2172,8 +2171,8 @@ const SO_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 �
 // **그날까지 공시된 것만으로** 다시 계산한 값이다. 백테스트가 체크포인트마다
 // PER 밴드를 다시 만드는 것과 같은 규칙. 오늘 값 하나를 과거에 가로줄로
 // 긋는 것은 "2024년에도 내재가치가 $315였다"고 말하는 셈이라 틀렸다.
-const SO_DCF_TRACK = [{d:"2021-04-29",low:-58.5,base:-14.2,high:-7.8},{d:"2021-07-29",low:-8.3,base:-7.8,high:-12.7},{d:"2021-11-04",low:-5.3,base:-3.4,high:-12.2},{d:"2022-02-17",low:-9.2,base:-7.3,high:-27.5},{d:"2022-04-28",low:-8.7,base:-8.3,high:-30.8},{d:"2022-07-28",low:-5.8,base:-5.3,high:-25.6},{d:"2022-10-27",low:-0.4,base:-3.7,high:-23.1},{d:"2023-02-16",low:-7.8,base:-10.0,high:-25.0},{d:"2023-04-27",low:-14.7,base:-17.4,high:-31.0},{d:"2023-08-03",low:-27.3,base:-35.6,high:-35.0},{d:"2023-11-02",low:-26.9,base:-35.4,high:-33.7},{d:"2024-02-15",low:-30.2,base:-36.5,high:-22.6},{d:"2024-05-02",low:-30.6,base:-35.3,high:-18.1},{d:"2024-08-01",low:-28.5,base:-32.4,high:-10.7},{d:"2024-10-31",low:-82.7,base:-42.2,high:-6.1},{d:"2025-02-20",low:-41.3,base:-24.0,high:-24.1},{d:"2025-05-01",low:-42.6,base:-17.4,high:-24.5},{d:"2025-07-31",low:-40.8,base:-21.8,high:-26.1},{d:"2025-10-30",low:-35.6,base:-21.1,high:-22.6},{d:"2026-02-19",low:-35.4,base:-24.4,high:-27.4},{d:"2026-04-30",low:-34.5,base:-29.0,high:-30.2}];
-const SO_BACKTEST = [{"checkpoint_date": "2021-11-04", "quarter_end": "2021-09-30", "ttm_eps": 2.8, "trailing_sample_size": 505, "per_low": 16.8, "per_high": 22.29, "band_width_ratio": 1.33, "predicted_low": 47.04, "predicted_high": 62.41, "realized_per_high": 24.82, "realized_per_low": 21.82, "realized_price_high": 69.49, "realized_price_low": 61.1, "period_end_date": "2022-02-16", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2022-02-17", "quarter_end": "2021-12-31", "ttm_eps": 2.24, "trailing_sample_size": 506, "per_low": 19.03, "per_high": 24.29, "band_width_ratio": 1.28, "predicted_low": 42.62, "predicted_high": 54.41, "realized_per_high": 34.16, "realized_per_low": 28.05, "realized_price_high": 76.51, "realized_price_low": 62.84, "period_end_date": "2022-04-27", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2022-04-28", "quarter_end": "2022-03-31", "ttm_eps": 2.15, "trailing_sample_size": 505, "per_low": 19.64, "per_high": 32.64, "band_width_ratio": 1.66, "predicted_low": 42.24, "predicted_high": 70.18, "realized_per_high": 35.38, "realized_per_low": 30.41, "realized_price_high": 76.07, "realized_price_low": 65.39, "period_end_date": "2022-07-27", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2022-07-28", "quarter_end": "2022-06-30", "ttm_eps": 2.83, "trailing_sample_size": 504, "per_low": 20.09, "per_high": 34.33, "band_width_ratio": 1.71, "predicted_low": 56.87, "predicted_high": 97.17, "realized_per_high": 28.33, "realized_per_low": 21.73, "realized_price_high": 80.16, "realized_price_low": 61.5, "period_end_date": "2022-10-26", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2022-10-27", "quarter_end": "2022-09-30", "ttm_eps": 3.15, "trailing_sample_size": 504, "per_low": 20.89, "per_high": 34.07, "band_width_ratio": 1.63, "predicted_low": 65.79, "predicted_high": 107.33, "realized_per_high": 23.02, "realized_per_low": 20.11, "realized_price_high": 72.51, "realized_price_low": 63.36, "period_end_date": "2023-02-15", "is_open": false, "zone": "breached_bottom", "spans_earnings": 0}, {"checkpoint_date": "2023-02-16", "quarter_end": "2022-12-31", "ttm_eps": 3.27, "trailing_sample_size": 505, "per_low": 20.86, "per_high": 33.48, "band_width_ratio": 1.6, "predicted_low": 68.21, "predicted_high": 109.48, "realized_per_high": 22.66, "realized_per_low": 19.06, "realized_price_high": 74.1, "realized_price_low": 62.32, "period_end_date": "2023-04-26", "is_open": false, "zone": "breached_bottom", "spans_earnings": 0}, {"checkpoint_date": "2023-04-27", "quarter_end": "2023-03-31", "ttm_eps": 3.09, "trailing_sample_size": 504, "per_low": 20.14, "per_high": 33.11, "band_width_ratio": 1.64, "predicted_low": 62.23, "predicted_high": 102.31, "realized_per_high": 24.49, "realized_per_low": 22.36, "realized_price_high": 75.66, "realized_price_low": 69.09, "period_end_date": "2023-08-02", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2023-08-03", "quarter_end": "2023-06-30", "ttm_eps": 2.82, "trailing_sample_size": 503, "per_low": 20.79, "per_high": 30.67, "band_width_ratio": 1.48, "predicted_low": 58.62, "predicted_high": 86.48, "realized_per_high": 25.25, "realized_per_low": 22.24, "realized_price_high": 71.2, "realized_price_low": 62.71, "period_end_date": "2023-11-01", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2023-11-02", "quarter_end": "2023-09-30", "ttm_eps": 2.76, "trailing_sample_size": 503, "per_low": 21.06, "per_high": 27.69, "band_width_ratio": 1.31, "predicted_low": 58.13, "predicted_high": 76.43, "realized_per_high": 26.48, "realized_per_low": 24.24, "realized_price_high": 73.08, "realized_price_low": 66.91, "period_end_date": "2024-02-14", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2024-02-15", "quarter_end": "2023-12-31", "ttm_eps": 3.62, "trailing_sample_size": 502, "per_low": 21.49, "per_high": 26.17, "band_width_ratio": 1.22, "predicted_low": 77.78, "predicted_high": 94.75, "realized_per_high": 20.59, "realized_per_low": 18.3, "realized_price_high": 74.52, "realized_price_low": 66.25, "period_end_date": "2024-05-01", "is_open": false, "zone": "breached_bottom", "spans_earnings": 0}, {"checkpoint_date": "2024-05-02", "quarter_end": "2024-03-31", "ttm_eps": 3.86, "trailing_sample_size": 503, "per_low": 19.14, "per_high": 25.86, "band_width_ratio": 1.35, "predicted_low": 73.86, "predicted_high": 99.8, "realized_per_high": 21.64, "realized_per_low": 19.52, "realized_price_high": 83.52, "realized_price_low": 75.33, "period_end_date": "2024-07-31", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2024-08-01", "quarter_end": "2024-06-30", "ttm_eps": 4.19, "trailing_sample_size": 503, "per_low": 19.28, "per_high": 25.28, "band_width_ratio": 1.31, "predicted_low": 80.79, "predicted_high": 105.92, "realized_per_high": 22.47, "realized_per_low": 20.46, "realized_price_high": 94.15, "realized_price_low": 85.74, "period_end_date": "2024-10-30", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2024-10-31", "quarter_end": "2024-09-30", "ttm_eps": 4.29, "trailing_sample_size": 503, "per_low": 19.52, "per_high": 24.93, "band_width_ratio": 1.28, "predicted_low": 83.72, "predicted_high": 106.97, "realized_per_high": 21.22, "realized_per_low": 18.87, "realized_price_high": 91.03, "realized_price_low": 80.96, "period_end_date": "2025-02-19", "is_open": false, "zone": "breached_bottom", "spans_earnings": 0}, {"checkpoint_date": "2025-02-20", "quarter_end": "2024-12-31", "ttm_eps": 3.99, "trailing_sample_size": 501, "per_low": 19.19, "per_high": 24.24, "band_width_ratio": 1.26, "predicted_low": 76.58, "predicted_high": 96.73, "realized_per_high": 23.3, "realized_per_low": 21.77, "realized_price_high": 92.96, "realized_price_low": 86.86, "period_end_date": "2025-04-30", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2025-05-01", "quarter_end": "2025-03-31", "ttm_eps": 4.17, "trailing_sample_size": 502, "per_low": 19.31, "per_high": 23.56, "band_width_ratio": 1.22, "predicted_low": 80.52, "predicted_high": 98.25, "realized_per_high": 22.99, "realized_per_low": 20.36, "realized_price_high": 95.85, "realized_price_low": 84.91, "period_end_date": "2025-07-30", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2025-07-31", "quarter_end": "2025-06-30", "ttm_eps": 3.87, "trailing_sample_size": 502, "per_low": 19.41, "per_high": 22.99, "band_width_ratio": 1.18, "predicted_low": 75.13, "predicted_high": 88.95, "realized_per_high": 25.77, "realized_per_low": 23.47, "realized_price_high": 99.72, "realized_price_low": 90.83, "period_end_date": "2025-10-29", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2025-10-30", "quarter_end": "2025-09-30", "ttm_eps": 4.02, "trailing_sample_size": 502, "per_low": 19.72, "per_high": 24.81, "band_width_ratio": 1.26, "predicted_low": 79.26, "predicted_high": 99.72, "realized_per_high": 23.65, "realized_per_low": 20.92, "realized_price_high": 95.07, "realized_price_low": 84.08, "period_end_date": "2026-02-18", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2026-02-19", "quarter_end": "2025-12-31", "ttm_eps": 3.92, "trailing_sample_size": 501, "per_low": 20.26, "per_high": 24.41, "band_width_ratio": 1.2, "predicted_low": 79.43, "predicted_high": 95.7, "realized_per_high": 25.28, "realized_per_low": 23.44, "realized_price_high": 99.11, "realized_price_low": 91.87, "period_end_date": "2026-04-29", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2026-04-30", "quarter_end": "2026-03-31", "ttm_eps": 3.91, "trailing_sample_size": 501, "per_low": 20.85, "per_high": 24.79, "band_width_ratio": 1.19, "predicted_low": 81.52, "predicted_high": 96.92, "realized_per_high": 25.06, "realized_per_low": 21.06, "realized_price_high": 97.98, "realized_price_low": 82.35, "period_end_date": "2026-11-04", "is_open": true, "zone": "breached_top", "spans_earnings": 0}];
+const SO_DCF_TRACK = [{d:"2021-04-29",low:-8.0,base:-7.1,high:-7.8},{d:"2021-07-29",low:-8.3,base:-7.8,high:-12.7},{d:"2021-11-04",low:-7.8,base:-6.2,high:-14.7},{d:"2022-02-17",low:-9.2,base:-7.3,high:-27.5},{d:"2022-04-28",low:-8.7,base:-8.3,high:-30.8},{d:"2022-07-28",low:-5.8,base:-5.3,high:-25.6},{d:"2022-10-27",low:-2.7,base:-6.4,high:-24.7},{d:"2023-02-16",low:-7.8,base:-10.2,high:-25.0},{d:"2023-04-27",low:-14.7,base:-17.6,high:-31.0},{d:"2023-08-03",low:-28.0,base:-36.0,high:-35.0},{d:"2023-11-02",low:-29.0,base:-36.9,high:-35.2},{d:"2024-02-15",low:-30.2,base:-36.5,high:-22.6},{d:"2024-05-02",low:-30.6,base:-35.3,high:-18.1},{d:"2024-08-01",low:-28.5,base:-32.4,high:-10.7},{d:"2024-10-31",low:-27.7,base:-24.9,high:-7.9},{d:"2025-02-20",low:-41.3,base:-24.0,high:-24.1},{d:"2025-05-01",low:-42.6,base:-17.4,high:-24.5},{d:"2025-07-31",low:-40.8,base:-21.8,high:-26.1},{d:"2025-10-30",low:-37.5,base:-23.1,high:-24.6},{d:"2026-02-19",low:-35.4,base:-24.4,high:-27.4},{d:"2026-04-30",low:-34.5,base:-29.0,high:-30.2},{d:"2026-07-30",low:-36.2,base:-31.7,high:-28.6},{d:"2026-11-05",low:-30.4,base:-31.5,high:-30.3}];
+const SO_BACKTEST = [{"checkpoint_date": "2021-11-04", "quarter_end": "2021-09-30", "ttm_eps": 2.8, "trailing_sample_size": 505, "per_low": 16.8, "per_high": 22.29, "band_width_ratio": 1.33, "predicted_low": 47.04, "predicted_high": 62.41, "realized_per_high": 24.82, "realized_per_low": 21.82, "realized_price_high": 69.49, "realized_price_low": 64.87, "period_end_date": "2022-02-16", "is_open": false, "zone": "breached_top", "clipped_from": "2021-12-20", "spans_earnings": 0}, {"checkpoint_date": "2022-02-17", "quarter_end": "2021-12-31", "ttm_eps": 2.24, "trailing_sample_size": 506, "per_low": 19.03, "per_high": 24.29, "band_width_ratio": 1.28, "predicted_low": 42.62, "predicted_high": 54.41, "realized_per_high": 34.16, "realized_per_low": 28.05, "realized_price_high": 76.51, "realized_price_low": 62.84, "period_end_date": "2022-04-27", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2022-04-28", "quarter_end": "2022-03-31", "ttm_eps": 2.15, "trailing_sample_size": 505, "per_low": 19.64, "per_high": 32.64, "band_width_ratio": 1.66, "predicted_low": 42.24, "predicted_high": 70.18, "realized_per_high": 35.38, "realized_per_low": 30.41, "realized_price_high": 76.07, "realized_price_low": 65.39, "period_end_date": "2022-07-27", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2022-07-28", "quarter_end": "2022-06-30", "ttm_eps": 2.83, "trailing_sample_size": 504, "per_low": 20.09, "per_high": 34.33, "band_width_ratio": 1.71, "predicted_low": 56.87, "predicted_high": 97.17, "realized_per_high": 28.33, "realized_per_low": 21.73, "realized_price_high": 80.16, "realized_price_low": 61.5, "period_end_date": "2022-10-26", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2022-10-27", "quarter_end": "2022-09-30", "ttm_eps": 3.15, "trailing_sample_size": 504, "per_low": 20.89, "per_high": 34.07, "band_width_ratio": 1.63, "predicted_low": 65.79, "predicted_high": 107.33, "realized_per_high": 23.02, "realized_per_low": 20.11, "realized_price_high": 72.51, "realized_price_low": 63.36, "period_end_date": "2023-02-15", "is_open": false, "zone": "breached_bottom", "spans_earnings": 0}, {"checkpoint_date": "2023-02-16", "quarter_end": "2022-12-31", "ttm_eps": 3.27, "trailing_sample_size": 505, "per_low": 20.86, "per_high": 33.48, "band_width_ratio": 1.6, "predicted_low": 68.21, "predicted_high": 109.48, "realized_per_high": 22.66, "realized_per_low": 19.06, "realized_price_high": 74.1, "realized_price_low": 62.32, "period_end_date": "2023-04-26", "is_open": false, "zone": "breached_bottom", "spans_earnings": 0}, {"checkpoint_date": "2023-04-27", "quarter_end": "2023-03-31", "ttm_eps": 3.09, "trailing_sample_size": 504, "per_low": 20.14, "per_high": 33.11, "band_width_ratio": 1.64, "predicted_low": 62.23, "predicted_high": 102.31, "realized_per_high": 24.49, "realized_per_low": 22.36, "realized_price_high": 75.66, "realized_price_low": 69.09, "period_end_date": "2023-08-02", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2023-08-03", "quarter_end": "2023-06-30", "ttm_eps": 2.82, "trailing_sample_size": 503, "per_low": 20.79, "per_high": 30.67, "band_width_ratio": 1.48, "predicted_low": 58.62, "predicted_high": 86.48, "realized_per_high": 25.25, "realized_per_low": 22.24, "realized_price_high": 71.2, "realized_price_low": 62.71, "period_end_date": "2023-11-01", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2023-11-02", "quarter_end": "2023-09-30", "ttm_eps": 2.76, "trailing_sample_size": 503, "per_low": 21.06, "per_high": 27.69, "band_width_ratio": 1.31, "predicted_low": 58.13, "predicted_high": 76.43, "realized_per_high": 26.48, "realized_per_low": 24.24, "realized_price_high": 73.08, "realized_price_low": 66.91, "period_end_date": "2024-02-14", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2024-02-15", "quarter_end": "2023-12-31", "ttm_eps": 3.62, "trailing_sample_size": 502, "per_low": 21.49, "per_high": 26.17, "band_width_ratio": 1.22, "predicted_low": 77.78, "predicted_high": 94.75, "realized_per_high": 20.59, "realized_per_low": 18.3, "realized_price_high": 74.52, "realized_price_low": 66.25, "period_end_date": "2024-05-01", "is_open": false, "zone": "breached_bottom", "spans_earnings": 0}, {"checkpoint_date": "2024-05-02", "quarter_end": "2024-03-31", "ttm_eps": 3.86, "trailing_sample_size": 503, "per_low": 19.14, "per_high": 25.86, "band_width_ratio": 1.35, "predicted_low": 73.86, "predicted_high": 99.8, "realized_per_high": 21.64, "realized_per_low": 19.52, "realized_price_high": 83.52, "realized_price_low": 75.33, "period_end_date": "2024-07-31", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2024-08-01", "quarter_end": "2024-06-30", "ttm_eps": 4.19, "trailing_sample_size": 503, "per_low": 19.28, "per_high": 25.28, "band_width_ratio": 1.31, "predicted_low": 80.79, "predicted_high": 105.92, "realized_per_high": 22.47, "realized_per_low": 20.46, "realized_price_high": 94.15, "realized_price_low": 85.74, "period_end_date": "2024-10-30", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2024-10-31", "quarter_end": "2024-09-30", "ttm_eps": 4.29, "trailing_sample_size": 503, "per_low": 19.52, "per_high": 24.93, "band_width_ratio": 1.28, "predicted_low": 83.72, "predicted_high": 106.97, "realized_per_high": 21.22, "realized_per_low": 18.87, "realized_price_high": 91.03, "realized_price_low": 80.96, "period_end_date": "2025-02-19", "is_open": false, "zone": "breached_bottom", "spans_earnings": 0}, {"checkpoint_date": "2025-02-20", "quarter_end": "2024-12-31", "ttm_eps": 3.99, "trailing_sample_size": 501, "per_low": 19.19, "per_high": 24.24, "band_width_ratio": 1.26, "predicted_low": 76.58, "predicted_high": 96.73, "realized_per_high": 23.3, "realized_per_low": 21.77, "realized_price_high": 92.96, "realized_price_low": 86.86, "period_end_date": "2025-04-30", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2025-05-01", "quarter_end": "2025-03-31", "ttm_eps": 4.17, "trailing_sample_size": 502, "per_low": 19.31, "per_high": 23.56, "band_width_ratio": 1.22, "predicted_low": 80.52, "predicted_high": 98.25, "realized_per_high": 22.99, "realized_per_low": 20.36, "realized_price_high": 95.85, "realized_price_low": 84.91, "period_end_date": "2025-07-30", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2025-07-31", "quarter_end": "2025-06-30", "ttm_eps": 3.87, "trailing_sample_size": 502, "per_low": 19.41, "per_high": 22.99, "band_width_ratio": 1.18, "predicted_low": 75.13, "predicted_high": 88.95, "realized_per_high": 25.77, "realized_per_low": 23.47, "realized_price_high": 99.72, "realized_price_low": 90.83, "period_end_date": "2025-10-29", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2025-10-30", "quarter_end": "2025-09-30", "ttm_eps": 4.02, "trailing_sample_size": 502, "per_low": 19.72, "per_high": 24.81, "band_width_ratio": 1.26, "predicted_low": 79.26, "predicted_high": 99.72, "realized_per_high": 23.65, "realized_per_low": 20.92, "realized_price_high": 95.07, "realized_price_low": 84.08, "period_end_date": "2026-02-18", "is_open": false, "zone": "full_hit", "spans_earnings": 0}, {"checkpoint_date": "2026-02-19", "quarter_end": "2025-12-31", "ttm_eps": 3.92, "trailing_sample_size": 501, "per_low": 20.26, "per_high": 24.41, "band_width_ratio": 1.2, "predicted_low": 79.43, "predicted_high": 95.7, "realized_per_high": 25.28, "realized_per_low": 23.44, "realized_price_high": 99.11, "realized_price_low": 91.87, "period_end_date": "2026-04-29", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2026-04-30", "quarter_end": "2026-03-31", "ttm_eps": 3.91, "trailing_sample_size": 501, "per_low": 20.85, "per_high": 24.79, "band_width_ratio": 1.19, "predicted_low": 81.52, "predicted_high": 96.92, "realized_per_high": 25.06, "realized_per_low": 22.77, "realized_price_high": 97.98, "realized_price_low": 89.03, "period_end_date": "2026-07-29", "is_open": false, "zone": "breached_top", "spans_earnings": 0}, {"checkpoint_date": "2026-07-30", "quarter_end": "2026-06-30", "ttm_eps": 4.15, "trailing_sample_size": 501, "per_low": 21.33, "per_high": 24.78, "band_width_ratio": 1.16, "predicted_low": 88.51, "predicted_high": 102.82, "realized_per_high": 22.8, "realized_per_low": 19.84, "realized_price_high": 94.61, "realized_price_low": 82.35, "period_end_date": "2026-11-04", "is_open": false, "zone": "breached_bottom", "spans_earnings": 0}, {"checkpoint_date": "2026-11-05", "quarter_end": "2026-09-30", "ttm_eps": 4.37, "trailing_sample_size": 501, "per_low": 20.61, "per_high": 24.68, "band_width_ratio": 1.2, "predicted_low": 90.05, "predicted_high": 107.83, "realized_per_high": 22.0, "realized_per_low": 20.76, "realized_price_high": 96.15, "realized_price_low": 90.74, "period_end_date": "2026-12-18", "is_open": true, "zone": "full_hit", "spans_earnings": 0}];
 // ─── 일봉 기준 밴드 적중률 ───
 // 체크포인트 판정(full_hit/breached_*)은 하루만 벗어나도 그 구간 전체를 실패로 보기 때문에,
 // "예상 밴드 안에서 마감한 일봉이 몇 %인가"로 따로 센다. 진행 중인 구간의

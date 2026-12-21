@@ -17,9 +17,9 @@ CUR, YO, QO = '2026-06-30', '2025-06-30', '2026-03-31'
 QLABEL, YL, QQL = 'Q2 2026', 'Q2 2025', 'Q1 2026'
 L8 = ['Q3 2024', 'Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026']
 FY_ENDS, FY_LABEL = ('2025-12-31', '2024-12-31'), 'FY2025'
-VOTES, VERDICT = (0, -1, -2), '고평가'
+VOTES, VERDICT = (1, -1, -2), '적정~고평가'
 CO = 'Constellation'
-BUILD = {'short_listing': True}
+BUILD = {'short_listing': True, 'overlay': True}
 S_ = 'https://www.sec.gov/Archives/edgar/data/1868275/'
 SEC = S_
 TENQ = S_ + '000186827526000104/ceg-20260630.htm'; TENQ_NAME = 'Q2 2026 10-Q'
@@ -55,7 +55,7 @@ PEER_TIP = ('S&P500 유틸리티(CEG 제외)와 배수 순위를 매긴 값이�
 # 부문 밖 260(주석 5(a) — 부문에 배분하지 않은 활동 + 미실현 헤지 손익 −320, 부문 간 제거 아님, Fable) = 7,504(연결 매출).
 SEG = [('미드애틀랜틱(PJM 동부)', 1555, '#1d4f91'), ('중서부', 1568, '#00a3e0'), ('뉴욕', 564, '#5b8fd1'), ('텍사스(ERCOT)', 446, '#f2a900'),
        ('기타 전력 지역', 964, '#8fb3dc'), ('Calpine', 2147, '#0f2f5c')]
-SEG_ADJ = 260
+SEG_ADJ = 467   # Q3 2026 10-Q 부문 표 조정 항목(MaterialReconcilingItemsMember 467 = 매출 9,550 − 부문 합 9,083) — Q2 260에서 커져 허용 범위(0.5~1.5배)를 넘었다(2026-12-21)
 SEG_SUM_LABEL, SEG_ADJ_LABEL = '부문 합', '부문 밖(미배분 활동·미실현 헤지 손익)'
 SEG_TITLE = '매출 구성 — 보고 부문별'
 # 손 뉴스: 최신 실적(Q2 2026, 8/6)은 news_auto가 SEC 숫자로 붙인다 — 그보다 뒤(같은 날 포함) 손 항목은 없다. 가이던스·조정 EPS는 쓰지 않는다.

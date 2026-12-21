@@ -1,3 +1,4 @@
+BUILD = {'overlay': True}   # SEC 요약 자료(companyfacts)에 Q3 2026 10-Q가 6주 넘게 실리지 않아 원문 인라인 XBRL로 보충(2026-12-21 사용자 결정)
 # AEE(에이머런) v2 카드 설정 — 자동 카드(AUTO). 회계연도 12월 31일. 미주리(Union Electric)·일리노이 전력·가스 배전, 송전.
 # 출처: SEC XBRL, Q2 2026 10-Q(2026-08-03), 실적 보도자료(Q3 2025~Q2 2026, 8-K 2.02항 — 장 마감 뒤 발표 → 다음 거래일 반응), StockAnalysis. 사전 조사 scratchpad pre/AEE.md.
 # 엔진 입력(2026-10-25): 차입금 = 단기 $1,220M + 1년 안 $1,524M + 장기 $19,064M = $21,808M(DEBT_TOTAL_TAG). 순이익 = 보통주 귀속(NI_TAGS — NetIncomeLoss 태그는 2017년에 멈춤).

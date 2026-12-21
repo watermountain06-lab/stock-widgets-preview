@@ -1,3 +1,4 @@
+BUILD = {'overlay': True}   # SEC 요약 자료(companyfacts)에 Q3 2026 10-Q가 6주 넘게 실리지 않아 원문 인라인 XBRL로 보충(2026-12-21 사용자 결정)
 # PEG(PSEG) v2 카드 설정 — 자동 카드(AUTO). 회계연도 12월 31일. 카드 순위 198. 뉴저지 규제 전력·가스 배전(PSE&G), 원전 발전·기타(PSEG Power & Other).
 # 출처: SEC XBRL, Q2 2026 10-Q(2026-08-04), 실적 보도자료(Q3 2025~Q2 2026, 8-K 2.02항 — 장 전 발표, 11시 콜, 8-K 장중 접수), StockAnalysis. 사전 조사 자료표 scratchpad pre/PEG.md.
 # 엔진 입력(2026-10-24): D&A = 손익계산서 감가상각 줄(EXTRA_TAGS CostOfGoodsAndServicesSoldDepreciationAndAmortization — 기본 태그 없어 0이었다, TTM $1,279M). 차입금 $24,541M(CP 950 + 1년 안 850 + 장기 22,741).

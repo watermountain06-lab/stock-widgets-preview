@@ -1,3 +1,4 @@
+BUILD = {'overlay': True}   # SEC 요약 자료(companyfacts)에 Q3 2026 10-Q가 6주 넘게 실리지 않아 원문 인라인 XBRL로 보충(2026-12-21 사용자 결정)
 # WMB(윌리엄스) v2 카드 설정 — 자동 카드(AUTO). 회계연도 12월 31일. 카드 순위 131(시총 129위). 천연가스 수송관(Transco)·집하·처리, 가스·NGL 마케팅, 전력 사업(Power Innovation).
 # 출처: SEC XBRL, Q2 2026 10-Q(2026-08-03, Williams·Transco·NWP 결합 공시), 실적 보도자료(Q3 2025~Q2 2026, 8-K 2.02항), 8-K(전력 사업 투자 2025-10-01,
 # 이사회 의장 사임 2026-03-26, Blackstone 합작 2026-07-13), StockAnalysis.
