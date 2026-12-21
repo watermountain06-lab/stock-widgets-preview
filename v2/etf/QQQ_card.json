@@ -4672,90 +4672,80 @@
  },
  "constituents": {
   "holdings": {
-   "S": "2026-12-17",
-   "held": false,
-   "reasonText": null,
-   "bar": {
-    "저평가": 0.061965754938434314,
-    "적정~저평가": 0.06693483131713956,
-    "적정": 0.0197215404446224,
-    "적정~고평가": 0.2869958995268047,
-    "고평가": 0.462644309740326,
-    "카드 없음": 0.05559516037387692,
-    "판정 보류": 0.04614250365879587,
-    "그 밖 제외": 0.0,
-    "분류 안 됨": 0
-   },
+   "S": "2026-12-20",
+   "held": true,
+   "reasonText": "보유 파일 날짜",
+   "bar": null,
    "top10": [
     {
      "company": "AAPL",
      "name": "Apple Inc",
-     "weight": 0.08085397350805355,
+     "weight": 0.08182033727002025,
      "card": "AAPL",
      "verdict": "고평가"
     },
     {
      "company": "NVDA",
      "name": "NVIDIA Corp",
-     "weight": 0.056057222336727636,
+     "weight": 0.05659060963004135,
      "card": "NVDA",
      "verdict": "저평가"
     },
     {
      "company": "MSFT",
      "name": "Microsoft Corp",
-     "weight": 0.05496331149500784,
+     "weight": 0.05572937570574866,
      "card": "MSFT",
      "verdict": "적정~고평가"
     },
     {
      "company": "GOOGL",
      "name": "Alphabet Inc",
-     "weight": 0.053325229281186756,
+     "weight": 0.053074792378031706,
      "card": "GOOGL",
      "verdict": "적정~고평가"
     },
     {
      "company": "AMZN",
      "name": "Amazon.com Inc",
-     "weight": 0.047160183640262525,
+     "weight": 0.04733418758391899,
      "card": "AMZN",
      "verdict": "적정~고평가"
     },
     {
      "company": "MU",
      "name": "Micron Technology Inc",
-     "weight": 0.04518013411363744,
+     "weight": 0.04173212127944191,
      "card": "MU",
      "verdict": "적정~저평가"
     },
     {
      "company": "AMD",
      "name": "Advanced Micro Devices Inc",
-     "weight": 0.038521951318143434,
+     "weight": 0.038363585042834276,
      "card": "AMD",
      "verdict": "고평가"
     },
     {
      "company": "META",
      "name": "Meta Platforms Inc",
-     "weight": 0.03529653068568026,
+     "weight": 0.035190879380523656,
      "card": "META",
      "verdict": "적정~고평가"
     },
     {
      "company": "TSLA",
      "name": "Tesla Inc",
-     "weight": 0.0332916149969416,
+     "weight": 0.03429733916972203,
      "card": "TSLA",
      "verdict": "고평가"
     },
     {
      "company": "AVGO",
      "name": "Broadcom Inc",
-     "weight": 0.031194214810772863,
+     "weight": 0.030881034493360018,
      "card": "AVGO",
-     "verdict": "고평가"
+     "verdict": "적정~고평가"
     }
    ],
    "cards": [
@@ -4813,7 +4803,7 @@
     ],
     [
      "AVGO",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "AXON",
@@ -4829,7 +4819,7 @@
     ],
     [
      "CEG",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "COST",
@@ -4857,7 +4847,7 @@
     ],
     [
      "DDOG",
-     "적정~고평가"
+     "고평가"
     ],
     [
      "DXCM",
@@ -4865,7 +4855,7 @@
     ],
     [
      "EXC",
-     "적정"
+     "적정~고평가"
     ],
     [
      "FANG",
@@ -5124,13 +5114,13 @@
    "peAsOf": "2026-11-30"
   },
   "dgs10": {
-   "date": "2026-12-17",
-   "value": 0.0499
+   "date": "2026-12-18",
+   "value": 0.0498
   }
  },
  "index": "QQQ",
  "name": "QQQ",
- "runId": "50552091401.1",
- "runAt": "2026-12-19T23:11:13Z",
+ "runId": "50912318624.1",
+ "runAt": "2026-12-21T22:16:38Z",
  "source": "Yahoo Finance QQQ 일봉 종가"
 }
