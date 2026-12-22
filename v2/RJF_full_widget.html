@@ -539,8 +539,8 @@ Chart.overrides.doughnut.animation = false;
       <span class="meta-value" data-verdict style="font-size:22px;color:var(--gold);">적정~고평가</span>
     </div>
     <div class="meta-item">
-      <span class="meta-label">현재가 요구 ROE (5년 · 최근 4분기 18.9%)</span>
-      <span class="meta-value" id="rjfDcfReq" style="font-size: 22px; color: var(--red);">ROE 24.5%</span>
+      <span class="meta-label">현재가 요구 ROE (5년 · 최근 4분기 19.0%)</span>
+      <span class="meta-value" id="rjfDcfReq" style="font-size: 22px; color: var(--red);">ROE 22.3%</span>
     </div>
     <div class="meta-item">
       <span class="meta-label" id="rjfConfidenceLabel">밴드 적중률 (974/1218일, 하단우세)</span>
@@ -562,7 +562,7 @@ Chart.overrides.doughnut.animation = false;
   <div class="logic-grid" id="rjfLogicGrid">
     <div class="logic-box logic-info">
       <div class="logic-head"><span class="logic-tag">내재가치 <span class="logic-denom">초과이익</span></span><span class="logic-verdict" id="rjfDcfVerdict">비싸다</span></div>
-      <div class="logic-score" id="rjfDcfBox">$116<span class="logic-denom"> · 보수 $115 · 낙관 $116</span></div>
+      <div class="logic-score" id="rjfDcfBox">$127<span class="logic-denom"> · 보수 $127 · 낙관 $128</span></div>
     </div>
     <div class="logic-box logic-neutral" id="rjfFundBox">
       <div class="logic-head"><span class="logic-tag">기본적 분석 <span class="logic-denom">재무제표</span></span><span class="logic-verdict" id="rjfFundVerdict">판정 안 함</span></div>
@@ -570,11 +570,11 @@ Chart.overrides.doughnut.animation = false;
     </div>
     <div class="logic-box logic-negative" id="rjfPeerBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="rjfPeerVerdict">비싼 편</span></div>
-      <div class="logic-score" id="rjfPeerScore">11.6<span class="logic-denom">/100</span></div>
+      <div class="logic-score" id="rjfPeerScore">7.7<span class="logic-denom">/100</span></div>
     </div>
-    <div class="logic-box logic-positive" id="rjfSelfBox">
-      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="rjfSelfVerdict">싼 편</span></div>
-      <div class="logic-score" id="rjfSelfScore">85.5<span class="logic-denom">/100</span></div>
+    <div class="logic-box logic-neutral" id="rjfSelfBox">
+      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="rjfSelfVerdict">중간</span></div>
+      <div class="logic-score" id="rjfSelfScore">80.7<span class="logic-denom">/100</span></div>
     </div>
   </div>
 
@@ -679,24 +679,24 @@ Chart.overrides.doughnut.animation = false;
       <tbody>
         <tr>
           <td class="scn-name scn-low">보수</td>
-          <td class="big scn-low" data-dcf-value="low">$114.86</td><td style="color: var(--red);" data-dcf-upside="low">−24.2%</td>
-          <td class="story">ROE가 최근 4분기 18.9%에서 5년 중앙값 18.7%로 간다.</td>
+          <td class="big scn-low" data-dcf-value="low">$126.92</td><td style="color: var(--red);" data-dcf-upside="low">−16.3%</td>
+          <td class="story">ROE가 최근 4분기 19.0%에서 5년 중앙값 18.9%로 간다.</td>
         </tr>
         <tr>
           <td class="scn-name scn-base">기본</td>
-          <td class="big scn-base" data-dcf-value="base">$116.25</td><td style="color: var(--red);" data-dcf-upside="base">−23.3%</td>
-          <td class="story">ROE가 최근 4분기 18.9%에서 최근 2년 중앙값 19.0%로 간다.</td>
+          <td class="big scn-base" data-dcf-value="base">$127.31</td><td style="color: var(--red);" data-dcf-upside="base">−16.0%</td>
+          <td class="story">ROE가 최근 4분기 19.0%에서 최근 2년 중앙값 19.0%로 간다.</td>
         </tr>
         <tr>
           <td class="scn-name scn-high">낙관</td>
-          <td class="big scn-high" data-dcf-value="high">$115.67</td><td style="color: var(--red);" data-dcf-upside="high">−23.7%</td>
-          <td class="story">ROE 18.9%(GAAP, 특별 항목 미조정)가 5년 동안 이어진다.</td>
+          <td class="big scn-high" data-dcf-value="high">$127.70</td><td style="color: var(--red);" data-dcf-upside="high">−15.8%</td>
+          <td class="story">ROE 19.0%(GAAP, 특별 항목 미조정)가 5년 동안 이어진다.</td>
         </tr>
       </tbody>
     </table></div>
-    <div class="note">세 값은 확률이 아니라, 과거 ROE에서 서로 다른 가정을 뽑아 계산한 결과다. 5년 뒤 ROE는 자기자본비용 쪽으로 절반 수렴한다고 본다 — 이 가정이 값에 가장 크게 작용한다(수렴 없음이면 기본 $146, 완전 수렴이면 $90). 유보율 14.1%(최근 4분기 배당·자사주 환원 뒤 남는 몫)로 장부가가 자라고, 기타포괄손익은 반영하지 않는다. 순이익은 GAAP이고 특별 항목을 조정하지 않는다.</div>
+    <div class="note">세 값은 확률이 아니라, 과거 ROE에서 서로 다른 가정을 뽑아 계산한 결과다. 5년 뒤 ROE는 자기자본비용 쪽으로 절반 수렴한다고 본다 — 이 가정이 값에 가장 크게 작용한다(수렴 없음이면 기본 $160, 완전 수렴이면 $94). 유보율 29.0%(최근 4분기 배당·자사주 환원 뒤 남는 몫)로 장부가가 자라고, 기타포괄손익은 반영하지 않는다. 순이익은 GAAP이고 특별 항목을 조정하지 않는다.</div>
     <div class="note" data-dcf-nonop hidden></div>
-    <div class="reverse" data-rim-reverse>지금 가격이 정당하려면 5년 동안 ROE가 매년 <b data-dcf-req>24.5%</b>여야 한다.</div>
+    <div class="reverse" data-rim-reverse>지금 가격이 정당하려면 5년 동안 ROE가 매년 <b data-dcf-req>22.3%</b>여야 한다.</div>
   </div>
 
   <!-- ── 2. 직접 바꿔보기 ── -->
@@ -707,7 +707,7 @@ Chart.overrides.doughnut.animation = false;
       <div class="knob"><span class="knob-l">자기자본비용 <span class="knob-d" data-knob-default="wacc">(10%)</span></span><span class="knob-btns" data-knob="wacc"></span></div>
       <div class="knob"><span class="knob-l">잔존 수렴 <span class="knob-d" data-knob-default="term">(절반)</span></span><span class="knob-btns" data-knob="term"></span></div>
     </div>
-    <div class="pick-result"><span style="color: rgb(14, 165, 233);" id="dcfPickValue">주당 $116</span><span id="dcfPickUpside" style="color: var(--red);">현재가 대비 −23.3%</span></div>
+    <div class="pick-result"><span style="color: rgb(14, 165, 233);" id="dcfPickValue">주당 $127</span><span id="dcfPickUpside" style="color: var(--red);">현재가 대비 −16.0%</span></div>
     <div class="ruler" id="dcfRuler"></div>
   </div>
 </div>
@@ -718,13 +718,13 @@ Chart.overrides.doughnut.animation = false;
   <!-- ══════════ 0. 점수 구성 — 요약 격자의 기본적 분석 점수가 어디서 나오나 ══════════ -->
   <div class="card score-comp" id="fundComp">
     <div class="sc-total"><span class="sc-total-l">기본적 분석</span><span class="sc-total-v" id="fundCompTotal">—</span></div>
-    <div class="sc-group" data-axis="health"><div class="sc-group-l">재무건전성 <span data-axis-pts="">—</span>/33</div><div class="sc-tiles" data-axis-items=""><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">유동비율</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">당좌비율</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">차입금의존도</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">이자보상배율</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">부채비율 641.4%</div></div></div></div>
-    <div class="sc-group" data-axis="growthProfit"><div class="sc-group-l">성장·수익성 <span data-axis-pts="">—</span>/34</div><div class="sc-tiles" data-axis-items=""><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">매출 성장 12.0%</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">이익 성장 21.1%</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">영업이익률</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">순이익률 15.1%</div></div></div></div>
+    <div class="sc-group" data-axis="health"><div class="sc-group-l">재무건전성 <span data-axis-pts="">—</span>/33</div><div class="sc-tiles" data-axis-items=""><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">유동비율</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">당좌비율</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">차입금의존도</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">이자보상배율</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">부채비율 618.7%</div></div></div></div>
+    <div class="sc-group" data-axis="growthProfit"><div class="sc-group-l">성장·수익성 <span data-axis-pts="">—</span>/34</div><div class="sc-tiles" data-axis-items=""><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">매출 성장 10.1%</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">이익 성장 11.0%</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">영업이익률</div></div><div class="sc-item"><div class="sc-tile none">—</div><div class="sc-name">순이익률 15.0%</div></div></div></div>
   </div>
 
   <!-- ══════════ 1. 분기 매출/순이익/영업이익률 차트 ══════════ -->
   <div class="card">
-    <div class="card-title">분기 순영업수익 / 순이익 / ROE (Q4 FY24~Q3 FY26)</div>
+    <div class="card-title">분기 순영업수익 / 순이익 / ROE (Q1 FY25~Q4 FY26)</div>
     <div class="chart-wrap" style="height:260px;">
       <canvas id="rjfRevChart"></canvas>
     </div>
@@ -733,30 +733,30 @@ Chart.overrides.doughnut.animation = false;
   <!-- ══════════ 2. FCF / Capex / R&D / 다음실적 ══════════ -->
   <div class="grid-4">
     <div class="stat-box">
-      <div class="stat-label">ROE (Q3 FY26, 최근 4분기)</div>
-      <div class="stat-value">18.9%</div>
+      <div class="stat-label">ROE (Q4 FY26, 최근 4분기)</div>
+      <div class="stat-value">19.0%</div>
       <div class="stat-sub">보통주 귀속 순이익 ÷ 1년 전 보통주 자본</div>
     </div>
     <div class="stat-box">
-      <div class="stat-label">순이자이익 (Q3 FY26)</div>
-      <div class="stat-value">$560M</div>
-      <div class="stat-sub">1년 전 대비 +2.6%</div>
+      <div class="stat-label">순이자이익 (Q4 FY26)</div>
+      <div class="stat-value">$564M</div>
+      <div class="stat-sub">1년 전 대비 +2.4%</div>
     </div>
     <div class="stat-box">
-      <div class="stat-label">효율성 비율 (Q3 FY26)</div>
-      <div class="stat-value">80.9%</div>
-      <div class="stat-sub">비이자비용 ÷ 순영업수익 · 1년 전 83.4%</div>
+      <div class="stat-label">효율성 비율 (Q4 FY26)</div>
+      <div class="stat-value">79.8%</div>
+      <div class="stat-sub">비이자비용 ÷ 순영업수익 · 1년 전 80.4%</div>
     </div>
     <div class="stat-box">
       <div class="stat-label">다음 실적</div>
-      <div class="stat-value">10월 28일 발표됨</div>
-      <div class="stat-sub">Q4 FY26 실적 · 재무·내재가치는 Q3 FY26 10-Q 기준(Q4 FY26 10-K 반영 전)</div>
+      <div class="stat-value">1월 27일 무렵 예상</div>
+      <div class="stat-sub">일정 · Q1 FY27 (작년 1/28 공시, 같은 요일로 추정)</div>
     </div>
   </div>
 
   <!-- ══════════ 3. 재무 건전성 (구조 유지) ══════════ -->
   <div class="card" style="margin-top:16px;">
-    <div class="card-title"><span>재무 건전성 — 안정성·활동성 (Q3 FY26 · 2026.06.30 기준)</span></div>
+    <div class="card-title"><span>재무 건전성 — 안정성·활동성 (Q4 FY26 · 2026.09.30 기준)</span></div>
 
     <div class="section-label"><span class="dot"></span>안정성 — 단기 지급능력·차입 의존도 (<span id="fundHealthAxis">점수 없음</span>)</div>
     <div class="diag-summary watch" id="fundHealthSummary">
@@ -786,10 +786,10 @@ Chart.overrides.doughnut.animation = false;
         <div class="diag-left"><span class="diag-label">이자보상배율</span><span class="diag-value">해당 없음</span></div>
       <div class="diag-badge info" title="구성표 배점 없음">—</div></div>
       <div class="diag-row" data-fund-metric="debtToEquity">
-        <div class="diag-left"><span class="diag-label">부채비율</span><span class="diag-value">641.4%</span></div>
+        <div class="diag-left"><span class="diag-label">부채비율</span><span class="diag-value">618.7%</span></div>
       <div class="diag-badge info" title="구성표 배점 없음">—</div></div>
       <div class="diag-row">
-        <div class="diag-left"><span class="diag-label">총자산증가율</span><span class="diag-value">+6.3%</span><span class="diag-note">FY25 $0.09T(전기 $0.08T) · 연간 지표, 다음 10-K 전까지 동일</span></div>
+        <div class="diag-left"><span class="diag-label">총자산증가율</span><span class="diag-value">+7.0%</span><span class="diag-note">FY26 $0.09T(전기 $0.09T) · 연간 지표, 다음 10-K 전까지 동일</span></div>
         <div class="diag-badge info">ℹ️ 참고</div>
       </div>
       <div class="diag-row">
@@ -797,16 +797,16 @@ Chart.overrides.doughnut.animation = false;
         <div class="diag-badge info">ℹ️ 참고</div>
       </div>
       <div class="diag-row">
-        <div class="diag-left"><span class="diag-label">주당 장부가치 (BVPS)</span><span class="diag-value">$66.10</span><span class="diag-note">1년 전 대비 +8.5% · 보통주 자본 ÷ 분기말 주식 수(SEC 10-Q)</span></div>
+        <div class="diag-left"><span class="diag-label">주당 장부가치 (BVPS)</span><span class="diag-value">$68.37</span><span class="diag-note">1년 전 대비 +9.0% · 보통주 자본 ÷ 분기말 주식 수(SEC 10-Q)</span></div>
         <div class="diag-badge info">ℹ️ 참고</div>
       </div>
       <div class="diag-row">
-        <div class="diag-left"><span class="diag-label">주당 유형 장부가치 (TBVPS)</span><span class="diag-value">$56.48</span><span class="diag-note">1년 전 대비 +9.8% · 영업권·무형자산을 뺀 값, 이연법인세 미가산(카드의 P/TBV 분모) · 10-Q는 영업권·무형자산을 합친 한 줄로만 내서 카드는 FY2025 10-K 값($1,847M)을 이어 쓴다. 2026-06-30 10-Q 합계는 $2,608M(2026년 GreensLedge·Clark Capital 인수)이라 이 TBVPS는 약 $3.96 높고 P/TBV는 낮게 나온다(10-Q 합계로 계산하면 TBVPS $52.52, P/TBV 3.21배). 바로잡아도 표는 같다 — 자기 이력은 P/TBV 점수 13.6과 PER 52가 방향이 갈려 0, 동종업은 P/TBV가 비싼 쪽 2번째에서 가장 비싼 쪽으로(점수 8.3 → 0) 가도 PER 15.4와 함께 −1</span></div>
+        <div class="diag-left"><span class="diag-label">주당 유형 장부가치 (TBVPS)</span><span class="diag-value">$54.74</span><span class="diag-note">1년 전 대비 +2.5% · 영업권·무형자산을 뺀 값, 이연법인세 미가산(카드의 P/TBV 분모) · 10-Q는 영업권·무형자산을 합친 한 줄로만 내서 카드는 FY2025 10-K 값($1,847M)을 이어 쓴다. 2026-06-30 10-Q 합계는 $2,608M(2026년 GreensLedge·Clark Capital 인수)이라 이 TBVPS는 약 $3.96 높고 P/TBV는 낮게 나온다(10-Q 합계로 계산하면 TBVPS $52.52, P/TBV 3.21배). 바로잡아도 표는 같다 — 자기 이력은 P/TBV 점수 13.6과 PER 52가 방향이 갈려 0, 동종업은 P/TBV가 비싼 쪽 2번째에서 가장 비싼 쪽으로(점수 8.3 → 0) 가도 PER 15.4와 함께 −1</span></div>
         <div class="diag-badge info">ℹ️ 참고</div>
       </div>
     </div>
 
-    <div style="margin-top:14px;font-size:11.5px;color:var(--text2);line-height:1.6;">은행은 예금이 부채라 유동·당좌·차입 비율과 이자보상배율이 뜻이 없어 해당 없음으로 두고, 장부가치를 대신 싣는다. 부채비율 641%는 예금을 포함한 값이다. 값은 모두 SEC 10-Q·10-K에서 계산했다(회사 발표값과 정의가 다를 수 있다).</div>
+    <div style="margin-top:14px;font-size:11.5px;color:var(--text2);line-height:1.6;">은행은 예금이 부채라 유동·당좌·차입 비율과 이자보상배율이 뜻이 없어 해당 없음으로 두고, 장부가치를 대신 싣는다. 부채비율 619%는 예금을 포함한 값이다. 값은 모두 SEC 10-Q·10-K에서 계산했다(회사 발표값과 정의가 다를 수 있다).</div>
     </div>
 
     <div class="section-label" style="margin-top:14px;"><span class="dot" style="background:var(--blue);"></span>활동성 — 회수·재고소진·지급 속도 (<span id="actPeriod">해당 없음</span>)</div>
@@ -863,7 +863,7 @@ Chart.overrides.doughnut.animation = false;
 
   <!-- ══════════ 4. 최신 분기 핵심 재무 (YoY/QoQ) ══════════ -->
   <div class="card">
-    <div class="card-title">최신 분기 핵심 재무 — <span id="fundPeriodTitle">YoY (Q3 FY26 vs Q3 FY25)</span></div>
+    <div class="card-title">최신 분기 핵심 재무 — <span id="fundPeriodTitle">YoY (Q4 FY26 vs Q4 FY25)</span></div>
     <div style="display:flex;gap:8px;margin-bottom:14px;">
       <button class="range-btn range-btn-lg active" data-period="yoy" onclick="selectFundPeriod('yoy')" style="background:var(--accent3);color:var(--accent2);border:1px solid var(--accent);font-size:13px;padding:9px 22px;border-radius:10px;cursor:pointer;">YoY · 전년동기</button>
       <button class="range-btn range-btn-lg" data-period="qoq" onclick="selectFundPeriod('qoq')" style="background:var(--bg3);color:var(--text3);border:1px solid var(--border);font-size:13px;padding:9px 22px;border-radius:10px;cursor:pointer;">QoQ · 전분기</button>
@@ -877,34 +877,34 @@ Chart.overrides.doughnut.animation = false;
   <!-- ══════════ 5. 매출 구성 + 자본배분·주주환원 (side by side) ══════════ -->
   <div class="grid-2">
     <div class="card" style="margin-bottom:0;">
-      <div class="card-title">순영업수익 구성 — 순이자이익 · 그 밖의 수익 (Q3 FY26 · 2026.06.30 기준)</div>
+      <div class="card-title">순영업수익 구성 — 순이자이익 · 그 밖의 수익 (Q4 FY26 · 2026.09.30 기준)</div>
 
       <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
         <div class="chart-wrap" style="height:170px;width:170px;flex-shrink:0;">
           <canvas id="segmentPieChart"></canvas>
         </div>
         <div style="display:flex;flex-direction:column;gap:9px;">
-          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#003c71;display:inline-block;flex-shrink:0;"></span>순이자이익 <strong style="color:var(--text);">$0.6B · 14.3%</strong></div>
-          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block;flex-shrink:0;"></span>그 밖의 순영업수익 (비이자 수익) <strong style="color:var(--text);">$3.4B · 85.7%</strong></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#003c71;display:inline-block;flex-shrink:0;"></span>순이자이익 <strong style="color:var(--text);">$0.6B · 13.2%</strong></div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);white-space:nowrap;"><span style="width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block;flex-shrink:0;"></span>그 밖의 순영업수익 (비이자 수익) <strong style="color:var(--text);">$3.7B · 86.8%</strong></div>
         </div>
       </div>
 
-      <div class="yoy-footnote" style="margin-top:14px;">1년 전 같은 분기보다 순이자이익 +2.6%, 그 밖의 순영업수익 +18.1% · 그 밖의 수익 = 순영업수익 − 순이자이익 · 출처: <a href="https://www.sec.gov/Archives/edgar/data/720005/000072000526000066/rjf0630q326presentation.htm" target="_blank" rel="noopener">Raymond James Q3 FY26 (SEC) →</a></div>
+      <div class="yoy-footnote" style="margin-top:14px;">1년 전 같은 분기보다 순이자이익 +2.4%, 그 밖의 순영업수익 +16.7% · 그 밖의 수익 = 순영업수익 − 순이자이익 · 출처: <a href="https://www.sec.gov/Archives/edgar/data/720005/000072000526000080/rjf0930q426presentation.htm" target="_blank" rel="noopener">Raymond James Q4 FY26 (SEC) →</a></div>
     </div>
 
     <div class="card" style="margin-bottom:0;">
-      <div class="card-title">자본배분 · 주주환원 (Q3 FY26 · 2026.06.30 기준)</div>
+      <div class="card-title">자본배분 · 주주환원 (Q4 FY26 · 2026.09.30 기준)</div>
       <div class="zone-list">
         <div class="zone-item">
-          <span class="zone-label">자사주 매입 (Q3 FY26)</span>
-          <span class="zone-val">$400M</span>
+          <span class="zone-label">자사주 매입 (Q4 FY26)</span>
+          <span class="zone-val">$50M</span>
         </div>
         <div class="zone-item">
-          <span class="zone-label">보통주 배당 (Q3 FY26)</span>
-          <span class="zone-val">$105M</span>
+          <span class="zone-label">보통주 배당 (Q4 FY26)</span>
+          <span class="zone-val">$104M</span>
         </div>
         <div class="zone-item">
-          <span class="zone-label">최근 분기 주당 배당 (선언 기준, 6/30 분기)</span>
+          <span class="zone-label">최근 분기 주당 배당 (선언 기준, 9/30 분기)</span>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="zone-tag" style="background:rgba(212,160,23,0.18);color:var(--gold);">1년 전 $0.50 · +8.0%</span>
             <span class="zone-val">$0.54</span>
@@ -912,21 +912,21 @@ Chart.overrides.doughnut.animation = false;
         </div>
         <div class="zone-item">
           <span class="zone-label">최근 4분기 순환원율 ((배당 + 매입 − 발행) ÷ 순이익)</span>
-          <span class="zone-val">86%</span>
+          <span class="zone-val">71%</span>
         </div>
       </div>
-      <div class="yoy-footnote" style="margin-top:14px;">현금흐름표·자본변동표(자사주 매입) 기준(SEC 10-Q) · <a href="https://www.sec.gov/Archives/edgar/data/720005/000072000526000066/rjf0630q326presentation.htm" target="_blank" rel="noopener">Raymond James Q3 FY26 실적 보도자료 (SEC 8-K) →</a></div>
+      <div class="yoy-footnote" style="margin-top:14px;">현금흐름표·자본변동표(자사주 매입) 기준(SEC 10-K) · <a href="https://www.sec.gov/Archives/edgar/data/720005/000072000526000080/rjf0930q426presentation.htm" target="_blank" rel="noopener">Raymond James Q4 FY26 실적 보도자료 (SEC 8-K) →</a></div>
     </div>
   </div>
 
   <!-- ══════════ 6. 다음 실적 체크포인트 ══════════ -->
   <div class="card" style="margin-top:16px;">
-    <div class="card-title">다음 실적 체크포인트 <span style="color:var(--gold);font-weight:600;">Q4 FY26 10-K(실적은 10월 28일 발표됨)</span></div>
+    <div class="card-title">다음 실적 체크포인트 <span style="color:var(--gold);font-weight:600;">2027년 1월 27일 무렵 (예상) · Q1 FY27</span></div>
     <div style="font-size:12px;color:var(--text2);line-height:1.8;">
-      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">①</strong> 최근 4분기 ROE(18.9%)가 1년 전 수준(19.1%)을 되찾는지</div>
-      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">②</strong> 순이자이익이 1년 전 같은 분기보다 늘어나는지(Q3 FY26 +2.6%)</div>
-      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">③</strong> 효율성 비율(비이자비용 ÷ 순영업수익, Q3 FY26 80.9%, 1년 전 83.4%)이 낮아지는지</div>
-      <div><strong style="color:var(--accent2);">④</strong> 최근 4분기 순환원율 86%가 이익 안에서 유지되는지</div>
+      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">①</strong> 최근 4분기 ROE(19.0%)가 1년 전(18.4%)보다 높은 수준을 지키는지</div>
+      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">②</strong> 순이자이익이 1년 전 같은 분기보다 늘어나는지(Q4 FY26 +2.4%)</div>
+      <div style="margin-bottom:8px;"><strong style="color:var(--accent2);">③</strong> 효율성 비율(비이자비용 ÷ 순영업수익, Q4 FY26 79.8%, 1년 전 80.4%)이 낮아지는지</div>
+      <div><strong style="color:var(--accent2);">④</strong> 최근 4분기 순환원율 71%가 이익 안에서 유지되는지</div>
     </div>
   </div>
 </div>
@@ -938,14 +938,14 @@ Chart.overrides.doughnut.animation = false;
     <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>적정~고평가</span><span class="vs-asof"><span data-vs="asof">2026.12.18</span> 종가 기준</span></div>
     <div class="vs-table-wrap"><div class="vs-table" id="valComp">
       <div></div><div></div><div class="vc-head">PER</div><div class="vc-head">P/TBV</div><div class="vc-head">PSR</div><div class="vc-head">PCR</div><div class="vc-head">EV/EBITDA</div><div></div>
-      <div class="vs-name" title="지난 5년 RJF 자신의 배수보다 지금이 얼마나 낮은가. 높을수록 싸다. 은행 규칙에 따라 P/TBV·PER 두 배수가 모두 70 이상이면 +1, 모두 30 미만이면 −1이다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">85.5</div><div class="sc-tile" data-vc="self" data-m="per">92</div><div class="sc-tile" data-vc="self" data-m="pbr">80</div><div class="sc-tile none" data-vc="self" data-m="psr">—</div><div class="sc-tile none" data-vc="self" data-m="pcr">—</div><div class="sc-tile none" data-vc="self" data-m="evebitda">—</div><div class="vs-pill" data-vs-pill="self">싸다</div>
-      <div class="vs-name" title="은행은 초과이익모형(장부가치 + 자기자본비용 10%를 넘는 이익의 현재가치)으로 계산한다. 기본 시나리오.">초과이익 (내재가치)</div><div class="vs-val" data-vs="dcf">$116</div><div class="vs-note">현재가 <span data-vs="price">$151.60</span> 대비 <strong data-vs="upside">−23.3%</strong> · 초과이익모형 기본</div><div class="vs-pill-wrap"><div class="vs-pill high" data-vs-pill="dcf" title="현재가 ÷ 기본 내재가치 = 1.30
-시나리오 범위: 1.30 ~ 1.32(세 시나리오 최대·최소 기준)
+      <div class="vs-name" title="지난 5년 RJF 자신의 배수보다 지금이 얼마나 낮은가. 높을수록 싸다. 은행 규칙에 따라 P/TBV·PER 두 배수가 모두 70 이상이면 +1, 모두 30 미만이면 −1이다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">80.7</div><div class="sc-tile" data-vc="self" data-m="per">92</div><div class="sc-tile lost" data-vc="self" data-m="pbr">70</div><div class="sc-tile none" data-vc="self" data-m="psr">—</div><div class="sc-tile none" data-vc="self" data-m="pcr">—</div><div class="sc-tile none" data-vc="self" data-m="evebitda">—</div><div class="vs-pill mid" data-vs-pill="self">중간</div>
+      <div class="vs-name" title="은행은 초과이익모형(장부가치 + 자기자본비용 10%를 넘는 이익의 현재가치)으로 계산한다. 기본 시나리오.">초과이익 (내재가치)</div><div class="vs-val" data-vs="dcf">$127</div><div class="vs-note">현재가 <span data-vs="price">$151.60</span> 대비 <strong data-vs="upside">−16.0%</strong> · 초과이익모형 기본</div><div class="vs-pill-wrap"><div class="vs-pill high" data-vs-pill="dcf" title="현재가 ÷ 기본 내재가치 = 1.19
+시나리오 범위: 1.19 ~ 1.19(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다">비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 은행(대형·지역) 대비 P/TBV·PER 순위. 높을수록 싸다. 두 배수가 같은 방향일 때만 표를 준다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">11.6</div><div class="sc-tile low" data-vc="peer" data-m="per">15</div><div class="sc-tile low" data-vc="peer" data-m="pbr">8</div><div class="sc-tile none" data-vc="peer" data-m="psr">—</div><div class="sc-tile none" data-vc="peer" data-m="pcr">—</div><div class="sc-tile none" data-vc="peer" data-m="evebitda">—</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
+      <div class="vs-name" title="S&amp;P500 은행(대형·지역) 대비 P/TBV·PER 순위. 높을수록 싸다. 두 배수가 같은 방향일 때만 표를 준다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">7.7</div><div class="sc-tile low" data-vc="peer" data-m="per">15</div><div class="sc-tile low" data-vc="peer" data-m="pbr">0</div><div class="sc-tile none" data-vc="peer" data-m="psr">—</div><div class="sc-tile none" data-vc="peer" data-m="pcr">—</div><div class="sc-tile none" data-vc="peer" data-m="evebitda">—</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
     </div></div>
-    <div class="vs-premise">P/TBV 2.68배는 자기 5년 이력의 아래쪽(상위 80%)이고 비교군 S&P500 대형·지역 은행 13곳(증권·자산관리 회사 SCHW·MS·GS는 들어 있지 않다)과 견주면 비싼 쪽부터 2번째다. <strong>초과이익모형 기본 가치 $116은 현재가의 77%</strong>로, 지금 가격은 ROE 24.5%가 5년 이어진다는 값이다(최근 4분기 18.9%, GAAP).</div>
-    <div class="verdict-summary-risk">⚠️ 현재가 ÷ 기본 가치가 1.30로 "비싸다"다. 세 칸이 자기 이력 +1 · 동종업 −1 · 초과이익 −1로 종합 평가는 적정~고평가다. 재무는 관문을 통과한 Q3 FY26에 머물러 있다(N4 미통과 분기 반영 보류).</div>
+    <div class="vs-premise">P/TBV 2.77배는 자기 5년 이력의 아래쪽(상위 70%)이고 비교군 S&P500 대형·지역 은행 13곳(증권·자산관리 회사 SCHW·MS·GS는 들어 있지 않다)과 견주면 가장 비싸다. <strong>초과이익모형 기본 가치 $127은 현재가의 84%</strong>로, 지금 가격은 ROE 22.3%가 5년 이어진다는 값이다(최근 4분기 19.0%, GAAP).</div>
+    <div class="verdict-summary-risk">⚠️ 현재가 ÷ 기본 가치가 1.19로 "비싸다"다. 세 칸이 자기 이력 0 · 동종업 −1 · 초과이익 −1로 종합 평가는 적정~고평가다.</div>
   </div>
 
   <div class="grid-2">
@@ -968,11 +968,11 @@ Chart.overrides.doughnut.animation = false;
         <div class="val-header">
           <span class="val-name">P/TBV (유형 장부) <span class="hist-note" data-hist="note"></span></span>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="val-number" data-hist="cur">2.68x</span>
-            <span class="hist-badge good" data-hist="badge">5년 중 하위 21%</span>
+            <span class="val-number" data-hist="cur">2.77x</span>
+            <span class="hist-badge mid" data-hist="badge">5년 중 하위 30%</span>
           </div>
         </div>
-        <div class="val-track"><div class="val-fill hist-fill good" data-hist="fill" style="width: 20.5%;"></div></div>
+        <div class="val-track"><div class="val-fill hist-fill mid" data-hist="fill" style="width: 30.2%;"></div></div>
         <div class="hist-labels"><span data-hist="min">최저 2.25x</span><span data-hist="median">중앙 2.88x</span><span data-hist="max">최고 3.73x</span></div>
       </div>
 
@@ -1029,9 +1029,9 @@ Chart.overrides.doughnut.animation = false;
 
   <div class="card">
     <div class="card-title">종합 해석</div>
-    <div class="verdict-summary-head">지배적 내러티브 · Q3 FY26 순이익(보통주 귀속) $595M(+36.8%), 최근 4분기 ROE 18.9%. 주가는 1년 새 -6%<span class="tag">수익성 높음 · 밸류 부담</span></div>
-    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 +1 · 동종업 −1 · 초과이익 −1, 종합 "적정~고평가"이다. 초과이익모형 기본 가치($116)는 현재가의 77%다.</div>
-    <div class="verdict-summary-next">🔍 다음 확인 포인트 · Q4 FY26 10-K(실적은 10월 28일 발표됨) 반영.</div>
+    <div class="verdict-summary-head">지배적 내러티브 · Q4 FY26 순이익(보통주 귀속) $666M(+10.4%), 최근 4분기 ROE 19.0%. 주가는 1년 새 -6%<span class="tag">수익성 높음 · 밸류 부담</span></div>
+    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 0 · 동종업 −1 · 초과이익 −1, 종합 "적정~고평가"이다. 초과이익모형 기본 가치($127)는 현재가의 84%다.</div>
+    <div class="verdict-summary-next">🔍 다음 확인 포인트 · 2027년 1월 27일 무렵 (예상) · Q1 FY27 실적 공시.</div>
   </div>
 
   <!-- TODAY_NEWS_ANCHOR: 정적 스크립트가 "오늘의 뉴스" 카드를 여기에 삽입. 종합 해석 카드 바로 뒤, 타임라인 카드 바로 앞. 삽입 시 이 주석 앵커를 유일한 시작 마커로, 다음 줄의 legend 시작(<div style="display:flex;gap:14px)을 끝 마커로 사용해 그 사이만 교체할 것 — 카드 내부에 </div>가 여러 번 나올 수 있으므로 비탐욕 정규식으로 카드 자체를 통째로 지우거나 자르지 말 것. -->
@@ -1048,7 +1048,7 @@ Chart.overrides.doughnut.animation = false;
       <div class="tl-item">
         <div class="tl-dot neutral"></div>
         <div class="tl-date">2026년 10월 28일 장 마감 후 — 실적 발표<span class="tl-reaction up" data-react="2026-10-29">+2.5%</span></div>
-        <div class="tl-title">실적 보도자료 공시(8-K 2.02항)</div>
+        <div class="tl-title">Q4 FY26 순영업수익 $4.3B, 보통주 귀속 순이익 $666M(1년 전 $603M) · SEC 10-Q·10-K 기준</div>
         <a class="tl-source" href="https://www.sec.gov/Archives/edgar/data/720005/000072000526000080/rjf0930q426presentation.htm" target="_blank" rel="noopener">Raymond James 실적 보도자료 (SEC 8-K) →</a>
       </div>
       <div class="tl-item">
@@ -1090,13 +1090,12 @@ Chart.overrides.doughnut.animation = false;
   <div class="bull-bear">
     <div class="bb-box">
       <div class="bb-title bb-bull">🐂 Bull 요인</div>
-      <div class="bb-row bull"><span class="bb-icon">▲</span><span class="bb-head">수익성</span><span class="bb-text">최근 4분기 ROE 18.9%(1년 전 19.1%) — 자기자본비용 10%를 넘는다.</span></div>
-      <div class="bb-row bull"><span class="bb-icon">▲</span><span class="bb-head">효율</span><span class="bb-text">효율성 비율 80.9%(1년 전 83.4%) — 낮을수록 비용이 적다.</span></div>
-      <div class="bb-row bull"><span class="bb-icon">▲</span><span class="bb-head">환원</span><span class="bb-text">최근 4분기 순이익의 86%를 배당·자사주로 돌려줬다.</span></div>
+      <div class="bb-row bull"><span class="bb-icon">▲</span><span class="bb-head">수익성</span><span class="bb-text">최근 4분기 ROE 19.0%(1년 전 18.4%) — 자기자본비용 10%를 넘는다.</span></div>
+      <div class="bb-row bull"><span class="bb-icon">▲</span><span class="bb-head">환원</span><span class="bb-text">최근 4분기 순이익의 71%를 배당·자사주로 돌려줬다.</span></div>
     </div>
     <div class="bb-box">
       <div class="bb-title bb-bear">🐻 Bear 요인</div>
-      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">내재가치</span><span class="bb-text">초과이익모형 기본 가치 $116, 현재가 ÷ 기본 1.30.</span></div>
+      <div class="bb-row bear"><span class="bb-icon">▼</span><span class="bb-head">내재가치</span><span class="bb-text">초과이익모형 기본 가치 $127, 현재가 ÷ 기본 1.19.</span></div>
     </div>
   </div>
 
@@ -1114,7 +1113,7 @@ Chart.overrides.doughnut.animation = false;
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
-        <span class="op-val">10월 28일 발표됨 <span class="op-sub">Q4 FY26 10-K 반영 전</span></span>
+        <span class="op-val">1월 27일 무렵 <span class="op-sub">Q1 FY27 예상</span></span>
       </div>
     </div>
   </div>
@@ -1159,13 +1158,13 @@ function toggleCollapsible(header) {
 function renderFundChart() {
   const ctx = document.getElementById('rjfRevChart');
   if (!ctx) return;
-  const revenue=[3.5,3.5,3.4,3.4,3.7,3.7,3.9,3.9];
-  const netIncome=[0.6,0.6,0.5,0.4,0.6,0.6,0.5,0.6];
-  const opm=[20.4,20.2,20.0,19.1,18.4,17.7,17.7,18.9];
+  const revenue=[3.5,3.4,3.4,3.7,3.7,3.9,3.9,4.3];
+  const netIncome=[0.6,0.5,0.4,0.6,0.6,0.5,0.6,0.7];
+  const opm=[20.2,20.0,19.1,18.4,17.7,17.7,18.9,19.0];
   const y2min=10, y2max=30;
   new Chart(ctx,{
     data:{
-      labels:['Q4 FY24','Q1 FY25','Q2 FY25','Q3 FY25','Q4 FY25','Q1 FY26','Q2 FY26','Q3 FY26'],
+      labels:['Q1 FY25','Q2 FY25','Q3 FY25','Q4 FY25','Q1 FY26','Q2 FY26','Q3 FY26','Q4 FY26'],
       datasets:[
         {type:'bar',label:'순영업수익($B)',data:revenue,backgroundColor:'rgba(124,106,214,0.55)',borderColor:'#7c6ad6',borderWidth:1,borderRadius:4,yAxisID:'y'},
         {type:'bar',label:'순이익($B, 보통주 귀속)',data:netIncome,backgroundColor:'rgba(59,130,246,0.5)',borderColor:'#3b82f6',borderWidth:1,borderRadius:4,yAxisID:'y'},
@@ -1191,18 +1190,18 @@ function renderFundChart() {
 // 영업이익 QoQ가 +19.1%로 나오지만 원자료는 +19.05%라 +19.0%다.
 const FUND_COMPARE = {
   yoy: {
-    curLabel: 'Q3 FY26', cmpLabel: 'Q3 FY25',
-    titleSuffix: 'YoY (Q3 FY26 vs Q3 FY25)',
-    chart: { cur: [3.9, 0.8, 0.6, 0.6], cmp: [3.4, 0.6, 0.4, 0.5] },
-    deltas: ['+15.6%', '+33.2%', '+36.8%', '+2.6%'],
-    footnote: '기준일: 2026.06.30(Q3 FY26) vs 2025.06.30(Q3 FY25) · GAAP · 충당금 전 이익 = 순영업수익 − 비이자비용 · 순이익은 보통주 귀속 · <a href="https://www.sec.gov/Archives/edgar/data/720005/000072000526000066/rjf0630q326presentation.htm" target="_blank" rel="noopener">Raymond James Q3 FY26 실적 보도자료 (SEC 8-K) →</a>'
+    curLabel: 'Q4 FY26', cmpLabel: 'Q4 FY25',
+    titleSuffix: 'YoY (Q4 FY26 vs Q4 FY25)',
+    chart: { cur: [4.3, 0.9, 0.7, 0.6], cmp: [3.7, 0.7, 0.6, 0.6] },
+    deltas: ['+14.5%', '+17.9%', '+10.4%', '+2.4%'],
+    footnote: '기준일: 2026.09.30(Q4 FY26) vs 2025.09.30(Q4 FY25) · GAAP · 충당금 전 이익 = 순영업수익 − 비이자비용 · 순이익은 보통주 귀속 · <a href="https://www.sec.gov/Archives/edgar/data/720005/000072000526000080/rjf0930q426presentation.htm" target="_blank" rel="noopener">Raymond James Q4 FY26 실적 보도자료 (SEC 8-K) →</a>'
   },
   qoq: {
-    curLabel: 'Q3 FY26', cmpLabel: 'Q2 FY26',
-    titleSuffix: 'QoQ (Q3 FY26 vs Q2 FY26)',
-    chart: { cur: [3.9, 0.8, 0.6, 0.6], cmp: [3.9, 0.7, 0.5, 0.6] },
-    deltas: ['+1.8%', '+2.0%', '+9.8%', '+0.5%'],
-    footnote: '기준일: 2026.06.30(Q3 FY26) vs 2026.03.31(Q2 FY26) · GAAP · 충당금 전 이익 = 순영업수익 − 비이자비용 · 순이익은 보통주 귀속 · <a href="https://www.sec.gov/Archives/edgar/data/720005/000072000526000066/rjf0630q326presentation.htm" target="_blank" rel="noopener">Raymond James Q3 FY26 실적 보도자료 (SEC 8-K) →</a>'
+    curLabel: 'Q4 FY26', cmpLabel: 'Q3 FY26',
+    titleSuffix: 'QoQ (Q4 FY26 vs Q3 FY26)',
+    chart: { cur: [4.3, 0.9, 0.7, 0.6], cmp: [3.9, 0.8, 0.6, 0.6] },
+    deltas: ['+8.7%', '+14.9%', '+11.9%', '+0.7%'],
+    footnote: '기준일: 2026.09.30(Q4 FY26) vs 2026.06.30(Q3 FY26) · GAAP · 충당금 전 이익 = 순영업수익 − 비이자비용 · 순이익은 보통주 귀속 · <a href="https://www.sec.gov/Archives/edgar/data/720005/000072000526000080/rjf0930q426presentation.htm" target="_blank" rel="noopener">Raymond James Q4 FY26 실적 보도자료 (SEC 8-K) →</a>'
   }
 };
 
@@ -1285,13 +1284,13 @@ function selectFundPeriod(period) {
 function renderSegmentChart() {
   const ctx = document.getElementById('segmentPieChart');
   if (!ctx) return;
-  const total = 3928;
+  const total = 4269;
   new Chart(ctx,{
     type:'doughnut',
     data:{
       labels:["순이자이익", "그 밖의 순영업수익 (비이자 수익)"],
       datasets:[{
-        data:[560, 3368],
+        data:[564, 3705],
         backgroundColor:["#003c71", "#94a3b8"],
         borderColor:'#8a8d9e',
         borderWidth:2
@@ -1484,7 +1483,7 @@ const RJF_MA120 = [93.811,93.887,93.972,94.074,94.19,94.335,94.453,94.55,94.645,
 // 종합 평가는 시스템이 정한다 — 아래 VALUATION 블록 뒤의 자동 판정이 채운다(2026-09-25).
 let RJF_VERDICT = '계산 중';
 
-const RJF_DCF = {"low": 114.86, "base": 116.25, "high": 115.67, "requiredGrowth": 0.24528999417939445, "baseEquivGrowth": null, "reqMode": "roe", "requiredMargin": null, "marginNow": null, "roeNow": 0.1889983579638752, "growth5y": null, "nonopPerShare": 0, "s2cFallback": false, "asOf": "2026-12-18", "hard": [], "hardDetail": {}, "tvShare": null, "model": "rim", "retention": 0.14118158123370983, "bvps": 66.09770762073829, "roeTarget": 0.19019984456927347, "referenceOnly": false};   // 초과이익모형 — adapters/bank_card.py, research/bank_rim_prereg.md 7판
+const RJF_DCF = {"low": 126.92, "base": 127.31, "high": 127.7, "requiredGrowth": 0.2227136843491037, "baseEquivGrowth": null, "reqMode": "roe", "requiredMargin": null, "marginNow": null, "roeNow": 0.19035737282678686, "growth5y": null, "nonopPerShare": 0, "s2cFallback": false, "asOf": "2026-12-18", "hard": [], "hardDetail": {}, "tvShare": null, "model": "rim", "retention": 0.2896405919661733, "bvps": 68.37174272744413, "roeTarget": 0.18967786539533105, "referenceOnly": false};   // 초과이익모형 — adapters/bank_card.py, research/bank_rim_prereg.md 7판
 // 현금흐름 판정 5단계 — 헤더 색·요약 칸·밸류에이션 알약이 모두 이 함수 하나를 쓴다(2026-09-25).
 // 현재가 ÷ 기본 내재가치: ≤0.7 매우 싸다 · ≤0.9 싸다 · ≤1.1 적정 · ≤1.5 비싸다 · 초과 매우 비싸다.
 // 보수~낙관이 현재가를 사이에 두면 '시나리오별 갈림'을 붙인다(Fable: NVDA 0.38~1.46).
@@ -1533,10 +1532,10 @@ const DCF_RULE_TEXT = '0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이�
 //       python3 v2/build_fundamental_score.py RJF
 const RJF_SCORES = {
   fundamental: null,   // 은행 — 일반 재무비율 산식이 맞지 않아 매기지 않는다
-  peer: 11.6,          // S&P500 은행 대비 P/TBV·PER 순위 평균(표시용). 표는 두 배수가 같은 방향일 때만
-  selfHistory: 85.5,   // P/TBV·PER 자기 5년 백분위 평균(표시용)
+  peer: 7.7,          // S&P500 은행 대비 P/TBV·PER 순위 평균(표시용). 표는 두 배수가 같은 방향일 때만
+  selfHistory: 80.7,   // P/TBV·PER 자기 5년 백분위 평균(표시용)
   asOf: "2026-12-18",
-  fundamentalAsOf: "2026-06-30",   // Q3 FY26 10-Q (2026-08-05 공시)
+  fundamentalAsOf: "2026-09-30",   // Q4 FY26 10-K (2026-11-24 공시)
 };
 // 헤더와 근거 박스를 위 상수에서 다시 그린다. HTML에 적힌 값은 스크립트가
 // 꺼졌을 때를 위한 대비용일 뿐이고, 진짜 출처는 RJF_DCF 하나다.
@@ -1630,7 +1629,7 @@ const RJF_SCORES = {
 //
 // 갱신: python3 v2/build_dcf_grid.py RJF
 /* DCF_GRID:BEGIN */
-const RJF_DCF_GRID = {"waccs": [0.08, 0.09, 0.1, 0.11, 0.12], "terms": [0.0, 0.5, 1.0], "default": [0.1, 0.5], "values": {"보수": [[196.07, 165.85, 143.69, 126.75, 113.38], [141.04, 126.38, 114.86, 105.5, 97.72], [96.04, 92.55, 89.24, 86.09, 83.09]], "기본": [[199.38, 168.59, 146.02, 128.76, 115.14], [142.95, 127.99, 116.25, 106.73, 98.82], [96.51, 93.01, 89.69, 86.52, 83.51]], "낙관": [[198.01, 167.46, 145.06, 127.93, 114.41], [142.16, 127.33, 115.67, 106.23, 98.37], [96.32, 92.82, 89.5, 86.34, 83.34]]}, "kind": "rim"};   // 자기자본비용 × 잔존 수렴 비율(λ)
+const RJF_DCF_GRID = {"waccs": [0.08, 0.09, 0.1, 0.11, 0.12], "terms": [0.0, 0.5, 1.0], "default": [0.1, 0.5], "values": {"보수": [[221.95, 186.07, 159.83, 139.83, 124.09], [161.71, 141.86, 126.92, 115.2, 105.69], [101.48, 97.65, 94.02, 90.57, 87.28]], "기본": [[222.89, 186.84, 160.49, 140.39, 124.58], [162.25, 142.31, 127.31, 115.54, 105.99], [101.61, 97.78, 94.14, 90.68, 87.39]], "낙관": [[223.84, 187.62, 161.14, 140.96, 125.08], [162.78, 142.76, 127.7, 115.87, 106.29], [101.73, 97.9, 94.25, 90.79, 87.5]]}, "kind": "rim"};   // 자기자본비용 × 잔존 수렴 비율(λ)
 /* DCF_GRID:END */
 (function(){
   const D = RJF_DCF, G = (typeof RJF_DCF_GRID !== 'undefined') ? RJF_DCF_GRID : null;
@@ -1740,7 +1739,7 @@ const RJF_DCF_GRID = {"waccs": [0.08, 0.09, 0.1, 0.11, 0.12], "terms": [0.0, 0.5
 //
 // 갱신: python3 v2/build_fundamental_score.py RJF --card
 /* FUNDAMENTAL:BEGIN */
-const RJF_FUNDAMENTAL = {"ticker": "RJF", "basis": "quarter", "asOf": "2026-06-30", "filedAt": "2026-08-05", "score": null, "grade": null, "qualityFlags": ["financial"], "axes": {"health": {"rows": [{"metric": "currentRatio", "label": "유동비율", "unit": "%", "value": null, "points": null, "note": "해당 없음"}, {"metric": "quickRatio", "label": "당좌비율", "unit": "%", "value": null, "points": null, "note": "해당 없음"}, {"metric": "debtDependency", "label": "차입금의존도", "unit": "%", "value": null, "points": null, "note": "해당 없음"}, {"metric": "interestCoverage", "label": "이자보상배율", "unit": "x", "value": null, "points": null, "note": "해당 없음"}, {"metric": "debtToEquity", "label": "부채비율", "unit": "%", "value": 641.4205842979762, "points": null, "note": null}], "points": null, "max": 33}, "growthProfit": {"rows": [{"metric": "revenueCagr", "label": "매출 CAGR", "unit": "%", "value": 11.974360661241978, "points": null, "note": null}, {"metric": "opIncomeCagr", "label": "순이익 CAGR", "unit": "%", "value": 21.094734668206392, "points": null, "note": "은행은 영업이익 대신 보통주 귀속 순이익"}, {"metric": "opMargin", "label": "영업이익률(OPM)", "unit": "%", "value": null, "points": null, "note": "해당 없음"}, {"metric": "netMargin", "label": "순이익률", "unit": "%", "value": 15.096071873565482, "points": null, "note": null}], "points": null, "max": 34}}, "note": "은행 — 예금이 부채라 유동·차입 비율이 뜻이 없고 v1 모델도 은행을 채점하지 않는다", "netCash": null};
+const RJF_FUNDAMENTAL = {"ticker": "RJF", "basis": "quarter", "asOf": "2026-09-30", "filedAt": "2026-11-24", "score": null, "grade": null, "qualityFlags": ["financial"], "axes": {"health": {"rows": [{"metric": "currentRatio", "label": "유동비율", "unit": "%", "value": null, "points": null, "note": "해당 없음"}, {"metric": "quickRatio", "label": "당좌비율", "unit": "%", "value": null, "points": null, "note": "해당 없음"}, {"metric": "debtDependency", "label": "차입금의존도", "unit": "%", "value": null, "points": null, "note": "해당 없음"}, {"metric": "interestCoverage", "label": "이자보상배율", "unit": "x", "value": null, "points": null, "note": "해당 없음"}, {"metric": "debtToEquity", "label": "부채비율", "unit": "%", "value": 618.7233394271786, "points": null, "note": null}], "points": null, "max": 33}, "growthProfit": {"rows": [{"metric": "revenueCagr", "label": "매출 CAGR", "unit": "%", "value": 10.101177379511771, "points": null, "note": null}, {"metric": "opIncomeCagr", "label": "순이익 CAGR", "unit": "%", "value": 11.008106497292802, "points": null, "note": "은행은 영업이익 대신 보통주 귀속 순이익"}, {"metric": "opMargin", "label": "영업이익률(OPM)", "unit": "%", "value": null, "points": null, "note": "해당 없음"}, {"metric": "netMargin", "label": "순이익률", "unit": "%", "value": 14.976885567728454, "points": null, "note": null}], "points": null, "max": 34}}, "note": "은행 — 예금이 부채라 유동·차입 비율이 뜻이 없고 v1 모델도 은행을 채점하지 않는다", "netCash": null};
 /* FUNDAMENTAL:END */
 (function(){
   const F = (typeof RJF_FUNDAMENTAL !== 'undefined') ? RJF_FUNDAMENTAL : null;
@@ -1860,7 +1859,7 @@ const RJF_FUNDAMENTAL = {"ticker": "RJF", "basis": "quarter", "asOf": "2026-06-3
 //
 // 갱신: python3 v2/build_peer_score.py RJF --self v2/RJF_multiples.json --card
 /* VALUATION:BEGIN */
-const RJF_VALUATION = {"peer": {"score": 11.6, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-12-18", "2026-12-18"], "metrics": [{"metric": "per", "score": 15.4, "rank": 12, "peers": 13}, {"metric": "pbr", "score": 7.7, "rank": 13, "peers": 13}]}, "self": {"score": 85.5, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-12-20", "2026-12-18"], "metrics": [{"metric": "per", "score": 91.6, "percentile": 8.4, "current": 12.7288, "min": 11.12, "median": 14.69, "max": 18.81, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 79.5, "percentile": 20.5, "current": 2.6839, "min": 2.25, "median": 2.88, "max": 3.73, "days": 1255, "gapDays": 0}]}};
+const RJF_VALUATION = {"peer": {"score": 7.7, "rule": "both", "sector": "Financials (S&P500 은행)", "asOf": ["2026-12-18", "2026-12-18"], "metrics": [{"metric": "per", "score": 15.4, "rank": 12, "peers": 13}, {"metric": "pbr", "score": 0.0, "rank": 14, "peers": 13}]}, "self": {"score": 80.7, "rule": "both", "naNote": "은행에 해당 없음", "window": ["2021-12-20", "2026-12-18"], "metrics": [{"metric": "per", "score": 91.6, "percentile": 8.4, "current": 12.7288, "min": 11.12, "median": 14.69, "max": 18.81, "days": 1255, "gapDays": 0}, {"metric": "pbr", "score": 69.8, "percentile": 30.2, "current": 2.7696, "min": 2.25, "median": 2.88, "max": 3.73, "days": 1255, "gapDays": 0}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2217,7 +2216,7 @@ const RJF_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 
   put('rjfFundBox', 'rjfFundScore', 'rjfFundVerdict', S.fundamental, WORDS.fund,
       `재무건전성과 성장·수익성만 본 점수다(밸류에이션 축 제외).`
       + `\n은행이라 점수를 매기지 않는다 — 예금이 부채라 유동·차입 비율이 뜻이 없고 영업이익 개념도 없다.`
-      + `\n기본적 분석 탭에 ${S.fundamentalAsOf} 분기(Q3 FY26) 자본비율·장부가치를 싣는다(SEC 10-Q·10-K 계산).`);
+      + `\n기본적 분석 탭에 ${S.fundamentalAsOf} 분기(Q4 FY26) 자본비율·장부가치를 싣는다(SEC 10-Q·10-K 계산).`);
   // 단어는 동결 설정의 등급(우수 80 · 양호 60 · 보통 40 · 미흡)에서 가져온다. 색은 카드
   // 공통 30/70 그대로다. 예전엔 70 이상을 "우수"라 불러 70~79점이 격자에선 우수,
   // 등급으론 양호가 됐다. 음수 자본·추정 영업이익·항목 부족·최신 분기 없음이면
@@ -2239,7 +2238,7 @@ const RJF_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 
       + `\nPNC: 무형자산 줄 없음(11-3 0 규칙) — TCE가 실제보다 커 P/TBV가 싼 쪽으로 잡힌다. 참고 규모(2026-09-30 분기 기준): 규제자본 차감 무형자산 $666M(2026-06 규제자본 표, 그 분기 TCE의 약 1.5%)·2026-01 FirstBank 인수 식별 무형자산 $761M(그 분기 TCE의 약 1.8%, 겹칠 수 있음). 2026-03부터 누락이 커졌을 수 있다(자기 이력 계단).`);
   put('rjfSelfBox', 'rjfSelfScore', 'rjfSelfVerdict', S.selfHistory, WORDS.val,
       `이 종목 자신의 5년 배수 분포에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
-      + `\nP/TBV 2.68배(5년 중 상위 80%)·PER 12.7배(상위 92%).`
+      + `\nP/TBV 2.77배(5년 중 상위 70%)·PER 12.7배(상위 92%).`
       + ``);
   [['self', 'rjfSelfBox', 'rjfSelfVerdict'], ['peer', 'rjfPeerBox', 'rjfPeerVerdict']].forEach(([k, bid, vid]) => {
     const side = RJF_VALUATION[k];   // 금융 규칙: 단어·색은 두 배수가 같은 방향일 때만 싼 편·비싼 편

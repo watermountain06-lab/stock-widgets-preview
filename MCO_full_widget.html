@@ -1012,7 +1012,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">금융 데이터·거래소 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) (FDS 값 없음·VRSK 값 없음) · 12/18 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">금융 데이터·거래소 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) (VRSK 값 없음) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1325,13 +1325,14 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '금융 데이터·거래소 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) (FDS 값 없음·VRSK 값 없음) · 12/18 종가',
+    title: '금융 데이터·거래소 6곳 PER 비교 (점수는 중개사 + 결제·거래소·데이터 기준) (VRSK 값 없음) · 12/18 종가',
     unit: 'PER', max: 45, mcoValue: null,
     peers: [
       { name:'SPGI', value:27.1, status:'reference' },
-      { name:'MSCI', value:36.1, status:'reference' },
-      { name:'ICE', value:24.9, status:'reference' },
-      { name:'CME', value:26.5, status:'reference' }
+      { name:'MSCI', value:34.9, status:'reference' },
+      { name:'ICE', value:24.1, status:'reference' },
+      { name:'CME', value:25.6, status:'reference' },
+      { name:'FDS', value:20.8, status:'reference' }
     ]
   },
   pbr: {

@@ -1013,7 +1013,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">소매 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) (GPC 값 없음) · 12/18 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">소매 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1329,14 +1329,15 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '소매 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) (GPC 값 없음) · 12/18 종가',
-    unit: 'PER', max: 35, orlyValue: null,
+    title: '소매 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/18 종가',
+    unit: 'PER', max: 530, orlyValue: null,
     peers: [
       { name:'AZO', value:18.4, status:'reference' },
-      { name:'HD', value:23.2, status:'reference' },
-      { name:'LOW', value:18.4, status:'reference' },
+      { name:'GPC', value:460.8, status:'reference' },
+      { name:'HD', value:23.1, status:'reference' },
+      { name:'LOW', value:18.3, status:'reference' },
       { name:'TSCO', value:19.1, status:'reference' },
-      { name:'TJX', value:25.9, status:'reference' }
+      { name:'TJX', value:25.4, status:'reference' }
     ]
   },
   pbr: {

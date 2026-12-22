@@ -1015,7 +1015,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">식품·농산물 6곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (CAG 값 없음·GIS 값 없음·KHC 값 없음·BG 값 없음) · 12/18 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">식품·농산물 6곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (CAG 값 없음·GIS 값 없음·KHC 값 없음) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1320,11 +1320,12 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '식품·농산물 6곳 PER 비교 (점수는 S&P500 필수소비재 기준) (CAG 값 없음·GIS 값 없음·KHC 값 없음·BG 값 없음) · 12/18 종가',
+    title: '식품·농산물 6곳 PER 비교 (점수는 S&P500 필수소비재 기준) (CAG 값 없음·GIS 값 없음·KHC 값 없음) · 12/18 종가',
     unit: 'PER', max: 60, tsnValue: null,
     peers: [
-      { name:'HRL', value:29.1, status:'reference' },
-      { name:'ADM', value:12.0, status:'reference' }
+      { name:'HRL', value:19.9, status:'reference' },
+      { name:'ADM', value:12.0, status:'reference' },
+      { name:'BG', value:14.6, status:'reference' }
     ]
   },
   pbr: {

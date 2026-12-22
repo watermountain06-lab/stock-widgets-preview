@@ -983,7 +983,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">화학·비료 등 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (MOS 값 없음·DOW 값 없음·APD 적자) · 12/18 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">화학·비료 등 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) (MOS 값 없음·DOW 값 없음) · 12/18 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1288,12 +1288,13 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '화학·비료 등 6곳 PER 비교 (점수는 S&P500 소재 기준) (MOS 값 없음·DOW 값 없음·APD 적자) · 12/18 종가',
-    unit: 'PER', max: 40, cfValue: null,
+    title: '화학·비료 등 6곳 PER 비교 (점수는 S&P500 소재 기준) (MOS 값 없음·DOW 값 없음) · 12/18 종가',
+    unit: 'PER', max: 140, cfValue: null,
     peers: [
-      { name:'NUE', value:21.3, status:'reference' },
+      { name:'NUE', value:17.0, status:'reference' },
       { name:'LYB', value:11.4, status:'reference' },
-      { name:'LIN', value:31.9, status:'reference' }
+      { name:'APD', value:121.0, status:'reference' },
+      { name:'LIN', value:32.8, status:'reference' }
     ]
   },
   pbr: {
