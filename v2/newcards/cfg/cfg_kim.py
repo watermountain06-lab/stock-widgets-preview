@@ -94,7 +94,7 @@ NEWS = [
      '보통주 순이익 $130M · 희석 EPS $0.19(1년 전 $0.19) · FFO $0.44 — 그날 주가 −1.9%', 'q3old', 'Kimco 실적 보도자료 (SEC 8-K)'),
 ]
 ANALYST = {'rating': 'Buy', 'n': 24, 'nt': 21, 'mean': 27.3, 'median': 27, 'low': 25, 'high': 31, 'sb': 5, 'b': 4, 'h': 15, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-12-19'
+ANALYST_ASOF = '2026-12-26'
 
 
 AUTO = True

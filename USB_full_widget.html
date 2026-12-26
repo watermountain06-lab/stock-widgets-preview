@@ -1016,7 +1016,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">S&amp;P500 은행 PER 비교 · 12/18 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">S&amp;P500 은행 PER 비교 · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1110,8 +1110,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 66.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 33.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
-        <span class="op-val"><span data-an="mean">$68.90</span> <span class="op-sub op-up" data-an="upside">+28.6%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
+        <span class="op-val"><span data-an="mean">$68.43</span> <span class="op-sub op-up" data-an="upside">+27.8%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1315,77 +1315,77 @@ function renderSegmentChart() {
 // 은행 동종업(peer_universe/banks.json, 은행 사전 등록 §3)에서 고른 6곳. 값이 없는 은행은 뺀다.
 const MULTIPLE_DATA = {
   "per": {
-    "title": "S&P500 은행 PER 비교 · 12/18 종가",
+    "title": "S&P500 은행 PER 비교 · 12/24 종가",
     "unit": "PER(TTM)",
     "max": 25,
     "usbValue": null,
     "peers": [
       {
         "name": "JPM",
-        "value": 12.76,
+        "value": 13.06,
         "status": "reference"
       },
       {
         "name": "PNC",
-        "value": 10.6,
+        "value": 10.8,
         "status": "reference"
       },
       {
         "name": "TFC",
-        "value": 10.82,
+        "value": 11.02,
         "status": "reference"
       },
       {
         "name": "FITB",
-        "value": 15.99,
+        "value": 16.24,
         "status": "reference"
       },
       {
         "name": "MTB",
-        "value": 9.88,
+        "value": 10.05,
         "status": "reference"
       },
       {
         "name": "HBAN",
-        "value": 10.93,
+        "value": 11.23,
         "status": "reference"
       }
     ]
   },
   "pbr": {
-    "title": "S&P500 은행 P/TBV 비교 · 12/18 종가",
+    "title": "S&P500 은행 P/TBV 비교 · 12/24 종가",
     "unit": "P/TBV",
     "max": 4,
     "usbValue": null,
     "peers": [
       {
         "name": "JPM",
-        "value": 2.73,
+        "value": 2.8,
         "status": "reference"
       },
       {
         "name": "PNC",
-        "value": 1.83,
+        "value": 1.87,
         "status": "reference"
       },
       {
         "name": "TFC",
-        "value": 1.33,
+        "value": 1.36,
         "status": "reference"
       },
       {
         "name": "FITB",
-        "value": 2.12,
+        "value": 2.15,
         "status": "reference"
       },
       {
         "name": "MTB",
-        "value": 1.63,
+        "value": 1.66,
         "status": "reference"
       },
       {
         "name": "HBAN",
-        "value": 1.41,
+        "value": 1.45,
         "status": "reference"
       }
     ]
@@ -2160,7 +2160,7 @@ const USB_ACTIVITY = {"ticker": "USB", "status": "na", "reason": "은행이라 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/usb/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const USB_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 21, mean: 68.9, median: 68,
+const USB_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 21, mean: 68.43, median: 68,
   low: 61, high: 79, strongBuy: 13, buy: 3, hold: 8, sell: 0, strongSell: 0 };
 (function(){
   const A = USB_ANALYST, last = (typeof USB_DAILY !== 'undefined' && USB_DAILY.length) ? USB_DAILY[USB_DAILY.length - 1] : null;
@@ -2222,7 +2222,7 @@ const USB_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 
   put('usbPeerBox', 'usbPeerScore', 'usbPeerVerdict', S.peer, WORDS.val,
       `S&P500 은행(대형 7·지역 6) 안에서 P/TBV·PER 순위를 매긴 값이다(표시 점수는 두 배수 평균).`
       + `\nP/TBV는 유형자본을 만들 수 있는 12곳, PER은 12곳과 비교했다.`
-      + `\nPNC: 무형자산 줄 없음(11-3 0 규칙) — TCE가 실제보다 커 P/TBV가 싼 쪽으로 잡힌다. 참고 규모(2026-09-30 분기 기준): 규제자본 차감 무형자산 $666M(2026-06 규제자본 표, 그 분기 TCE의 약 1.5%)·2026-01 FirstBank 인수 식별 무형자산 $761M(그 분기 TCE의 약 1.8%, 겹칠 수 있음). 2026-03부터 누락이 커졌을 수 있다(자기 이력 계단).`);
+      + `\nPNC: 무형자산 줄 없음(11-3 0 규칙) — TCE가 실제보다 커 P/TBV가 싼 쪽으로 잡힌다. 참고 규모(2026-09-30 분기 기준): 규제자본 차감 무형자산 $666M(2026-06 규제자본 표, 그 분기 TCE의 약 1.5%)·2026-01 FirstBank 인수 식별 무형자산 $761M(그 분기 TCE의 약 1.8%, 겹칠 수 있음). 2026-03부터 누락이 커졌을 수 있다(자기 이력 계단).\n이 카드의 P/TBV가 PNC와 2% 안이라 순위가 그 편향으로 갈렸을 수 있다.`);
   put('usbSelfBox', 'usbSelfScore', 'usbSelfVerdict', S.selfHistory, WORDS.val,
       `이 종목 자신의 5년 배수 분포에서 지금과 배수가 같거나 높았던 날의 비율을 점수로 쓴 값이다.`
       + `\nP/TBV 1.88배(5년 중 상위 72%)·PER 10.4배(상위 75%).`

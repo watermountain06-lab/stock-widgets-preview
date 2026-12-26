@@ -1014,7 +1014,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">생활·개인용품 5곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (KVUE 값 없음) · 12/18 종가(EL 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">생활·개인용품 5곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (KVUE 값 없음) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1119,8 +1119,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 51.6%; background: var(--green);"></div><div data-an-bar="hold" style="width: 45.2%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.2%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
-        <span class="op-val"><span data-an="mean">$117.54</span> <span class="op-sub op-up" data-an="upside">+12.9%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
+        <span class="op-val"><span data-an="mean">$117.50</span> <span class="op-sub op-up" data-an="upside">+12.9%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1324,53 +1324,53 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '생활·개인용품 5곳 PER 비교 (점수는 S&P500 필수소비재 기준) (KVUE 값 없음) · 12/18 종가(EL 막대는 12/24)',
+    title: '생활·개인용품 5곳 PER 비교 (점수는 S&P500 필수소비재 기준) (KVUE 값 없음) · 12/24 종가',
     unit: 'PER', max: 120, elValue: null,
     peers: [
-      { name:'PG', value:26.2, status:'reference' },
-      { name:'CL', value:24.5, status:'reference' },
-      { name:'CHD', value:34.0, status:'reference' },
-      { name:'KMB', value:19.6, status:'reference' }
+      { name:'PG', value:26.6, status:'reference' },
+      { name:'CL', value:24.8, status:'reference' },
+      { name:'CHD', value:34.1, status:'reference' },
+      { name:'KMB', value:19.7, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (KVUE 값 없음) · 12/18 종가(EL 막대는 12/24)',
-    unit: 'PBR', max: 305, elValue: null,
+    title: 'PBR 비교 (KVUE 값 없음) · 12/24 종가',
+    unit: 'PBR', max: 310, elValue: null,
     peers: [
-      { name:'PG', value:7.4, status:'reference' },
-      { name:'CL', value:262.8, status:'reference' },
+      { name:'PG', value:7.5, status:'reference' },
+      { name:'CL', value:265.8, status:'reference' },
       { name:'CHD', value:5.8, status:'reference' },
       { name:'KMB', value:11.7, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 (KVUE 값 없음) · 12/18 종가(EL 막대는 12/24)',
+    title: 'PSR 비교 (KVUE 값 없음) · 12/24 종가',
     unit: 'PSR(TTM)', max: 10, elValue: null,
     peers: [
-      { name:'PG', value:4.6, status:'reference' },
+      { name:'PG', value:4.7, status:'reference' },
       { name:'CL', value:3.6, status:'reference' },
       { name:'CHD', value:4.2, status:'reference' },
       { name:'KMB', value:2.1, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (KVUE 값 없음) · 12/18 종가(EL 막대는 12/24)',
+    title: 'PCR(FCF) 비교 (KVUE 값 없음) · 12/24 종가',
     unit: 'PCR(FCF)', max: 35, elValue: null,
     peers: [
-      { name:'PG', value:26.3, status:'reference' },
-      { name:'CL', value:20.0, status:'reference' },
-      { name:'CHD', value:24.6, status:'reference' },
-      { name:'KMB', value:17.6, status:'reference' }
+      { name:'PG', value:26.7, status:'reference' },
+      { name:'CL', value:20.2, status:'reference' },
+      { name:'CHD', value:24.7, status:'reference' },
+      { name:'KMB', value:17.7, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (KVUE 값 없음) · 12/18 종가(EL 막대는 12/24)',
+    title: 'EV/EBITDA 비교 (KVUE 값 없음) · 12/24 종가',
     unit: 'EV/EBITDA', max: 30, elValue: null,
     peers: [
-      { name:'PG', value:17.9, status:'reference' },
-      { name:'CL', value:21.6, status:'reference' },
+      { name:'PG', value:18.1, status:'reference' },
+      { name:'CL', value:21.8, status:'reference' },
       { name:'CHD', value:20.1, status:'reference' },
-      { name:'KMB', value:12.2, status:'reference' }
+      { name:'KMB', value:12.3, status:'reference' }
     ]
   }
 };
@@ -1826,7 +1826,7 @@ const EL_FUNDAMENTAL = {"ticker": "EL", "basis": "quarter", "asOf": "2026-09-30"
 //
 // 갱신: python3 v2/build_peer_score.py EL --self v2/EL_multiples.json --card
 /* VALUATION:BEGIN */
-const EL_VALUATION = {"peer": {"score": 18.8, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 0.0, "rank": 28, "peers": 27}, {"metric": "pbr", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "psr", "score": 30.0, "rank": 22, "peers": 30}, {"metric": "pcr", "score": 27.6, "rank": 22, "peers": 29}, {"metric": "evebitda", "score": 14.8, "rank": 24, "peers": 27}]}, "self": {"score": 57.0, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 23.9, "percentile": 76.1, "current": 104.07, "min": 25.07, "median": 60.57, "max": 223.08, "days": 869, "currentNote": null}, {"metric": "pbr", "score": 46.5, "percentile": 53.5, "current": 9.3632, "min": 4.32, "median": 9.19, "max": 22.15, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 59.7, "percentile": 40.3, "current": 2.4739, "min": 1.19, "median": 2.79, "max": 7.9, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 76.8, "percentile": 23.2, "current": 24.9233, "min": 15.74, "median": 38.63, "max": 102.03, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 78.1, "percentile": 21.9, "current": 23.1792, "min": 17.44, "median": 27.46, "max": 939.41, "days": 1255, "currentNote": null}]}};
+const EL_VALUATION = {"peer": {"score": 18.8, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-24", "2026-12-24"], "priceSession": null, "metrics": [{"metric": "per", "score": 0.0, "rank": 28, "peers": 27}, {"metric": "pbr", "score": 21.4, "rank": 23, "peers": 28}, {"metric": "psr", "score": 30.0, "rank": 22, "peers": 30}, {"metric": "pcr", "score": 27.6, "rank": 22, "peers": 29}, {"metric": "evebitda", "score": 14.8, "rank": 24, "peers": 27}]}, "self": {"score": 57.0, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 23.9, "percentile": 76.1, "current": 104.07, "min": 25.07, "median": 60.57, "max": 223.08, "days": 869, "currentNote": null}, {"metric": "pbr", "score": 46.5, "percentile": 53.5, "current": 9.3632, "min": 4.32, "median": 9.19, "max": 22.15, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 59.7, "percentile": 40.3, "current": 2.4739, "min": 1.19, "median": 2.79, "max": 7.9, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 76.8, "percentile": 23.2, "current": 24.9233, "min": 15.74, "median": 38.63, "max": 102.03, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 78.1, "percentile": 21.9, "current": 23.1792, "min": 17.44, "median": 27.46, "max": 939.41, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2114,7 +2114,7 @@ const EL_ACTIVITY = {"ticker": "EL", "status": "ok", "asOf": "2026-09-30", "prev
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/el/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const EL_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 31, nTargets: 24, mean: 117.54, median: 120,
+const EL_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 31, nTargets: 24, mean: 117.5, median: 120,
   low: 88, high: 145, strongBuy: 10, buy: 6, hold: 14, sell: 0, strongSell: 1 };
 (function(){
   const A = EL_ANALYST, last = (typeof EL_DAILY !== 'undefined' && EL_DAILY.length) ? EL_DAILY[EL_DAILY.length - 1] : null;

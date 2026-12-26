@@ -99,7 +99,7 @@ BEAR = [('금값', '영업이익률 {HIST[\'margin_now\'] * 100:.0f}%는 최근 
         ('NGM 지급', 'Barrick에 현금 $1.95B 지급 예정.')]
 MISS_WHY = {('APD', 'per'): ' 적자'}   # C9 뒤 동종 파일은 perNA로 옮겨 'negative'가 빠졌다 — 카드 표기 그대로
 ANALYST = {'rating': 'Buy', 'n': 15, 'nt': 18, 'mean': 138.54, 'median': 140, 'low': 115, 'high': 165, 'sb': 9, 'b': 4, 'h': 1, 's': 1, 'ss': 0}
-ANALYST_ASOF = '2026-12-19'
+ANALYST_ASOF = '2026-12-26'
 
 
 # ── 자동 카드(설계 D, 2026-10-10) — 분기마다 고치던 칸을 auto_card.py가 채운다. 부문 지도는 seg_map_propose.py 제안(손 표와 숫자 일치) ──

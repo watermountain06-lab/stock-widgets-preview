@@ -1015,7 +1015,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">S&amp;P500 은행 PER 비교 · 12/18 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">S&amp;P500 은행 PER 비교 · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1111,13 +1111,13 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">23명 · 목표가 18</span>명</span>
+        <span class="op-label">애널리스트 <span data-an="n">23명 · 목표가 19</span>명</span>
         <span class="op-val"><span data-an="rating">Buy</span> <span class="op-sub">매수 <span data-an="buy">20</span> · 유지 <span data-an="hold">3</span> · 매도 <span data-an="sell">0</span></span></span>
         <div class="op-dist"><div data-an-bar="buy" style="width: 87%; background: var(--green);"></div><div data-an-bar="hold" style="width: 13%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
-        <span class="op-val"><span data-an="mean">$60.72</span> <span class="op-sub op-up" data-an="upside">+28.5%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
+        <span class="op-val"><span data-an="mean">$60.05</span> <span class="op-sub op-up" data-an="upside">+27.0%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1321,77 +1321,77 @@ function renderSegmentChart() {
 // 은행 동종업(peer_universe/banks.json, 은행 사전 등록 §3)에서 고른 6곳. 값이 없는 은행은 뺀다.
 const MULTIPLE_DATA = {
   "per": {
-    "title": "S&P500 은행 PER 비교 · 12/18 종가",
+    "title": "S&P500 은행 PER 비교 · 12/24 종가",
     "unit": "PER(TTM)",
     "max": 25,
     "fitbValue": null,
     "peers": [
       {
         "name": "PNC",
-        "value": 10.6,
+        "value": 10.8,
         "status": "reference"
       },
       {
         "name": "USB",
-        "value": 10.21,
+        "value": 10.44,
         "status": "reference"
       },
       {
         "name": "TFC",
-        "value": 10.82,
+        "value": 11.02,
         "status": "reference"
       },
       {
         "name": "MTB",
-        "value": 9.88,
+        "value": 10.05,
         "status": "reference"
       },
       {
         "name": "HBAN",
-        "value": 10.93,
+        "value": 11.23,
         "status": "reference"
       },
       {
         "name": "KEY",
-        "value": 9.84,
+        "value": 9.98,
         "status": "reference"
       }
     ]
   },
   "pbr": {
-    "title": "S&P500 은행 P/TBV 비교 · 12/18 종가",
+    "title": "S&P500 은행 P/TBV 비교 · 12/24 종가",
     "unit": "P/TBV",
     "max": 4,
     "fitbValue": null,
     "peers": [
       {
         "name": "PNC",
-        "value": 1.83,
+        "value": 1.87,
         "status": "reference"
       },
       {
         "name": "USB",
-        "value": 1.84,
+        "value": 1.88,
         "status": "reference"
       },
       {
         "name": "TFC",
-        "value": 1.33,
+        "value": 1.36,
         "status": "reference"
       },
       {
         "name": "MTB",
-        "value": 1.63,
+        "value": 1.66,
         "status": "reference"
       },
       {
         "name": "HBAN",
-        "value": 1.41,
+        "value": 1.45,
         "status": "reference"
       },
       {
         "name": "KEY",
-        "value": 1.46,
+        "value": 1.48,
         "status": "reference"
       }
     ]
@@ -2181,7 +2181,7 @@ const FITB_ACTIVITY = {"ticker": "FITB", "status": "na", "reason": "은행이라
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/fitb/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const FITB_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 23, nTargets: 18, mean: 60.72, median: 63,
+const FITB_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 23, nTargets: 19, mean: 60.05, median: 60,
   low: 55, high: 67, strongBuy: 14, buy: 6, hold: 3, sell: 0, strongSell: 0 };
 (function(){
   const A = FITB_ANALYST, last = (typeof FITB_DAILY !== 'undefined' && FITB_DAILY.length) ? FITB_DAILY[FITB_DAILY.length - 1] : null;

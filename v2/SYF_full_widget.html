@@ -1016,7 +1016,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">S&amp;P500 은행 PER 비교 · 12/18 종가</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">S&amp;P500 은행 PER 비교 · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1110,8 +1110,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 62.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 33.3%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 4.2%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
-        <span class="op-val"><span data-an="mean">$85.25</span> <span class="op-sub op-up" data-an="upside">+33.0%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
+        <span class="op-val"><span data-an="mean">$84.65</span> <span class="op-sub op-up" data-an="upside">+32.0%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1315,77 +1315,77 @@ function renderSegmentChart() {
 // 은행 동종업(peer_universe/banks.json, 은행 사전 등록 §3)에서 고른 6곳. 값이 없는 은행은 뺀다.
 const MULTIPLE_DATA = {
   "per": {
-    "title": "S&P500 은행 PER 비교 · 12/18 종가",
+    "title": "S&P500 은행 PER 비교 · 12/24 종가",
     "unit": "PER(TTM)",
     "max": 25,
     "syfValue": null,
     "peers": [
       {
         "name": "JPM",
-        "value": 12.76,
+        "value": 13.06,
         "status": "reference"
       },
       {
         "name": "USB",
-        "value": 10.21,
+        "value": 10.44,
         "status": "reference"
       },
       {
         "name": "PNC",
-        "value": 10.6,
+        "value": 10.8,
         "status": "reference"
       },
       {
         "name": "FITB",
-        "value": 15.99,
+        "value": 16.24,
         "status": "reference"
       },
       {
         "name": "RF",
-        "value": 9.43,
+        "value": 9.59,
         "status": "reference"
       },
       {
         "name": "KEY",
-        "value": 9.84,
+        "value": 9.98,
         "status": "reference"
       }
     ]
   },
   "pbr": {
-    "title": "S&P500 은행 P/TBV 비교 · 12/18 종가",
+    "title": "S&P500 은행 P/TBV 비교 · 12/24 종가",
     "unit": "P/TBV",
     "max": 4,
     "syfValue": null,
     "peers": [
       {
         "name": "JPM",
-        "value": 2.73,
+        "value": 2.8,
         "status": "reference"
       },
       {
         "name": "USB",
-        "value": 1.84,
+        "value": 1.88,
         "status": "reference"
       },
       {
         "name": "PNC",
-        "value": 1.83,
+        "value": 1.87,
         "status": "reference"
       },
       {
         "name": "FITB",
-        "value": 2.12,
+        "value": 2.15,
         "status": "reference"
       },
       {
         "name": "RF",
-        "value": 1.93,
+        "value": 1.97,
         "status": "reference"
       },
       {
         "name": "KEY",
-        "value": 1.46,
+        "value": 1.48,
         "status": "reference"
       }
     ]
@@ -2175,7 +2175,7 @@ const SYF_ACTIVITY = {"ticker": "SYF", "status": "na", "reason": "은행이라 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/syf/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const SYF_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 20, mean: 85.25, median: 87,
+const SYF_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 20, mean: 84.65, median: 87,
   low: 63, high: 104, strongBuy: 10, buy: 5, hold: 8, sell: 0, strongSell: 1 };
 (function(){
   const A = SYF_ANALYST, last = (typeof SYF_DAILY !== 'undefined' && SYF_DAILY.length) ? SYF_DAILY[SYF_DAILY.length - 1] : null;

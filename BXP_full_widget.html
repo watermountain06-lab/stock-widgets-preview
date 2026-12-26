@@ -983,7 +983,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) (ARE 값 없음) · 12/18 종가(BXP 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) (ARE 값 없음) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1089,7 +1089,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 45.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 54.5%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
         <span class="op-val"><span data-an="mean">$70.76</span> <span class="op-sub op-up" data-an="upside">+10.8%</span></span>
       </div>
       <div class="op-cell">
@@ -1294,58 +1294,58 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) (ARE 값 없음) · 12/18 종가(BXP 막대는 12/24)',
-    unit: 'PER', max: 130, bxpValue: null,
+    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) (ARE 값 없음) · 12/24 종가',
+    unit: 'PER', max: 145, bxpValue: null,
     peers: [
-      { name:'KIM', value:23.1, status:'reference' },
-      { name:'O', value:40.1, status:'reference' },
-      { name:'PLD', value:28.6, status:'reference' },
-      { name:'WELL', value:110.2, status:'reference' },
-      { name:'DLR', value:72.3, status:'reference' }
+      { name:'KIM', value:29.1, status:'reference' },
+      { name:'O', value:41.3, status:'reference' },
+      { name:'PLD', value:29.6, status:'reference' },
+      { name:'WELL', value:123.0, status:'reference' },
+      { name:'DLR', value:85.6, status:'reference' }
     ]
   },
   pbr: {
-    title: '리츠 PBR 비교 · 12/18 종가(BXP 막대는 12/24)',
+    title: '리츠 PBR 비교 · 12/24 종가',
     unit: 'PBR', max: 5, bxpValue: null,
     peers: [
       { name:'ARE', value:0.5, status:'reference' },
       { name:'KIM', value:1.7, status:'reference' },
       { name:'O', value:1.4, status:'reference' },
-      { name:'PLD', value:2.2, status:'reference' },
-      { name:'WELL', value:3.8, status:'reference' },
+      { name:'PLD', value:2.3, status:'reference' },
+      { name:'WELL', value:4.0, status:'reference' },
       { name:'DLR', value:2.4, status:'reference' }
     ]
   },
   psr: {
-    title: '리츠 PSR 비교 · 12/18 종가(BXP 막대는 12/24)',
+    title: '리츠 PSR 비교 · 12/24 종가',
     unit: 'PSR(TTM)', max: 20, bxpValue: null,
     peers: [
-      { name:'ARE', value:2.4, status:'reference' },
-      { name:'KIM', value:7.5, status:'reference' },
-      { name:'O', value:8.9, status:'reference' },
-      { name:'PLD', value:13.1, status:'reference' },
-      { name:'WELL', value:13.5, status:'reference' },
-      { name:'DLR', value:9.2, status:'reference' }
+      { name:'ARE', value:2.5, status:'reference' },
+      { name:'KIM', value:7.6, status:'reference' },
+      { name:'O', value:9.2, status:'reference' },
+      { name:'PLD', value:13.5, status:'reference' },
+      { name:'WELL', value:14.2, status:'reference' },
+      { name:'DLR', value:9.3, status:'reference' }
     ]
   },
   pcr: {
-    title: '리츠 PCR(FCF) 비교 (ARE 값 없음·PLD 값 없음·DLR 값 없음) · 12/18 종가(BXP 막대는 12/24)',
-    unit: 'PCR(FCF)', max: 105, bxpValue: null,
+    title: '리츠 PCR(FCF) 비교 (ARE 값 없음·PLD 값 없음·DLR 값 없음) · 12/24 종가',
+    unit: 'PCR(FCF)', max: 110, bxpValue: null,
     peers: [
-      { name:'KIM', value:19.4, status:'reference' },
-      { name:'O', value:13.9, status:'reference' },
-      { name:'WELL', value:89.4, status:'reference' }
+      { name:'KIM', value:19.6, status:'reference' },
+      { name:'O', value:14.3, status:'reference' },
+      { name:'WELL', value:94.1, status:'reference' }
     ]
   },
   evebitda: {
-    title: '리츠 EV/EBITDA 비교 (ARE 적자) · 12/18 종가(BXP 막대는 12/24)',
-    unit: 'EV/EBITDA', max: 75, bxpValue: null,
+    title: '리츠 EV/EBITDA 비교 (ARE 적자) · 12/24 종가',
+    unit: 'EV/EBITDA', max: 80, bxpValue: null,
     peers: [
-      { name:'KIM', value:18.2, status:'reference' },
-      { name:'O', value:17.7, status:'reference' },
-      { name:'PLD', value:20.5, status:'reference' },
-      { name:'WELL', value:64.1, status:'reference' },
-      { name:'DLR', value:27.3, status:'reference' }
+      { name:'KIM', value:18.4, status:'reference' },
+      { name:'O', value:18.0, status:'reference' },
+      { name:'PLD', value:20.7, status:'reference' },
+      { name:'WELL', value:67.2, status:'reference' },
+      { name:'DLR', value:27.5, status:'reference' }
     ]
   }
 };
@@ -1801,7 +1801,7 @@ const BXP_FUNDAMENTAL = {"ticker": "BXP", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py BXP --self v2/BXP_multiples.json --card
 /* VALUATION:BEGIN */
-const BXP_VALUATION = {"peer": {"score": 84.5, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 81.5, "rank": 6, "peers": 27}, {"metric": "pbr", "score": 68.0, "rank": 9, "peers": 25}, {"metric": "psr", "score": 85.7, "rank": 5, "peers": 28}, {"metric": "pcr", "score": 95.2, "rank": 2, "peers": 21}, {"metric": "evebitda", "score": 92.0, "rank": 3, "peers": 25}]}, "self": {"score": 68.3, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 71.8, "percentile": 28.2, "current": 19.1168, "min": 8.77, "median": 33.58, "max": 2631.0, "days": 1117, "currentNote": null}, {"metric": "pbr", "score": 46.8, "percentile": 53.2, "current": 1.9643, "min": 1.21, "median": 1.94, "max": 3.56, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 77.7, "percentile": 22.3, "current": 2.8674, "min": 2.32, "median": 3.2, "max": 7.19, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 71.3, "percentile": 28.7, "current": 12.2878, "min": 8.38, "median": 13.76, "max": 28.9, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 74.1, "percentile": 25.9, "current": 14.2306, "min": 12.84, "median": 14.83, "max": 21.09, "days": 1255, "currentNote": null}]}};
+const BXP_VALUATION = {"peer": {"score": 84.5, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-24", "2026-12-24"], "priceSession": null, "metrics": [{"metric": "per", "score": 81.5, "rank": 6, "peers": 27}, {"metric": "pbr", "score": 68.0, "rank": 9, "peers": 25}, {"metric": "psr", "score": 85.7, "rank": 5, "peers": 28}, {"metric": "pcr", "score": 95.2, "rank": 2, "peers": 21}, {"metric": "evebitda", "score": 92.0, "rank": 3, "peers": 25}]}, "self": {"score": 68.3, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 71.8, "percentile": 28.2, "current": 19.1168, "min": 8.77, "median": 33.58, "max": 2631.0, "days": 1117, "currentNote": null}, {"metric": "pbr", "score": 46.8, "percentile": 53.2, "current": 1.9643, "min": 1.21, "median": 1.94, "max": 3.56, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 77.7, "percentile": 22.3, "current": 2.8674, "min": 2.32, "median": 3.2, "max": 7.19, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 71.3, "percentile": 28.7, "current": 12.2878, "min": 8.38, "median": 13.76, "max": 28.9, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 74.1, "percentile": 25.9, "current": 14.2306, "min": 12.84, "median": 14.83, "max": 21.09, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2089,7 +2089,7 @@ const BXP_ACTIVITY = {"ticker": "BXP", "status": "N/A", "reason": "리츠라 재
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/bxp/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const BXP_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 22, nTargets: 17, mean: 70.76, median: 70,
+const BXP_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 22, nTargets: 17, mean: 70.76, median: 70,
   low: 60, high: 85, strongBuy: 7, buy: 3, hold: 12, sell: 0, strongSell: 0 };
 (function(){
   const A = BXP_ANALYST, last = (typeof BXP_DAILY !== 'undefined' && BXP_DAILY.length) ? BXP_DAILY[BXP_DAILY.length - 1] : null;

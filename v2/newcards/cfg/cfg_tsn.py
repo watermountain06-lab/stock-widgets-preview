@@ -56,7 +56,7 @@ NEWS = [
      'Jeffrey K. Schomburger를 10월 4일자 CEO로 선임 — 그날 주가 −6.1%', 'ceo', 'Tyson 8-K'),
 ]
 ANALYST = {'rating': 'Buy', 'n': 14, 'nt': 10, 'mean': 70.9, 'median': 72, 'low': 60, 'high': 78, 'sb': 4, 'b': 2, 'h': 7, 's': 1, 'ss': 0}
-ANALYST_ASOF = '2026-12-19'
+ANALYST_ASOF = '2026-12-26'
 
 ONEOFF_QUARTERS = {'2025-12-27': '주당 0.73 — 소송 충당·구조조정 등(조정 0.97 − GAAP 0.24)',
                    '2026-03-28': '주당 0.14(조정 0.87 − GAAP 0.73)',

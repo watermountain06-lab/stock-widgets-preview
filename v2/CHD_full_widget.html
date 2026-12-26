@@ -1014,7 +1014,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">생활용품 6곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (CLX 값 없음·KVUE 값 없음) · 12/18 종가(CHD 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">생활용품 6곳 PER 비교 (점수는 S&amp;P500 필수소비재 기준) (CLX 값 없음·KVUE 값 없음) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1114,7 +1114,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 45%; background: var(--green);"></div><div data-an-bar="hold" style="width: 45%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 10%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
         <span class="op-val"><span data-an="mean">$113.25</span> <span class="op-sub op-up" data-an="upside">+2.3%</span></span>
       </div>
       <div class="op-cell">
@@ -1319,55 +1319,55 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '생활용품 6곳 PER 비교 (점수는 S&P500 필수소비재 기준) (CLX 값 없음·KVUE 값 없음) · 12/18 종가(CHD 막대는 12/24)',
+    title: '생활용품 6곳 PER 비교 (점수는 S&P500 필수소비재 기준) (CLX 값 없음·KVUE 값 없음) · 12/24 종가',
     unit: 'PER', max: 70, chdValue: null,
     peers: [
-      { name:'CL', value:24.5, status:'reference' },
-      { name:'KMB', value:19.6, status:'reference' },
-      { name:'PG', value:26.2, status:'reference' },
-      { name:'SJM', value:57.0, status:'reference' }
+      { name:'CL', value:24.8, status:'reference' },
+      { name:'KMB', value:19.7, status:'reference' },
+      { name:'PG', value:26.6, status:'reference' },
+      { name:'SJM', value:59.1, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (CLX 값 없음·KVUE 값 없음) · 12/18 종가(CHD 막대는 12/24)',
-    unit: 'PBR', max: 305, chdValue: null,
+    title: 'PBR 비교 (CLX 값 없음·KVUE 값 없음) · 12/24 종가',
+    unit: 'PBR', max: 310, chdValue: null,
     peers: [
-      { name:'CL', value:262.8, status:'reference' },
+      { name:'CL', value:265.8, status:'reference' },
       { name:'KMB', value:11.7, status:'reference' },
-      { name:'PG', value:7.4, status:'reference' },
-      { name:'SJM', value:2.3, status:'reference' }
+      { name:'PG', value:7.5, status:'reference' },
+      { name:'SJM', value:2.4, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 (KVUE 값 없음) · 12/18 종가(CHD 막대는 12/24)',
+    title: 'PSR 비교 (KVUE 값 없음) · 12/24 종가',
     unit: 'PSR(TTM)', max: 10, chdValue: null,
     peers: [
       { name:'CL', value:3.6, status:'reference' },
-      { name:'CLX', value:2.0, status:'reference' },
+      { name:'CLX', value:1.9, status:'reference' },
       { name:'KMB', value:2.1, status:'reference' },
-      { name:'PG', value:4.6, status:'reference' },
+      { name:'PG', value:4.7, status:'reference' },
       { name:'SJM', value:1.5, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 (KVUE 값 없음) · 12/18 종가(CHD 막대는 12/24)',
-    unit: 'PCR(FCF)', max: 45, chdValue: null,
+    title: 'PCR(FCF) 비교 (KVUE 값 없음) · 12/24 종가',
+    unit: 'PCR(FCF)', max: 40, chdValue: null,
     peers: [
-      { name:'CL', value:20.0, status:'reference' },
-      { name:'CLX', value:34.8, status:'reference' },
-      { name:'KMB', value:17.6, status:'reference' },
-      { name:'PG', value:26.3, status:'reference' },
-      { name:'SJM', value:8.9, status:'reference' }
+      { name:'CL', value:20.2, status:'reference' },
+      { name:'CLX', value:33.7, status:'reference' },
+      { name:'KMB', value:17.7, status:'reference' },
+      { name:'PG', value:26.7, status:'reference' },
+      { name:'SJM', value:9.2, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 (CLX 값 없음·KVUE 값 없음) · 12/18 종가(CHD 막대는 12/24)',
-    unit: 'EV/EBITDA', max: 25, chdValue: null,
+    title: 'EV/EBITDA 비교 (CLX 값 없음·KVUE 값 없음) · 12/24 종가',
+    unit: 'EV/EBITDA', max: 30, chdValue: null,
     peers: [
-      { name:'CL', value:21.6, status:'reference' },
-      { name:'KMB', value:12.2, status:'reference' },
-      { name:'PG', value:17.9, status:'reference' },
-      { name:'SJM', value:14.8, status:'reference' }
+      { name:'CL', value:21.8, status:'reference' },
+      { name:'KMB', value:12.3, status:'reference' },
+      { name:'PG', value:18.1, status:'reference' },
+      { name:'SJM', value:15.1, status:'reference' }
     ]
   }
 };
@@ -1828,7 +1828,7 @@ const CHD_FUNDAMENTAL = {"ticker": "CHD", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py CHD --self v2/CHD_multiples.json --card
 /* VALUATION:BEGIN */
-const CHD_VALUATION = {"peer": {"score": 29.9, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 25.9, "rank": 21, "peers": 27}, {"metric": "pbr", "score": 50.0, "rank": 15, "peers": 28}, {"metric": "psr", "score": 16.7, "rank": 26, "peers": 30}, {"metric": "pcr", "score": 31.0, "rank": 21, "peers": 29}, {"metric": "evebitda", "score": 25.9, "rank": 21, "peers": 27}]}, "self": {"score": 52.9, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 45.6, "percentile": 54.4, "current": 34.0769, "min": 22.45, "median": 33.52, "max": 60.02, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 51.6, "percentile": 48.4, "current": 5.8297, "min": 4.54, "median": 5.85, "max": 7.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 36.1, "percentile": 63.9, "current": 4.1854, "min": 3.19, "median": 4.04, "max": 4.97, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 74.1, "percentile": 25.9, "current": 24.7122, "min": 20.32, "median": 27.05, "max": 34.65, "days": 1005, "currentNote": null}, {"metric": "evebitda", "score": 57.1, "percentile": 42.9, "current": 20.1539, "min": 15.63, "median": 20.59, "max": 30.55, "days": 1255, "currentNote": null}]}};
+const CHD_VALUATION = {"peer": {"score": 29.9, "sector": "Consumer Staples (S&P500 33종목)", "asOf": ["2026-12-24", "2026-12-24"], "priceSession": null, "metrics": [{"metric": "per", "score": 25.9, "rank": 21, "peers": 27}, {"metric": "pbr", "score": 50.0, "rank": 15, "peers": 28}, {"metric": "psr", "score": 16.7, "rank": 26, "peers": 30}, {"metric": "pcr", "score": 31.0, "rank": 21, "peers": 29}, {"metric": "evebitda", "score": 25.9, "rank": 21, "peers": 27}]}, "self": {"score": 52.9, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 45.6, "percentile": 54.4, "current": 34.0769, "min": 22.45, "median": 33.52, "max": 60.02, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 51.6, "percentile": 48.4, "current": 5.8297, "min": 4.54, "median": 5.85, "max": 7.82, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 36.1, "percentile": 63.9, "current": 4.1854, "min": 3.19, "median": 4.04, "max": 4.97, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 74.1, "percentile": 25.9, "current": 24.7122, "min": 20.32, "median": 27.05, "max": 34.65, "days": 1005, "currentNote": null}, {"metric": "evebitda", "score": 57.1, "percentile": 42.9, "current": 20.1539, "min": 15.63, "median": 20.59, "max": 30.55, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2117,7 +2117,7 @@ const CHD_ACTIVITY = {"ticker": "CHD", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/chd/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const CHD_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 20, nTargets: 16, mean: 113.25, median: 116,
+const CHD_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 20, nTargets: 16, mean: 113.25, median: 116,
   low: 89, high: 128, strongBuy: 7, buy: 2, hold: 9, sell: 1, strongSell: 1 };
 (function(){
   const A = CHD_ANALYST, last = (typeof CHD_DAILY !== 'undefined' && CHD_DAILY.length) ? CHD_DAILY[CHD_DAILY.length - 1] : null;

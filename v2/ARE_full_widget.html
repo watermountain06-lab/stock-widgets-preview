@@ -979,7 +979,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 12/18 종가(ARE 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">리츠 6곳 PER 비교 (점수는 S&amp;P500 부동산 기준) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1090,8 +1090,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 0%; background: var(--green);"></div><div data-an-bar="hold" style="width: 68.8%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 31.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
-        <span class="op-val"><span data-an="mean">$42.64</span> <span class="op-sub op-up" data-an="upside">+6.2%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
+        <span class="op-val"><span data-an="mean">$42.36</span> <span class="op-sub op-up" data-an="upside">+5.5%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1295,61 +1295,61 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 12/18 종가(ARE 막대는 12/24)',
-    unit: 'PER', max: 130, areValue: null,
+    title: '리츠 6곳 PER 비교 (점수는 S&P500 부동산 기준) · 12/24 종가',
+    unit: 'PER', max: 145, areValue: null,
     peers: [
-      { name:'KIM', value:23.1, status:'reference' },
-      { name:'O', value:40.1, status:'reference' },
-      { name:'PLD', value:28.6, status:'reference' },
-      { name:'WELL', value:110.2, status:'reference' },
-      { name:'DLR', value:72.3, status:'reference' },
-      { name:'AMT', value:28.0, status:'reference' }
+      { name:'KIM', value:29.1, status:'reference' },
+      { name:'O', value:41.3, status:'reference' },
+      { name:'PLD', value:29.6, status:'reference' },
+      { name:'WELL', value:123.0, status:'reference' },
+      { name:'DLR', value:85.6, status:'reference' },
+      { name:'AMT', value:28.1, status:'reference' }
     ]
   },
   pbr: {
-    title: '리츠 PBR 비교 · 12/18 종가(ARE 막대는 12/24)',
+    title: '리츠 PBR 비교 · 12/24 종가',
     unit: 'PBR', max: 35, areValue: null,
     peers: [
       { name:'KIM', value:1.7, status:'reference' },
       { name:'O', value:1.4, status:'reference' },
-      { name:'PLD', value:2.2, status:'reference' },
-      { name:'WELL', value:3.8, status:'reference' },
+      { name:'PLD', value:2.3, status:'reference' },
+      { name:'WELL', value:4.0, status:'reference' },
       { name:'DLR', value:2.4, status:'reference' },
-      { name:'AMT', value:26.1, status:'reference' }
+      { name:'AMT', value:26.9, status:'reference' }
     ]
   },
   psr: {
-    title: '리츠 PSR 비교 · 12/18 종가(ARE 막대는 12/24)',
+    title: '리츠 PSR 비교 · 12/24 종가',
     unit: 'PSR(TTM)', max: 20, areValue: null,
     peers: [
-      { name:'KIM', value:7.5, status:'reference' },
-      { name:'O', value:8.9, status:'reference' },
-      { name:'PLD', value:13.1, status:'reference' },
-      { name:'WELL', value:13.5, status:'reference' },
-      { name:'DLR', value:9.2, status:'reference' },
-      { name:'AMT', value:8.3, status:'reference' }
+      { name:'KIM', value:7.6, status:'reference' },
+      { name:'O', value:9.2, status:'reference' },
+      { name:'PLD', value:13.5, status:'reference' },
+      { name:'WELL', value:14.2, status:'reference' },
+      { name:'DLR', value:9.3, status:'reference' },
+      { name:'AMT', value:8.6, status:'reference' }
     ]
   },
   pcr: {
-    title: '리츠 PCR(FCF) 비교 (PLD 값 없음·DLR 값 없음) · 12/18 종가(ARE 막대는 12/24)',
-    unit: 'PCR(FCF)', max: 105, areValue: null,
+    title: '리츠 PCR(FCF) 비교 (PLD 값 없음·DLR 값 없음) · 12/24 종가',
+    unit: 'PCR(FCF)', max: 110, areValue: null,
     peers: [
-      { name:'KIM', value:19.4, status:'reference' },
-      { name:'O', value:13.9, status:'reference' },
-      { name:'WELL', value:89.4, status:'reference' },
-      { name:'AMT', value:23.2, status:'reference' }
+      { name:'KIM', value:19.6, status:'reference' },
+      { name:'O', value:14.3, status:'reference' },
+      { name:'WELL', value:94.1, status:'reference' },
+      { name:'AMT', value:23.9, status:'reference' }
     ]
   },
   evebitda: {
-    title: '리츠 EV/EBITDA 비교 · 12/18 종가(ARE 막대는 12/24)',
-    unit: 'EV/EBITDA', max: 75, areValue: null,
+    title: '리츠 EV/EBITDA 비교 · 12/24 종가',
+    unit: 'EV/EBITDA', max: 80, areValue: null,
     peers: [
-      { name:'KIM', value:18.2, status:'reference' },
-      { name:'O', value:17.7, status:'reference' },
-      { name:'PLD', value:20.5, status:'reference' },
-      { name:'WELL', value:64.1, status:'reference' },
-      { name:'DLR', value:27.3, status:'reference' },
-      { name:'AMT', value:19.1, status:'reference' }
+      { name:'KIM', value:18.4, status:'reference' },
+      { name:'O', value:18.0, status:'reference' },
+      { name:'PLD', value:20.7, status:'reference' },
+      { name:'WELL', value:67.2, status:'reference' },
+      { name:'DLR', value:27.5, status:'reference' },
+      { name:'AMT', value:19.5, status:'reference' }
     ]
   }
 };
@@ -1805,7 +1805,7 @@ const ARE_FUNDAMENTAL = {"ticker": "ARE", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py ARE --self v2/ARE_multiples.json --card
 /* VALUATION:BEGIN */
-const ARE_VALUATION = {"peer": {"score": 64.3, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 100.0, "rank": 1, "peers": 25}, {"metric": "psr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "evebitda", "score": 0.0, "rank": 27, "peers": 26}]}, "self": {"score": 65.1, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 24.08, "median": 59.45, "max": 240.0, "days": 893, "currentNote": "per_na"}, {"metric": "pbr", "score": 97.8, "percentile": 2.2, "current": 0.4724, "min": 0.44, "median": 1.07, "max": 2.35, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 97.6, "percentile": 2.4, "current": 2.5347, "min": 2.36, "median": 6.82, "max": 17.31, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.0, "percentile": 100.0, "current": null, "min": 16.02, "median": 22.87, "max": 40.88, "days": 1023, "currentNote": "negative"}]}, "perNA": {"netMargin": -0.5201, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const ARE_VALUATION = {"peer": {"score": 64.3, "sector": "Real Estate (S&P500 29종목)", "asOf": ["2026-12-24", "2026-12-24"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 100.0, "rank": 1, "peers": 25}, {"metric": "psr", "score": 92.9, "rank": 3, "peers": 28}, {"metric": "evebitda", "score": 0.0, "rank": 27, "peers": 26}]}, "self": {"score": 65.1, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 24.08, "median": 59.45, "max": 240.0, "days": 893, "currentNote": "per_na"}, {"metric": "pbr", "score": 97.8, "percentile": 2.2, "current": 0.4724, "min": 0.44, "median": 1.07, "max": 2.35, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 97.6, "percentile": 2.4, "current": 2.5347, "min": 2.36, "median": 6.82, "max": 17.31, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 0.0, "percentile": 100.0, "current": null, "min": 16.02, "median": 22.87, "max": 40.88, "days": 1023, "currentNote": "negative"}]}, "perNA": {"netMargin": -0.5201, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2103,7 +2103,7 @@ const ARE_ACTIVITY = {"ticker": "ARE", "status": "N/A", "reason": "리츠라 재
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/are/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ARE_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 16, nTargets: 14, mean: 42.64, median: 42,
+const ARE_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 16, nTargets: 14, mean: 42.36, median: 42,
   low: 33, high: 52, strongBuy: 0, buy: 0, hold: 11, sell: 3, strongSell: 2 };
 (function(){
   const A = ARE_ANALYST, last = (typeof ARE_DAILY !== 'undefined' && ARE_DAILY.length) ? ARE_DAILY[ARE_DAILY.length - 1] : null;

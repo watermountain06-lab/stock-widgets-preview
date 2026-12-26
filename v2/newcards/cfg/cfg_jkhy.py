@@ -10,7 +10,7 @@ CUR, YO, QO = '2026-06-30', '2025-06-30', '2026-03-31'
 QLABEL, YL, QQL = 'Q4 FY26', 'Q4 FY25', 'Q3 FY26'
 L8 = ['Q1 FY25', 'Q2 FY25', 'Q3 FY25', 'Q4 FY25', 'Q1 FY26', 'Q2 FY26', 'Q3 FY26', 'Q4 FY26']
 FY_ENDS, FY_LABEL = ('2026-06-30', '2025-06-30'), 'FY2026'
-VOTES, VERDICT = (1, 0, -2), '적정~고평가'
+VOTES, VERDICT = (1, 1, -2), '적정'
 CO = 'Jack Henry'
 S_ = 'https://www.sec.gov/Archives/edgar/data/779152/'
 SEC = S_
@@ -52,7 +52,7 @@ NEWS = [
      '희석 EPS $1.72 — 다음 날 주가 +4.6%', 'q2', 'Jack Henry 실적 보도자료 (SEC 8-K)'),
 ]
 ANALYST = {'rating': 'Buy', 'n': 21, 'nt': 18, 'mean': 198.67, 'median': 200, 'low': 155, 'high': 228, 'sb': 11, 'b': 4, 'h': 6, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-12-19'
+ANALYST_ASOF = '2026-12-26'
 
 
 POST = [r"""

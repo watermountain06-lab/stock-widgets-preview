@@ -54,7 +54,7 @@ NEWS = [
      '매출 $1.25B(+20.7%) · 희석 EPS $3.75(1년 전 $3.44) · 조정 EPS $6.04 · PayByPhone 매각 발표 — 다음 날 주가 +11.6%', 'q4', 'Corpay 실적 보도자료 (SEC 8-K)'),
 ]
 ANALYST = {'rating': 'Buy', 'n': 19, 'nt': 16, 'mean': 508.31, 'median': 528, 'low': 406, 'high': 568, 'sb': 10, 'b': 6, 'h': 3, 's': 0, 'ss': 0}
-ANALYST_ASOF = '2026-12-19'
+ANALYST_ASOF = '2026-12-26'
 
 
 

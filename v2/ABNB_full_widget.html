@@ -980,7 +980,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">여행·플랫폼 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/18 종가(ABNB 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">여행·플랫폼 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1086,7 +1086,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 65.9%; background: var(--green);"></div><div data-an-bar="hold" style="width: 34.1%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 0%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
         <span class="op-val"><span data-an="mean">$206.58</span> <span class="op-sub op-up" data-an="upside">+11.9%</span></span>
       </div>
       <div class="op-cell">
@@ -1291,60 +1291,60 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '여행·플랫폼 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/18 종가(ABNB 막대는 12/24)',
-    unit: 'PER', max: 85, abnbValue: null,
+    title: '여행·플랫폼 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/24 종가',
+    unit: 'PER', max: 110, abnbValue: null,
     peers: [
       { name:'BKNG', value:16.6, status:'reference' },
-      { name:'EXPE', value:13.7, status:'reference' },
-      { name:'MAR', value:40.2, status:'reference' },
-      { name:'HLT', value:47.4, status:'reference' },
-      { name:'DASH', value:70.9, status:'reference' },
-      { name:'RCL', value:19.3, status:'reference' }
+      { name:'EXPE', value:14.7, status:'reference' },
+      { name:'MAR', value:41.7, status:'reference' },
+      { name:'HLT', value:52.5, status:'reference' },
+      { name:'DASH', value:92.4, status:'reference' },
+      { name:'RCL', value:19.1, status:'reference' }
     ]
   },
   pbr: {
-    title: '여행·플랫폼 PBR 비교 (BKNG 값 없음·MAR 값 없음·HLT 값 없음) · 12/18 종가(ABNB 막대는 12/24)',
+    title: '여행·플랫폼 PBR 비교 (BKNG 값 없음·MAR 값 없음·HLT 값 없음) · 12/24 종가',
     unit: 'PBR', max: 20, abnbValue: null,
     peers: [
       { name:'EXPE', value:16.9, status:'reference' },
-      { name:'DASH', value:7.0, status:'reference' },
-      { name:'RCL', value:7.4, status:'reference' }
+      { name:'DASH', value:7.2, status:'reference' },
+      { name:'RCL', value:7.1, status:'reference' }
     ]
   },
   psr: {
-    title: '여행·플랫폼 PSR 비교 · 12/18 종가(ABNB 막대는 12/24)',
+    title: '여행·플랫폼 PSR 비교 · 12/24 종가',
     unit: 'PSR(TTM)', max: 10, abnbValue: null,
     peers: [
       { name:'BKNG', value:4.0, status:'reference' },
       { name:'EXPE', value:1.7, status:'reference' },
       { name:'MAR', value:3.8, status:'reference' },
-      { name:'HLT', value:6.2, status:'reference' },
-      { name:'DASH', value:4.4, status:'reference' },
-      { name:'RCL', value:4.5, status:'reference' }
+      { name:'HLT', value:6.3, status:'reference' },
+      { name:'DASH', value:4.5, status:'reference' },
+      { name:'RCL', value:4.3, status:'reference' }
     ]
   },
   pcr: {
-    title: '여행·플랫폼 PCR(FCF) 비교 · 12/18 종가(ABNB 막대는 12/24)',
-    unit: 'PCR(FCF)', max: 70, abnbValue: null,
+    title: '여행·플랫폼 PCR(FCF) 비교 · 12/24 종가',
+    unit: 'PCR(FCF)', max: 65, abnbValue: null,
     peers: [
       { name:'BKNG', value:12.3, status:'reference' },
-      { name:'EXPE', value:7.4, status:'reference' },
+      { name:'EXPE', value:7.5, status:'reference' },
       { name:'MAR', value:29.8, status:'reference' },
-      { name:'HLT', value:40.4, status:'reference' },
-      { name:'DASH', value:27.8, status:'reference' },
-      { name:'RCL', value:57.6, status:'reference' }
+      { name:'HLT', value:41.2, status:'reference' },
+      { name:'DASH', value:28.7, status:'reference' },
+      { name:'RCL', value:54.8, status:'reference' }
     ]
   },
   evebitda: {
-    title: '여행·플랫폼 EV/EBITDA 비교 · 12/18 종가(ABNB 막대는 12/24)',
+    title: '여행·플랫폼 EV/EBITDA 비교 · 12/24 종가',
     unit: 'EV/EBITDA', max: 45, abnbValue: null,
     peers: [
       { name:'BKNG', value:12.0, status:'reference' },
-      { name:'EXPE', value:7.8, status:'reference' },
+      { name:'EXPE', value:7.9, status:'reference' },
       { name:'MAR', value:26.0, status:'reference' },
-      { name:'HLT', value:27.9, status:'reference' },
-      { name:'DASH', value:35.1, status:'reference' },
-      { name:'RCL', value:15.2, status:'reference' }
+      { name:'HLT', value:28.4, status:'reference' },
+      { name:'DASH', value:36.3, status:'reference' },
+      { name:'RCL', value:14.6, status:'reference' }
     ]
   }
 };
@@ -2098,7 +2098,7 @@ const ABNB_ACTIVITY = {"ticker": "ABNB", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/abnb/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ABNB_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 44, nTargets: 36, mean: 206.58, median: 210,
+const ABNB_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 44, nTargets: 36, mean: 206.58, median: 210,
   low: 158, high: 245, strongBuy: 23, buy: 6, hold: 15, sell: 0, strongSell: 0 };
 (function(){
   const A = ABNB_ANALYST, last = (typeof ABNB_DAILY !== 'undefined' && ABNB_DAILY.length) ? ABNB_DAILY[ABNB_DAILY.length - 1] : null;

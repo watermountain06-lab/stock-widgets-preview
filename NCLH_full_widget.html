@@ -982,7 +982,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">크루즈·여행 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/18 종가(NCLH 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">크루즈·여행 6곳 PER 비교 (점수는 S&amp;P500 경기소비재 기준) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1076,8 +1076,8 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 38.5%; background: var(--green);"></div><div data-an-bar="hold" style="width: 57.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.8%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
-        <span class="op-val"><span data-an="mean">$19.42</span> <span class="op-sub op-up" data-an="upside">+5.3%</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
+        <span class="op-val"><span data-an="mean">$19.53</span> <span class="op-sub op-up" data-an="upside">+5.9%</span></span>
       </div>
       <div class="op-cell">
         <span class="op-label">다음 실적</span>
@@ -1281,60 +1281,60 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '크루즈·여행 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/18 종가(NCLH 막대는 12/24)',
-    unit: 'PER', max: 55, nclhValue: null,
+    title: '크루즈·여행 6곳 PER 비교 (점수는 S&P500 경기소비재 기준) · 12/24 종가',
+    unit: 'PER', max: 60, nclhValue: null,
     peers: [
-      { name:'RCL', value:19.3, status:'reference' },
-      { name:'CCL', value:13.7, status:'reference' },
+      { name:'RCL', value:18.3, status:'reference' },
+      { name:'CCL', value:13.3, status:'reference' },
       { name:'BKNG', value:16.6, status:'reference' },
-      { name:'EXPE', value:13.7, status:'reference' },
-      { name:'MAR', value:40.2, status:'reference' },
-      { name:'HLT', value:47.4, status:'reference' }
+      { name:'EXPE', value:13.8, status:'reference' },
+      { name:'MAR', value:40.3, status:'reference' },
+      { name:'HLT', value:48.3, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 (BKNG 값 없음·MAR 값 없음·HLT 값 없음) · 12/18 종가(NCLH 막대는 12/24)',
+    title: 'PBR 비교 (BKNG 값 없음·MAR 값 없음·HLT 값 없음) · 12/24 종가',
     unit: 'PBR', max: 20, nclhValue: null,
     peers: [
-      { name:'RCL', value:7.4, status:'reference' },
-      { name:'CCL', value:3.0, status:'reference' },
+      { name:'RCL', value:7.1, status:'reference' },
+      { name:'CCL', value:2.9, status:'reference' },
       { name:'EXPE', value:16.9, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/18 종가(NCLH 막대는 12/24)',
+    title: 'PSR 비교 · 12/24 종가',
     unit: 'PSR(TTM)', max: 10, nclhValue: null,
     peers: [
-      { name:'RCL', value:4.5, status:'reference' },
+      { name:'RCL', value:4.3, status:'reference' },
       { name:'CCL', value:1.5, status:'reference' },
       { name:'BKNG', value:4.0, status:'reference' },
       { name:'EXPE', value:1.7, status:'reference' },
       { name:'MAR', value:3.8, status:'reference' },
-      { name:'HLT', value:6.2, status:'reference' }
+      { name:'HLT', value:6.3, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 12/18 종가(NCLH 막대는 12/24)',
-    unit: 'PCR(FCF)', max: 70, nclhValue: null,
+    title: 'PCR(FCF) 비교 · 12/24 종가',
+    unit: 'PCR(FCF)', max: 65, nclhValue: null,
     peers: [
-      { name:'RCL', value:57.6, status:'reference' },
-      { name:'CCL', value:13.2, status:'reference' },
+      { name:'RCL', value:54.8, status:'reference' },
+      { name:'CCL', value:12.9, status:'reference' },
       { name:'BKNG', value:12.3, status:'reference' },
-      { name:'EXPE', value:7.4, status:'reference' },
+      { name:'EXPE', value:7.5, status:'reference' },
       { name:'MAR', value:29.8, status:'reference' },
-      { name:'HLT', value:40.4, status:'reference' }
+      { name:'HLT', value:41.2, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 12/18 종가(NCLH 막대는 12/24)',
+    title: 'EV/EBITDA 비교 · 12/24 종가',
     unit: 'EV/EBITDA', max: 35, nclhValue: null,
     peers: [
-      { name:'RCL', value:15.2, status:'reference' },
-      { name:'CCL', value:8.8, status:'reference' },
+      { name:'RCL', value:14.6, status:'reference' },
+      { name:'CCL', value:8.7, status:'reference' },
       { name:'BKNG', value:12.0, status:'reference' },
-      { name:'EXPE', value:7.8, status:'reference' },
+      { name:'EXPE', value:7.9, status:'reference' },
       { name:'MAR', value:26.0, status:'reference' },
-      { name:'HLT', value:27.9, status:'reference' }
+      { name:'HLT', value:28.4, status:'reference' }
     ]
   }
 };
@@ -1790,7 +1790,7 @@ const NCLH_FUNDAMENTAL = {"ticker": "NCLH", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py NCLH --self v2/NCLH_multiples.json --card
 /* VALUATION:BEGIN */
-const NCLH_VALUATION = {"peer": {"score": 67.5, "sector": "Consumer Discretionary (S&P500 47종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 93.3, "rank": 4, "peers": 45}, {"metric": "pbr", "score": 81.8, "rank": 7, "peers": 33}, {"metric": "psr", "score": 86.4, "rank": 7, "peers": 44}, {"metric": "pcr", "score": 0.0, "rank": 43, "peers": 43}, {"metric": "evebitda", "score": 76.2, "rank": 11, "peers": 42}]}, "self": {"score": 64.5, "window": ["2024-02-28", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 85.9, "percentile": 14.1, "current": 10.1934, "min": 8.33, "median": 16.99, "max": 76.21, "days": 710, "currentNote": null}, {"metric": "pbr", "score": 93.4, "percentile": 6.6, "current": 2.6909, "min": 2.33, "median": 6.17, "max": 30.2, "days": 710, "currentNote": null}, {"metric": "psr", "score": 75.1, "percentile": 24.9, "current": 0.8338, "min": 0.64, "median": 0.92, "max": 1.37, "days": 710, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 8.13, "median": 38.46, "max": 43.42, "days": 120, "currentNote": "negative"}, {"metric": "evebitda", "score": 68.3, "percentile": 31.7, "current": 8.8883, "min": 7.86, "median": 9.55, "max": 12.8, "days": 710, "currentNote": null}]}};
+const NCLH_VALUATION = {"peer": {"score": 67.5, "sector": "Consumer Discretionary (S&P500 47종목)", "asOf": ["2026-12-24", "2026-12-24"], "priceSession": null, "metrics": [{"metric": "per", "score": 93.3, "rank": 4, "peers": 45}, {"metric": "pbr", "score": 81.8, "rank": 7, "peers": 33}, {"metric": "psr", "score": 86.4, "rank": 7, "peers": 44}, {"metric": "pcr", "score": 0.0, "rank": 43, "peers": 43}, {"metric": "evebitda", "score": 76.2, "rank": 11, "peers": 42}]}, "self": {"score": 64.5, "window": ["2024-02-28", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 85.9, "percentile": 14.1, "current": 10.1934, "min": 8.33, "median": 16.99, "max": 76.21, "days": 710, "currentNote": null}, {"metric": "pbr", "score": 93.4, "percentile": 6.6, "current": 2.6909, "min": 2.33, "median": 6.17, "max": 30.2, "days": 710, "currentNote": null}, {"metric": "psr", "score": 75.1, "percentile": 24.9, "current": 0.8338, "min": 0.64, "median": 0.92, "max": 1.37, "days": 710, "currentNote": null}, {"metric": "pcr", "score": 0.0, "percentile": 100.0, "current": null, "min": 8.13, "median": 38.46, "max": 43.42, "days": 120, "currentNote": "negative"}, {"metric": "evebitda", "score": 68.3, "percentile": 31.7, "current": 8.8883, "min": 7.86, "median": 9.55, "max": 12.8, "days": 710, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2079,7 +2079,7 @@ const NCLH_ACTIVITY = {"ticker": "NCLH", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/nclh/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const NCLH_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 26, nTargets: 19, mean: 19.42, median: 19,
+const NCLH_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 26, nTargets: 19, mean: 19.53, median: 19,
   low: 13, high: 32, strongBuy: 9, buy: 1, hold: 15, sell: 1, strongSell: 0 };
 (function(){
   const A = NCLH_ANALYST, last = (typeof NCLH_DAILY !== 'undefined' && NCLH_DAILY.length) ? NCLH_DAILY[NCLH_DAILY.length - 1] : null;

@@ -8,7 +8,7 @@ CUR, YO, QO = '2026-07-05', '2025-06-29', '2026-04-05'
 QLABEL, YL, QQL = 'Q2 2026', 'Q2 2025', 'Q1 2026'
 L8 = ['Q3 2024', 'Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026']
 FY_ENDS, FY_LABEL = ('2025-12-31', '2024-12-31'), 'FY2025'
-VOTES, VERDICT = (0, 0, -2), '적정~고평가'
+VOTES, VERDICT = (0, 1, -2), '적정~고평가'
 CO = 'General Dynamics'
 S_ = 'https://www.sec.gov/Archives/edgar/data/40533/'
 SEC = S_
@@ -50,7 +50,7 @@ NEWS = [
      '매출 $12.91B · 순이익 $1.06B · 희석 EPS $3.88(1년 전 $3.35)', 'q3', 'General Dynamics 실적 보도자료 (SEC 8-K)'),
 ]
 ANALYST = {'rating': 'Buy', 'n': 25, 'nt': 17, 'mean': 408.18, 'median': 400, 'low': 309, 'high': 455, 'sb': 10, 'b': 3, 'h': 10, 's': 0, 'ss': 2}
-ANALYST_ASOF = '2026-12-19'
+ANALYST_ASOF = '2026-12-26'
 
 
 # ── 자동 카드 — 부문 4개(축 하나만 붙은 값). 원문 대조: Q2 2026 4,660/3,619/3,525/2,290(2026-10-25) ──

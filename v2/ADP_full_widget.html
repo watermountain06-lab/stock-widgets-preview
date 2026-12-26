@@ -547,7 +547,7 @@ Chart.overrides.doughnut.animation = false;
   <div class="header-meta" style="grid-template-columns:repeat(4,1fr);">
     <div class="meta-item">
       <span class="meta-label">종합 평가 (밸류에이션)</span>
-      <span class="meta-value" data-verdict style="font-size:22px;color:var(--red);">고평가</span>
+      <span class="meta-value" data-verdict style="font-size:22px;color:var(--gold);">적정~고평가</span>
     </div>
     <div class="meta-item">
       <span class="meta-label">현재가 요구 성장 (5년 · 실제 5년 연 7.7%)</span>
@@ -579,9 +579,9 @@ Chart.overrides.doughnut.animation = false;
       <div class="logic-head"><span class="logic-tag">기본적 분석 <span class="logic-denom">재무제표</span></span><span class="logic-verdict" id="adpFundVerdict">양호</span></div>
       <div class="logic-score" id="adpFundScore">61.1<span class="logic-denom">/100</span></div>
     </div>
-    <div class="logic-box logic-negative" id="adpPeerBox">
-      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="adpPeerVerdict">비싼 편</span></div>
-      <div class="logic-score" id="adpPeerScore">28.4<span class="logic-denom">/100</span></div>
+    <div class="logic-box logic-neutral" id="adpPeerBox">
+      <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">동종업 대비</span></span><span class="logic-verdict" id="adpPeerVerdict">중간</span></div>
+      <div class="logic-score" id="adpPeerScore">30.2<span class="logic-denom">/100</span></div>
     </div>
     <div class="logic-box logic-neutral" id="adpSelfBox">
       <div class="logic-head"><span class="logic-tag">밸류에이션 <span class="logic-denom">자기 이력 대비</span></span><span class="logic-verdict" id="adpSelfVerdict">중간</span></div>
@@ -934,7 +934,7 @@ Chart.overrides.doughnut.animation = false;
   <div class="section-title">밸류에이션 (Valuation Multiples) — 현재가 <span data-vs="price">$317.59</span></div>
 
   <div class="card val-summary">
-    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>고평가</span><span class="vs-asof"><span data-vs="asof">2026.12.24</span> 종가 기준</span></div>
+    <div class="vs-head"><span class="vs-head-l">종합 밸류에이션</span><span class="vs-verdict" data-verdict>적정~고평가</span><span class="vs-asof"><span data-vs="asof">2026.12.24</span> 종가 기준</span></div>
     <div class="vs-table-wrap"><div class="vs-table" id="valComp">
       <div></div><div></div><div class="vc-head">PER</div><div class="vc-head">PBR</div><div class="vc-head">PSR</div><div class="vc-head">PCR</div><div class="vc-head">EV/EBITDA</div><div></div>
       <div class="vs-name" title="지난 5년 ADP 자신의 배수보다 지금이 얼마나 낮은가. 높을수록 싸다.">자기 이력 대비</div><div class="vs-val" data-vc-score="self">53.2</div><div class="sc-tile lost" data-vc="self" data-m="per">64</div><div class="sc-tile lost" data-vc="self" data-m="pbr">32</div><div class="sc-tile lost" data-vc="self" data-m="psr">43</div><div class="sc-tile" data-vc="self" data-m="pcr">74</div><div class="sc-tile lost" data-vc="self" data-m="evebitda">53</div><div class="vs-pill mid" data-vs-pill="self">중간</div>
@@ -942,10 +942,10 @@ Chart.overrides.doughnut.animation = false;
 시나리오 범위: 1.83 ~ 2.05(세 시나리오 최대·최소 기준)
 0.7 이하 매우 싸다 · 0.9 이하 싸다 · 1.1 이하 적정 · 1.5 이하 비싸다 · 초과 매우 비싸다
 이 칸은 보수적으로 잡혀 있다(할인율 10%, 5년 뒤 영구성장 2.5%). S&amp;P500 비금융 종목의 83~91%가 매달 '매우 비싸다'에 들어간다(2024-10~2026-09). 다른 종목과 견주려면 위 비율 숫자를 함께 볼 것.">매우 비싸다</div></div>
-      <div class="vs-name" title="S&amp;P500 산업재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">28.4</div><div class="sc-tile lost" data-vc="peer" data-m="per">43</div><div class="sc-tile low" data-vc="peer" data-m="pbr">1</div><div class="sc-tile low" data-vc="peer" data-m="psr">19</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">51</div><div class="sc-tile low" data-vc="peer" data-m="evebitda">28</div><div class="vs-pill high" data-vs-pill="peer">비싸다</div>
+      <div class="vs-name" title="S&amp;P500 산업재 종목들보다 배수가 얼마나 낮은가. 높을수록 싸다.">동종업 대비</div><div class="vs-val" data-vc-score="peer">30.2</div><div class="sc-tile lost" data-vc="peer" data-m="per">44</div><div class="sc-tile low" data-vc="peer" data-m="pbr">1</div><div class="sc-tile low" data-vc="peer" data-m="psr">19</div><div class="sc-tile lost" data-vc="peer" data-m="pcr">54</div><div class="sc-tile lost" data-vc="peer" data-m="evebitda">33</div><div class="vs-pill mid" data-vs-pill="peer">중간</div>
     </div></div>
-    <div class="vs-premise">PER 28.2배(5년 중앙값 29.4배)로 자기 이력 53.2점(중간), 동종업 28.4점(비싸다)이다. <strong>현금흐름 내재가치(기본 $173.19)는 현재가의 55%다</strong>.</div>
-    <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 0 · 동종업 −1 · 현금흐름 −2, 합계 −3 “고평가”이다. 현금흐름 내재가치(기본 $173.19)는 현재가의 55%다. 현재가를 정당화하려면 매출이 5년간 연 20.9% 커야 한다. 내재가치에서 차입금 $5.2B를 빼고 현금·단기투자 $3.3B를 더한다.</div>
+    <div class="vs-premise">PER 28.2배(5년 중앙값 29.4배)로 자기 이력 53.2점(중간), 동종업 30.2점(중간)이다. <strong>현금흐름 내재가치(기본 $173.19)는 현재가의 55%다</strong>.</div>
+    <div class="verdict-summary-risk">⚠️ 세 칸이 자기 이력 0 · 동종업 0 · 현금흐름 −2, 합계 −2 “적정~고평가”이다. 현금흐름 내재가치(기본 $173.19)는 현재가의 55%다. 현재가를 정당화하려면 매출이 5년간 연 20.9% 커야 한다. 내재가치에서 차입금 $5.2B를 빼고 현금·단기투자 $3.3B를 더한다.</div>
   </div>
 
   <div class="grid-2">
@@ -1014,7 +1014,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">업무 서비스 6곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 12/18 종가(ADP 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">업무 서비스 6곳 PER 비교 (점수는 S&amp;P500 산업재 기준) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1028,8 +1028,8 @@ Chart.overrides.doughnut.animation = false;
 
   <div class="card">
     <div class="card-title">종합 해석</div>
-    <div class="verdict-summary-head">지배적 내러티브 · Q1 FY27 매출 $5.5B(+6.1%), 영업이익률 26.6%(1년 전 25.8%). 주가는 1년 새 +24%<span class="tag">배수 비싼 쪽·매출 성장 비슷</span></div>
-    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 0 · 동종업 −1 · 현금흐름 −2, 합계 −3 “고평가”이다. 현금흐름 내재가치(기본 $173.19)는 현재가의 55%다.</div>
+    <div class="verdict-summary-head">지배적 내러티브 · Q1 FY27 매출 $5.5B(+6.1%), 영업이익률 26.6%(1년 전 25.8%). 주가는 1년 새 +24%<span class="tag">배수 중간·매출 성장 비슷</span></div>
+    <div class="verdict-summary-counter">⚠️ 세 칸이 자기 이력 0 · 동종업 0 · 현금흐름 −2, 합계 −2 “적정~고평가”이다. 현금흐름 내재가치(기본 $173.19)는 현재가의 55%다.</div>
     <div class="verdict-summary-next">🔍 다음 확인 포인트 · 2027년 1월 27일 무렵 (예상) Q2 FY27 실적 공시.</div>
   </div>
 
@@ -1126,7 +1126,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 30%; background: var(--green);"></div><div data-an-bar="hold" style="width: 60%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 10%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
         <span class="op-val"><span data-an="mean">$315.28</span> <span class="op-sub op-down" data-an="upside">−0.7%</span></span>
       </div>
       <div class="op-cell">
@@ -1331,62 +1331,62 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '업무 서비스 6곳 PER 비교 (점수는 S&P500 산업재 기준) · 12/18 종가(ADP 막대는 12/24)',
+    title: '업무 서비스 6곳 PER 비교 (점수는 S&P500 산업재 기준) · 12/24 종가',
     unit: 'PER', max: 55, adpValue: null,
     peers: [
-      { name:'PAYX', value:21.8, status:'reference' },
-      { name:'BR', value:21.2, status:'reference' },
-      { name:'VRSK', value:31.4, status:'reference' },
-      { name:'EFX', value:27.1, status:'reference' },
-      { name:'CTAS', value:44.3, status:'reference' },
-      { name:'LDOS', value:12.4, status:'reference' }
+      { name:'PAYX', value:22.3, status:'reference' },
+      { name:'BR', value:21.9, status:'reference' },
+      { name:'VRSK', value:33.1, status:'reference' },
+      { name:'EFX', value:28.0, status:'reference' },
+      { name:'CTAS', value:45.0, status:'reference' },
+      { name:'LDOS', value:12.5, status:'reference' }
     ]
   },
   pbr: {
-    title: '업무 서비스 PBR 비교 (VRSK 값 없음) · 12/18 종가(ADP 막대는 12/24)',
+    title: '업무 서비스 PBR 비교 (VRSK 값 없음) · 12/24 종가',
     unit: 'PBR', max: 30, adpValue: null,
     peers: [
-      { name:'PAYX', value:10.6, status:'reference' },
-      { name:'BR', value:8.3, status:'reference' },
-      { name:'EFX', value:4.4, status:'reference' },
-      { name:'CTAS', value:17.1, status:'reference' },
+      { name:'PAYX', value:11.0, status:'reference' },
+      { name:'BR', value:8.6, status:'reference' },
+      { name:'EFX', value:4.5, status:'reference' },
+      { name:'CTAS', value:17.4, status:'reference' },
       { name:'LDOS', value:3.3, status:'reference' }
     ]
   },
   psr: {
-    title: '업무 서비스 PSR 비교 · 12/18 종가(ADP 막대는 12/24)',
-    unit: 'PSR(TTM)', max: 10, adpValue: null,
+    title: '업무 서비스 PSR 비교 · 12/24 종가',
+    unit: 'PSR(TTM)', max: 15, adpValue: null,
     peers: [
-      { name:'PAYX', value:5.9, status:'reference' },
-      { name:'BR', value:2.9, status:'reference' },
-      { name:'VRSK', value:8.4, status:'reference' },
-      { name:'EFX', value:3.0, status:'reference' },
-      { name:'CTAS', value:7.7, status:'reference' },
-      { name:'LDOS', value:0.9, status:'reference' }
+      { name:'PAYX', value:6.0, status:'reference' },
+      { name:'BR', value:3.0, status:'reference' },
+      { name:'VRSK', value:8.7, status:'reference' },
+      { name:'EFX', value:3.1, status:'reference' },
+      { name:'CTAS', value:7.8, status:'reference' },
+      { name:'LDOS', value:1.0, status:'reference' }
     ]
   },
   pcr: {
-    title: '업무 서비스 PCR(FCF) 비교 · 12/18 종가(ADP 막대는 12/24)',
+    title: '업무 서비스 PCR(FCF) 비교 · 12/24 종가',
     unit: 'PCR(FCF)', max: 55, adpValue: null,
     peers: [
-      { name:'PAYX', value:19.4, status:'reference' },
-      { name:'BR', value:16.3, status:'reference' },
-      { name:'VRSK', value:24.1, status:'reference' },
-      { name:'EFX', value:17.8, status:'reference' },
-      { name:'CTAS', value:43.8, status:'reference' },
+      { name:'PAYX', value:20.6, status:'reference' },
+      { name:'BR', value:16.9, status:'reference' },
+      { name:'VRSK', value:25.1, status:'reference' },
+      { name:'EFX', value:18.4, status:'reference' },
+      { name:'CTAS', value:44.6, status:'reference' },
       { name:'LDOS', value:8.7, status:'reference' }
     ]
   },
   evebitda: {
-    title: '업무 서비스 EV/EBITDA 비교 · 12/18 종가(ADP 막대는 12/24)',
+    title: '업무 서비스 EV/EBITDA 비교 · 12/24 종가',
     unit: 'EV/EBITDA', max: 35, adpValue: null,
     peers: [
-      { name:'PAYX', value:14.1, status:'reference' },
-      { name:'BR', value:17.3, status:'reference' },
-      { name:'VRSK', value:17.7, status:'reference' },
-      { name:'EFX', value:12.4, status:'reference' },
-      { name:'CTAS', value:28.4, status:'reference' },
-      { name:'LDOS', value:9.5, status:'reference' }
+      { name:'PAYX', value:14.5, status:'reference' },
+      { name:'BR', value:17.9, status:'reference' },
+      { name:'VRSK', value:18.3, status:'reference' },
+      { name:'EFX', value:12.8, status:'reference' },
+      { name:'CTAS', value:28.9, status:'reference' },
+      { name:'LDOS', value:9.6, status:'reference' }
     ]
   }
 };
@@ -1516,7 +1516,7 @@ const DCF_SKEW_NOTE = "이 칸은 보수적으로 잡혀 있다(할인율 10%, 5
 //       python3 v2/build_fundamental_score.py ADP
 const ADP_SCORES = {
   fundamental: 61.1,   // 재무건전성 + 성장·수익성 (밸류에이션 축 제외)
-  peer: 28.4,          // S&P500 산업재 대비 배수 순위 (v2/peer_universe/industrials.json)
+  peer: 30.2,          // S&P500 산업재 대비 배수 순위 (v2/peer_universe/industrials.json)
   selfHistory: 53.2,   // 자기 5년 배수 분포 백분위 (2021-12-27 ~ 2026-12-24)
   asOf: "2026-12-24",
   fundamentalAsOf: "2026-09-30",   // Q1 FY2027 10-Q
@@ -1842,7 +1842,7 @@ const ADP_FUNDAMENTAL = {"ticker": "ADP", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py ADP --self v2/ADP_multiples.json --card
 /* VALUATION:BEGIN */
-const ADP_VALUATION = {"peer": {"score": 28.4, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 42.7, "rank": 44, "peers": 75}, {"metric": "pbr", "score": 1.4, "rank": 74, "peers": 74}, {"metric": "psr", "score": 19.2, "rank": 64, "peers": 78}, {"metric": "pcr", "score": 51.3, "rank": 38, "peers": 76}, {"metric": "evebitda", "score": 27.6, "rank": 56, "peers": 76}]}, "self": {"score": 53.2, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 64.1, "percentile": 35.9, "current": 28.1551, "min": 18.15, "median": 29.43, "max": 39.24, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 32.0, "percentile": 68.0, "current": 24.6208, "min": 11.89, "median": 22.9, "max": 43.46, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 43.3, "percentile": 56.7, "current": 5.6314, "min": 3.58, "median": 5.52, "max": 6.8, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 74.2, "percentile": 25.8, "current": 23.8926, "min": 15.64, "median": 26.71, "max": 40.79, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 52.6, "percentile": 47.4, "current": 19.5615, "min": 12.59, "median": 19.69, "max": 26.68, "days": 1126, "currentNote": null}]}};
+const ADP_VALUATION = {"peer": {"score": 30.2, "sector": "Industrials (S&P500 81종목)", "asOf": ["2026-12-24", "2026-12-24"], "priceSession": null, "metrics": [{"metric": "per", "score": 44.0, "rank": 43, "peers": 75}, {"metric": "pbr", "score": 1.4, "rank": 74, "peers": 74}, {"metric": "psr", "score": 19.2, "rank": 64, "peers": 78}, {"metric": "pcr", "score": 53.9, "rank": 36, "peers": 76}, {"metric": "evebitda", "score": 32.5, "rank": 53, "peers": 77}]}, "self": {"score": 53.2, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 64.1, "percentile": 35.9, "current": 28.1551, "min": 18.15, "median": 29.43, "max": 39.24, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 32.0, "percentile": 68.0, "current": 24.6208, "min": 11.89, "median": 22.9, "max": 43.46, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 43.3, "percentile": 56.7, "current": 5.6314, "min": 3.58, "median": 5.52, "max": 6.8, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 74.2, "percentile": 25.8, "current": 23.8926, "min": 15.64, "median": 26.71, "max": 40.79, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 52.6, "percentile": 47.4, "current": 19.5615, "min": 12.59, "median": 19.69, "max": 26.68, "days": 1126, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2131,7 +2131,7 @@ const ADP_ACTIVITY = {"ticker": "ADP", "status": "ok", "asOf": "2026-09-30", "pr
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/adp/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const ADP_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 20, nTargets: 18, mean: 315.28, median: 330,
+const ADP_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Hold', n: 20, nTargets: 18, mean: 315.28, median: 330,
   low: 250, high: 365, strongBuy: 6, buy: 0, hold: 12, sell: 1, strongSell: 1 };
 (function(){
   const A = ADP_ANALYST, last = (typeof ADP_DAILY !== 'undefined' && ADP_DAILY.length) ? ADP_DAILY[ADP_DAILY.length - 1] : null;

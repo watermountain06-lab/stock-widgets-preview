@@ -985,7 +985,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 12/18 종가(VMC 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">소재 6곳 PER 비교 (점수는 S&amp;P500 소재 기준) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1086,7 +1086,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 75%; background: var(--green);"></div><div data-an-bar="hold" style="width: 16.7%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 8.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
         <span class="op-val"><span data-an="mean">$324</span> <span class="op-sub op-up" data-an="upside">+13.2%</span></span>
       </div>
       <div class="op-cell">
@@ -1291,63 +1291,63 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '소재 6곳 PER 비교 (점수는 S&P500 소재 기준) · 12/18 종가(VMC 막대는 12/24)',
-    unit: 'PER', max: 50, vmcValue: null,
+    title: '소재 6곳 PER 비교 (점수는 S&P500 소재 기준) · 12/24 종가',
+    unit: 'PER', max: 45, vmcValue: null,
     peers: [
-      { name:'MLM', value:40.9, status:'reference' },
-      { name:'NUE', value:17.0, status:'reference' },
-      { name:'STLD', value:15.8, status:'reference' },
-      { name:'CF', value:7.7, status:'reference' },
-      { name:'PPG', value:16.3, status:'reference' },
+      { name:'MLM', value:36.8, status:'reference' },
+      { name:'NUE', value:22.0, status:'reference' },
+      { name:'STLD', value:16.5, status:'reference' },
+      { name:'CF', value:8.2, status:'reference' },
+      { name:'PPG', value:16.8, status:'reference' },
       { name:'LIN', value:32.8, status:'reference' }
     ]
   },
   pbr: {
-    title: 'PBR 비교 · 12/18 종가(VMC 막대는 12/24)',
+    title: 'PBR 비교 · 12/24 종가',
     unit: 'PBR', max: 10, vmcValue: null,
     peers: [
-      { name:'MLM', value:2.2, status:'reference' },
-      { name:'NUE', value:2.6, status:'reference' },
-      { name:'STLD', value:3.1, status:'reference' },
+      { name:'MLM', value:2.3, status:'reference' },
+      { name:'NUE', value:2.7, status:'reference' },
+      { name:'STLD', value:3.2, status:'reference' },
       { name:'CF', value:2.8, status:'reference' },
       { name:'PPG', value:3.0, status:'reference' },
-      { name:'LIN', value:5.8, status:'reference' }
+      { name:'LIN', value:5.9, status:'reference' }
     ]
   },
   psr: {
-    title: 'PSR 비교 · 12/18 종가(VMC 막대는 12/24)',
+    title: 'PSR 비교 · 12/24 종가',
     unit: 'PSR(TTM)', max: 10, vmcValue: null,
     peers: [
-      { name:'MLM', value:5.4, status:'reference' },
-      { name:'NUE', value:1.5, status:'reference' },
+      { name:'MLM', value:5.6, status:'reference' },
+      { name:'NUE', value:1.6, status:'reference' },
       { name:'STLD', value:1.4, status:'reference' },
       { name:'CF', value:2.0, status:'reference' },
-      { name:'PPG', value:1.5, status:'reference' },
-      { name:'LIN', value:6.3, status:'reference' }
+      { name:'PPG', value:1.6, status:'reference' },
+      { name:'LIN', value:6.4, status:'reference' }
     ]
   },
   pcr: {
-    title: 'PCR(FCF) 비교 · 12/18 종가(VMC 막대는 12/24)',
+    title: 'PCR(FCF) 비교 · 12/24 종가',
     unit: 'PCR(FCF)', max: 55, vmcValue: null,
     peers: [
-      { name:'MLM', value:44.3, status:'reference' },
-      { name:'NUE', value:22.6, status:'reference' },
-      { name:'STLD', value:27.8, status:'reference' },
-      { name:'CF', value:7.7, status:'reference' },
-      { name:'PPG', value:19.9, status:'reference' },
-      { name:'LIN', value:44.7, status:'reference' }
+      { name:'MLM', value:46.0, status:'reference' },
+      { name:'NUE', value:23.3, status:'reference' },
+      { name:'STLD', value:28.9, status:'reference' },
+      { name:'CF', value:7.8, status:'reference' },
+      { name:'PPG', value:20.1, status:'reference' },
+      { name:'LIN', value:45.9, status:'reference' }
     ]
   },
   evebitda: {
-    title: 'EV/EBITDA 비교 · 12/18 종가(VMC 막대는 12/24)',
+    title: 'EV/EBITDA 비교 · 12/24 종가',
     unit: 'EV/EBITDA', max: 30, vmcValue: null,
     peers: [
-      { name:'MLM', value:24.7, status:'reference' },
-      { name:'NUE', value:9.7, status:'reference' },
-      { name:'STLD', value:10.4, status:'reference' },
-      { name:'CF', value:4.6, status:'reference' },
+      { name:'MLM', value:25.4, status:'reference' },
+      { name:'NUE', value:10.0, status:'reference' },
+      { name:'STLD', value:10.8, status:'reference' },
+      { name:'CF', value:4.7, status:'reference' },
       { name:'PPG', value:11.3, status:'reference' },
-      { name:'LIN', value:19.3, status:'reference' }
+      { name:'LIN', value:19.8, status:'reference' }
     ]
   }
 };
@@ -1808,7 +1808,7 @@ const VMC_FUNDAMENTAL = {"ticker": "VMC", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py VMC --self v2/VMC_multiples.json --card
 /* VALUATION:BEGIN */
-const VMC_VALUATION = {"peer": {"score": 20.4, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 20.0, "rank": 17, "peers": 20}, {"metric": "pbr", "score": 20.8, "rank": 20, "peers": 24}, {"metric": "psr", "score": 16.7, "rank": 21, "peers": 24}, {"metric": "pcr", "score": 17.4, "rank": 20, "peers": 23}, {"metric": "evebitda", "score": 27.3, "rank": 17, "peers": 22}]}, "self": {"score": 50.4, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 83.1, "percentile": 16.9, "current": 33.8345, "min": 28.4, "median": 36.7, "max": 48.54, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 31.6, "percentile": 68.4, "current": 4.3701, "min": 2.86, "median": 4.16, "max": 5.0, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 32.4, "percentile": 67.6, "current": 4.5871, "min": 2.93, "median": 4.33, "max": 5.54, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 35.2, "percentile": 64.8, "current": 47.0268, "min": 29.56, "median": 43.36, "max": 63.82, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 69.6, "percentile": 30.4, "current": 17.6747, "min": 14.95, "median": 18.18, "max": 22.37, "days": 1255, "currentNote": null}]}};
+const VMC_VALUATION = {"peer": {"score": 20.4, "sector": "Materials (S&P500 25종목)", "asOf": ["2026-12-24", "2026-12-24"], "priceSession": null, "metrics": [{"metric": "per", "score": 20.0, "rank": 17, "peers": 20}, {"metric": "pbr", "score": 20.8, "rank": 20, "peers": 24}, {"metric": "psr", "score": 16.7, "rank": 21, "peers": 24}, {"metric": "pcr", "score": 17.4, "rank": 20, "peers": 23}, {"metric": "evebitda", "score": 27.3, "rank": 17, "peers": 22}]}, "self": {"score": 50.4, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 83.1, "percentile": 16.9, "current": 33.8345, "min": 28.4, "median": 36.7, "max": 48.54, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 31.6, "percentile": 68.4, "current": 4.3701, "min": 2.86, "median": 4.16, "max": 5.0, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 32.4, "percentile": 67.6, "current": 4.5871, "min": 2.93, "median": 4.33, "max": 5.54, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 35.2, "percentile": 64.8, "current": 47.0268, "min": 29.56, "median": 43.36, "max": 63.82, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 69.6, "percentile": 30.4, "current": 17.6747, "min": 14.95, "median": 18.18, "max": 22.37, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2097,7 +2097,7 @@ const VMC_ACTIVITY = {"ticker": "VMC", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/vmc/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const VMC_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 18, mean: 324, median: 326,
+const VMC_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 24, nTargets: 18, mean: 324, median: 326,
   low: 257, high: 350, strongBuy: 15, buy: 3, hold: 4, sell: 1, strongSell: 1 };
 (function(){
   const A = VMC_ANALYST, last = (typeof VMC_DAILY !== 'undefined' && VMC_DAILY.length) ? VMC_DAILY[VMC_DAILY.length - 1] : null;

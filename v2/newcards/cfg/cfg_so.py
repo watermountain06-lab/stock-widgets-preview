@@ -10,7 +10,7 @@ CUR, YO, QO = '2026-03-31', '2025-03-31', '2025-12-31'
 QLABEL, YL, QQL = 'Q1 2026', 'Q1 2025', 'Q4 2025'
 L8 = ['Q2 2024', 'Q3 2024', 'Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026']
 FY_ENDS, FY_LABEL = ('2025-12-31', '2024-12-31'), 'FY2025'
-VOTES, VERDICT = (0, -1, -2), '고평가'
+VOTES, VERDICT = (0, 0, -2), '적정~고평가'
 CO = 'Southern Company'
 S_ = 'https://www.sec.gov/Archives/edgar/data/92122/'
 SEC = S_
@@ -90,8 +90,8 @@ NEWS = [
     ('neutral', '2025년 10월 30일 — Q3 2025 실적', '2025-10-30',
      '매출 $7.82B · 순이익 $1.71B · 희석 EPS $1.54(1년 전 $1.39)', 'q3', 'Southern 실적 보도자료 (SEC 8-K)'),
 ]
-ANALYST = {'rating': 'Hold', 'n': 23, 'nt': 19, 'mean': 98.76, 'median': 99, 'low': 80, 'high': 112, 'sb': 7, 'b': 1, 'h': 12, 's': 1, 'ss': 2}
-ANALYST_ASOF = '2026-12-19'
+ANALYST = {'rating': 'Hold', 'n': 23, 'nt': 19, 'mean': 98.45, 'median': 99, 'low': 80, 'high': 112, 'sb': 7, 'b': 1, 'h': 12, 's': 1, 'ss': 2}
+ANALYST_ASOF = '2026-12-26'
 
 
 # ── 자동 카드 — 부문 4개(수동 지도, Revenues), 부문 간 거래는 SEG_ADJ. 원문 대조: Q1 2026 5,482/681/2,191/218/−175(2026-10-24) ──

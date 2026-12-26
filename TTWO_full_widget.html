@@ -983,7 +983,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">미디어·플랫폼 6곳 PER 비교 (점수는 S&amp;P500 커뮤니케이션 기준) (LYV 값 없음) · 12/18 종가(TTWO 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">미디어·플랫폼 6곳 PER 비교 (점수는 S&amp;P500 커뮤니케이션 기준) (LYV 값 없음) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1078,12 +1078,12 @@ Chart.overrides.doughnut.animation = false;
     <div class="card-title">투자의견 요약</div>
     <div class="op-strip">
       <div class="op-cell">
-        <span class="op-label">애널리스트 <span data-an="n">28명 · 목표가 23</span>명</span>
-        <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">27</span> · 유지 <span data-an="hold">0</span> · 매도 <span data-an="sell">1</span></span></span>
-        <div class="op-dist"><div data-an-bar="buy" style="width: 96.4%; background: var(--green);"></div><div data-an-bar="hold" style="width: 0%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.6%; background: var(--red);"></div></div>
+        <span class="op-label">애널리스트 <span data-an="n">29명 · 목표가 23</span>명</span>
+        <span class="op-val"><span data-an="rating">Strong Buy</span> <span class="op-sub">매수 <span data-an="buy">28</span> · 유지 <span data-an="hold">0</span> · 매도 <span data-an="sell">1</span></span></span>
+        <div class="op-dist"><div data-an-bar="buy" style="width: 96.6%; background: var(--green);"></div><div data-an-bar="hold" style="width: 0%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 3.4%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
         <span class="op-val"><span data-an="mean">$293</span> <span class="op-sub op-up" data-an="upside">+38.7%</span></span>
       </div>
       <div class="op-cell">
@@ -1288,58 +1288,58 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '미디어·플랫폼 6곳 PER 비교 (점수는 S&P500 커뮤니케이션 기준) (LYV 값 없음) · 12/18 종가(TTWO 막대는 12/24)',
+    title: '미디어·플랫폼 6곳 PER 비교 (점수는 S&P500 커뮤니케이션 기준) (LYV 값 없음) · 12/24 종가',
     unit: 'PER', max: 35, ttwoValue: null,
     peers: [
-      { name:'NFLX', value:20.9, status:'reference' },
-      { name:'DIS', value:22.9, status:'reference' },
-      { name:'META', value:27.9, status:'reference' },
-      { name:'GOOGL', value:26.7, status:'reference' },
-      { name:'TTD', value:22.5, status:'reference' }
+      { name:'NFLX', value:22.2, status:'reference' },
+      { name:'DIS', value:28.1, status:'reference' },
+      { name:'META', value:25.4, status:'reference' },
+      { name:'GOOGL', value:27.6, status:'reference' },
+      { name:'TTD', value:22.2, status:'reference' }
     ]
   },
   pbr: {
-    title: '미디어·플랫폼 PBR 비교 (TTD 값 없음) · 12/18 종가(TTWO 막대는 12/24)',
-    unit: 'PBR', max: 115, ttwoValue: null,
+    title: '미디어·플랫폼 PBR 비교 (TTD 값 없음) · 12/24 종가',
+    unit: 'PBR', max: 120, ttwoValue: null,
     peers: [
-      { name:'NFLX', value:8.6, status:'reference' },
-      { name:'DIS', value:2.0, status:'reference' },
-      { name:'META', value:6.7, status:'reference' },
-      { name:'GOOGL', value:5.2, status:'reference' },
-      { name:'LYV', value:98.3, status:'reference' }
+      { name:'NFLX', value:9.2, status:'reference' },
+      { name:'DIS', value:2.1, status:'reference' },
+      { name:'META', value:6.9, status:'reference' },
+      { name:'GOOGL', value:5.3, status:'reference' },
+      { name:'LYV', value:101.9, status:'reference' }
     ]
   },
   psr: {
-    title: '미디어·플랫폼 PSR 비교 (TTD 값 없음) · 12/18 종가(TTWO 막대는 12/24)',
+    title: '미디어·플랫폼 PSR 비교 (TTD 값 없음) · 12/24 종가',
     unit: 'PSR(TTM)', max: 10, ttwoValue: null,
     peers: [
-      { name:'NFLX', value:5.1, status:'reference' },
-      { name:'DIS', value:2.1, status:'reference' },
-      { name:'META', value:7.5, status:'reference' },
-      { name:'GOOGL', value:7.4, status:'reference' },
-      { name:'LYV', value:1.6, status:'reference' }
+      { name:'NFLX', value:5.4, status:'reference' },
+      { name:'DIS', value:2.3, status:'reference' },
+      { name:'META', value:7.8, status:'reference' },
+      { name:'GOOGL', value:7.7, status:'reference' },
+      { name:'LYV', value:1.7, status:'reference' }
     ]
   },
   pcr: {
-    title: '미디어·플랫폼 PCR(FCF) 비교 (TTD 값 없음) · 12/18 종가(TTWO 막대는 12/24)',
+    title: '미디어·플랫폼 PCR(FCF) 비교 (TTD 값 없음) · 12/24 종가',
     unit: 'PCR(FCF)', max: 465, ttwoValue: null,
     peers: [
-      { name:'NFLX', value:22.2, status:'reference' },
-      { name:'DIS', value:20.9, status:'reference' },
-      { name:'META', value:63.4, status:'reference' },
-      { name:'GOOGL', value:176.7, status:'reference' },
-      { name:'LYV', value:50.3, status:'reference' }
+      { name:'NFLX', value:23.7, status:'reference' },
+      { name:'DIS', value:22.0, status:'reference' },
+      { name:'META', value:65.5, status:'reference' },
+      { name:'GOOGL', value:183.2, status:'reference' },
+      { name:'LYV', value:52.1, status:'reference' }
     ]
   },
   evebitda: {
-    title: '미디어·플랫폼 EV/EBITDA 비교 (TTD 값 없음) · 12/18 종가(TTWO 막대는 12/24)',
+    title: '미디어·플랫폼 EV/EBITDA 비교 (TTD 값 없음) · 12/24 종가',
     unit: 'EV/EBITDA', max: 70, ttwoValue: null,
     peers: [
-      { name:'NFLX', value:16.3, status:'reference' },
-      { name:'DIS', value:12.7, status:'reference' },
-      { name:'META', value:17.4, status:'reference' },
-      { name:'GOOGL', value:17.9, status:'reference' },
-      { name:'LYV', value:30.1, status:'reference' }
+      { name:'NFLX', value:17.3, status:'reference' },
+      { name:'DIS', value:13.2, status:'reference' },
+      { name:'META', value:18.0, status:'reference' },
+      { name:'GOOGL', value:18.6, status:'reference' },
+      { name:'LYV', value:31.1, status:'reference' }
     ]
   }
 };
@@ -1802,7 +1802,7 @@ const TTWO_FUNDAMENTAL = {"ticker": "TTWO", "basis": "quarter", "asOf": "2026-09
 //
 // 갱신: python3 v2/build_peer_score.py TTWO --self v2/TTWO_multiples.json --card
 /* VALUATION:BEGIN */
-const TTWO_VALUATION = {"peer": {"score": 5.9, "sector": "Communication Services (S&P500 20종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 5.9, "rank": 17, "peers": 17}, {"metric": "psr", "score": 17.6, "rank": 15, "peers": 17}, {"metric": "pcr", "score": 0.0, "rank": 17, "peers": 16}, {"metric": "evebitda", "score": 0.0, "rank": 18, "peers": 17}]}, "self": {"score": 24.4, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 22.92, "median": 35.47, "max": 89.86, "days": 219, "currentNote": "per_na"}, {"metric": "pbr", "score": 26.9, "percentile": 73.1, "current": 10.7657, "min": 1.66, "median": 4.73, "max": 20.17, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 27.3, "percentile": 72.7, "current": 6.1702, "min": 3.5, "median": 5.3, "max": 8.34, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 4.3, "percentile": 95.7, "current": 403.5597, "min": 39.81, "median": 148.04, "max": 459.97, "days": 511, "currentNote": null}, {"metric": "evebitda", "score": 39.3, "percentile": 60.7, "current": 56.7281, "min": 14.38, "median": 53.81, "max": 273.33, "days": 430, "currentNote": null}]}, "perNA": {"netMargin": -0.0375, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
+const TTWO_VALUATION = {"peer": {"score": 5.9, "sector": "Communication Services (S&P500 20종목)", "asOf": ["2026-12-24", "2026-12-24"], "priceSession": null, "metrics": [{"metric": "pbr", "score": 5.9, "rank": 17, "peers": 17}, {"metric": "psr", "score": 17.6, "rank": 15, "peers": 17}, {"metric": "pcr", "score": 0.0, "rank": 17, "peers": 16}, {"metric": "evebitda", "score": 0.0, "rank": 18, "peers": 17}]}, "self": {"score": 24.4, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": null, "percentile": 100.0, "current": null, "min": 22.92, "median": 35.47, "max": 89.86, "days": 219, "currentNote": "per_na"}, {"metric": "pbr", "score": 26.9, "percentile": 73.1, "current": 10.7657, "min": 1.66, "median": 4.73, "max": 20.17, "days": 1255, "currentNote": null}, {"metric": "psr", "score": 27.3, "percentile": 72.7, "current": 6.1702, "min": 3.5, "median": 5.3, "max": 8.34, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 4.3, "percentile": 95.7, "current": 403.5597, "min": 39.81, "median": 148.04, "max": 459.97, "days": 511, "currentNote": null}, {"metric": "evebitda", "score": 39.3, "percentile": 60.7, "current": 56.7281, "min": 14.38, "median": 53.81, "max": 273.33, "days": 430, "currentNote": null}]}, "perNA": {"netMargin": -0.0375, "rule": "최근 4분기 GAAP 순이익률 < 2% 또는 적자"}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2091,8 +2091,8 @@ const TTWO_ACTIVITY = {"ticker": "TTWO", "status": "N/A", "reason": "5년 비교
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/ttwo/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const TTWO_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 28, nTargets: 23, mean: 293, median: 296,
-  low: 262, high: 350, strongBuy: 24, buy: 3, hold: 0, sell: 1, strongSell: 0 };
+const TTWO_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Strong Buy', n: 29, nTargets: 23, mean: 293, median: 296,
+  low: 262, high: 350, strongBuy: 25, buy: 3, hold: 0, sell: 1, strongSell: 0 };
 (function(){
   const A = TTWO_ANALYST, last = (typeof TTWO_DAILY !== 'undefined' && TTWO_DAILY.length) ? TTWO_DAILY[TTWO_DAILY.length - 1] : null;
   const put = (k, t) => document.querySelectorAll(`#invest [data-an="${k}"]`).forEach(el => { el.textContent = t; });

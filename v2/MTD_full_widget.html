@@ -983,7 +983,7 @@ Chart.overrides.doughnut.animation = false;
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;">
-      <div class="card-title"><span id="multipleCompareTitle">생명과학 도구 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) (WAT 값 없음) · 12/18 종가(MTD 막대는 12/24)</span></div>
+      <div class="card-title"><span id="multipleCompareTitle">생명과학 도구 6곳 PER 비교 (점수는 S&amp;P500 헬스케어 기준) (WAT 값 없음) · 12/24 종가</span></div>
       <div class="chart-wrap" style="flex:1;min-height:230px;">
         <canvas id="multipleChart"></canvas>
       </div>
@@ -1084,7 +1084,7 @@ Chart.overrides.doughnut.animation = false;
         <div class="op-dist"><div data-an-bar="buy" style="width: 46.7%; background: var(--green);"></div><div data-an-bar="hold" style="width: 40%; background: var(--gold);"></div><div data-an-bar="sell" style="width: 13.3%; background: var(--red);"></div></div>
       </div>
       <div class="op-cell">
-        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-19</span></span>
+        <span class="op-label">평균 목표주가 · <span data-an="asof">2026-12-26</span></span>
         <span class="op-val"><span data-an="mean">$1679.29</span> <span class="op-sub op-down" data-an="upside">−0.8%</span></span>
       </div>
       <div class="op-cell">
@@ -1289,61 +1289,61 @@ function renderSegmentChart() {
 // ══════ #valuation ══════
 const MULTIPLE_DATA = {
   per: {
-    title: '생명과학 도구 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) (WAT 값 없음) · 12/18 종가(MTD 막대는 12/24)',
+    title: '생명과학 도구 6곳 PER 비교 (점수는 S&P500 헬스케어 기준) (WAT 값 없음) · 12/24 종가',
     unit: 'PER', max: 85, mtdValue: null,
     peers: [
-      { name:'TMO', value:37.6, status:'reference' },
-      { name:'A', value:36.3, status:'reference' },
-      { name:'DHR', value:38.5, status:'reference' },
-      { name:'IQV', value:32.7, status:'reference' },
-      { name:'RVTY', value:70.6, status:'reference' }
+      { name:'TMO', value:38.4, status:'reference' },
+      { name:'A', value:36.0, status:'reference' },
+      { name:'DHR', value:39.6, status:'reference' },
+      { name:'IQV', value:33.6, status:'reference' },
+      { name:'RVTY', value:70.8, status:'reference' }
     ]
   },
   pbr: {
-    title: '생명과학 도구 PBR 비교 · 12/18 종가(MTD 막대는 12/24)',
+    title: '생명과학 도구 PBR 비교 · 12/24 종가',
     unit: 'PBR', max: 500, mtdValue: null,
     peers: [
-      { name:'TMO', value:4.8, status:'reference' },
-      { name:'A', value:7.1, status:'reference' },
+      { name:'TMO', value:4.9, status:'reference' },
+      { name:'A', value:6.7, status:'reference' },
       { name:'DHR', value:3.1, status:'reference' },
       { name:'WAT', value:3.1, status:'reference' },
-      { name:'IQV', value:6.7, status:'reference' },
+      { name:'IQV', value:6.8, status:'reference' },
       { name:'RVTY', value:2.4, status:'reference' }
     ]
   },
   psr: {
-    title: '생명과학 도구 PSR 비교 · 12/18 종가(MTD 막대는 12/24)',
+    title: '생명과학 도구 PSR 비교 · 12/24 종가',
     unit: 'PSR(TTM)', max: 10, mtdValue: null,
     peers: [
-      { name:'TMO', value:5.6, status:'reference' },
-      { name:'A', value:7.1, status:'reference' },
-      { name:'DHR', value:6.4, status:'reference' },
+      { name:'TMO', value:5.7, status:'reference' },
+      { name:'A', value:6.9, status:'reference' },
+      { name:'DHR', value:6.6, status:'reference' },
       { name:'WAT', value:8.5, status:'reference' },
       { name:'IQV', value:2.6, status:'reference' },
       { name:'RVTY', value:6.0, status:'reference' }
     ]
   },
   pcr: {
-    title: '생명과학 도구 PCR(FCF) 비교 · 12/18 종가(MTD 막대는 12/24)',
+    title: '생명과학 도구 PCR(FCF) 비교 · 12/24 종가',
     unit: 'PCR(FCF)', max: 190, mtdValue: null,
     peers: [
-      { name:'TMO', value:34.8, status:'reference' },
-      { name:'A', value:41.1, status:'reference' },
-      { name:'DHR', value:28.6, status:'reference' },
-      { name:'WAT', value:163.3, status:'reference' },
-      { name:'IQV', value:21.3, status:'reference' },
+      { name:'TMO', value:35.5, status:'reference' },
+      { name:'A', value:40.2, status:'reference' },
+      { name:'DHR', value:29.4, status:'reference' },
+      { name:'WAT', value:164.3, status:'reference' },
+      { name:'IQV', value:21.9, status:'reference' },
       { name:'RVTY', value:29.4, status:'reference' }
     ]
   },
   evebitda: {
-    title: '생명과학 도구 EV/EBITDA 비교 · 12/18 종가(MTD 막대는 12/24)',
+    title: '생명과학 도구 EV/EBITDA 비교 · 12/24 종가',
     unit: 'EV/EBITDA', max: 55, mtdValue: null,
     peers: [
-      { name:'TMO', value:25.9, status:'reference' },
-      { name:'A', value:28.4, status:'reference' },
-      { name:'DHR', value:23.6, status:'reference' },
-      { name:'WAT', value:45.6, status:'reference' },
-      { name:'IQV', value:16.9, status:'reference' },
+      { name:'TMO', value:26.4, status:'reference' },
+      { name:'A', value:27.3, status:'reference' },
+      { name:'DHR', value:24.1, status:'reference' },
+      { name:'WAT', value:45.9, status:'reference' },
+      { name:'IQV', value:17.3, status:'reference' },
       { name:'RVTY', value:25.1, status:'reference' }
     ]
   }
@@ -1805,7 +1805,7 @@ const MTD_FUNDAMENTAL = {"ticker": "MTD", "basis": "quarter", "asOf": "2026-09-3
 //
 // 갱신: python3 v2/build_peer_score.py MTD --self v2/MTD_multiples.json --card
 /* VALUATION:BEGIN */
-const MTD_VALUATION = {"peer": {"score": 18.2, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-18", "2026-12-18"], "priceSession": null, "metrics": [{"metric": "per", "score": 32.7, "rank": 34, "peers": 49}, {"metric": "pbr", "score": 0.0, "rank": 53, "peers": 52}, {"metric": "psr", "score": 14.0, "rank": 50, "peers": 57}, {"metric": "pcr", "score": 18.2, "rank": 46, "peers": 55}, {"metric": "evebitda", "score": 25.9, "rank": 41, "peers": 54}]}, "self": {"score": 33.3, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 33.6, "percentile": 66.4, "current": 36.6743, "min": 23.94, "median": 34.42, "max": 53.44, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 57.1, "percentile": 42.9, "current": 433.4854, "min": 166.94, "median": 1288.7, "max": 4234.76, "days": 378, "currentNote": null}, {"metric": "psr", "score": 23.3, "percentile": 76.7, "current": 8.0184, "min": 5.07, "median": 7.22, "max": 10.81, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 22.5, "percentile": 77.5, "current": 38.6701, "min": 23.47, "median": 32.98, "max": 53.0, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 30.2, "percentile": 69.8, "current": 26.8639, "min": 18.0, "median": 24.93, "max": 37.66, "days": 1255, "currentNote": null}]}};
+const MTD_VALUATION = {"peer": {"score": 18.2, "sector": "Health Care (S&P500 58종목)", "asOf": ["2026-12-24", "2026-12-24"], "priceSession": null, "metrics": [{"metric": "per", "score": 32.7, "rank": 34, "peers": 49}, {"metric": "pbr", "score": 0.0, "rank": 53, "peers": 52}, {"metric": "psr", "score": 14.0, "rank": 50, "peers": 57}, {"metric": "pcr", "score": 18.2, "rank": 46, "peers": 55}, {"metric": "evebitda", "score": 25.9, "rank": 41, "peers": 54}]}, "self": {"score": 33.3, "window": ["2021-12-27", "2026-12-24"], "perBasis": "diluted", "metrics": [{"metric": "per", "score": 33.6, "percentile": 66.4, "current": 36.6743, "min": 23.94, "median": 34.42, "max": 53.44, "days": 1255, "currentNote": null}, {"metric": "pbr", "score": 57.1, "percentile": 42.9, "current": 433.4854, "min": 166.94, "median": 1288.7, "max": 4234.76, "days": 378, "currentNote": null}, {"metric": "psr", "score": 23.3, "percentile": 76.7, "current": 8.0184, "min": 5.07, "median": 7.22, "max": 10.81, "days": 1255, "currentNote": null}, {"metric": "pcr", "score": 22.5, "percentile": 77.5, "current": 38.6701, "min": 23.47, "median": 32.98, "max": 53.0, "days": 1255, "currentNote": null}, {"metric": "evebitda", "score": 30.2, "percentile": 69.8, "current": 26.8639, "min": 18.0, "median": 24.93, "max": 37.66, "days": 1255, "currentNote": null}]}};
 /* VALUATION:END */
 
 // ── 종합 평가 자동 판정 (2026-09-25 사용자 결정 · 방향 합산) ──
@@ -2094,7 +2094,7 @@ const MTD_ACTIVITY = {"ticker": "MTD", "status": "N/A", "reason": "5년 비교 �
 // ── 투자포인트 탭: 애널리스트 목표가 (출처·기준일 포함) ──
 // 갱신: StockAnalysis 예측 페이지(stockanalysis.com/stocks/mtd/forecast/)의 값과 날짜를 옮긴다.
 // 현재가 대비는 마지막 종가에서 계산한다.
-const MTD_ANALYST = { asOf: '2026-12-19', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 15, nTargets: 14, mean: 1679.29, median: 1815,
+const MTD_ANALYST = { asOf: '2026-12-26', source: 'StockAnalysis (의견 집계 · 개별 목표가)', rating: 'Buy', n: 15, nTargets: 14, mean: 1679.29, median: 1815,
   low: 1180, high: 2000, strongBuy: 6, buy: 1, hold: 6, sell: 0, strongSell: 2 };
 (function(){
   const A = MTD_ANALYST, last = (typeof MTD_DAILY !== 'undefined' && MTD_DAILY.length) ? MTD_DAILY[MTD_DAILY.length - 1] : null;
