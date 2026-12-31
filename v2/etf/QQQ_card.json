@@ -4654,93 +4654,83 @@
  ],
  "crossCheck": {
   "status": "ok",
-  "text": "Invesco QQQ NAV 이력과 2543거래일(2016-11-15~2026-12-29) 대조: 거래일마다 NAV 있음, 비거래일 NAV는 직전 값 반복, 종가와 NAV 차이 최대 -1.43%(2020-03-13), 최근 250거래일 최대 0.25% · 마지막 2026-12-30 종가는 NAV 게시 전이라 대조 전(Yahoo 값)"
+  "text": "Invesco QQQ NAV 이력과 2544거래일(2016-11-15~2026-12-30) 대조: 거래일마다 NAV 있음, 비거래일 NAV는 직전 값 반복, 종가와 NAV 차이 최대 -1.43%(2020-03-13), 최근 250거래일 최대 0.25%"
  },
  "constituents": {
   "holdings": {
-   "S": "2026-12-29",
-   "held": false,
-   "reasonText": null,
-   "bar": {
-    "저평가": 0.03832099801729919,
-    "적정~저평가": 0.07163560587636152,
-    "적정": 0.012915248860010633,
-    "적정~고평가": 0.29220671922018704,
-    "고평가": 0.44966316882098756,
-    "카드 없음": 0.08137520620206617,
-    "판정 보류": 0.053883053003087926,
-    "그 밖 제외": 0.0,
-    "분류 안 됨": 0
-   },
+   "S": "2026-12-31",
+   "held": true,
+   "reasonText": "보유 파일 날짜",
+   "bar": null,
    "top10": [
     {
      "company": "AAPL",
      "name": "Apple Inc",
-     "weight": 0.0756070970829505,
+     "weight": 0.07540247088189964,
      "card": "AAPL",
      "verdict": "고평가"
     },
     {
      "company": "MSFT",
      "name": "Microsoft Corp",
-     "weight": 0.051962409872387344,
+     "weight": 0.052380493492268046,
      "card": "MSFT",
      "verdict": "적정~고평가"
     },
     {
      "company": "NVDA",
      "name": "NVIDIA Corp",
-     "weight": 0.05115847446197264,
+     "weight": 0.050268010094125876,
      "card": "NVDA",
-     "verdict": "적정~저평가"
+     "verdict": "저평가"
     },
     {
      "company": "GOOGL",
      "name": "Alphabet Inc",
-     "weight": 0.049288150534704644,
+     "weight": 0.04904858817988288,
      "card": "GOOGL",
      "verdict": "적정~고평가"
     },
     {
      "company": "AMZN",
      "name": "Amazon.com Inc",
-     "weight": 0.04488673261487046,
+     "weight": 0.044860731698622446,
      "card": "AMZN",
      "verdict": "적정~고평가"
     },
     {
      "company": "AVGO",
      "name": "Broadcom Inc",
-     "weight": 0.043091076215785167,
+     "weight": 0.042939248731570935,
      "card": "AVGO",
-     "verdict": "고평가"
+     "verdict": "적정~고평가"
     },
     {
      "company": "META",
      "name": "Meta Platforms Inc",
-     "weight": 0.03620255354332827,
+     "weight": 0.03561525511799072,
      "card": "META",
      "verdict": "적정~고평가"
     },
     {
      "company": "SPCX",
      "name": "Space Exploration Technologies Corp",
-     "weight": 0.03557847122527801,
+     "weight": 0.0350272193894014,
      "card": "SPCX",
      "verdict": "판정 보류"
     },
     {
-     "company": "AMD",
-     "name": "Advanced Micro Devices Inc",
-     "weight": 0.03456835127627589,
-     "card": "AMD",
+     "company": "TSLA",
+     "name": "Tesla Inc",
+     "weight": 0.034936251540265875,
+     "card": "TSLA",
      "verdict": "고평가"
     },
     {
-     "company": "TSLA",
-     "name": "Tesla Inc",
-     "weight": 0.03438685559844907,
-     "card": "TSLA",
+     "company": "AMD",
+     "name": "Advanced Micro Devices Inc",
+     "weight": 0.03453686241711791,
+     "card": "AMD",
      "verdict": "고평가"
     }
    ],
@@ -4771,11 +4761,11 @@
     ],
     [
      "AEP",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "AMAT",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "AMD",
@@ -4799,7 +4789,7 @@
     ],
     [
      "AVGO",
-     "고평가"
+     "적정~고평가"
     ],
     [
      "AXON",
@@ -4843,7 +4833,7 @@
     ],
     [
      "DDOG",
-     "적정~고평가"
+     "고평가"
     ],
     [
      "EXC",
@@ -4955,7 +4945,7 @@
     ],
     [
      "NVDA",
-     "적정~저평가"
+     "저평가"
     ],
     [
      "ORLY",
@@ -4971,7 +4961,7 @@
     ],
     [
      "PCAR",
-     "적정~고평가"
+     "적정"
     ],
     [
      "PEP",
@@ -5064,43 +5054,43 @@
    ]
   },
   "sectors": {
-   "asOf": "2026-11-30",
+   "asOf": "2026-12-31",
    "rows": [
     [
      "Technology",
-     61.722168
+     61.743245
     ],
     [
      "Consumer Discretionary",
-     18.314559
+     17.95221
     ],
     [
      "Telecommunications",
-     6.126537
+     7.355808
     ],
     [
      "Health Care",
-     5.155285
+     4.759415
     ],
     [
      "Industrials",
-     3.424475
+     3.06144
     ],
     [
      "Consumer Staples",
-     2.16582
+     2.269879
     ],
     [
      "Basic Materials",
-     1.4382
+     1.287965
     ],
     [
      "Utilities",
-     1.187512
+     1.142364
     ],
     [
      "Energy",
-     0.465444
+     0.427673
     ]
    ],
    "kind": "icb"
@@ -5116,7 +5106,7 @@
  },
  "index": "QQQ",
  "name": "QQQ",
- "runId": "52914064955.1",
- "runAt": "2026-12-31T06:13:22Z",
+ "runId": "53032149678.1",
+ "runAt": "2026-12-31T20:19:23Z",
  "source": "Yahoo Finance QQQ 일봉 종가"
 }

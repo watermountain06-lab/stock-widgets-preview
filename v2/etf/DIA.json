@@ -7,21 +7,21 @@
  "reasons": [],
  "detail": null,
  "verdict": "적정~고평가",
- "nbar": -2.1174981500680836,
- "coverage": 0.9264470336719873,
+ "nbar": -2.1019589544714696,
+ "coverage": 0.9264046389253118,
  "range": [
-  -2.2559617452485474,
-  -1.7410909809524586
+  -2.241645970551721,
+  -1.726478443028903
  ],
  "edgeNear": false,
  "bar": {
-  "저평가": 0.0,
-  "적정~저평가": 0.020441459780544395,
-  "적정": 0.06009339020492076,
-  "적정~고평가": 0.4961715669677867,
-  "고평가": 0.34974061671873546,
-  "카드 없음": 0.027821492831055252,
-  "판정 보류": 0.04573147349695753,
+  "저평가": 0.016258429236972183,
+  "적정~저평가": 0.0038626668300889436,
+  "적정": 0.059772071137585,
+  "적정~고평가": 0.4964906439829665,
+  "고평가": 0.3500208277376991,
+  "카드 없음": 0.027742948735716862,
+  "판정 보류": 0.045852412338971395,
   "그 밖 제외": 0.0,
   "분류 안 됨": 0
  },
@@ -32,7 +32,7 @@
    "lines": [
     "GS"
    ],
-   "weight": 0.09584268034455493,
+   "weight": 0.09555203687952504,
    "card": "GS",
    "verdict": "적정~고평가",
    "n": -2.0,
@@ -44,7 +44,7 @@
    "lines": [
     "CAT"
    ],
-   "weight": 0.06879393923855948,
+   "weight": 0.06829802457538009,
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
@@ -56,7 +56,7 @@
    "lines": [
     "AMGN"
    ],
-   "weight": 0.05614127508415949,
+   "weight": 0.05625557798305014,
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
@@ -68,7 +68,7 @@
    "lines": [
     "MSFT"
    ],
-   "weight": 0.05440375405372809,
+   "weight": 0.05498031605485527,
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -80,7 +80,7 @@
    "lines": [
     "V"
    ],
-   "weight": 0.0526426759592399,
+   "weight": 0.05271290698851399,
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
@@ -92,7 +92,7 @@
    "lines": [
     "TRV"
    ],
-   "weight": 0.04573147349695753,
+   "weight": 0.045852412338971395,
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
@@ -106,22 +106,10 @@
    "lines": [
     "UNH"
    ],
-   "weight": 0.0416827694120636,
+   "weight": 0.04157695188131894,
    "card": "UNH",
    "verdict": "적정",
    "n": 0.0,
-   "excluded": []
-  },
-  {
-   "company": "SHW",
-   "name": "SHERWIN WILLIAMS CO/THE",
-   "lines": [
-    "SHW"
-   ],
-   "weight": 0.04046355380587977,
-   "card": "SHW",
-   "verdict": "적정~고평가",
-   "n": -2.0,
    "excluded": []
   },
   {
@@ -130,10 +118,22 @@
    "lines": [
     "AAPL"
    ],
-   "weight": 0.04045178027535117,
+   "weight": 0.04044444270614606,
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
+   "excluded": []
+  },
+  {
+   "company": "SHW",
+   "name": "SHERWIN WILLIAMS CO/THE",
+   "lines": [
+    "SHW"
+   ],
+   "weight": 0.04011491401559854,
+   "card": "SHW",
+   "verdict": "적정~고평가",
+   "n": -2.0,
    "excluded": []
   },
   {
@@ -142,7 +142,7 @@
    "lines": [
     "HD"
    ],
-   "weight": 0.038915689647854704,
+   "weight": 0.03860173083236699,
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -1.0,
@@ -167,182 +167,182 @@
    "card": "AAPL",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "AMGN",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "AMZN",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "AXP",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "BA",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "CAT",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "CRM",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "CSCO",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "CVX",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "DIS",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "GOOGL",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "GS",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "HD",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "IBM",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "JNJ",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "JPM",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "KO",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "MCD",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "MMM",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "MRK",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "MSFT",
    "verdict": "적정~고평가",
    "n": -1.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "NKE",
    "verdict": "적정~저평가",
    "n": 1.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "NVDA",
-   "verdict": "적정~저평가",
-   "n": 2.0,
-   "date": "2026-12-29",
+   "verdict": "저평가",
+   "n": 3.0,
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "PG",
    "verdict": "고평가",
    "n": -3.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "SHW",
    "verdict": "적정~고평가",
    "n": -2.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "TRV",
    "verdict": "판정 보류",
    "n": null,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": [
     "판정 보류"
    ]
@@ -351,26 +351,26 @@
    "card": "UNH",
    "verdict": "적정",
    "n": 0.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "V",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   },
   {
    "card": "WMT",
    "verdict": "고평가",
    "n": -4.0,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "excluded": []
   }
  ],
- "S": "2026-12-29",
- "builtFor": "2026-12-29",
+ "S": "2026-12-30",
+ "builtFor": "2026-12-30",
  "expense": {
   "pct": 0.16,
   "source": "SEC 485BPOS 2026-02-24 제출(accession 0001193125-26-067237) Total Expenses(Trustee 0.05 + DJIA License 0.04 + Marketing 0.06 + Other 0.01)",
@@ -380,27 +380,25 @@
  "inputFormat": "ssga_xlsx",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-31T06:13:14Z",
- "fetchedAt": "2026-12-30T23:25:04Z",
+ "runAt": "2026-12-31T20:19:16Z",
+ "fetchedAt": "2026-12-31T20:19:17Z",
  "inputHash": {
-  "xlsx": "2f46d55bc429b2108ac518810ccb82f3b78484ac31a1dbe2ca3052aefad30e15",
+  "xlsx": "0c2951c25b1dd03ddbdb84b7572d56847d744dc1bcfab4b04e6a65f8241ae8fa",
   "alias": "2593982576e929f6",
   "extractor": "b50460aad021b74b",
   "sigScript": "819ec80766479439",
   "script": "10d2ba9ea8dae2e2"
  },
  "evaluation": {
-  "status": "held",
-  "holds": [
-   "file_date"
-  ],
-  "S": "2026-12-29"
+  "status": "ok",
+  "holds": [],
+  "S": "2026-12-30"
  },
- "runId": "52914064955.1",
+ "runId": "53032149678.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "bad",
+  "file_date": "ok",
   "tools": "ok",
   "code_sig": "ok",
   "sig_err": "ok",
@@ -408,21 +406,5 @@
   "unclassified": "ok",
   "run": "ok"
  },
- "checkDetail": {},
- "pending": {
-  "kind": "issuer_lag",
-  "P": "2026-12-30",
-  "S": "2026-12-29",
-  "at": "2026-12-31T06:13:14Z",
-  "fetchedAt": "2026-12-31T06:13:14Z",
-  "inputHash": {
-   "xlsx": "2f46d55bc429b2108ac518810ccb82f3b78484ac31a1dbe2ca3052aefad30e15",
-   "alias": "2593982576e929f6",
-   "extractor": "b50460aad021b74b",
-   "sigScript": "819ec80766479439",
-   "script": "10d2ba9ea8dae2e2"
-  },
-  "ruleVersion": "etf-v1",
-  "dateRule": "same"
- }
+ "checkDetail": {}
 }
