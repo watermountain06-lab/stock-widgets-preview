@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T01:25:34Z",
+  "generatedAt": "2026-12-31T23:17:10Z",
   "priceSession": "2026-12-30",
   "scoreVersion": "v2",
   "tickers": [
@@ -17518,10 +17518,11 @@
         "prevClose": 141.5,
         "session": "2026-12-30",
         "prevSession": "2026-12-29",
-        "status": "fresh",
+        "status": "stale",
         "providerGaps": [
           "2026-12-18"
-        ]
+        ],
+        "statusReason": "fetch-failed: price cache has no JCI entry for 2026-12-07"
       },
       "shares": {
         "usEquivalent": 600199736,
