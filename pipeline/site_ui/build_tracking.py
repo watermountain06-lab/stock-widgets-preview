@@ -110,6 +110,18 @@ console.log(JSON.stringify(out));""", *tickers], cwd=REPO, capture_output=True, 
     return json.loads(out)
 
 
+CARRY_MAX = 5   # 마지막 날 종가가 빠진 카드가 이보다 많으면 카드 한 장의 문제가 아니라 그날 자료 전체의 문제다
+
+
+def close_or_last(closes, session):
+    """(종가, 그 종가의 날짜). 그날 종가가 없으면 바로 앞 종가를 쓴다(2026-12-31) — SNDK 한 장에 2026-12-21
+    종가가 없어 사이트 갱신 전체가 하루 동안 멈췄다. 매번 처음부터 다시 만들므로 종가가 들어오면 저절로 바로잡힌다."""
+    if session in closes:
+        return closes[session], session
+    d = max((x for x in closes if x < session), default=None)
+    return (None, None) if d is None else (closes[d], d)
+
+
 def band_on(card, session):
     """The card's 예상밴드 백테스트 band in force on `session` (the latest checkpoint on or before it), scored
     against that session's close with the home table's rule (build_home.band_position), so a past date
@@ -118,7 +130,7 @@ def band_on(card, session):
     b = {"perNA": card["perNA"], "low": None, "high": None, "checkpoint": None}
     if cps:
         b.update(checkpoint=cps[-1][0], low=cps[-1][1], high=cps[-1][2])
-    return band_position(card["close"][session], b)
+    return band_position(close_or_last(card["close"], session)[0], b)
 
 
 JUDGE_RE = {
@@ -171,10 +183,15 @@ def build():
     involved = sorted({t for s in days for t, v in state[s].items() if v in CHEAP | WATCH})
     px = closes(involved)
 
+    carried = {}   # {(ticker, session): 대신 쓴 종가의 날짜}
+
     def close(t, s):
-        if s not in px.get(t, {}).get("close", {}):
-            raise SystemExit(f"{t}: no close for {s} in cards/{t}_full_widget.html")
-        return px[t]["close"][s]
+        v, d = close_or_last(px.get(t, {}).get("close", {}), s)
+        if v is None:
+            raise SystemExit(f"{t}: no close for {s} or before in cards/{t}_full_widget.html")
+        if d != s:
+            carried[(t, s)] = d
+        return v
 
     last = days[-1]
     calls = []
@@ -258,7 +275,12 @@ def build():
                          "cards": {t: {"close": close(t, s), "verdict": state[s][t], "band": band_on(px[t], s)}
                                    for t in lst}})
     listed = sorted({t for d in day_rows for t in d["list"]})
-    closes_by = {t: {s: close(t, s) for s in days if s in px[t]["close"]} for t in sorted({c["ticker"] for c in calls})}
+    closes_by = {t: {s: close(t, s) for s in days if s in px[t]["close"] or (t, s) in carried} for t in sorted({c["ticker"] for c in calls})}
+    late = sorted(t for t, s in carried if s == last)
+    if len(late) > CARRY_MAX:
+        raise SystemExit(f"{last}: no close for {len(late)} cards ({', '.join(late[:5])}) - not a full session")
+    for (t, s), d in sorted(carried.items()):
+        print(f"warning: {t} has no close for {s} - used {d}", file=sys.stderr)
     data = {"asOf": last, "firstSession": days[0], "sessions": days, "calls": calls, "journal": journal,
             "current": current, "watch": watch, "detail": detail,
             "days": day_rows, "closes": closes_by, "judges": {t: judges(t) for t in listed}}
