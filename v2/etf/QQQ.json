@@ -743,7 +743,7 @@
  "inputFormat": "invesco_json",
  "ruleVersion": "etf-v1",
  "dateRule": "same",
- "runAt": "2026-12-30T23:25:00Z",
+ "runAt": "2026-12-31T04:25:30Z",
  "fetchedAt": "2026-12-30T23:25:00Z",
  "inputHash": {
   "json": "1c9fba702afca0da056b82ee2ca819394b2b0a750aeeb0e615627f6e18e4ec77",
@@ -753,15 +753,17 @@
   "script": "10d2ba9ea8dae2e2"
  },
  "evaluation": {
-  "status": "ok",
-  "holds": [],
+  "status": "held",
+  "holds": [
+   "file_date"
+  ],
   "S": "2026-12-29"
  },
- "runId": "52861574169.1",
+ "runId": "52901077450.1",
  "checks": {
   "fetch": "ok",
   "input": "ok",
-  "file_date": "ok",
+  "file_date": "bad",
   "tools": "ok",
   "code_sig": "ok",
   "sig_err": "ok",
@@ -769,5 +771,21 @@
   "unclassified": "ok",
   "run": "ok"
  },
- "checkDetail": {}
+ "checkDetail": {},
+ "pending": {
+  "kind": "issuer_lag",
+  "P": "2026-12-30",
+  "S": "2026-12-29",
+  "at": "2026-12-31T04:25:30Z",
+  "fetchedAt": "2026-12-31T04:25:30Z",
+  "inputHash": {
+   "json": "1c9fba702afca0da056b82ee2ca819394b2b0a750aeeb0e615627f6e18e4ec77",
+   "alias": "2593982576e929f6",
+   "extractor": "b50460aad021b74b",
+   "sigScript": "819ec80766479439",
+   "script": "10d2ba9ea8dae2e2"
+  },
+  "ruleVersion": "etf-v1",
+  "dateRule": "same"
+ }
 }
