@@ -1,5 +1,5 @@
 {
- "session": "2026-12-29",
+ "session": "2026-12-30",
  "rule": {
   "line": 0.9,
   "cap": 0.2,
@@ -7,17 +7,17 @@
   "terminal": 0.025
  },
  "full": true,
- "started": "2026-12-30T04:32:26+0000",
- "finished": "2026-12-30T04:35:47+0000",
+ "started": "2026-12-31T04:18:11+0000",
+ "finished": "2026-12-31T04:24:35+0000",
  "counts": {
   "dcf": {
-   "비해당": 249,
-   "보류:이력 부족": 11,
+   "비해당": 248,
+   "자료 오류": 5,
    "해당": 8,
    "보류:매출 감소": 43,
    "보류:가치": 65,
-   "보류:이익률": 16,
-   "자료 오류": 2
+   "보류:이력 부족": 9,
+   "보류:이익률": 16
   },
   "rim": {
    "비해당": 21,
@@ -27,1543 +27,1538 @@
  "cards": {
   "A": {
    "kind": "dcf",
-   "price": 185.13,
+   "price": 183.71,
    "state": "비해당",
    "value": 45.2,
-   "ratio": 4.0957,
-   "rate": 0.045
+   "ratio": 4.0643,
+   "rate": 0.0452
   },
   "AAPL": {
    "kind": "dcf",
-   "price": 343.4,
+   "price": 339.98,
    "state": "비해당",
    "value": 125.74,
-   "ratio": 2.731,
-   "rate": 0.0513
+   "ratio": 2.7038,
+   "rate": 0.0515
   },
   "ABBV": {
    "kind": "dcf",
-   "price": 295.04,
+   "price": 291.99,
    "state": "비해당",
    "value": 56.7,
-   "ratio": 5.2031,
-   "rate": 0.0459
+   "ratio": 5.1493,
+   "rate": 0.0461
   },
   "ABNB": {
    "kind": "dcf",
-   "price": 182.12,
-   "state": "비해당",
-   "value": 85.37,
-   "ratio": 2.1332,
-   "rate": 0.0557
+   "state": "자료 오류",
+   "why": "가격 날짜가 평가일과 다름"
   },
   "ABT": {
    "kind": "dcf",
-   "price": 106.98,
+   "price": 111.44,
    "state": "비해당",
    "value": 15.08,
-   "ratio": 7.0953,
-   "rate": 0.0419
+   "ratio": 7.3911,
+   "rate": 0.0413
   },
   "ACGL": {
    "kind": "dcf",
-   "price": 103.58,
-   "state": "보류",
-   "why": "이력 부족"
+   "state": "자료 오류",
+   "why": "가격 날짜가 평가일과 다름"
   },
   "ACN": {
    "kind": "dcf",
-   "price": 230.71,
+   "price": 231.25,
    "state": "비해당",
    "value": 183.9,
-   "ratio": 1.2546,
-   "rate": 0.0847
+   "ratio": 1.2575,
+   "rate": 0.0846
   },
   "ADBE": {
    "kind": "dcf",
-   "price": 205.01,
+   "price": 201.79,
    "state": "해당",
    "value": 303.99,
-   "ratio": 0.6744,
-   "rate": 0.1374
+   "ratio": 0.6638,
+   "rate": 0.1392
   },
   "ADI": {
    "kind": "dcf",
-   "price": 358.64,
+   "price": 354.56,
    "state": "비해당",
    "value": 64.52,
-   "ratio": 5.5582,
-   "rate": 0.0397
+   "ratio": 5.495,
+   "rate": 0.0399
   },
   "ADM": {
    "kind": "dcf",
-   "price": 62.57,
+   "price": 62.02,
    "state": "보류",
    "why": "매출 감소"
   },
   "ADP": {
    "kind": "dcf",
-   "price": 321.36,
+   "price": 321.51,
    "state": "비해당",
    "value": 165.68,
-   "ratio": 1.9397,
+   "ratio": 1.9406,
    "rate": 0.0635
   },
   "ADSK": {
    "kind": "dcf",
-   "price": 220.18,
+   "price": 216.19,
    "state": "비해당",
    "value": 69.69,
-   "ratio": 3.1592,
-   "rate": 0.0542
+   "ratio": 3.102,
+   "rate": 0.0547
   },
   "AEE": {
    "kind": "dcf",
-   "price": 109.28,
+   "price": 107.99,
    "state": "보류",
    "why": "가치"
   },
   "AEP": {
    "kind": "dcf",
-   "price": 126.41,
+   "price": 124.86,
    "state": "보류",
    "why": "가치"
   },
   "AIZ": {
    "kind": "dcf",
-   "price": 306.09,
-   "state": "보류",
-   "why": "이력 부족"
+   "state": "자료 오류",
+   "why": "가격 날짜가 평가일과 다름"
   },
   "AJG": {
    "kind": "dcf",
-   "price": 288.36,
+   "price": 284.88,
    "state": "비해당",
    "value": 59.79,
-   "ratio": 4.823,
-   "rate": 0.0474
+   "ratio": 4.7648,
+   "rate": 0.0477
   },
   "ALB": {
    "kind": "dcf",
-   "price": 81.61,
+   "price": 79.56,
    "state": "보류",
    "why": "매출 감소"
   },
   "ALGN": {
    "kind": "dcf",
-   "price": 146.18,
+   "price": 143.22,
    "state": "비해당",
    "value": 103.79,
-   "ratio": 1.4084,
-   "rate": 0.0736
+   "ratio": 1.3799,
+   "rate": 0.0748
   },
   "ALL": {
    "kind": "dcf",
-   "price": 264.74,
+   "price": 263.38,
    "state": "보류",
    "why": "이력 부족"
   },
   "ALLE": {
    "kind": "dcf",
-   "price": 183.6,
+   "price": 182.42,
    "state": "비해당",
    "value": 88.61,
-   "ratio": 2.0721,
-   "rate": 0.0637
+   "ratio": 2.0588,
+   "rate": 0.064
   },
   "AMAT": {
    "kind": "dcf",
-   "price": 298.04,
+   "price": 291.13,
    "state": "비해당",
    "value": 155.94,
-   "ratio": 1.9113,
-   "rate": 0.063
+   "ratio": 1.867,
+   "rate": 0.0639
   },
   "AMCR": {
    "kind": "dcf",
-   "price": 41.26,
+   "price": 40.72,
    "state": "비해당",
    "value": 5.91,
-   "ratio": 6.9774,
-   "rate": 0.061
+   "ratio": 6.8861,
+   "rate": 0.0613
   },
   "AMD": {
    "kind": "dcf",
-   "price": 476.95,
+   "price": 473.05,
    "state": "비해당",
    "value": 30.82,
-   "ratio": 15.4749,
+   "ratio": 15.3483,
    "rate": null
   },
   "AME": {
    "kind": "dcf",
-   "price": 241.57,
+   "price": 238.59,
    "state": "비해당",
    "value": 34.32,
-   "ratio": 7.0393,
-   "rate": 0.0465
+   "ratio": 6.9525,
+   "rate": 0.0467
   },
   "AMGN": {
    "kind": "dcf",
-   "price": 476.59,
+   "price": 472.89,
    "state": "비해당",
    "value": 151.53,
-   "ratio": 3.1452,
-   "rate": 0.0544
+   "ratio": 3.1208,
+   "rate": 0.0546
   },
   "AMT": {
    "kind": "dcf",
-   "price": 200.89,
+   "price": 196.76,
    "state": "비해당",
    "value": 10.44,
-   "ratio": 19.2359,
-   "rate": 0.049
+   "ratio": 18.8404,
+   "rate": 0.0493
   },
   "AMZN": {
    "kind": "dcf",
-   "price": 273.99,
+   "price": 271.84,
    "state": "비해당",
    "value": 64.93,
-   "ratio": 4.2195,
-   "rate": 0.0422
+   "ratio": 4.1864,
+   "rate": 0.0424
   },
   "ANET": {
    "kind": "dcf",
-   "price": 232.72,
+   "price": 233.24,
    "state": "비해당",
    "value": 71.29,
-   "ratio": 3.2643,
-   "rate": 0.0453
+   "ratio": 3.2716,
+   "rate": 0.0452
   },
   "AON": {
    "kind": "dcf",
-   "price": 331.05,
+   "price": 325.9,
    "state": "비해당",
    "value": 166.93,
-   "ratio": 1.9832,
-   "rate": 0.0673
+   "ratio": 1.9524,
+   "rate": 0.0679
   },
   "AOS": {
    "kind": "dcf",
-   "price": 61.72,
+   "price": 60.77,
    "state": "비해당",
    "value": 42.8,
-   "ratio": 1.4421,
-   "rate": 0.0772
+   "ratio": 1.4199,
+   "rate": 0.078
   },
   "APD": {
    "kind": "dcf",
-   "price": 297.07,
+   "price": 293.59,
    "state": "보류",
    "why": "가치"
   },
   "APH": {
    "kind": "dcf",
-   "price": 78.38,
+   "price": 77.75,
    "state": "비해당",
    "value": 24.4,
-   "ratio": 3.2126,
-   "rate": 0.0553
+   "ratio": 3.1867,
+   "rate": 0.0555
   },
   "APP": {
    "kind": "dcf",
-   "price": 493.94,
+   "price": 495.14,
    "state": "비해당",
    "value": 272.56,
-   "ratio": 1.8122,
-   "rate": 0.0661
+   "ratio": 1.8166,
+   "rate": 0.066
   },
   "APTV": {
    "kind": "dcf",
-   "price": 37.38,
+   "price": 36.66,
    "state": "보류",
    "why": "매출 감소"
   },
   "ARE": {
    "kind": "dcf",
-   "price": 40.24,
+   "price": 39.9,
    "state": "보류",
    "why": "매출 감소"
   },
   "ASML": {
    "kind": "dcf",
-   "price": 1375.28,
+   "price": 1367.67,
    "state": "비해당",
-   "value": 436.61,
-   "ratio": 3.1499,
+   "value": 433.95,
+   "ratio": 3.1517,
    "rate": 0.0476
   },
   "ATO": {
    "kind": "dcf",
-   "price": 166.42,
+   "price": 164.58,
    "state": "보류",
    "why": "가치"
   },
   "AVGO": {
    "kind": "dcf",
-   "price": 397.98,
+   "price": 393.69,
    "state": "비해당",
    "value": 118.28,
-   "ratio": 3.3647,
-   "rate": 0.0475
+   "ratio": 3.3284,
+   "rate": 0.0478
   },
   "AVY": {
    "kind": "dcf",
-   "price": 176.59,
+   "price": 175.07,
    "state": "비해당",
    "value": 92.39,
-   "ratio": 1.9113,
-   "rate": 0.0703
+   "ratio": 1.8949,
+   "rate": 0.0707
   },
   "AWK": {
    "kind": "dcf",
-   "price": 153.97,
+   "price": 152.05,
    "state": "보류",
    "why": "가치"
   },
   "AXON": {
    "kind": "dcf",
-   "price": 429.63,
+   "price": 433.06,
    "state": "보류",
    "why": "가치"
   },
   "AXP": {
    "kind": "rim",
-   "price": 305.86,
+   "price": 301.47,
    "state": "비해당",
    "value": 207.88,
-   "ratio": 1.4713
+   "ratio": 1.4502
   },
   "BA": {
    "kind": "dcf",
-   "price": 160.87,
+   "price": 160.59,
    "state": "보류",
    "why": "이익률"
   },
   "BAC": {
    "kind": "rim",
-   "price": 47.19,
+   "price": 46.7,
    "state": "비해당",
    "value": 41.0,
-   "ratio": 1.151
+   "ratio": 1.139
   },
   "BALL": {
    "kind": "dcf",
-   "price": 65.77,
+   "price": 64.78,
    "state": "보류",
    "why": "가치"
   },
   "BAX": {
    "kind": "dcf",
-   "price": 25.89,
+   "price": 25.8,
    "state": "보류",
    "why": "매출 감소"
   },
   "BBY": {
    "kind": "dcf",
-   "price": 95.12,
+   "price": 94.11,
    "state": "보류",
    "why": "매출 감소"
   },
   "BDX": {
    "kind": "dcf",
-   "price": 214.39,
+   "price": 213.74,
    "state": "보류",
    "why": "가치"
   },
   "BE": {
    "kind": "dcf",
-   "price": 208.51,
+   "price": 210.36,
    "state": "보류",
    "why": "이익률"
   },
   "BEN": {
    "kind": "dcf",
-   "price": 31.49,
+   "price": 30.77,
    "state": "비해당",
    "value": 15.91,
-   "ratio": 1.9793,
-   "rate": 0.0647
+   "ratio": 1.9341,
+   "rate": 0.0656
   },
   "BFB": {
    "kind": "dcf",
-   "price": 27.52,
+   "price": 26.98,
    "state": "보류",
    "why": "매출 감소"
   },
   "BG": {
    "kind": "dcf",
-   "price": 88.31,
+   "price": 87.88,
    "state": "보류",
    "why": "이력 부족"
   },
   "BIIB": {
    "kind": "dcf",
-   "price": 305.87,
+   "price": 304.38,
    "state": "보류",
    "why": "매출 감소"
   },
   "BKNG": {
    "kind": "dcf",
-   "price": 149.19,
+   "price": 146.78,
    "state": "비해당",
    "value": 144.79,
-   "ratio": 1.0304,
-   "rate": 0.0978
+   "ratio": 1.0138,
+   "rate": 0.099
   },
   "BLK": {
    "kind": "dcf",
-   "price": 1138.94,
+   "price": 1121.94,
    "state": "비해당",
    "value": 627.15,
-   "ratio": 1.8161,
-   "rate": 0.0644
+   "ratio": 1.789,
+   "rate": 0.0651
   },
   "BMY": {
    "kind": "dcf",
-   "price": 56.41,
+   "price": 56.04,
    "state": "비해당",
    "value": 21.26,
-   "ratio": 2.6535,
-   "rate": 0.0626
+   "ratio": 2.6361,
+   "rate": 0.0628
   },
   "BNY": {
    "kind": "rim",
-   "price": 141.84,
+   "price": 140.26,
    "state": "비해당",
    "value": 78.05,
-   "ratio": 1.8173
+   "ratio": 1.7971
   },
   "BR": {
    "kind": "dcf",
-   "price": 198.06,
+   "price": 196.99,
    "state": "비해당",
    "value": 91.98,
-   "ratio": 2.1532,
-   "rate": 0.0628
+   "ratio": 2.1416,
+   "rate": 0.063
   },
   "BRO": {
    "kind": "dcf",
-   "price": 74.23,
+   "price": 73.23,
    "state": "비해당",
    "value": 42.58,
-   "ratio": 1.7431,
-   "rate": 0.0735
+   "ratio": 1.7196,
+   "rate": 0.074
   },
   "BSX": {
    "kind": "dcf",
-   "price": 46.01,
+   "price": 45.33,
    "state": "비해당",
    "value": 13.14,
-   "ratio": 3.5008,
-   "rate": 0.0547
+   "ratio": 3.4491,
+   "rate": 0.055
   },
   "BX": {
    "kind": "dcf",
-   "price": 115.26,
+   "price": 113.42,
    "state": "보류",
    "why": "매출 감소"
   },
   "BXP": {
    "kind": "dcf",
-   "price": 63.57,
+   "price": 62.58,
    "state": "보류",
    "why": "가치"
   },
   "C": {
    "kind": "rim",
-   "price": 111.68,
+   "price": 110.65,
    "state": "비해당",
    "value": 84.19,
-   "ratio": 1.3265
+   "ratio": 1.3143
   },
   "CARR": {
    "kind": "dcf",
-   "price": 50.53,
+   "price": 49.4,
    "state": "보류",
    "why": "이익률"
   },
   "CASY": {
    "kind": "dcf",
-   "price": 777.71,
+   "price": 770.8,
    "state": "비해당",
    "value": 207.29,
-   "ratio": 3.7517,
-   "rate": 0.0489
+   "ratio": 3.7184,
+   "rate": 0.0491
   },
   "CAT": {
    "kind": "dcf",
-   "price": 584.0,
+   "price": 574.12,
    "state": "비해당",
    "value": 312.59,
-   "ratio": 1.8682,
-   "rate": 0.0651
+   "ratio": 1.8366,
+   "rate": 0.0658
   },
   "CB": {
    "kind": "dcf",
-   "price": 365.1,
+   "price": 364.23,
    "state": "보류",
    "why": "이력 부족"
   },
   "CCL": {
    "kind": "dcf",
-   "price": 29.85,
+   "price": 30.23,
    "state": "비해당",
    "value": 1.95,
-   "ratio": 15.3426,
-   "rate": 0.0542
+   "ratio": 15.5379,
+   "rate": 0.054
   },
   "CDNS": {
    "kind": "dcf",
-   "price": 279.02,
+   "price": 272.15,
    "state": "비해당",
    "value": 60.45,
-   "ratio": 4.6154,
-   "rate": 0.0448
+   "ratio": 4.5018,
+   "rate": 0.0452
   },
   "CDW": {
    "kind": "dcf",
-   "price": 188.5,
+   "price": 189.61,
    "state": "비해당",
    "value": 86.34,
-   "ratio": 2.1832,
-   "rate": 0.0666
+   "ratio": 2.196,
+   "rate": 0.0664
   },
   "CEG": {
    "kind": "dcf",
-   "price": 278.82,
+   "price": 270.99,
    "state": "보류",
    "why": "가치"
   },
   "CF": {
    "kind": "dcf",
-   "price": 112.6,
+   "price": 110.05,
    "state": "해당",
    "value": 159.3,
-   "ratio": 0.7069,
-   "rate": 0.1278
+   "ratio": 0.6909,
+   "rate": 0.1299
   },
   "CFG": {
    "kind": "rim",
-   "price": 55.75,
+   "price": 55.0,
    "state": "비해당",
    "value": 37.39,
-   "ratio": 1.491
+   "ratio": 1.471
   },
   "CHD": {
    "kind": "dcf",
-   "price": 108.99,
+   "price": 107.33,
    "state": "비해당",
    "value": 33.42,
-   "ratio": 3.2612,
-   "rate": 0.0509
+   "ratio": 3.2115,
+   "rate": 0.0513
   },
   "CHRW": {
    "kind": "dcf",
-   "price": 146.46,
+   "price": 145.42,
    "state": "보류",
    "why": "매출 감소"
   },
   "CHTR": {
    "kind": "dcf",
-   "price": 182.95,
+   "price": 179.2,
    "state": "보류",
    "why": "가치"
   },
   "CIEN": {
    "kind": "dcf",
-   "price": 264.99,
+   "price": 261.11,
    "state": "비해당",
    "value": 27.06,
-   "ratio": 9.792,
-   "rate": 0.0347
+   "ratio": 9.6487,
+   "rate": 0.0348
   },
   "CINF": {
    "kind": "dcf",
-   "price": 181.17,
+   "price": 180.17,
    "state": "보류",
    "why": "이력 부족"
   },
   "CL": {
    "kind": "dcf",
-   "price": 95.8,
+   "price": 94.2,
    "state": "비해당",
    "value": 33.86,
-   "ratio": 2.8295,
-   "rate": 0.0545
+   "ratio": 2.7822,
+   "rate": 0.055
   },
   "CME": {
    "kind": "dcf",
-   "price": 323.66,
+   "price": 324.22,
    "state": "비해당",
    "value": 128.82,
-   "ratio": 2.5124,
+   "ratio": 2.5168,
    "rate": 0.0534
   },
   "CMG": {
    "kind": "dcf",
-   "price": 37.26,
+   "price": 37.25,
    "state": "비해당",
    "value": 18.67,
-   "ratio": 1.9956,
+   "ratio": 1.9951,
    "rate": 0.0616
   },
   "CMI": {
    "kind": "dcf",
-   "price": 453.63,
+   "price": 446.26,
    "state": "비해당",
    "value": 250.43,
-   "ratio": 1.8114,
-   "rate": 0.0674
+   "ratio": 1.782,
+   "rate": 0.0681
   },
   "CNC": {
    "kind": "dcf",
-   "price": 65.18,
+   "price": 64.22,
    "state": "비해당",
    "value": 45.8,
-   "ratio": 1.4232,
-   "rate": 0.0499
+   "ratio": 1.4023,
+   "rate": 0.0507
   },
   "CNP": {
    "kind": "dcf",
-   "price": 40.69,
+   "price": 39.98,
    "state": "보류",
    "why": "가치"
   },
   "COF": {
    "kind": "rim",
-   "price": 169.58,
+   "price": 166.79,
    "state": "비해당",
    "value": 124.97,
-   "ratio": 1.357
+   "ratio": 1.3346
   },
   "COHR": {
    "kind": "dcf",
-   "price": 248.2,
+   "price": 244.52,
    "state": "보류",
    "why": "가치"
   },
   "COIN": {
    "kind": "dcf",
-   "price": 96.4,
+   "price": 93.3,
    "state": "보류",
    "why": "매출 감소"
   },
   "COO": {
    "kind": "dcf",
-   "price": 58.06,
+   "price": 58.32,
    "state": "비해당",
    "value": 1.42,
-   "ratio": 40.7988,
-   "rate": 0.041
+   "ratio": 40.9815,
+   "rate": 0.0409
   },
   "COP": {
    "kind": "dcf",
-   "price": 139.56,
+   "price": 138.39,
    "state": "비해당",
    "value": 137.28,
-   "ratio": 1.0166,
-   "rate": 0.0988
+   "ratio": 1.0081,
+   "rate": 0.0994
   },
   "COR": {
    "kind": "dcf",
-   "price": 366.76,
+   "price": 365.75,
    "state": "비해당",
    "value": 14.61,
-   "ratio": 25.1028,
+   "ratio": 25.0337,
    "rate": 0.0456
   },
   "COST": {
    "kind": "dcf",
-   "price": 1056.83,
+   "price": 1053.83,
    "state": "비해당",
    "value": 304.18,
-   "ratio": 3.4743,
-   "rate": 0.0449
+   "ratio": 3.4645,
+   "rate": 0.045
   },
   "CPAY": {
    "kind": "dcf",
-   "price": 468.93,
+   "price": 465.71,
    "state": "비해당",
    "value": 234.16,
-   "ratio": 2.0026,
-   "rate": 0.0722
+   "ratio": 1.9888,
+   "rate": 0.0725
   },
   "CPT": {
    "kind": "dcf",
-   "price": 100.92,
+   "price": 99.28,
    "state": "보류",
    "why": "가치"
   },
   "CRH": {
    "kind": "dcf",
-   "price": 88.07,
+   "price": 86.26,
    "state": "비해당",
    "value": 38.6,
-   "ratio": 2.2817,
-   "rate": 0.0686
+   "ratio": 2.2348,
+   "rate": 0.0693
   },
   "CRL": {
    "kind": "dcf",
-   "price": 361.58,
+   "price": 360.53,
    "state": "보류",
    "why": "매출 감소"
   },
   "CRM": {
    "kind": "dcf",
-   "price": 156.29,
+   "price": 152.95,
    "state": "비해당",
    "value": 36.94,
-   "ratio": 4.2305,
-   "rate": 0.0566
+   "ratio": 4.1401,
+   "rate": 0.0572
   },
   "CRWD": {
    "kind": "dcf",
-   "price": 263.13,
+   "price": 272.1,
    "state": "보류",
    "why": "이익률"
   },
   "CSCO": {
    "kind": "dcf",
-   "price": 134.95,
+   "price": 137.38,
    "state": "비해당",
    "value": 42.1,
-   "ratio": 3.2055,
-   "rate": 0.0487
+   "ratio": 3.2633,
+   "rate": 0.0483
   },
   "CSGP": {
    "kind": "dcf",
-   "price": 31.89,
+   "price": 30.96,
    "state": "보류",
    "why": "가치"
   },
   "CSX": {
    "kind": "dcf",
-   "price": 50.13,
+   "price": 49.62,
    "state": "비해당",
    "value": 16.77,
-   "ratio": 2.9895,
-   "rate": 0.0566
+   "ratio": 2.9591,
+   "rate": 0.0569
   },
   "CTAS": {
    "kind": "dcf",
-   "price": 231.82,
+   "price": 228.95,
    "state": "비해당",
    "value": 63.38,
-   "ratio": 3.6575,
-   "rate": 0.0464
+   "ratio": 3.6123,
+   "rate": 0.0467
   },
   "CTSH": {
    "kind": "dcf",
-   "price": 61.41,
+   "price": 61.02,
    "state": "비해당",
    "value": 66.91,
-   "ratio": 0.9178,
-   "rate": 0.1064
+   "ratio": 0.912,
+   "rate": 0.1069
   },
   "CVS": {
    "kind": "dcf",
-   "price": 80.39,
+   "price": 79.69,
    "state": "비해당",
    "value": 27.36,
-   "ratio": 2.9385,
-   "rate": 0.0657
+   "ratio": 2.9129,
+   "rate": 0.066
   },
   "CVX": {
    "kind": "dcf",
-   "price": 215.13,
+   "price": 213.12,
    "state": "비해당",
    "value": 144.02,
-   "ratio": 1.4937,
-   "rate": 0.0757
+   "ratio": 1.4798,
+   "rate": 0.0762
   },
   "D": {
    "kind": "dcf",
-   "price": 67.07,
+   "price": 66.26,
    "state": "보류",
    "why": "가치"
   },
   "DAL": {
    "kind": "dcf",
-   "price": 83.14,
+   "price": 84.47,
    "state": "비해당",
    "value": 73.48,
-   "ratio": 1.1315,
-   "rate": 0.0919
+   "ratio": 1.1496,
+   "rate": 0.0909
   },
   "DASH": {
    "kind": "dcf",
-   "price": 174.42,
+   "price": 172.37,
    "state": "보류",
    "why": "이익률"
   },
   "DDOG": {
    "kind": "dcf",
-   "price": 195.04,
+   "price": 202.44,
    "state": "보류",
    "why": "이익률"
   },
   "DE": {
    "kind": "dcf",
-   "price": 636.11,
+   "price": 627.68,
    "state": "보류",
    "why": "매출 감소"
   },
   "DECK": {
    "kind": "dcf",
-   "price": 74.19,
+   "price": 73.45,
    "state": "해당",
    "value": 128.9,
-   "ratio": 0.5756,
-   "rate": 0.164
+   "ratio": 0.5698,
+   "rate": 0.1657
   },
   "DELL": {
    "kind": "dcf",
-   "price": 357.18,
+   "price": 359.36,
    "state": "비해당",
    "value": 175.51,
-   "ratio": 2.0351,
-   "rate": 0.0653
+   "ratio": 2.0475,
+   "rate": 0.0651
   },
   "DG": {
    "kind": "dcf",
-   "price": 143.97,
+   "price": 141.92,
    "state": "비해당",
    "value": 95.63,
-   "ratio": 1.5054,
-   "rate": 0.0764
+   "ratio": 1.484,
+   "rate": 0.0771
   },
   "DGX": {
    "kind": "dcf",
-   "price": 273.31,
+   "price": 273.63,
    "state": "비해당",
    "value": 85.71,
-   "ratio": 3.1889,
-   "rate": 0.0547
+   "ratio": 3.1927,
+   "rate": 0.0546
   },
   "DHI": {
    "kind": "dcf",
-   "price": 130.48,
+   "price": 127.09,
    "state": "보류",
    "why": "매출 감소"
   },
   "DHR": {
    "kind": "dcf",
-   "price": 239.68,
+   "price": 237.23,
    "state": "보류",
    "why": "매출 감소"
   },
   "DIS": {
    "kind": "dcf",
-   "price": 135.5,
+   "price": 134.86,
    "state": "비해당",
    "value": 8.63,
-   "ratio": 15.71,
-   "rate": 0.0388
+   "ratio": 15.6358,
+   "rate": 0.0389
   },
   "DLR": {
    "kind": "dcf",
-   "price": 171.59,
+   "price": 169.92,
    "state": "보류",
    "why": "가치"
   },
   "DLTR": {
    "kind": "dcf",
-   "price": 151.14,
+   "price": 149.38,
    "state": "비해당",
    "value": 92.06,
-   "ratio": 1.6417,
-   "rate": 0.0723
+   "ratio": 1.6226,
+   "rate": 0.0728
   },
   "DOC": {
    "kind": "dcf",
-   "price": 20.77,
+   "price": 20.55,
    "state": "보류",
    "why": "가치"
   },
   "DOV": {
    "kind": "dcf",
-   "price": 196.95,
+   "price": 193.88,
    "state": "비해당",
    "value": 82.87,
-   "ratio": 2.3766,
-   "rate": 0.0576
+   "ratio": 2.3395,
+   "rate": 0.0581
   },
   "DOW": {
    "kind": "dcf",
-   "price": 26.92,
+   "price": 26.21,
    "state": "보류",
    "why": "매출 감소"
   },
   "DPZ": {
    "kind": "dcf",
-   "price": 382.02,
+   "price": 378.23,
    "state": "비해당",
    "value": 174.77,
-   "ratio": 2.1858,
-   "rate": 0.0697
+   "ratio": 2.1642,
+   "rate": 0.07
   },
   "DRI": {
    "kind": "dcf",
-   "price": 247.38,
+   "price": 248.3,
    "state": "비해당",
    "value": 96.01,
-   "ratio": 2.5766,
-   "rate": 0.061
+   "ratio": 2.5861,
+   "rate": 0.0609
   },
   "DUK": {
    "kind": "dcf",
-   "price": 128.91,
+   "price": 127.99,
    "state": "보류",
    "why": "가치"
   },
   "DVA": {
    "kind": "dcf",
-   "price": 162.81,
+   "price": 162.35,
    "state": "비해당",
    "value": 141.74,
-   "ratio": 1.1486,
-   "rate": 0.0953
+   "ratio": 1.1454,
+   "rate": 0.0954
   },
   "DXCM": {
    "kind": "dcf",
-   "price": 82.13,
+   "price": 82.01,
    "state": "비해당",
    "value": 24.85,
-   "ratio": 3.3049,
+   "ratio": 3.3001,
    "rate": 0.0495
   },
   "EBAY": {
    "kind": "dcf",
-   "price": 98.86,
+   "price": 95.34,
    "state": "비해당",
    "value": 44.74,
-   "ratio": 2.2097,
-   "rate": 0.0627
+   "ratio": 2.131,
+   "rate": 0.0639
   },
   "ECL": {
    "kind": "dcf",
-   "price": 306.71,
+   "price": 304.19,
    "state": "비해당",
    "value": 30.39,
-   "ratio": 10.0918,
-   "rate": 0.0402
+   "ratio": 10.0089,
+   "rate": 0.0403
   },
   "ED": {
    "kind": "dcf",
-   "price": 117.88,
+   "price": 116.61,
    "state": "보류",
    "why": "가치"
   },
   "EFX": {
    "kind": "dcf",
-   "price": 172.72,
+   "price": 170.14,
    "state": "비해당",
    "value": 56.45,
-   "ratio": 3.0599,
-   "rate": 0.0585
+   "ratio": 3.0142,
+   "rate": 0.0589
   },
   "EG": {
    "kind": "dcf",
-   "price": 406.83,
+   "price": 408.09,
    "state": "보류",
    "why": "이력 부족"
   },
   "EIX": {
    "kind": "dcf",
-   "price": 64.92,
+   "price": 64.27,
    "state": "보류",
    "why": "가치"
   },
   "EL": {
    "kind": "dcf",
-   "price": 102.36,
+   "price": 101.13,
    "state": "보류",
    "why": "매출 감소"
   },
   "ELV": {
    "kind": "rim",
-   "price": 394.92,
+   "price": 392.07,
    "state": "비해당",
    "value": 253.27,
-   "ratio": 1.5593
+   "ratio": 1.548
   },
   "EME": {
    "kind": "dcf",
-   "price": 688.13,
+   "price": 684.75,
    "state": "비해당",
    "value": 431.99,
-   "ratio": 1.5929,
-   "rate": 0.0726
+   "ratio": 1.5851,
+   "rate": 0.0728
   },
   "EMR": {
    "kind": "dcf",
-   "price": 164.95,
+   "price": 162.81,
    "state": "비해당",
    "value": 36.35,
-   "ratio": 4.5379,
-   "rate": 0.0461
+   "ratio": 4.4791,
+   "rate": 0.0464
   },
   "EOG": {
    "kind": "dcf",
-   "price": 150.44,
+   "price": 149.46,
    "state": "해당",
    "value": 195.06,
-   "ratio": 0.7713,
-   "rate": 0.1215
+   "ratio": 0.7662,
+   "rate": 0.1221
   },
   "EQIX": {
    "kind": "dcf",
-   "price": 1072.01,
+   "price": 1064.84,
    "state": "보류",
    "why": "가치"
   },
   "ES": {
    "kind": "dcf",
-   "price": 70.28,
+   "price": 69.13,
    "state": "보류",
    "why": "가치"
   },
   "ESS": {
    "kind": "dcf",
-   "price": 279.66,
+   "price": 275.63,
    "state": "보류",
    "why": "가치"
   },
   "ETN": {
    "kind": "dcf",
-   "price": 333.16,
+   "price": 331.14,
    "state": "비해당",
    "value": 59.66,
-   "ratio": 5.5844,
-   "rate": 0.0507
+   "ratio": 5.5505,
+   "rate": 0.0508
   },
   "ETR": {
    "kind": "dcf",
-   "price": 106.77,
+   "price": 105.57,
    "state": "보류",
    "why": "가치"
   },
   "EVRG": {
    "kind": "dcf",
-   "price": 84.37,
+   "price": 83.31,
    "state": "보류",
    "why": "가치"
   },
   "EW": {
    "kind": "dcf",
-   "price": 105.3,
+   "price": 104.26,
    "state": "비해당",
    "value": 34.76,
-   "ratio": 3.0291,
-   "rate": 0.046
+   "ratio": 2.9991,
+   "rate": 0.0463
   },
   "EXC": {
    "kind": "dcf",
-   "price": 44.14,
+   "price": 43.61,
    "state": "보류",
    "why": "가치"
   },
   "EXPD": {
    "kind": "dcf",
-   "price": 204.52,
+   "price": 203.85,
    "state": "보류",
    "why": "매출 감소"
   },
   "EXPE": {
    "kind": "dcf",
-   "price": 232.53,
+   "price": 229.95,
    "state": "비해당",
    "value": 163.47,
-   "ratio": 1.4225,
-   "rate": 0.0773
+   "ratio": 1.4067,
+   "rate": 0.0779
   },
   "EXR": {
    "kind": "dcf",
-   "price": 158.98,
+   "price": 156.72,
    "state": "보류",
    "why": "가치"
   },
   "F": {
    "kind": "dcf",
-   "price": 12.52,
+   "price": 12.43,
    "state": "보류",
    "why": "이익률"
   },
   "FANG": {
    "kind": "dcf",
-   "price": 176.65,
+   "price": 174.69,
    "state": "보류",
    "why": "가치"
   },
   "FAST": {
    "kind": "dcf",
-   "price": 52.4,
+   "price": 51.85,
    "state": "비해당",
    "value": 18.33,
-   "ratio": 2.858,
-   "rate": 0.0508
+   "ratio": 2.828,
+   "rate": 0.0511
   },
   "FCX": {
    "kind": "dcf",
-   "price": 50.77,
+   "price": 50.03,
    "state": "비해당",
    "value": 36.42,
-   "ratio": 1.394,
-   "rate": 0.0829
+   "ratio": 1.3737,
+   "rate": 0.0836
   },
   "FDS": {
    "kind": "dcf",
-   "price": 309.96,
+   "price": 310.84,
    "state": "비해당",
    "value": 177.75,
-   "ratio": 1.7438,
-   "rate": 0.0696
+   "ratio": 1.7487,
+   "rate": 0.0695
   },
   "FE": {
    "kind": "dcf",
-   "price": 45.94,
+   "price": 45.36,
    "state": "보류",
    "why": "가치"
   },
   "FFIV": {
    "kind": "dcf",
-   "price": 456.97,
+   "price": 465.82,
    "state": "비해당",
    "value": 153.69,
-   "ratio": 2.9733,
-   "rate": 0.0469
+   "ratio": 3.0309,
+   "rate": 0.0465
   },
   "FICO": {
    "kind": "dcf",
-   "price": 629.72,
+   "price": 604.73,
    "state": "비해당",
    "value": 460.59,
-   "ratio": 1.3672,
-   "rate": 0.0851
+   "ratio": 1.313,
+   "rate": 0.0869
   },
   "FIS": {
    "kind": "dcf",
-   "price": 24.95,
+   "price": 23.96,
    "state": "보류",
    "why": "가치"
   },
   "FISV": {
    "kind": "dcf",
-   "price": 50.21,
+   "price": 48.39,
    "state": "보류",
    "why": "이익률"
   },
   "FITB": {
    "kind": "rim",
-   "price": 47.06,
+   "price": 46.4,
    "state": "비해당",
    "value": 42.85,
-   "ratio": 1.0982
+   "ratio": 1.0828
   },
   "FIX": {
    "kind": "dcf",
-   "price": 1183.71,
+   "price": 1174.53,
    "state": "비해당",
    "value": 524.9,
-   "ratio": 2.2551,
-   "rate": 0.0564
+   "ratio": 2.2376,
+   "rate": 0.0567
   },
   "FOXA": {
    "kind": "dcf",
-   "price": 74.25,
+   "price": 74.18,
    "state": "비해당",
    "value": 70.65,
-   "ratio": 1.0509,
-   "rate": 0.0966
+   "ratio": 1.0499,
+   "rate": 0.0967
   },
   "FRT": {
    "kind": "dcf",
-   "price": 110.69,
+   "price": 109.41,
    "state": "보류",
    "why": "가치"
   },
   "FTNT": {
    "kind": "dcf",
-   "price": 208.01,
+   "price": 214.82,
    "state": "비해당",
    "value": 43.73,
-   "ratio": 4.7562,
-   "rate": 0.0387
+   "ratio": 4.9119,
+   "rate": 0.0382
   },
   "GD": {
    "kind": "dcf",
-   "price": 380.47,
+   "price": 382.86,
    "state": "비해당",
    "value": 217.31,
-   "ratio": 1.7508,
-   "rate": 0.0677
+   "ratio": 1.7618,
+   "rate": 0.0675
   },
   "GE": {
    "kind": "dcf",
-   "price": 354.47,
+   "price": 351.43,
    "state": "비해당",
    "value": 101.78,
-   "ratio": 3.4826,
-   "rate": 0.0475
+   "ratio": 3.4527,
+   "rate": 0.0476
   },
   "GEHC": {
    "kind": "dcf",
-   "price": 79.96,
+   "price": 79.27,
    "state": "비해당",
    "value": 37.15,
-   "ratio": 2.1522,
-   "rate": 0.0674
+   "ratio": 2.1336,
+   "rate": 0.0677
   },
   "GEN": {
    "kind": "dcf",
-   "price": 33.33,
+   "price": 34.86,
    "state": "비해당",
    "value": 24.63,
-   "ratio": 1.3534,
-   "rate": 0.0853
+   "ratio": 1.4155,
+   "rate": 0.0833
   },
   "GEV": {
    "kind": "dcf",
-   "price": 809.29,
+   "price": 807.05,
    "state": "비해당",
    "value": 80.89,
-   "ratio": 10.0046,
+   "ratio": 9.9769,
    "rate": null
   },
   "GILD": {
    "kind": "dcf",
-   "price": 165.89,
+   "price": 164.59,
    "state": "보류",
    "why": "이익률"
   },
   "GIS": {
    "kind": "dcf",
-   "price": 30.98,
+   "price": 30.18,
    "state": "보류",
    "why": "매출 감소"
   },
   "GLW": {
    "kind": "dcf",
-   "price": 105.91,
+   "price": 104.44,
    "state": "비해당",
    "value": 12.58,
-   "ratio": 8.4188,
-   "rate": 0.0386
+   "ratio": 8.302,
+   "rate": 0.0388
   },
   "GM": {
    "kind": "dcf",
-   "price": 90.62,
+   "price": 90.63,
    "state": "비해당",
    "value": 48.42,
-   "ratio": 1.8714,
+   "ratio": 1.8716,
    "rate": 0.0594
   },
   "GNRC": {
    "kind": "dcf",
-   "price": 239.06,
+   "price": 238.77,
    "state": "비해당",
    "value": 51.35,
-   "ratio": 4.6557,
-   "rate": 0.0452
+   "ratio": 4.6501,
+   "rate": 0.0453
   },
   "GOOGL": {
    "kind": "dcf",
-   "price": 285.55,
+   "price": 282.05,
    "state": "비해당",
    "value": 155.61,
-   "ratio": 1.8351,
-   "rate": 0.0647
+   "ratio": 1.8126,
+   "rate": 0.0652
   },
   "GPC": {
    "kind": "dcf",
-   "price": 118.22,
+   "price": 118.06,
    "state": "비해당",
    "value": 23.0,
-   "ratio": 5.1401,
+   "ratio": 5.1331,
    "rate": 0.0511
   },
   "GPN": {
    "kind": "dcf",
-   "price": 89.14,
+   "price": 87.23,
    "state": "보류",
    "why": "가치"
   },
   "GRMN": {
    "kind": "dcf",
-   "price": 285.73,
+   "price": 287.82,
    "state": "비해당",
    "value": 129.35,
-   "ratio": 2.2089,
-   "rate": 0.0559
+   "ratio": 2.2251,
+   "rate": 0.0557
   },
   "GS": {
    "kind": "rim",
-   "price": 813.62,
+   "price": 803.22,
    "state": "비해당",
    "value": 544.59,
-   "ratio": 1.494
+   "ratio": 1.4749
   },
   "GWW": {
    "kind": "dcf",
-   "price": 1433.09,
+   "price": 1419.45,
    "state": "비해당",
    "value": 604.22,
-   "ratio": 2.3718,
-   "rate": 0.0582
+   "ratio": 2.3492,
+   "rate": 0.0585
   },
   "HAS": {
    "kind": "dcf",
-   "price": 106.37,
+   "price": 103.9,
    "state": "비해당",
    "value": 25.14,
-   "ratio": 4.2312,
-   "rate": 0.0494
+   "ratio": 4.133,
+   "rate": 0.0499
   },
   "HBAN": {
    "kind": "rim",
-   "price": 13.44,
+   "price": 13.26,
    "state": "해당",
    "value": 16.74,
-   "ratio": 0.8029
+   "ratio": 0.7921
   },
   "HCA": {
    "kind": "dcf",
-   "price": 512.33,
+   "price": 512.19,
    "state": "비해당",
    "value": 337.01,
-   "ratio": 1.5202,
+   "ratio": 1.5198,
    "rate": 0.0829
   },
   "HD": {
    "kind": "dcf",
-   "price": 330.36,
+   "price": 324.49,
    "state": "비해당",
    "value": 152.61,
-   "ratio": 2.1647,
-   "rate": 0.0648
+   "ratio": 2.1262,
+   "rate": 0.0654
   },
   "HII": {
    "kind": "dcf",
-   "price": 323.45,
+   "price": 323.12,
    "state": "비해당",
    "value": 83.34,
-   "ratio": 3.8811,
+   "ratio": 3.8771,
    "rate": 0.0532
   },
   "HLT": {
    "kind": "dcf",
-   "price": 358.21,
+   "price": 357.42,
    "state": "비해당",
    "value": 82.16,
-   "ratio": 4.3601,
+   "ratio": 4.3505,
    "rate": 0.0502
   },
   "HOOD": {
    "kind": "dcf",
-   "price": 72.07,
+   "price": 70.28,
    "state": "비해당",
    "value": 0.15,
-   "ratio": 478.5685,
+   "ratio": 466.6823,
    "rate": null
   },
   "HPE": {
    "kind": "dcf",
-   "price": 49.1,
+   "price": 49.44,
    "state": "보류",
    "why": "가치"
   },
   "HPQ": {
    "kind": "dcf",
-   "price": 32.68,
+   "price": 32.01,
    "state": "보류",
    "why": "매출 감소"
   },
   "HRL": {
    "kind": "dcf",
-   "price": 18.81,
+   "price": 18.55,
    "state": "보류",
    "why": "매출 감소"
   },
   "HSIC": {
    "kind": "dcf",
-   "price": 85.23,
+   "price": 84.78,
    "state": "비해당",
    "value": 8.48,
-   "ratio": 10.0491,
-   "rate": 0.0542
+   "ratio": 9.9961,
+   "rate": 0.0543
   },
   "HST": {
    "kind": "dcf",
-   "price": 24.45,
+   "price": 24.17,
    "state": "비해당",
    "value": 6.89,
-   "ratio": 3.5485,
-   "rate": 0.0533
+   "ratio": 3.5079,
+   "rate": 0.0536
   },
   "HUBB": {
    "kind": "dcf",
-   "price": 445.43,
+   "price": 440.29,
    "state": "비해당",
    "value": 72.58,
-   "ratio": 6.1372,
-   "rate": 0.053
+   "ratio": 6.0664,
+   "rate": 0.0532
   },
   "HWM": {
    "kind": "dcf",
-   "price": 248.17,
+   "price": 245.71,
    "state": "비해당",
    "value": 34.37,
-   "ratio": 7.2203,
-   "rate": 0.0399
+   "ratio": 7.1488,
+   "rate": 0.0401
   },
   "IBM": {
    "kind": "dcf",
-   "price": 284.51,
+   "price": 285.59,
    "state": "비해당",
    "value": 20.51,
-   "ratio": 13.8726,
-   "rate": 0.0427
+   "ratio": 13.9252,
+   "rate": 0.0426
   },
   "ICE": {
    "kind": "dcf",
-   "price": 182.3,
+   "price": 180.95,
    "state": "비해당",
    "value": 39.7,
-   "ratio": 4.5915,
-   "rate": 0.0531
+   "ratio": 4.5575,
+   "rate": 0.0533
   },
   "IDXX": {
    "kind": "dcf",
-   "price": 729.25,
+   "price": 726.3,
    "state": "비해당",
    "value": 197.21,
-   "ratio": 3.6977,
+   "ratio": 3.6828,
    "rate": 0.0453
   },
   "IEX": {
    "kind": "dcf",
-   "price": 231.72,
+   "price": 229.13,
    "state": "비해당",
    "value": 73.4,
-   "ratio": 3.1571,
-   "rate": 0.0521
+   "ratio": 3.1218,
+   "rate": 0.0524
   },
   "ILMN": {
    "kind": "dcf",
-   "price": 234.54,
+   "price": 233.26,
    "state": "보류",
    "why": "이익률"
   },
   "INCY": {
    "kind": "dcf",
-   "price": 114.51,
+   "price": 113.21,
    "state": "비해당",
    "value": 57.72,
-   "ratio": 1.9838,
-   "rate": 0.0558
+   "ratio": 1.9613,
+   "rate": 0.0562
   },
   "INTC": {
    "kind": "dcf",
-   "price": 57.5,
+   "price": 56.57,
    "state": "보류",
    "why": "매출 감소"
   },
   "INTU": {
    "kind": "dcf",
-   "price": 277.85,
+   "price": 275.7,
    "state": "비해당",
    "value": 235.0,
-   "ratio": 1.1824,
-   "rate": 0.0884
+   "ratio": 1.1732,
+   "rate": 0.0889
   },
   "INVH": {
    "kind": "dcf",
-   "price": 27.53,
+   "price": 27.28,
    "state": "보류",
    "why": "가치"
   },
   "IP": {
    "kind": "dcf",
-   "price": 30.61,
+   "price": 29.94,
    "state": "보류",
    "why": "이익률"
   },
   "IQV": {
    "kind": "dcf",
-   "price": 276.31,
+   "price": 274.02,
    "state": "비해당",
    "value": 28.8,
-   "ratio": 9.5947,
-   "rate": 0.0482
+   "ratio": 9.5152,
+   "rate": 0.0484
   },
   "IR": {
    "kind": "dcf",
-   "price": 85.06,
+   "price": 83.69,
    "state": "비해당",
    "value": 18.61,
-   "ratio": 4.5697,
-   "rate": 0.0452
+   "ratio": 4.4961,
+   "rate": 0.0455
   },
   "IRM": {
    "kind": "dcf",
-   "price": 114.44,
+   "price": 114.96,
    "state": "보류",
    "why": "가치"
   },
   "ISRG": {
    "kind": "dcf",
-   "price": 432.49,
+   "price": 429.76,
    "state": "비해당",
    "value": 144.42,
-   "ratio": 2.9946,
-   "rate": 0.0474
+   "ratio": 2.9757,
+   "rate": 0.0476
   },
   "IT": {
    "kind": "dcf",
-   "price": 176.91,
+   "price": 177.74,
    "state": "비해당",
    "value": 184.84,
-   "ratio": 0.9571,
-   "rate": 0.1031
+   "ratio": 0.9616,
+   "rate": 0.1028
   },
   "ITW": {
    "kind": "dcf",
-   "price": 281.54,
+   "price": 276.8,
    "state": "비해당",
    "value": 117.15,
-   "ratio": 2.4031,
-   "rate": 0.0595
+   "ratio": 2.3627,
+   "rate": 0.0601
   },
   "IVZ": {
    "kind": "dcf",
-   "price": 28.06,
+   "price": 27.76,
    "state": "보류",
    "why": "이익률"
   },
   "J": {
    "kind": "dcf",
-   "price": 145.29,
+   "price": 143.87,
    "state": "비해당",
    "value": 52.43,
-   "ratio": 2.7713,
-   "rate": 0.0584
+   "ratio": 2.7442,
+   "rate": 0.0587
   },
   "JBHT": {
    "kind": "dcf",
-   "price": 226.91,
+   "price": 224.18,
    "state": "비해당",
    "value": 80.87,
-   "ratio": 2.8057,
-   "rate": 0.0529
+   "ratio": 2.772,
+   "rate": 0.0532
   },
   "JBL": {
    "kind": "dcf",
-   "price": 296.02,
+   "price": 293.89,
    "state": "비해당",
    "value": 121.78,
-   "ratio": 2.4308,
-   "rate": 0.0579
+   "ratio": 2.4133,
+   "rate": 0.0581
   },
   "JCI": {
    "kind": "dcf",
@@ -1572,943 +1567,943 @@
   },
   "JKHY": {
    "kind": "dcf",
-   "price": 156.83,
+   "price": 154.91,
    "state": "비해당",
    "value": 93.53,
-   "ratio": 1.6768,
-   "rate": 0.069
+   "ratio": 1.6562,
+   "rate": 0.0695
   },
   "JNJ": {
    "kind": "dcf",
-   "price": 259.8,
+   "price": 257.93,
    "state": "비해당",
    "value": 88.22,
-   "ratio": 2.945,
-   "rate": 0.0509
+   "ratio": 2.9238,
+   "rate": 0.0511
   },
   "JPM": {
    "kind": "rim",
-   "price": 311.19,
+   "price": 308.22,
    "state": "비해당",
    "value": 242.93,
-   "ratio": 1.281
+   "ratio": 1.2688
   },
   "KEY": {
    "kind": "rim",
-   "price": 18.12,
+   "price": 17.87,
    "state": "비해당",
    "value": 13.54,
-   "ratio": 1.3383
+   "ratio": 1.3198
   },
   "KEYS": {
    "kind": "dcf",
-   "price": 302.36,
+   "price": 299.63,
    "state": "비해당",
    "value": 96.05,
-   "ratio": 3.1481,
-   "rate": 0.0482
+   "ratio": 3.1197,
+   "rate": 0.0484
   },
   "KHC": {
    "kind": "dcf",
-   "price": 24.64,
+   "price": 23.98,
    "state": "보류",
    "why": "매출 감소"
   },
   "KIM": {
    "kind": "dcf",
-   "price": 25.18,
+   "price": 24.81,
    "state": "보류",
    "why": "가치"
   },
   "KLAC": {
    "kind": "dcf",
-   "price": 139.43,
+   "price": 137.29,
    "state": "비해당",
    "value": 55.62,
-   "ratio": 2.5068,
-   "rate": 0.055
+   "ratio": 2.4683,
+   "rate": 0.0555
   },
   "KMB": {
    "kind": "dcf",
-   "price": 101.47,
+   "price": 99.76,
    "state": "보류",
    "why": "매출 감소"
   },
   "KMI": {
    "kind": "dcf",
-   "price": 34.1,
+   "price": 34.04,
    "state": "비해당",
    "value": 7.31,
-   "ratio": 4.6675,
+   "ratio": 4.6593,
    "rate": 0.0539
   },
   "KO": {
    "kind": "dcf",
-   "price": 94.7,
+   "price": 94.11,
    "state": "비해당",
    "value": 28.88,
-   "ratio": 3.279,
-   "rate": 0.0482
+   "ratio": 3.2586,
+   "rate": 0.0483
   },
   "L": {
    "kind": "dcf",
-   "price": 106.18,
+   "price": 105.68,
    "state": "보류",
    "why": "이력 부족"
   },
   "LDOS": {
    "kind": "dcf",
-   "price": 139.73,
+   "price": 142.15,
    "state": "비해당",
    "value": 33.58,
-   "ratio": 4.1605,
-   "rate": 0.0633
+   "ratio": 4.2326,
+   "rate": 0.0629
   },
   "LH": {
    "kind": "dcf",
-   "price": 384.04,
+   "price": 381.76,
    "state": "비해당",
    "value": 9.13,
-   "ratio": 42.0481,
-   "rate": 0.0424
+   "ratio": 41.7984,
+   "rate": 0.0425
   },
   "LII": {
    "kind": "dcf",
-   "price": 353.26,
+   "price": 343.95,
    "state": "비해당",
    "value": 212.26,
-   "ratio": 1.6643,
-   "rate": 0.073
+   "ratio": 1.6204,
+   "rate": 0.0742
   },
   "LIN": {
    "kind": "dcf",
-   "price": 511.96,
+   "price": 506.27,
    "state": "비해당",
    "value": 122.96,
-   "ratio": 4.1635,
-   "rate": 0.0479
+   "ratio": 4.1172,
+   "rate": 0.0481
   },
   "LITE": {
    "kind": "dcf",
-   "price": 626.93,
+   "price": 620.41,
    "state": "보류",
    "why": "가치"
   },
   "LLY": {
    "kind": "dcf",
-   "price": 1350.39,
+   "price": 1339.25,
    "state": "비해당",
    "value": 253.62,
-   "ratio": 5.3244,
-   "rate": 0.0424
+   "ratio": 5.2805,
+   "rate": 0.0426
   },
   "LMT": {
    "kind": "dcf",
-   "price": 627.32,
+   "price": 634.31,
    "state": "비해당",
    "value": 365.26,
-   "ratio": 1.7175,
-   "rate": 0.0703
+   "ratio": 1.7366,
+   "rate": 0.0698
   },
   "LNT": {
    "kind": "dcf",
-   "price": 70.97,
+   "price": 70.23,
    "state": "보류",
    "why": "가치"
   },
   "LOW": {
    "kind": "dcf",
-   "price": 220.0,
+   "price": 215.55,
    "state": "보류",
    "why": "매출 감소"
   },
   "LRCX": {
    "kind": "dcf",
-   "price": 181.22,
+   "price": 175.84,
    "state": "비해당",
    "value": 86.08,
-   "ratio": 2.1052,
-   "rate": 0.0594
+   "ratio": 2.0427,
+   "rate": 0.0605
   },
   "LULU": {
    "kind": "dcf",
-   "price": 97.78,
+   "price": 97.86,
    "state": "해당",
    "value": 199.5,
-   "ratio": 0.4901,
-   "rate": 0.189
+   "ratio": 0.4905,
+   "rate": 0.1889
   },
   "LUV": {
    "kind": "dcf",
-   "price": 42.81,
+   "price": 43.76,
    "state": "보류",
    "why": "가치"
   },
   "LVS": {
    "kind": "dcf",
-   "price": 36.72,
+   "price": 35.85,
    "state": "비해당",
    "value": 31.9,
-   "ratio": 1.1511,
-   "rate": 0.0934
+   "ratio": 1.1238,
+   "rate": 0.0945
   },
   "LYB": {
    "kind": "dcf",
-   "price": 48.41,
+   "price": 46.95,
    "state": "보류",
    "why": "매출 감소"
   },
   "LYV": {
    "kind": "dcf",
-   "price": 194.38,
+   "price": 193.19,
    "state": "비해당",
    "value": 25.29,
-   "ratio": 7.6867,
-   "rate": 0.04
+   "ratio": 7.6397,
+   "rate": 0.0401
   },
   "MA": {
    "kind": "dcf",
-   "price": 683.18,
+   "price": 676.52,
    "state": "비해당",
    "value": 308.31,
-   "ratio": 2.2159,
-   "rate": 0.0591
+   "ratio": 2.1943,
+   "rate": 0.0595
   },
   "MAA": {
    "kind": "dcf",
-   "price": 121.98,
+   "price": 119.91,
    "state": "보류",
    "why": "가치"
   },
   "MAR": {
    "kind": "dcf",
-   "price": 408.67,
+   "price": 408.38,
    "state": "비해당",
    "value": 115.09,
-   "ratio": 3.5509,
-   "rate": 0.0527
+   "ratio": 3.5483,
+   "rate": 0.0528
   },
   "MAS": {
    "kind": "dcf",
-   "price": 77.06,
+   "price": 76.33,
    "state": "보류",
    "why": "매출 감소"
   },
   "MCD": {
    "kind": "dcf",
-   "price": 290.14,
+   "price": 288.72,
    "state": "비해당",
    "value": 118.94,
-   "ratio": 2.4394,
-   "rate": 0.0625
+   "ratio": 2.4275,
+   "rate": 0.0627
   },
   "MCHP": {
    "kind": "dcf",
-   "price": 67.37,
+   "price": 65.9,
    "state": "보류",
    "why": "매출 감소"
   },
   "MCK": {
    "kind": "dcf",
-   "price": 1106.82,
+   "price": 1105.25,
    "state": "비해당",
    "value": 318.34,
-   "ratio": 3.4768,
+   "ratio": 3.4719,
    "rate": 0.0519
   },
   "MCO": {
    "kind": "dcf",
-   "price": 482.41,
+   "price": 480.68,
    "state": "비해당",
    "value": 183.51,
-   "ratio": 2.6288,
-   "rate": 0.0554
+   "ratio": 2.6193,
+   "rate": 0.0555
   },
   "MDLZ": {
    "kind": "dcf",
-   "price": 64.4,
+   "price": 63.17,
    "state": "비해당",
    "value": 21.15,
-   "ratio": 3.0444,
-   "rate": 0.059
+   "ratio": 2.9862,
+   "rate": 0.0595
   },
   "MDT": {
    "kind": "dcf",
-   "price": 93.36,
+   "price": 92.99,
    "state": "비해당",
    "value": 33.41,
-   "ratio": 2.7941,
-   "rate": 0.0563
+   "ratio": 2.7831,
+   "rate": 0.0565
   },
   "META": {
    "kind": "dcf",
-   "price": 722.07,
+   "price": 705.19,
    "state": "비해당",
    "value": 386.63,
-   "ratio": 1.8676,
-   "rate": 0.0661
+   "ratio": 1.8239,
+   "rate": 0.067
   },
   "MKC": {
    "kind": "dcf",
-   "price": 47.63,
+   "price": 46.67,
    "state": "비해당",
    "value": 12.14,
-   "ratio": 3.9219,
-   "rate": 0.0584
+   "ratio": 3.8429,
+   "rate": 0.0589
   },
   "MLM": {
    "kind": "dcf",
-   "price": 566.05,
+   "price": 558.27,
    "state": "보류",
    "why": "가치"
   },
   "MMM": {
    "kind": "dcf",
-   "price": 190.66,
+   "price": 188.44,
    "state": "비해당",
    "value": 72.74,
-   "ratio": 2.6213,
-   "rate": 0.0564
+   "ratio": 2.5908,
+   "rate": 0.0568
   },
   "MNST": {
    "kind": "dcf",
-   "price": 44.31,
+   "price": 43.93,
    "state": "비해당",
    "value": 18.79,
-   "ratio": 2.3585,
-   "rate": 0.0542
+   "ratio": 2.3383,
+   "rate": 0.0545
   },
   "MO": {
    "kind": "dcf",
-   "price": 77.78,
+   "price": 77.26,
    "state": "보류",
    "why": "매출 감소"
   },
   "MOS": {
    "kind": "dcf",
-   "price": 22.06,
+   "price": 21.43,
    "state": "보류",
    "why": "매출 감소"
   },
   "MPC": {
    "kind": "dcf",
-   "price": 376.57,
+   "price": 376.13,
    "state": "비해당",
    "value": 407.69,
-   "ratio": 0.9237,
-   "rate": 0.105
+   "ratio": 0.9226,
+   "rate": 0.1051
   },
   "MRK": {
    "kind": "dcf",
-   "price": 138.08,
+   "price": 137.2,
    "state": "보류",
    "why": "가치"
   },
   "MRNA": {
    "kind": "dcf",
-   "price": 251.0,
+   "price": 259.88,
    "state": "보류",
    "why": "매출 감소"
   },
   "MRSH": {
    "kind": "dcf",
-   "price": 215.53,
+   "price": 213.24,
    "state": "비해당",
    "value": 92.74,
-   "ratio": 2.3241,
-   "rate": 0.0633
+   "ratio": 2.2994,
+   "rate": 0.0637
   },
   "MRVL": {
    "kind": "dcf",
-   "price": 159.62,
+   "price": 157.96,
    "state": "보류",
    "why": "이익률"
   },
   "MS": {
    "kind": "rim",
-   "price": 166.79,
+   "price": 164.37,
    "state": "비해당",
    "value": 119.04,
-   "ratio": 1.4011
+   "ratio": 1.3808
   },
   "MSCI": {
    "kind": "dcf",
-   "price": 653.53,
+   "price": 652.18,
    "state": "비해당",
    "value": 237.56,
-   "ratio": 2.751,
+   "ratio": 2.7453,
    "rate": 0.0577
   },
   "MSFT": {
    "kind": "dcf",
-   "price": 461.84,
+   "price": 462.17,
    "state": "비해당",
    "value": 232.81,
-   "ratio": 1.9837,
+   "ratio": 1.9852,
    "rate": 0.0647
   },
   "MSI": {
    "kind": "dcf",
-   "price": 573.73,
+   "price": 573.65,
    "state": "비해당",
    "value": 102.59,
-   "ratio": 5.5927,
+   "ratio": 5.5919,
    "rate": 0.0462
   },
   "MTB": {
    "kind": "rim",
-   "price": 191.4,
+   "price": 189.06,
    "state": "비해당",
    "value": 177.53,
-   "ratio": 1.0781
+   "ratio": 1.0649
   },
   "MTD": {
    "kind": "dcf",
-   "price": 1687.43,
+   "price": 1672.94,
    "state": "비해당",
    "value": 515.59,
-   "ratio": 3.2728,
-   "rate": 0.0499
+   "ratio": 3.2447,
+   "rate": 0.0501
   },
   "MU": {
    "kind": "dcf",
-   "price": 712.35,
+   "price": 698.22,
    "state": "비해당",
    "value": 674.07,
-   "ratio": 1.0568,
-   "rate": 0.0954
+   "ratio": 1.0358,
+   "rate": 0.097
   },
   "NCLH": {
    "kind": "dcf",
-   "price": 17.61,
+   "price": 17.97,
    "state": "보류",
    "why": "가치"
   },
   "NDAQ": {
    "kind": "dcf",
-   "price": 115.51,
+   "price": 115.62,
    "state": "비해당",
    "value": 28.91,
-   "ratio": 3.9961,
+   "ratio": 4.0,
    "rate": 0.0486
   },
   "NDSN": {
    "kind": "dcf",
-   "price": 325.11,
+   "price": 322.94,
    "state": "비해당",
    "value": 113.81,
-   "ratio": 2.8565,
-   "rate": 0.0538
+   "ratio": 2.8374,
+   "rate": 0.054
   },
   "NEE": {
    "kind": "dcf",
-   "price": 84.15,
+   "price": 83.12,
    "state": "보류",
    "why": "가치"
   },
   "NEM": {
    "kind": "dcf",
-   "price": 106.37,
+   "price": 104.77,
    "state": "비해당",
    "value": 29.35,
-   "ratio": 3.6241,
-   "rate": 0.0417
+   "ratio": 3.5696,
+   "rate": 0.042
   },
   "NFLX": {
    "kind": "dcf",
-   "price": 63.03,
+   "price": 62.28,
    "state": "비해당",
    "value": 30.75,
-   "ratio": 2.0497,
-   "rate": 0.0624
+   "ratio": 2.0253,
+   "rate": 0.0628
   },
   "NI": {
    "kind": "dcf",
-   "price": 43.69,
+   "price": 42.97,
    "state": "보류",
    "why": "가치"
   },
   "NKE": {
    "kind": "dcf",
-   "price": 33.42,
+   "price": 32.47,
    "state": "보류",
    "why": "매출 감소"
   },
   "NOC": {
    "kind": "dcf",
-   "price": 582.75,
+   "price": 587.76,
    "state": "비해당",
    "value": 221.56,
-   "ratio": 2.6303,
-   "rate": 0.0574
+   "ratio": 2.6529,
+   "rate": 0.0571
   },
   "NOW": {
    "kind": "dcf",
-   "price": 80.25,
+   "price": 81.02,
    "state": "비해당",
    "value": 4.88,
-   "ratio": 16.4312,
-   "rate": 0.0392
+   "ratio": 16.5889,
+   "rate": 0.0391
   },
   "NSC": {
    "kind": "dcf",
-   "price": 334.79,
+   "price": 331.41,
    "state": "비해당",
    "value": 115.22,
-   "ratio": 2.9055,
-   "rate": 0.0556
+   "ratio": 2.8762,
+   "rate": 0.0559
   },
   "NTAP": {
    "kind": "dcf",
-   "price": 201.59,
+   "price": 206.05,
    "state": "비해당",
    "value": 102.87,
-   "ratio": 1.9597,
-   "rate": 0.062
+   "ratio": 2.003,
+   "rate": 0.0612
   },
   "NUE": {
    "kind": "dcf",
-   "price": 283.85,
+   "price": 278.15,
    "state": "비해당",
    "value": 193.78,
-   "ratio": 1.4648,
-   "rate": 0.0769
+   "ratio": 1.4354,
+   "rate": 0.078
   },
   "NVDA": {
    "kind": "dcf",
-   "price": 140.11,
+   "price": 136.67,
    "state": "비해당",
    "value": 138.85,
-   "ratio": 1.009,
-   "rate": 0.0993
+   "ratio": 0.9843,
+   "rate": 0.1013
   },
   "NWSA": {
    "kind": "dcf",
-   "price": 26.63,
+   "price": 26.38,
    "state": "비해당",
    "value": 14.99,
-   "ratio": 1.7765,
-   "rate": 0.0664
+   "ratio": 1.7598,
+   "rate": 0.0668
   },
   "O": {
    "kind": "dcf",
-   "price": 59.71,
+   "price": 58.91,
    "state": "보류",
    "why": "가치"
   },
   "ODFL": {
    "kind": "dcf",
-   "price": 172.58,
+   "price": 170.94,
    "state": "보류",
    "why": "매출 감소"
   },
   "OKE": {
    "kind": "dcf",
-   "price": 95.4,
+   "price": 94.9,
    "state": "비해당",
    "value": 62.24,
-   "ratio": 1.5328,
-   "rate": 0.0834
+   "ratio": 1.5248,
+   "rate": 0.0836
   },
   "OKTA": {
    "kind": "dcf",
-   "price": 242.5,
+   "price": 254.05,
    "state": "보류",
    "why": "이익률"
   },
   "OMC": {
    "kind": "dcf",
-   "price": 91.1,
+   "price": 91.58,
    "state": "비해당",
    "value": 27.55,
-   "ratio": 3.307,
-   "rate": 0.0592
+   "ratio": 3.3244,
+   "rate": 0.0591
   },
   "ORCL": {
    "kind": "dcf",
-   "price": 115.26,
+   "price": 113.42,
    "state": "비해당",
    "value": 14.18,
-   "ratio": 8.1294,
-   "rate": 0.0574
+   "ratio": 7.9996,
+   "rate": 0.0577
   },
   "ORLY": {
    "kind": "dcf",
-   "price": 90.84,
+   "price": 89.78,
    "state": "비해당",
    "value": 43.55,
-   "ratio": 2.0859,
-   "rate": 0.0644
+   "ratio": 2.0615,
+   "rate": 0.0648
   },
   "OTIS": {
    "kind": "dcf",
-   "price": 71.58,
+   "price": 69.66,
    "state": "비해당",
    "value": 41.42,
-   "ratio": 1.7283,
-   "rate": 0.0748
+   "ratio": 1.6819,
+   "rate": 0.0758
   },
   "OXY": {
    "kind": "dcf",
-   "price": 53.34,
+   "price": 52.84,
    "state": "보류",
    "why": "매출 감소"
   },
   "P": {
    "kind": "dcf",
-   "price": 135.64,
+   "price": 139.17,
    "state": "비해당",
    "value": 5.2,
-   "ratio": 26.0761,
+   "ratio": 26.7548,
    "rate": null
   },
   "PANW": {
    "kind": "dcf",
-   "price": 507.71,
+   "price": 522.92,
    "state": "비해당",
    "value": 2.42,
-   "ratio": 210.1763,
+   "ratio": 216.4728,
    "rate": null
   },
   "PAYX": {
    "kind": "dcf",
-   "price": 114.23,
+   "price": 114.3,
    "state": "비해당",
    "value": 74.04,
-   "ratio": 1.5427,
+   "ratio": 1.5437,
    "rate": 0.0751
   },
   "PCAR": {
    "kind": "dcf",
-   "price": 107.91,
+   "price": 106.04,
    "state": "보류",
    "why": "매출 감소"
   },
   "PCG": {
    "kind": "dcf",
-   "price": 14.95,
+   "price": 14.62,
    "state": "보류",
    "why": "가치"
   },
   "PEG": {
    "kind": "dcf",
-   "price": 75.42,
+   "price": 74.22,
    "state": "보류",
    "why": "가치"
   },
   "PEP": {
    "kind": "dcf",
-   "price": 141.85,
+   "price": 138.78,
    "state": "비해당",
    "value": 62.55,
-   "ratio": 2.2679,
-   "rate": 0.064
+   "ratio": 2.2188,
+   "rate": 0.0647
   },
   "PFE": {
    "kind": "dcf",
-   "price": 26.67,
+   "price": 26.55,
    "state": "보류",
    "why": "매출 감소"
   },
   "PG": {
    "kind": "dcf",
-   "price": 175.31,
+   "price": 173.85,
    "state": "비해당",
    "value": 79.88,
-   "ratio": 2.1947,
-   "rate": 0.0589
+   "ratio": 2.1764,
+   "rate": 0.0591
   },
   "PGR": {
    "kind": "dcf",
-   "price": 232.33,
+   "price": 231.75,
    "state": "보류",
    "why": "이력 부족"
   },
   "PH": {
    "kind": "dcf",
-   "price": 959.06,
+   "price": 950.96,
    "state": "비해당",
    "value": 142.98,
-   "ratio": 6.7078,
-   "rate": 0.0458
+   "ratio": 6.6511,
+   "rate": 0.046
   },
   "PHM": {
    "kind": "dcf",
-   "price": 113.43,
+   "price": 110.52,
    "state": "보류",
    "why": "매출 감소"
   },
   "PKG": {
    "kind": "dcf",
-   "price": 235.01,
+   "price": 229.91,
    "state": "비해당",
    "value": 81.04,
-   "ratio": 2.8998,
-   "rate": 0.0564
+   "ratio": 2.8368,
+   "rate": 0.057
   },
   "PLD": {
    "kind": "dcf",
-   "price": 131.64,
+   "price": 129.58,
    "state": "보류",
    "why": "가치"
   },
   "PLTR": {
    "kind": "dcf",
-   "price": 208.53,
+   "price": 212.92,
    "state": "비해당",
    "value": 8.34,
-   "ratio": 24.996,
+   "ratio": 25.5222,
    "rate": null
   },
   "PM": {
    "kind": "dcf",
-   "price": 185.67,
+   "price": 184.48,
    "state": "비해당",
    "value": 90.44,
-   "ratio": 2.0529,
-   "rate": 0.0654
+   "ratio": 2.0398,
+   "rate": 0.0657
   },
   "PNC": {
    "kind": "rim",
-   "price": 203.3,
+   "price": 200.42,
    "state": "비해당",
    "value": 184.36,
-   "ratio": 1.1027
+   "ratio": 1.0871
   },
   "PNW": {
    "kind": "dcf",
-   "price": 99.97,
+   "price": 99.1,
    "state": "보류",
    "why": "가치"
   },
   "PODD": {
    "kind": "dcf",
-   "price": 139.4,
+   "price": 138.88,
    "state": "비해당",
    "value": 73.25,
-   "ratio": 1.903,
-   "rate": 0.0675
+   "ratio": 1.8959,
+   "rate": 0.0676
   },
   "PPG": {
    "kind": "dcf",
-   "price": 117.35,
+   "price": 115.49,
    "state": "비해당",
    "value": 55.61,
-   "ratio": 2.1103,
-   "rate": 0.0655
+   "ratio": 2.0768,
+   "rate": 0.0661
   },
   "PPL": {
    "kind": "dcf",
-   "price": 33.34,
+   "price": 32.9,
    "state": "보류",
    "why": "가치"
   },
   "PSX": {
    "kind": "dcf",
-   "price": 261.85,
+   "price": 260.14,
    "state": "비해당",
    "value": 174.19,
-   "ratio": 1.5032,
-   "rate": 0.0771
+   "ratio": 1.4934,
+   "rate": 0.0774
   },
   "PTC": {
    "kind": "dcf",
-   "price": 197.19,
+   "price": 197.14,
    "state": "비해당",
    "value": 37.92,
-   "ratio": 5.1996,
+   "ratio": 5.1983,
    "rate": 0.0447
   },
   "PWR": {
    "kind": "dcf",
-   "price": 669.21,
+   "price": 669.24,
    "state": "비해당",
    "value": 130.98,
-   "ratio": 5.1092,
+   "ratio": 5.1094,
    "rate": 0.0427
   },
   "PYPL": {
    "kind": "dcf",
-   "price": 56.49,
+   "price": 55.84,
    "state": "해당",
    "value": 77.03,
-   "ratio": 0.7334,
-   "rate": 0.1302
+   "ratio": 0.7249,
+   "rate": 0.1316
   },
   "QCOM": {
    "kind": "dcf",
-   "price": 163.08,
+   "price": 160.38,
    "state": "비해당",
    "value": 73.96,
-   "ratio": 2.205,
-   "rate": 0.06
+   "ratio": 2.1685,
+   "rate": 0.0606
   },
   "RCL": {
    "kind": "dcf",
-   "price": 303.38,
+   "price": 306.89,
    "state": "비해당",
    "value": 108.96,
-   "ratio": 2.7842,
-   "rate": 0.0649
+   "ratio": 2.8164,
+   "rate": 0.0646
   },
   "REG": {
    "kind": "dcf",
-   "price": 73.84,
+   "price": 72.67,
    "state": "보류",
    "why": "가치"
   },
   "REGN": {
    "kind": "dcf",
-   "price": 1048.05,
+   "price": 1038.25,
    "state": "비해당",
    "value": 645.08,
-   "ratio": 1.6247,
-   "rate": 0.0649
+   "ratio": 1.6095,
+   "rate": 0.0654
   },
   "RF": {
    "kind": "rim",
-   "price": 24.5,
+   "price": 24.14,
    "state": "비해당",
    "value": 23.21,
-   "ratio": 1.0556
+   "ratio": 1.0401
   },
   "RJF": {
    "kind": "rim",
-   "price": 152.78,
+   "price": 151.23,
    "state": "비해당",
    "value": 127.31,
-   "ratio": 1.2001
+   "ratio": 1.1879
   },
   "RL": {
    "kind": "dcf",
-   "price": 376.38,
+   "price": 372.89,
    "state": "비해당",
    "value": 208.32,
-   "ratio": 1.8067,
-   "rate": 0.0654
+   "ratio": 1.79,
+   "rate": 0.0658
   },
   "RMD": {
    "kind": "dcf",
-   "price": 239.62,
+   "price": 237.79,
    "state": "비해당",
    "value": 129.79,
-   "ratio": 1.8463,
-   "rate": 0.0652
+   "ratio": 1.8322,
+   "rate": 0.0656
   },
   "ROL": {
    "kind": "dcf",
-   "price": 39.03,
+   "price": 38.77,
    "state": "비해당",
    "value": 16.12,
-   "ratio": 2.4212,
-   "rate": 0.0574
+   "ratio": 2.4051,
+   "rate": 0.0577
   },
   "ROP": {
    "kind": "dcf",
-   "price": 458.84,
+   "price": 455.86,
    "state": "비해당",
    "value": 116.21,
-   "ratio": 3.9483,
-   "rate": 0.0508
+   "ratio": 3.9226,
+   "rate": 0.051
   },
   "ROST": {
    "kind": "dcf",
-   "price": 197.85,
+   "price": 196.21,
    "state": "비해당",
    "value": 116.77,
-   "ratio": 1.6943,
-   "rate": 0.0672
+   "ratio": 1.6803,
+   "rate": 0.0676
   },
   "RSG": {
    "kind": "dcf",
-   "price": 251.84,
+   "price": 251.16,
    "state": "비해당",
    "value": 40.58,
-   "ratio": 6.2056,
+   "ratio": 6.1888,
    "rate": 0.048
   },
   "RTX": {
    "kind": "dcf",
-   "price": 208.96,
+   "price": 209.3,
    "state": "비해당",
    "value": 27.38,
-   "ratio": 7.6306,
+   "ratio": 7.643,
    "rate": 0.0396
   },
   "RVTY": {
    "kind": "dcf",
-   "price": 158.08,
+   "price": 156.12,
    "state": "보류",
    "why": "매출 감소"
   },
   "SBAC": {
    "kind": "dcf",
-   "price": 189.2,
+   "price": 184.57,
    "state": "보류",
    "why": "가치"
   },
   "SBUX": {
    "kind": "dcf",
-   "price": 107.82,
+   "price": 107.37,
    "state": "비해당",
    "value": 25.78,
-   "ratio": 4.1818,
-   "rate": 0.0464
+   "ratio": 4.1644,
+   "rate": 0.0465
   },
   "SCHW": {
    "kind": "rim",
-   "price": 94.92,
+   "price": 93.47,
    "state": "비해당",
    "value": 52.49,
-   "ratio": 1.8083
+   "ratio": 1.7807
   },
   "SHW": {
    "kind": "dcf",
-   "price": 343.5,
+   "price": 337.21,
    "state": "비해당",
    "value": 97.63,
-   "ratio": 3.5185,
-   "rate": 0.0529
+   "ratio": 3.4541,
+   "rate": 0.0533
   },
   "SJM": {
    "kind": "dcf",
-   "price": 130.27,
+   "price": 128.19,
    "state": "보류",
    "why": "가치"
   },
   "SKHY": {
    "kind": "dcf",
-   "price": 117.32,
+   "price": 116.08,
    "state": "해당",
    "value": 140.33,
-   "ratio": 0.836,
-   "rate": 0.1174
+   "ratio": 0.8272,
+   "rate": 0.1185
   },
   "SLB": {
    "kind": "dcf",
-   "price": 47.66,
+   "price": 47.07,
    "state": "비해당",
    "value": 21.34,
-   "ratio": 2.2329,
-   "rate": 0.0624
+   "ratio": 2.2053,
+   "rate": 0.0628
   },
   "SNDK": {
    "kind": "dcf",
-   "price": 86.52,
+   "price": 85.55,
    "state": "비해당",
    "value": 19.26,
-   "ratio": 4.4912,
-   "rate": 0.0376
+   "ratio": 4.4408,
+   "rate": 0.0377
   },
   "SNPS": {
    "kind": "dcf",
-   "price": 419.66,
+   "price": 411.41,
    "state": "보류",
    "why": "가치"
   },
   "SO": {
    "kind": "dcf",
-   "price": 94.09,
+   "price": 93.27,
    "state": "보류",
    "why": "가치"
   },
@@ -2519,548 +2514,548 @@
   },
   "SPG": {
    "kind": "dcf",
-   "price": 225.13,
+   "price": 221.99,
    "state": "비해당",
    "value": 9.08,
-   "ratio": 24.802,
-   "rate": 0.0442
+   "ratio": 24.4561,
+   "rate": 0.0444
   },
   "SRE": {
    "kind": "dcf",
-   "price": 78.87,
+   "price": 77.88,
    "state": "보류",
    "why": "매출 감소"
   },
   "STLD": {
    "kind": "dcf",
-   "price": 229.78,
+   "price": 223.48,
    "state": "비해당",
    "value": 152.02,
-   "ratio": 1.5115,
-   "rate": 0.0762
+   "ratio": 1.4701,
+   "rate": 0.0776
   },
   "STX": {
    "kind": "dcf",
-   "price": 602.76,
+   "price": 606.58,
    "state": "비해당",
    "value": 100.25,
-   "ratio": 6.0125,
-   "rate": 0.0374
+   "ratio": 6.0506,
+   "rate": 0.0373
   },
   "SWK": {
    "kind": "dcf",
-   "price": 101.56,
+   "price": 99.36,
    "state": "보류",
    "why": "매출 감소"
   },
   "SYF": {
    "kind": "rim",
-   "price": 62.71,
+   "price": 62.08,
    "state": "해당",
    "value": 87.14,
-   "ratio": 0.7196
+   "ratio": 0.7124
   },
   "SYK": {
    "kind": "dcf",
-   "price": 295.67,
+   "price": 292.42,
    "state": "비해당",
    "value": 78.85,
-   "ratio": 3.7497,
-   "rate": 0.0502
+   "ratio": 3.7085,
+   "rate": 0.0505
   },
   "SYY": {
    "kind": "dcf",
-   "price": 79.49,
+   "price": 78.4,
    "state": "비해당",
    "value": 37.92,
-   "ratio": 2.0962,
-   "rate": 0.068
+   "ratio": 2.0674,
+   "rate": 0.0685
   },
   "T": {
    "kind": "dcf",
-   "price": 24.41,
+   "price": 24.21,
    "state": "보류",
    "why": "가치"
   },
   "TDG": {
    "kind": "dcf",
-   "price": 1302.0,
+   "price": 1293.24,
    "state": "비해당",
    "value": 273.49,
-   "ratio": 4.7606,
-   "rate": 0.0632
+   "ratio": 4.7286,
+   "rate": 0.0634
   },
   "TDY": {
    "kind": "dcf",
-   "price": 666.83,
+   "price": 663.58,
    "state": "비해당",
    "value": 189.7,
-   "ratio": 3.5151,
-   "rate": 0.0467
+   "ratio": 3.498,
+   "rate": 0.0468
   },
   "TEL": {
    "kind": "dcf",
-   "price": 219.37,
+   "price": 216.72,
    "state": "비해당",
    "value": 109.63,
-   "ratio": 2.0009,
-   "rate": 0.0637
+   "ratio": 1.9768,
+   "rate": 0.0642
   },
   "TER": {
    "kind": "dcf",
-   "price": 220.31,
+   "price": 217.18,
    "state": "비해당",
    "value": 90.96,
-   "ratio": 2.4221,
-   "rate": 0.0538
+   "ratio": 2.3877,
+   "rate": 0.0543
   },
   "TFC": {
    "kind": "rim",
-   "price": 42.79,
+   "price": 42.04,
    "state": "비해당",
    "value": 39.81,
-   "ratio": 1.0749
+   "ratio": 1.056
   },
   "TGT": {
    "kind": "dcf",
-   "price": 161.96,
+   "price": 158.41,
    "state": "비해당",
    "value": 90.55,
-   "ratio": 1.7886,
-   "rate": 0.0703
+   "ratio": 1.7494,
+   "rate": 0.0712
   },
   "TJX": {
    "kind": "dcf",
-   "price": 141.18,
+   "price": 139.91,
    "state": "비해당",
    "value": 73.94,
-   "ratio": 1.9095,
-   "rate": 0.0633
+   "ratio": 1.8923,
+   "rate": 0.0636
   },
   "TMO": {
    "kind": "dcf",
-   "price": 729.65,
+   "price": 724.79,
    "state": "비해당",
    "value": 64.99,
-   "ratio": 11.2268,
-   "rate": 0.0395
+   "ratio": 11.152,
+   "rate": 0.0396
   },
   "TMUS": {
    "kind": "dcf",
-   "price": 171.6,
+   "price": 168.08,
    "state": "비해당",
    "value": 173.94,
-   "ratio": 0.9865,
-   "rate": 0.1011
+   "ratio": 0.9663,
+   "rate": 0.1028
   },
   "TPR": {
    "kind": "dcf",
-   "price": 133.83,
+   "price": 132.41,
    "state": "비해당",
    "value": 74.83,
-   "ratio": 1.7885,
-   "rate": 0.0682
+   "ratio": 1.7695,
+   "rate": 0.0687
   },
   "TRGP": {
    "kind": "dcf",
-   "price": 320.14,
+   "price": 318.68,
    "state": "비해당",
    "value": 4.37,
-   "ratio": 73.3219,
-   "rate": 0.0442
+   "ratio": 72.9875,
+   "rate": 0.0443
   },
   "TRMB": {
    "kind": "dcf",
-   "price": 57.79,
+   "price": 57.08,
    "state": "비해당",
    "value": 14.87,
-   "ratio": 3.8867,
-   "rate": 0.0462
+   "ratio": 3.8389,
+   "rate": 0.0464
   },
   "TROW": {
    "kind": "dcf",
-   "price": 94.38,
+   "price": 92.6,
    "state": "해당",
    "value": 126.11,
-   "ratio": 0.7484,
-   "rate": 0.1331
+   "ratio": 0.7343,
+   "rate": 0.1358
   },
   "TRV": {
    "kind": "dcf",
-   "price": 388.22,
+   "price": 385.44,
    "state": "보류",
    "why": "이력 부족"
   },
   "TSCO": {
    "kind": "dcf",
-   "price": 36.69,
+   "price": 36.15,
    "state": "비해당",
    "value": 20.06,
-   "ratio": 1.8294,
-   "rate": 0.0686
+   "ratio": 1.8025,
+   "rate": 0.0692
   },
   "TSLA": {
    "kind": "dcf",
-   "price": 384.24,
+   "price": 387.54,
    "state": "비해당",
    "value": 17.41,
-   "ratio": 22.0691,
+   "ratio": 22.2586,
    "rate": null
   },
   "TSM": {
    "kind": "dcf",
-   "price": 342.59,
+   "price": 341.38,
    "state": "비해당",
    "value": 221.17,
-   "ratio": 1.549,
-   "rate": 0.0722
+   "ratio": 1.5435,
+   "rate": 0.0723
   },
   "TSN": {
    "kind": "dcf",
-   "price": 64.55,
+   "price": 63.76,
    "state": "보류",
    "why": "가치"
   },
   "TT": {
    "kind": "dcf",
-   "price": 392.43,
+   "price": 389.77,
    "state": "비해당",
    "value": 196.34,
-   "ratio": 1.9987,
-   "rate": 0.0631
+   "ratio": 1.9852,
+   "rate": 0.0633
   },
   "TTWO": {
    "kind": "dcf",
-   "price": 208.82,
+   "price": 205.78,
    "state": "보류",
    "why": "이익률"
   },
   "TWLO": {
    "kind": "dcf",
-   "price": 175.47,
+   "price": 177.04,
    "state": "보류",
    "why": "이익률"
   },
   "TXN": {
    "kind": "dcf",
-   "price": 292.01,
+   "price": 287.08,
    "state": "비해당",
    "value": 91.27,
-   "ratio": 3.1993,
-   "rate": 0.0482
+   "ratio": 3.1453,
+   "rate": 0.0486
   },
   "UAL": {
    "kind": "dcf",
-   "price": 107.88,
+   "price": 109.94,
    "state": "비해당",
    "value": 106.95,
-   "ratio": 1.0087,
-   "rate": 0.0995
+   "ratio": 1.028,
+   "rate": 0.0985
   },
   "UBER": {
    "kind": "dcf",
-   "price": 58.86,
+   "price": 58.27,
    "state": "비해당",
    "value": 8.74,
-   "ratio": 6.7342,
-   "rate": 0.0374
+   "ratio": 6.6667,
+   "rate": 0.0375
   },
   "UDR": {
    "kind": "dcf",
-   "price": 38.3,
+   "price": 37.66,
    "state": "보류",
    "why": "가치"
   },
   "UHS": {
    "kind": "dcf",
-   "price": 198.31,
+   "price": 195.23,
    "state": "비해당",
    "value": 156.21,
-   "ratio": 1.2695,
-   "rate": 0.0909
+   "ratio": 1.2498,
+   "rate": 0.0915
   },
   "ULTA": {
    "kind": "dcf",
-   "price": 608.28,
+   "price": 590.36,
    "state": "비해당",
    "value": 432.84,
-   "ratio": 1.4053,
-   "rate": 0.0783
+   "ratio": 1.3639,
+   "rate": 0.0799
   },
   "UNH": {
    "kind": "rim",
-   "price": 353.85,
+   "price": 349.5,
    "state": "비해당",
    "value": 172.47,
-   "ratio": 2.0517
+   "ratio": 2.0264
   },
   "UNP": {
    "kind": "dcf",
-   "price": 293.47,
+   "price": 291.18,
    "state": "비해당",
    "value": 124.04,
-   "ratio": 2.3658,
-   "rate": 0.0615
+   "ratio": 2.3474,
+   "rate": 0.0617
   },
   "UPS": {
    "kind": "dcf",
-   "price": 115.86,
+   "price": 114.45,
    "state": "보류",
    "why": "매출 감소"
   },
   "USB": {
    "kind": "rim",
-   "price": 53.32,
+   "price": 52.61,
    "state": "비해당",
    "value": 52.41,
-   "ratio": 1.0174
+   "ratio": 1.0038
   },
   "V": {
    "kind": "dcf",
-   "price": 446.89,
+   "price": 443.11,
    "state": "비해당",
    "value": 193.59,
-   "ratio": 2.3085,
-   "rate": 0.0571
+   "ratio": 2.2889,
+   "rate": 0.0574
   },
   "VEEV": {
    "kind": "dcf",
-   "price": 277.2,
+   "price": 277.95,
    "state": "비해당",
    "value": 129.05,
-   "ratio": 2.148,
-   "rate": 0.0516
+   "ratio": 2.1538,
+   "rate": 0.0515
   },
   "VICI": {
    "kind": "dcf",
-   "price": 24.08,
+   "price": 23.55,
    "state": "비해당",
    "value": 18.35,
-   "ratio": 1.3122,
-   "rate": 0.0873
+   "ratio": 1.2833,
+   "rate": 0.0883
   },
   "VLO": {
    "kind": "dcf",
-   "price": 377.71,
+   "price": 375.14,
    "state": "비해당",
    "value": 279.69,
-   "ratio": 1.3505,
-   "rate": 0.0804
+   "ratio": 1.3413,
+   "rate": 0.0808
   },
   "VLTO": {
    "kind": "dcf",
-   "price": 117.92,
+   "price": 117.25,
    "state": "비해당",
    "value": 45.87,
-   "ratio": 2.5706,
-   "rate": 0.0562
+   "ratio": 2.556,
+   "rate": 0.0564
   },
   "VMC": {
    "kind": "dcf",
-   "price": 287.69,
+   "price": 283.67,
    "state": "비해당",
    "value": 55.4,
-   "ratio": 5.1929,
-   "rate": 0.0456
+   "ratio": 5.1204,
+   "rate": 0.0459
   },
   "VRSK": {
    "kind": "dcf",
-   "price": 214.82,
+   "price": 214.3,
    "state": "비해당",
    "value": 93.5,
-   "ratio": 2.2976,
-   "rate": 0.0619
+   "ratio": 2.292,
+   "rate": 0.062
   },
   "VRSN": {
    "kind": "dcf",
-   "price": 349.15,
+   "price": 351.45,
    "state": "비해당",
    "value": 140.01,
-   "ratio": 2.4938,
-   "rate": 0.0564
+   "ratio": 2.5102,
+   "rate": 0.0562
   },
   "VRT": {
    "kind": "dcf",
-   "price": 183.45,
+   "price": 180.58,
    "state": "비해당",
    "value": 68.23,
-   "ratio": 2.6888,
-   "rate": 0.0523
+   "ratio": 2.6467,
+   "rate": 0.0527
   },
   "VRTX": {
    "kind": "dcf",
-   "price": 522.24,
+   "price": 513.85,
    "state": "비해당",
    "value": 207.08,
-   "ratio": 2.522,
-   "rate": 0.0532
+   "ratio": 2.4814,
+   "rate": 0.0537
   },
   "VTRS": {
    "kind": "dcf",
-   "price": 19.29,
+   "price": 19.12,
    "state": "보류",
    "why": "매출 감소"
   },
   "VZ": {
    "kind": "dcf",
-   "price": 51.45,
+   "price": 51.23,
    "state": "비해당",
    "value": 15.79,
-   "ratio": 3.2577,
-   "rate": 0.0696
+   "ratio": 3.2438,
+   "rate": 0.0697
   },
   "WAB": {
    "kind": "dcf",
-   "price": 289.93,
+   "price": 287.57,
    "state": "비해당",
    "value": 36.28,
-   "ratio": 7.9911,
-   "rate": 0.0444
+   "ratio": 7.9261,
+   "rate": 0.0446
   },
   "WDAY": {
    "kind": "dcf",
-   "price": 167.72,
+   "price": 168.55,
    "state": "비해당",
    "value": 9.1,
-   "ratio": 18.4326,
+   "ratio": 18.5238,
    "rate": null
   },
   "WDC": {
    "kind": "dcf",
-   "price": 350.88,
+   "price": 352.82,
    "state": "비해당",
    "value": 176.22,
-   "ratio": 1.9912,
-   "rate": 0.0619
+   "ratio": 2.0022,
+   "rate": 0.0617
   },
   "WEC": {
    "kind": "dcf",
-   "price": 117.61,
+   "price": 116.59,
    "state": "보류",
    "why": "가치"
   },
   "WELL": {
    "kind": "dcf",
-   "price": 263.08,
+   "price": 261.72,
    "state": "보류",
    "why": "가치"
   },
   "WFC": {
    "kind": "rim",
-   "price": 79.33,
+   "price": 78.48,
    "state": "비해당",
    "value": 63.22,
-   "ratio": 1.2548
+   "ratio": 1.2414
   },
   "WM": {
    "kind": "dcf",
-   "price": 243.42,
+   "price": 240.8,
    "state": "비해당",
    "value": 56.6,
-   "ratio": 4.301,
-   "rate": 0.0527
+   "ratio": 4.2547,
+   "rate": 0.053
   },
   "WMB": {
    "kind": "dcf",
-   "price": 74.47,
+   "price": 74.04,
    "state": "보류",
    "why": "가치"
   },
   "WMT": {
    "kind": "dcf",
-   "price": 124.61,
+   "price": 123.3,
    "state": "비해당",
    "value": 28.08,
-   "ratio": 4.4377,
-   "rate": 0.0459
+   "ratio": 4.391,
+   "rate": 0.0461
   },
   "WRB": {
    "kind": "dcf",
-   "price": 75.17,
+   "price": 74.79,
    "state": "보류",
    "why": "이력 부족"
   },
   "WSM": {
    "kind": "dcf",
-   "price": 175.15,
+   "price": 173.22,
    "state": "비해당",
    "value": 135.54,
-   "ratio": 1.2922,
-   "rate": 0.0817
+   "ratio": 1.278,
+   "rate": 0.0823
   },
   "WST": {
    "kind": "dcf",
-   "price": 379.02,
+   "price": 377.15,
    "state": "비해당",
    "value": 112.13,
-   "ratio": 3.3802,
-   "rate": 0.0462
+   "ratio": 3.3635,
+   "rate": 0.0463
   },
   "WTW": {
    "kind": "dcf",
-   "price": 357.67,
+   "price": 354.15,
    "state": "비해당",
    "value": 75.67,
-   "ratio": 4.7265,
-   "rate": 0.0481
+   "ratio": 4.68,
+   "rate": 0.0483
   },
   "WY": {
    "kind": "dcf",
-   "price": 19.32,
+   "price": 18.78,
    "state": "보류",
    "why": "매출 감소"
   },
   "WYNN": {
    "kind": "dcf",
-   "price": 81.53,
+   "price": 79.77,
    "state": "비해당",
    "value": 26.43,
-   "ratio": 3.0844,
-   "rate": 0.0709
+   "ratio": 3.0179,
+   "rate": 0.0715
   },
   "XEL": {
    "kind": "dcf",
-   "price": 79.73,
+   "price": 78.84,
    "state": "보류",
    "why": "가치"
   },
   "XOM": {
    "kind": "dcf",
-   "price": 162.84,
+   "price": 161.81,
    "state": "비해당",
    "value": 127.04,
-   "ratio": 1.2818,
-   "rate": 0.0834
+   "ratio": 1.2737,
+   "rate": 0.0838
   },
   "XYL": {
    "kind": "dcf",
-   "price": 98.19,
+   "price": 96.18,
    "state": "비해당",
    "value": 16.76,
-   "ratio": 5.8598,
-   "rate": 0.0482
+   "ratio": 5.7399,
+   "rate": 0.0486
   },
   "XYZ": {
    "kind": "dcf",
-   "price": 72.64,
+   "price": 72.49,
    "state": "보류",
    "why": "가치"
   },
   "ZBH": {
    "kind": "dcf",
-   "price": 105.34,
+   "price": 104.54,
    "state": "비해당",
    "value": 3.06,
-   "ratio": 34.437,
-   "rate": 0.0422
+   "ratio": 34.1755,
+   "rate": 0.0424
   },
   "ZBRA": {
    "kind": "dcf",
-   "price": 332.21,
+   "price": 325.77,
    "state": "비해당",
    "value": 103.27,
-   "ratio": 3.2168,
-   "rate": 0.0549
+   "ratio": 3.1544,
+   "rate": 0.0554
   }
  }
 }
