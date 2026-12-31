@@ -110,7 +110,7 @@ def build(runs=None):
     first, last = days[0], days[-1]
     calls, journal, open_call = [], [], {}
     for s in days:
-        for t in sorted(kinds):
+        for t in sorted(eff[s]):   # 그날까지 나온 카드만 본다 — 뒤에 추가된 카드는 앞 날짜에 줄이 없다
             c = eff[s][t]
             on = c["state"] == YES
             kind = "bank" if kinds[t] == "rim" else "list"

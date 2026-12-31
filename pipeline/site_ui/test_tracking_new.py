@@ -92,6 +92,15 @@ eq((d["start"], d["asOf"], d["counts"]["yes"], d["counts"]["bankAll"]), ("2026-1
 moves = [(j["session"], j["ticker"], j["move"], j.get("to")) for j in d["journal"]]
 eq(("2026-12-16", "A", "out", "보류(매출 감소)") in moves, True, "일지: 해당 → 보류는 나감")
 eq(any(m[0] == "2026-12-14" for m in moves), False, "시작일의 들어옴은 일지에 적지 않는다")
+# 중간에 새 카드가 추가돼도 멈추지 않는다(2026-12-19 JCI: 앞 날짜에 줄이 없어 KeyError로 12-21~12-30 기록이 쌓이지 않았다)
+late = [run("2026-12-14", A="해당"), run("2026-12-15", A="해당", NEWC="해당")]
+Path.read_text = lambda self, *a, **k: '{"asOf": "2026-12-18"}\n' if self.name == "stock-data.js" else _read(self, *a, **k)
+try:
+    ld = tn.build(late)[1]
+finally:
+    Path.read_text = _read
+eq([(c["ticker"], c["start"], c["fromStart"]) for c in ld["calls"]], [("A", "2026-12-14", True), ("NEWC", "2026-12-15", False)], "뒤에 추가된 카드는 처음 나온 날부터 센다")
+eq([s["n"] for s in ld["sessions"]], [1, 2], "추가 전 날짜의 종목 수는 그대로")
 tn.runs_from_git = lambda: []
 Path.read_text = lambda self, *a, **k: '{"asOf": "2026-12-18"}\n' if self.name == "stock-data.js" else _read(self, *a, **k)
 try:
