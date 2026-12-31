@@ -250,6 +250,15 @@ def fetch_day(d, universe, now_et):
     return rec
 
 
+def bar_date(ms):
+    """The session date of a per-ticker daily bar. Polygon stamps it at ET midnight (04:00/05:00 UTC), but
+    JCI's bars from 2026-12-07 on came stamped at UTC midnight when fetched on 2026-12-21: read as ET that is
+    the evening before, so eight bars were cached one session early and two Fridays as null. ET midnight is
+    never UTC midnight, so the two stamps cannot be confused."""
+    t = datetime.fromtimestamp(ms / 1000, timezone.utc)
+    return (t if t.time() == dtime(0) else t.astimezone(ET)).date()
+
+
 def history(sym):
     """{session: bar} for sym over the cache's span (at most two years back from the newest file),
     from one per-ticker call. Raises on a bad status or an empty answer."""
@@ -258,9 +267,13 @@ def history(sym):
     j = get(f"/v2/aggs/ticker/{urllib.parse.quote(sym, safe='.')}/range/1/day/{first}/{days[-1]}"
             "?adjusted=true&sort=asc&limit=50000")
     status = _ok_status(j, f"{sym} history")
-    got = {datetime.fromtimestamp(x["t"] / 1000, ET).date().isoformat(): _bar(x) for x in j.get("results") or []}
+    rows = [(bar_date(x["t"]), _bar(x)) for x in j.get("results") or []]
+    got = {d.isoformat(): b for d, b in rows}
     if not got:
         raise ValueError(f"{sym} history: empty answer - nothing written")
+    off = sorted(d.isoformat() for d, _ in rows if d.weekday() >= 5)
+    if off or len(got) != len(rows):   # a bar on a weekend or two on one date: the dates cannot be trusted
+        raise ValueError(f"{sym} history: bars on a weekend or a repeated date ({', '.join(off[:3])}) - nothing written")
     return first, got, status
 
 
