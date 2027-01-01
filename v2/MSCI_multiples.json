@@ -1,73 +1,73 @@
 {
  "ticker": "MSCI",
  "window": [
-  "2021-12-30",
-  "2026-12-30"
+  "2021-12-31",
+  "2026-12-31"
  ],
  "multiples": {
   "PER": {
    "days": 1255,
-   "current": 35.83,
-   "currentFull": 35.8341,
+   "current": 35.61,
+   "currentFull": 35.611,
    "min": 30.44,
    "p10": 33.48,
-   "median": 39.53,
-   "p90": 50.63,
+   "median": 39.52,
+   "p90": 50.59,
    "max": 74.27,
-   "mean": 41.54,
-   "percentile": 23.3,
-   "score": 76.7,
+   "mean": 41.51,
+   "percentile": 21.9,
+   "score": 78.1,
    "eps": 18.2
   },
   "PSR": {
    "days": 1255,
-   "current": 13.59,
-   "currentFull": 13.5858,
+   "current": 13.5,
+   "currentFull": 13.5012,
    "min": 11.69,
    "p10": 13.08,
-   "median": 16.11,
-   "p90": 18.88,
+   "median": 16.1,
+   "p90": 18.86,
    "max": 26.07,
-   "mean": 16.05,
-   "percentile": 15.9,
-   "score": 84.1
+   "mean": 16.04,
+   "percentile": 15.1,
+   "score": 84.9
   },
   "PCR": {
    "days": 1255,
-   "current": 32.06,
-   "currentFull": 32.0566,
+   "current": 31.86,
+   "currentFull": 31.8571,
    "min": 25.78,
    "p10": 28.82,
    "median": 35.3,
-   "p90": 42.86,
+   "p90": 42.82,
    "max": 60.19,
-   "mean": 35.64,
-   "percentile": 31.6,
-   "score": 68.4
+   "mean": 35.62,
+   "percentile": 30.1,
+   "score": 69.9
   },
   "EV/EBITDA": {
    "days": 1255,
-   "current": 25.18,
-   "currentFull": 25.1835,
+   "current": 25.05,
+   "currentFull": 25.0457,
    "min": 21.96,
    "p10": 24.38,
-   "median": 29.93,
-   "p90": 34.93,
+   "median": 29.92,
+   "p90": 34.92,
    "max": 47.3,
-   "mean": 29.64,
-   "percentile": 15.8,
-   "score": 84.2
+   "mean": 29.62,
+   "percentile": 15.1,
+   "score": 84.9
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
   "per_p25": 32.53,
-  "per_p75": 35.86,
+  "per_p75": 35.85,
   "low": 590,
   "high": 650,
   "unit": 10,
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "basis": "diluted"
  }
 }

@@ -1,86 +1,86 @@
 {
  "ticker": "LII",
  "window": [
-  "2021-12-30",
-  "2026-12-30"
+  "2021-12-31",
+  "2026-12-31"
  ],
  "multiples": {
   "PER": {
    "days": 1255,
-   "current": 15.96,
-   "currentFull": 15.9606,
+   "current": 15.44,
+   "currentFull": 15.4357,
    "min": 14.9,
    "p10": 17.08,
-   "median": 22.71,
+   "median": 22.7,
    "p90": 29.8,
    "max": 34.38,
    "mean": 23.11,
-   "percentile": 2.5,
-   "score": 97.5,
+   "percentile": 0.4,
+   "score": 99.6,
    "eps": 21.55
   },
   "PSR": {
    "days": 1255,
-   "current": 2.16,
-   "currentFull": 2.1597,
+   "current": 2.09,
+   "currentFull": 2.0887,
    "min": 1.56,
    "p10": 1.88,
    "median": 3.13,
    "p90": 4.08,
    "max": 4.69,
    "mean": 2.99,
-   "percentile": 23.5,
-   "score": 76.5
+   "percentile": 20.0,
+   "score": 80.0
   },
   "PBR": {
-   "days": 861,
-   "current": 8.93,
-   "currentFull": 8.9346,
+   "days": 862,
+   "current": 8.64,
+   "currentFull": 8.6408,
    "min": 8.63,
-   "p10": 10.42,
-   "median": 24.62,
-   "p90": 97.92,
+   "p10": 10.41,
+   "median": 24.61,
+   "p90": 97.89,
    "max": 222.43,
-   "mean": 45.27,
-   "percentile": 1.4,
-   "score": 98.6
+   "mean": 45.23,
+   "percentile": 0.1,
+   "score": 99.9
   },
   "PCR": {
    "days": 1255,
-   "current": 14.08,
-   "currentFull": 14.0792,
+   "current": 13.62,
+   "currentFull": 13.6162,
    "min": 13.6,
-   "p10": 21.52,
+   "p10": 21.48,
    "median": 32.36,
    "p90": 47.46,
    "max": 57.37,
-   "mean": 32.88,
-   "percentile": 1.0,
-   "score": 99.0
+   "mean": 32.87,
+   "percentile": 0.1,
+   "score": 99.9
   },
   "EV/EBITDA": {
    "days": 1255,
-   "current": 11.54,
-   "currentFull": 11.5424,
+   "current": 11.21,
+   "currentFull": 11.2077,
    "min": 11.19,
-   "p10": 13.71,
+   "p10": 13.7,
    "median": 17.02,
    "p90": 21.62,
    "max": 24.45,
-   "mean": 17.3,
-   "percentile": 1.0,
-   "score": 99.0
+   "mean": 17.29,
+   "percentile": 0.1,
+   "score": 99.9
   }
  },
  "perBasis": "diluted",
  "perNA": null,
  "fairBand": {
-  "per_p25": 16.52,
+  "per_p25": 16.5,
   "per_p75": 22.77,
   "low": 355,
   "high": 490,
   "unit": 5,
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "basis": "diluted"
  }
 }
