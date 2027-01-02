@@ -268,9 +268,10 @@ def test_polygon_bars():
                 raise AssertionError(u)
             return g
         ms = lambda *d, tz=ET: int(datetime(*d, tzinfo=tz).timestamp() * 1000)
-        check("a per-ticker bar stamped at ET midnight (winter and summer) or UTC midnight is dated to its session",
-              [pg.bar_date(x).isoformat() for x in (ms(2026, 12, 8), ms(2026, 7, 8), ms(2026, 12, 8, tz=timezone.utc), ms(2026, 7, 8, tz=timezone.utc))]
-              == ["2026-12-08", "2026-07-08", "2026-12-08", "2026-07-08"])
+        check("a per-ticker bar stamped at ET midnight, or some hours before it (UTC midnight, an hour off), is dated to its session",
+              [pg.bar_date(x).isoformat() for x in (ms(2026, 12, 8), ms(2026, 7, 8), ms(2026, 12, 8, tz=timezone.utc), ms(2026, 7, 8, tz=timezone.utc),
+                                                    ms(2026, 12, 8, 4, tz=timezone.utc), ms(2026, 12, 7, 18), ms(2026, 12, 8, 9, 30))]
+              == ["2026-12-08", "2026-07-08", "2026-12-08", "2026-07-08", "2026-12-08", "2026-12-08", "2026-12-08"])
         quiet = lambda *_: None
         late = datetime(2026, 9, 11, 17, 0, tzinfo=ET)
         U = ["AAA", "BRK.B"]

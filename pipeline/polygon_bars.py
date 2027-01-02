@@ -251,12 +251,12 @@ def fetch_day(d, universe, now_et):
 
 
 def bar_date(ms):
-    """The session date of a per-ticker daily bar. Polygon stamps it at ET midnight (04:00/05:00 UTC), but
-    JCI's bars from 2026-12-07 on came stamped at UTC midnight when fetched on 2026-12-21: read as ET that is
-    the evening before, so eight bars were cached one session early and two Fridays as null. ET midnight is
-    never UTC midnight, so the two stamps cannot be confused."""
-    t = datetime.fromtimestamp(ms / 1000, timezone.utc)
-    return (t if t.time() == dtime(0) else t.astimezone(ET)).date()
+    """The session date of a per-ticker daily bar. Polygon stamps it at ET midnight, but JCI's bars from
+    2026-12-07 on come stamped some hours before it (fetched 2026-12-21 and 2026-12-31; not exactly UTC
+    midnight), which read as the evening before: eight bars were cached one session early and two Fridays as
+    null. Six hours are added first, so a stamp from 18:00 ET the evening before up to 18:00 ET counts for the
+    session; history() still refuses an answer with a weekend or a repeated date."""
+    return (datetime.fromtimestamp(ms / 1000, timezone.utc) + timedelta(hours=6)).astimezone(ET).date()
 
 
 def history(sym):
@@ -273,7 +273,8 @@ def history(sym):
         raise ValueError(f"{sym} history: empty answer - nothing written")
     off = sorted(d.isoformat() for d, _ in rows if d.weekday() >= 5)
     if off or len(got) != len(rows):   # a bar on a weekend or two on one date: the dates cannot be trusted
-        raise ValueError(f"{sym} history: bars on a weekend or a repeated date ({', '.join(off[:3])}) - nothing written")
+        stamp = datetime.fromtimestamp(j["results"][-1]["t"] / 1000, timezone.utc).strftime("%m-%dT%H:%MZ")
+        raise ValueError(f"{sym} history: weekend or repeated date ({', '.join(off[:2])}; last stamp {stamp}) - nothing written")
     return first, got, status
 
 
